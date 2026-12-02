@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>漲跌幅計算機 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .calc-grid {
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .calc-grid {
+          grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr);
+        }
+      }
+
+      .field-block {
+        margin-bottom: var(--s4);
+      }
+
+      .field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: var(--s1);
+      }
+
+      .input-with-suffix {
+        display: flex;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .input-with-suffix:focus-within {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .input-with-suffix input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        border-radius: 0;
+        outline: none;
+        background: transparent;
+      }
+
+      .input-with-suffix .suffix {
+        display: flex;
+        align-items: center;
+        padding: 0 var(--s3);
+        font-size: 13px;
+        color: var(--text-muted);
+        background: var(--hover);
+        border-left: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s1);
+        margin-top: var(--s2);
+      }
+
+      .preset-btn {
+        padding: 2px var(--s2);
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text-muted);
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .preset-btn:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      .preset-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .hint-text {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .result-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .result-table th,
+      .result-table td {
+        padding: var(--s2) var(--s3);
+        text-align: right;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .result-table th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .result-table th:first-child,
+      .result-table td:first-child {
+        text-align: left;
+      }
+
+      .result-table td.price {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .result-table tr.custom-row td {
+        background: var(--accent-soft);
+      }
+
+      .result-table .pct {
+        font-size: 12px;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      details.daily summary {
+        cursor: pointer;
+        font-weight: 600;
+        margin-bottom: var(--s2);
+      }
+
+      .results-empty {
+        padding: var(--s6) 0;
+        text-align: center;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">漲跌幅計算機</h1>
+          <p class="page-subtitle">輸入股價與平均每日漲跌幅，試算連續 N 天後的股價</p>
+        </div>
+      </div>
+
+      <div class="grid calc-grid">
+        <div class="card">
+          <h2 class="card-title">計算機</h2>
+
+          <div class="field-block">
+            <label class="field-label" for="gc-price">起始股價</label>
+            <div class="input-with-suffix">
+              <input type="number" id="gc-price" min="0" step="0.01" inputmode="decimal" value="100" />
+              <span class="suffix">元</span>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="gc-rate">平均每日漲／跌幅</label>
+            <div class="input-with-suffix">
+              <input type="number" id="gc-rate" min="0" max="99.99" step="0.1" inputmode="decimal" value="9" />
+              <span class="suffix">%</span>
+            </div>
+            <div class="preset-row" id="gc-presets">
+              <button class="preset-btn" type="button" data-rate="1">1%</button>
+              <button class="preset-btn" type="button" data-rate="3">3%</button>
+              <button class="preset-btn" type="button" data-rate="5">5%</button>
+              <button class="preset-btn" type="button" data-rate="7">7%</button>
+              <button class="preset-btn" type="button" data-rate="9">9%</button>
+              <button class="preset-btn" type="button" data-rate="10">10%</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="gc-custom">自訂天數（選填）</label>
+            <div class="input-with-suffix">
+              <input type="number" id="gc-custom" min="1" max="250" step="1" inputmode="numeric" placeholder="例如 60" />
+              <span class="suffix">天</span>
+            </div>
+          </div>
+
+          <div class="hint-text">
+            以複利計算：上漲 = 股價 × (1 + 漲幅)<sup>n</sup>，下跌 = 股價 × (1 − 跌幅)<sup>n</sup>。
+            台股單日漲跌幅上限為 10%，實際成交價另受升降單位影響，試算結果僅供參考。
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">計算結果</h2>
+          <div id="gc-results"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <details class="daily" id="gc-daily-wrap">
+          <summary>逐日明細</summary>
+          <div class="table-scroll" id="gc-daily"></div>
+        </details>
+      </div>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/fmt.js"></script>
+    <script>
+      const STATE_KEY = "gain_calc_state_v1";
+      const DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30];
+      const MAX_CUSTOM = 250;
+
+      const $ = (id) => document.getElementById(id);
+      const priceEl = $("gc-price");
+      const rateEl = $("gc-rate");
+      const customEl = $("gc-custom");
+
+      function compound(price, rate, days, sign) {
+        return price * Math.pow(1 + sign * rate, days);
+      }
+
+      function fmtPrice(v) {
+        return v.toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtPct(v) {
+        const s = (v * 100).toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (v > 0 ? "+" : "") + s + "%";
+      }
+
+      function readInputs() {
+        const price = parseFloat(priceEl.value);
+        const ratePct = parseFloat(rateEl.value);
+        const custom = parseInt(customEl.value, 10);
+        return {
+          price,
+          ratePct,
+          custom: Number.isInteger(custom) && custom >= 1 && custom <= MAX_CUSTOM ? custom : null,
+        };
+      }
+
+      function rowHtml(days, price, rate, extraClass) {
+        const up = compound(price, rate, days, 1);
+        const down = compound(price, rate, days, -1);
+        return (
+          `<tr class="${extraClass}" data-days="${days}">` +
+          `<td>${days} 天</td>` +
+          `<td class="price price-up out-up">${fmtPrice(up)}</td>` +
+          `<td class="pct price-up out-up-pct">${fmtPct(up / price - 1)}</td>` +
+          `<td class="price price-down out-down">${fmtPrice(down)}</td>` +
+          `<td class="pct price-down out-down-pct">${fmtPct(down / price - 1)}</td>` +
+          `</tr>`
+        );
+      }
+
+      function tableHtml(rows) {
+        return (
+          `<div class="table-scroll"><table class="result-table">` +
+          `<thead><tr><th>天數</th><th>連漲後股價</th><th>累計漲幅</th><th>連跌後股價</th><th>累計跌幅</th></tr></thead>` +
+          `<tbody>${rows}</tbody></table></div>`
+        );
+      }
+
+      function render() {
+        const { price, ratePct, custom } = readInputs();
+        document.querySelectorAll("#gc-presets .preset-btn").forEach((b) => {
+          b.classList.toggle("active", parseFloat(b.dataset.rate) === ratePct);
+        });
+
+        if (!(price > 0) || !(ratePct >= 0) || ratePct >= 100) {
+          $("gc-results").innerHTML = `<div class="results-empty">請輸入大於 0 的股價，以及 0 ~ 99.99 的漲跌幅</div>`;
+          $("gc-daily").innerHTML = "";
+          return;
+        }
+
+        const rate = ratePct / 100;
+        const days = DAYS.slice();
+        if (custom && !days.includes(custom)) days.push(custom);
+        days.sort((a, b) => a - b);
+
+        $("gc-results").innerHTML = tableHtml(
+          days.map((d) => rowHtml(d, price, rate, d === custom && !DAYS.includes(d) ? "custom-row" : "")).join(""),
+        );
+
+        const maxDay = Math.max(30, custom || 0);
+        const daily = [];
+        for (let d = 1; d <= maxDay; d++) daily.push(rowHtml(d, price, rate, ""));
+        $("gc-daily").innerHTML = tableHtml(daily.join(""));
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(
+            STATE_KEY,
+            JSON.stringify({ price: priceEl.value, rate: rateEl.value, custom: customEl.value }),
+          );
+        } catch (e) {
+          /* storage unavailable */
+        }
+      }
+
+      function load() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STATE_KEY)) || {};
+          if (s.price) priceEl.value = s.price;
+          if (s.rate) rateEl.value = s.rate;
+          if (s.custom) customEl.value = s.custom;
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      [priceEl, rateEl, customEl].forEach((el) =>
+        el.addEventListener("input", () => {
+          render();
+          save();
+        }),
+      );
+
+      document.getElementById("gc-presets").addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        rateEl.value = btn.dataset.rate;
+        render();
+        save();
+      });
+
+      load();
+      render();
+    </script>
+  </body>
+</html>

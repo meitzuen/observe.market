@@ -188,6 +188,32 @@ test.describe("tool pages behaviour", () => {
     await expect(page.locator("#stock-info-status .banner")).toHaveCount(0);
   });
 
+  // ---- gain-calculator -----------------------------------------------------
+  test("gain-calculator: 100 元 ±9% compounded over N days", async ({ page }) => {
+    const errors = collectErrors(page);
+    await mockStockData(page);
+    await page.goto("/gain-calculator.html");
+    await page.fill("#gc-price", "100");
+    await page.fill("#gc-rate", "9");
+
+    // 100 x 1.09^3 = 129.5029; 100 x 0.91^3 = 75.3571
+    const r3 = page.locator('#gc-results tr[data-days="3"]');
+    await expect(r3.locator(".out-up")).toHaveText("129.50");
+    await expect(r3.locator(".out-down")).toHaveText("75.36");
+    // 100 x 1.09^30 = 1,326.77; 100 x 0.91^30 = 5.91
+    const r30 = page.locator('#gc-results tr[data-days="30"]');
+    await expect(r30.locator(".out-up")).toHaveText("1,326.77");
+    await expect(r30.locator(".out-down")).toHaveText("5.91");
+    // 1-10 days, then 15 / 20 / 25 / 30
+    await expect(page.locator("#gc-results tbody tr")).toHaveCount(14);
+    await expect(page.locator('#gc-results tr[data-days="7"] .out-up')).toHaveText("182.80");
+
+    await page.fill("#gc-custom", "12");
+    await expect(page.locator("#gc-results tbody tr")).toHaveCount(15);
+    await expect(page.locator('#gc-results tr[data-days="12"] .out-up')).toHaveText("281.27");
+    expect(errors).toEqual([]);
+  });
+
   // ---- margin-calculator ---------------------------------------------------
   test("margin-calculator: 融資 worked example (hand computed)", async ({ page }) => {
     const errors = collectErrors(page);

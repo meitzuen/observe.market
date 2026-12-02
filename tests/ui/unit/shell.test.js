@@ -9,9 +9,9 @@ const stocks = {
   "6488": { name: "環球晶", type: "tpex" },
 };
 
-test("NAV has 6 groups and 23 pages", () => {
+test("NAV has 6 groups and 24 pages", () => {
   assert.equal(Shell.NAV.length, 6);
-  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 23);
+  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 24);
 });
 
 test("searchStocks: exact code ranks first", () => {
