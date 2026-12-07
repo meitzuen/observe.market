@@ -22,5 +22,43 @@ class SplitIndexByDateTest(unittest.TestCase):
         self.assertEqual(fas.split_index_by_date(None), {})
 
 
+class FetchIndexWindowTest(unittest.TestCase):
+    OLD = [{"date": "115/12/03"}]
+    NEW = [{"date": "115/12/03"}, {"date": "115/12/04"}]
+
+    def _run(self, responses, expect_today=True, attempts=3):
+        calls, sleeps = [], []
+
+        def fetch(market, date_str):
+            calls.append(date_str)
+            return responses[min(len(calls) - 1, len(responses) - 1)]
+
+        rows = fas.fetch_index_window(
+            "twse", "2026-12-04", expect_today, attempts=attempts,
+            interval=7, fetch=fetch, sleep=sleeps.append,
+        )
+        return rows, calls, sleeps
+
+    def test_retries_until_the_day_is_published(self):
+        rows, calls, sleeps = self._run([self.OLD, self.OLD, self.NEW])
+        self.assertEqual(rows, self.NEW)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(sleeps, [7, 7])
+
+    def test_gives_up_after_attempts_and_keeps_last_window(self):
+        rows, calls, _ = self._run([self.OLD], attempts=2)
+        self.assertEqual(rows, self.OLD)
+        self.assertEqual(len(calls), 3)
+
+    def test_no_retry_on_non_trading_day(self):
+        rows, calls, sleeps = self._run([self.OLD], expect_today=False)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(sleeps, [])
+
+    def test_failed_retry_keeps_previous_window(self):
+        rows, _, _ = self._run([self.OLD, None], attempts=1)
+        self.assertEqual(rows, self.OLD)
+
+
 if __name__ == "__main__":
     unittest.main()

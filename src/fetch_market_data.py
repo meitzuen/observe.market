@@ -3,6 +3,7 @@ import requests
 import json
 import os
 import argparse
+import time
 from datetime import datetime, timedelta
 from typing import Dict, Any, List
 from config import API_DOMAIN, PATH
@@ -28,6 +29,46 @@ def split_index_by_date(rows: List[Dict]) -> Dict[str, List[Dict]]:
         except (KeyError, ValueError, AttributeError, TypeError):
             continue
     return out
+
+
+# The index endpoint (TWSE FMTQIK / TPEX tradingIndex) is published later
+# than the per-stock closing prices, so a run right after the close can get a
+# window that still ends on the previous trading day. Retry for a while.
+INDEX_RETRY_ATTEMPTS = int(os.environ.get("INDEX_RETRY_ATTEMPTS", "6"))
+INDEX_RETRY_INTERVAL = int(os.environ.get("INDEX_RETRY_INTERVAL", "300"))
+
+
+def index_has_date(rows: List[Dict], date_str: str) -> bool:
+    return date_str in split_index_by_date(rows)
+
+
+def fetch_index_window(
+    market: str,
+    date_str: str,
+    expect_today: bool,
+    attempts: int = None,
+    interval: int = None,
+    fetch=None,
+    sleep=time.sleep,
+) -> List[Dict]:
+    """Fetch the index window; when date_str is a trading day (prices exist)
+    but the window does not include it yet, wait and retry."""
+    attempts = INDEX_RETRY_ATTEMPTS if attempts is None else attempts
+    interval = INDEX_RETRY_INTERVAL if interval is None else interval
+    fetch = fetch or get_daily_index
+    rows = fetch(market, date_str)
+    tries = 1
+    while expect_today and not index_has_date(rows, date_str) and tries <= attempts:
+        print(
+            f"[{market}] index for {date_str} not published yet; "
+            f"retry {tries}/{attempts} in {interval}s"
+        )
+        sleep(interval)
+        rows = fetch(market, date_str) or rows
+        tries += 1
+    if expect_today and not index_has_date(rows, date_str):
+        print(f"::warning::[{market}] daily_index for {date_str} still missing")
+    return rows
 
 
 def save_index_window(rows: List[Dict], market: str) -> None:
@@ -207,14 +248,14 @@ if __name__ == "__main__":
     date_str = args.date_str
 
     # --- TWSE ---
-    twse_index = get_daily_index("twse", date_str)
-    if twse_index:
-        save_index_window(twse_index, "twse")
-
     twse_price = get_daily_price("twse", date_str)
     if twse_price:
         save_to_file(twse_price, "twse/daily_price", date_str)
         write_latest("twse", twse_price, date_str)
+
+    twse_index = fetch_index_window("twse", date_str, expect_today=bool(twse_price))
+    if twse_index:
+        save_index_window(twse_index, "twse")
 
     twse_punish = get_punish_stock("twse", date_str)
     if twse_punish:
@@ -223,14 +264,14 @@ if __name__ == "__main__":
         update_punish_history("twse", twse_punish)
 
     # --- TPEX ---
-    tpex_index = get_daily_index("tpex", date_str)
-    if tpex_index:
-        save_index_window(tpex_index, "tpex")
-
     tpex_price = get_daily_price("tpex", date_str)
     if tpex_price:
         save_to_file(tpex_price, "tpex/daily_price", date_str)
         write_latest("tpex", tpex_price, date_str)
+
+    tpex_index = fetch_index_window("tpex", date_str, expect_today=bool(tpex_price))
+    if tpex_index:
+        save_index_window(tpex_index, "tpex")
 
     tpex_punish = get_punish_stock("tpex", date_str)
     if tpex_punish:
