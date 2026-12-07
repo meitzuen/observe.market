@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disposal Strategy | 處置股策略</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .muted { color: var(--text-muted); font-size: 0.8rem; }
+      .rules { margin: 0; padding-left: 1.2em; line-height: 1.8; }
+      .rules b { font-weight: 600; }
+      .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s3); }
+      .hit { font-weight: 700; }
+      #stats-progress { margin-left: 8px; }
+      .filter-pill select { width: auto; }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">處置股策略</h1>
+          <p class="page-subtitle">明日可能處置名單與觸發價、處置中與出關倒數、處置期間歷史表現。資料來源：證交所、櫃買中心公告，每日收盤後更新。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>明日可能處置（再被注意一次就處置）</span>
+          <span class="muted" id="watch-date"></span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>市場</th>
+                <th>代號</th>
+                <th>名稱</th>
+                <th>近期注意情形</th>
+                <th class="num">收盤</th>
+                <th class="num">6日累積</th>
+                <th class="num">觸發收盤價</th>
+                <th class="num">需漲跌</th>
+                <th class="num">漲停 / 跌停</th>
+                <th>備註</th>
+              </tr>
+            </thead>
+            <tbody id="watch-list"></tbody>
+          </table>
+        </div>
+        <div id="watch-state"></div>
+        <p class="muted">
+          觸發收盤價：次一營業日收盤達此價即符合注意第一款（6 個營業日每日漲跌幅加總：上市 &gt; 32%，或 &gt; 25% 且起迄價差 ≥ 50 元；上櫃 &gt; 30%，或 &gt; 25% 且價差 ≥ 40 元〔上櫃 40 元為由公告推估〕）。
+          未計入「與大盤、類股差幅 20%」條件，大盤或類股大漲時實際門檻略高；權證等非普通股不計算。實際是否處置以交易所公告為準。
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>處置中與出關倒數</span>
+          <span class="muted" id="active-date"></span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>市場</th>
+                <th>代號</th>
+                <th>名稱</th>
+                <th>狀態</th>
+                <th>處置措施</th>
+                <th>起</th>
+                <th>迄</th>
+                <th class="num">剩餘交易日(約)</th>
+                <th>處置條件</th>
+              </tr>
+            </thead>
+            <tbody id="active-list"></tbody>
+          </table>
+        </div>
+        <div id="active-state"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>處置期間歷史表現</span>
+        </div>
+        <div class="toolbar">
+            <label class="filter-pill">
+              <span>期間:</span>
+              <select id="stats-range" class="select-input">
+                <option value="2026-08-10">新制後（2026-08-10 起）</option>
+                <option value="2000-01-01">全部歷史資料</option>
+              </select>
+            </label>
+            <button id="stats-btn" class="btn btn-primary">計算</button>
+            <span class="muted" id="stats-progress"></span>
+        </div>
+        <div id="stats-out"><p class="muted">按「計算」載入已結束的處置紀錄與個股日K後統計（約需下載數百個檔案）。</p></div>
+        <p class="muted">
+          處置期間報酬＝處置最後一日收盤 ÷ 處置開始前一日收盤 − 1；出關後 N 日＝出關後第 N 個交易日收盤 ÷ 處置最後一日收盤 − 1。
+          第二次處置以「同一檔在前一次處置結束後 42 個日曆日內再被處置」推定。僅為歷史統計，不構成投資建議。
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>規則速查（2026-08-10 新制，上市櫃同步）</span></div>
+        <ul class="rules">
+          <li><b>處置觸發：</b>連續 3 個營業日達注意第一款；或連續 5 日、最近 10 日內 6 日、最近 30 日內 12 日達第一～八款（第九款以後如量能放大、當沖比率不計入）。</li>
+          <li><b>第一次處置：</b>5 個營業日（期間曾達當沖標準為 7 日），約每 2 分鐘撮合一次；單筆 10 張或當日累計 30 張以上預收款券。</li>
+          <li><b>第二次處置：</b>30 個營業日內再被處置。天數、撮合間隔同上，但所有委託都要全額預收款券（信用交易收足自備款／保證金）。</li>
+          <li><b>千金股（第十一款）：</b>收盤價 &gt; 1,000 元且 6 日起迄價差 ≥ 300 元，2,000 元以上每 1,000 元級距加 150 元；只列注意，不單獨觸發處置。</li>
+          <li>交易所每日收盤後公布「注意累計次數可能達處置標準」一覽表，即上方名單來源。</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script>
+      const API = "https://market.smallplum.xyz/api/mktobs";
+      const MARKETS = { twse: "上市", tpex: "上櫃" };
+      const esc = (s) =>
+        String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const fmt = (n, d = 2) => (n == null || isNaN(n) ? "—" : Number(n).toLocaleString("zh-TW", { minimumFractionDigits: 0, maximumFractionDigits: d }));
+      const pct = (n) => (n == null || isNaN(n) ? "—" : (n > 0 ? "+" : "") + n.toFixed(2) + "%");
+      const cls = (n) => (n > 0 ? "price-up" : n < 0 ? "price-down" : "");
+      const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const today = ymd(new Date());
+
+      function weekdaysBetween(fromStr, toStr) {
+        // inclusive count of Mon–Fri between two YYYY-MM-DD (ignores holidays)
+        let n = 0;
+        const d = new Date(fromStr + "T00:00:00");
+        const end = new Date(toStr + "T00:00:00");
+        while (d <= end) {
+          const w = d.getDay();
+          if (w !== 0 && w !== 6) n++;
+          d.setDate(d.getDate() + 1);
+        }
+        return n;
+      }
+
+      async function getJSON(url) {
+        const r = await fetch(url);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }
+
+      // ---- 明日可能處置 ----
+      async function loadWatch() {
+        const tbody = document.getElementById("watch-list");
+        const stateEl = document.getElementById("watch-state");
+        UIData.renderState(stateEl, "loading", { rows: 3 });
+        const results = await Promise.allSettled(
+          Object.keys(MARKETS).map((m) => getJSON(`${API}/${m}/daily/disposal_watch`)),
+        );
+        const rows = [];
+        const dates = new Set();
+        let failed = 0;
+        let hidden = 0;
+        results.forEach((r) => {
+          if (r.status !== "fulfilled") return failed++;
+          if (r.value.date) dates.add(r.value.date);
+          for (const it of r.value.items || []) {
+            if (!/^\d{4}$/.test(it.id)) {
+              hidden++;
+              continue;
+            }
+            rows.push({ market: r.value.market, ...it });
+          }
+        });
+        rows.sort((a, b) => (a.trigger?.trigger_up_pct ?? 99) - (b.trigger?.trigger_up_pct ?? 99));
+        tbody.innerHTML = rows
+          .map((it) => {
+            const t = it.trigger || {};
+            return `<tr>
+              <td>${MARKETS[it.market]}</td>
+              <td><a class="stock-link" href="stock?id=${encodeURIComponent(it.id)}">${esc(it.id)}</a></td>
+              <td style="font-weight:600">${esc(it.name)}</td>
+              <td class="wrap muted">${esc(it.status)}</td>
+              <td class="num">${fmt(t.close)}</td>
+              <td class="num ${cls(t.sum6)}">${pct(t.sum6)}</td>
+              <td class="num hit">${t.trigger_up != null ? "≥ " + fmt(t.trigger_up) : "—"}</td>
+              <td class="num ${cls(t.trigger_up_pct)}">${pct(t.trigger_up_pct)}</td>
+              <td class="num muted">${t.limit_up != null ? fmt(t.limit_up) + " / " + fmt(t.limit_down) : "—"}</td>
+              <td>${t.note ? `<span class="badge badge-danger">${esc(t.note)}</span>` : ""}</td>
+            </tr>`;
+          })
+          .join("");
+        document.getElementById("watch-date").textContent =
+          (dates.size ? "公告日 " + [...dates].join(" / ") : "") + (hidden ? `（另有 ${hidden} 檔權證等未列）` : "");
+        if (failed === 2) {
+          UIData.renderState(stateEl, "error", { message: "名單載入失敗", onRetry: loadWatch });
+        } else if (!rows.length) {
+          UIData.renderState(stateEl, "empty", { title: "今日沒有可能達處置標準的普通股" });
+        } else {
+          stateEl.innerHTML = failed ? '<div class="banner banner-warn">部分市場載入失敗</div>' : "";
+        }
+      }
+
+      // ---- 處置中 / 出關倒數 ----
+      async function loadActive() {
+        const tbody = document.getElementById("active-list");
+        const stateEl = document.getElementById("active-state");
+        UIData.renderState(stateEl, "loading", { rows: 3 });
+        const start = new Date();
+        start.setDate(start.getDate() - 21);
+        const results = await Promise.allSettled(
+          Object.keys(MARKETS).map((m) =>
+            getJSON(`${API}/${m}/daily/punishment?start_date=${ymd(start)}&end_date=${today}`).then((rows) =>
+              rows.map((r) => ({ market: m, ...r })),
+            ),
+          ),
+        );
+        let failed = 0;
+        const seen = new Set();
+        const rows = [];
+        results.forEach((r) => {
+          if (r.status !== "fulfilled") return failed++;
+          for (const it of r.value) {
+            const key = it.market + it.id + it.from;
+            if (it.to < today || seen.has(key)) continue;
+            seen.add(key);
+            rows.push(it);
+          }
+        });
+        rows.sort((a, b) => a.to.localeCompare(b.to) || a.id.localeCompare(b.id));
+        tbody.innerHTML = rows
+          .map((it) => {
+            const notStarted = it.from > today;
+            const left = weekdaysBetween(notStarted ? it.from : today, it.to);
+            const status = notStarted ? "尚未開始" : it.to === today ? "今日最後一天" : "處置中";
+            const badge = notStarted ? "badge-primary" : it.to === today ? "badge-accent" : "badge-danger";
+            return `<tr>
+              <td>${MARKETS[it.market]}</td>
+              <td><a class="stock-link" href="stock?id=${encodeURIComponent(it.id)}">${esc(it.id)}</a></td>
+              <td style="font-weight:600">${esc(it.name)}</td>
+              <td><span class="badge ${badge}">${status}</span></td>
+              <td>${esc(it.measure)}</td>
+              <td>${esc(it.from)}</td>
+              <td>${esc(it.to)}</td>
+              <td class="num">${left}</td>
+              <td class="wrap muted">${esc(it.condition)}</td>
+            </tr>`;
+          })
+          .join("");
+        document.getElementById("active-date").textContent = "截至 " + today;
+        if (failed === 2) {
+          UIData.renderState(stateEl, "error", { message: "處置資料載入失敗", onRetry: loadActive });
+        } else if (!rows.length) {
+          UIData.renderState(stateEl, "empty", { title: "目前沒有處置中的普通股" });
+        } else {
+          stateEl.innerHTML = failed ? '<div class="banner banner-warn">部分市場載入失敗</div>' : "";
+        }
+      }
+
+      // ---- 歷史統計 ----
+      function summarize(values) {
+        const v = values.filter((x) => x != null && isFinite(x)).sort((a, b) => a - b);
+        if (!v.length) return null;
+        const mid = Math.floor(v.length / 2);
+        return {
+          n: v.length,
+          mean: v.reduce((a, b) => a + b, 0) / v.length,
+          median: v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2,
+          up: (v.filter((x) => x > 0).length / v.length) * 100,
+        };
+      }
+
+      async function pool(items, size, fn) {
+        let i = 0;
+        const workers = Array.from({ length: size }, async () => {
+          while (i < items.length) await fn(items[i++]);
+        });
+        await Promise.all(workers);
+      }
+
+      function inferRound(records) {
+        // 第二次處置: same stock disposed again within ~30 trading days
+        const byId = {};
+        records
+          .slice()
+          .sort((a, b) => a.from.localeCompare(b.from))
+          .forEach((r) => {
+            const prev = byId[r.market + r.id];
+            const gap = prev ? (new Date(r.from) - new Date(prev.to)) / 86400000 : Infinity;
+            r.round = gap <= 42 ? "第二次處置" : "第一次處置";
+            byId[r.market + r.id] = r;
+          });
+      }
+
+      async function runStats() {
+        const out = document.getElementById("stats-out");
+        const prog = document.getElementById("stats-progress");
+        const since = document.getElementById("stats-range").value;
+        const btn = document.getElementById("stats-btn");
+        btn.disabled = true;
+        UIData.renderState(out, "loading", { rows: 3 });
+        try {
+          let records = [];
+          for (const m of Object.keys(MARKETS)) {
+            try {
+              const h = await UIData.loadJSON(UIData.dataUrl(`${m}/punish_history.json`));
+              records = records.concat(h.filter((r) => /^\d{4}$/.test(r.id)).map((r) => ({ market: m, ...r })));
+            } catch (e) {
+              console.warn("punish_history", m, e);
+            }
+          }
+          // dedupe, infer round over the full history, then keep finished ones in range
+          const uniq = new Map();
+          records.forEach((r) => uniq.set(r.market + r.id + r.from, r));
+          records = [...uniq.values()];
+          inferRound(records);
+          const done = records.filter((r) => r.from >= since && r.to < today);
+          const ids = [...new Set(done.map((r) => r.market + "/" + r.id))];
+          const hist = {};
+          let loaded = 0;
+          await pool(ids, 8, async (key) => {
+            try {
+              hist[key] = await UIData.loadJSON(UIData.dataUrl(`${key.split("/")[0]}/stock_history/${key.split("/")[1]}.json`), { retries: 0 });
+            } catch (e) {
+              hist[key] = null;
+            }
+            loaded++;
+            prog.textContent = `載入日K ${loaded}/${ids.length}`;
+          });
+
+          const groups = {};
+          for (const r of done) {
+            const h = hist[r.market + "/" + r.id];
+            if (!h || !h.length) continue;
+            const iFrom = h.findIndex((p) => p.date >= r.from);
+            if (iFrom < 1) continue;
+            let iTo = -1;
+            for (let i = h.length - 1; i >= 0; i--) if (h[i].date <= r.to) { iTo = i; break; }
+            if (iTo < iFrom) continue;
+            const base = h[iFrom - 1].close;
+            const end = h[iTo].close;
+            if (!base || !end) continue;
+            const g = (groups[r.round] = groups[r.round] || { during: [], a1: [], a5: [], a10: [] });
+            g.during.push((end / base - 1) * 100);
+            for (const [k, n] of [["a1", 1], ["a5", 5], ["a10", 10]]) {
+              const p = h[iTo + n];
+              g[k].push(p && p.close ? (p.close / end - 1) * 100 : null);
+            }
+          }
+
+          const label = { during: "處置期間", a1: "出關後 1 日", a5: "出關後 5 日", a10: "出關後 10 日" };
+          const order = ["第一次處置", "第二次處置"].filter((k) => groups[k]);
+          if (!order.length) {
+            UIData.renderState(out, "empty", { title: "沒有可統計的處置紀錄" });
+            return;
+          }
+          out.innerHTML = order
+            .map((k) => {
+              const g = groups[k];
+              const cells = Object.keys(label)
+                .map((f) => {
+                  const s = summarize(g[f]);
+                  if (!s) return "";
+                  return `<div class="stat-item">
+                    <span class="stat-label">${label[f]}（n=${s.n}）</span>
+                    <span class="stat-value ${cls(s.median)}">中位數 ${pct(s.median)}</span>
+                    <span class="muted">平均 ${pct(s.mean)} · 上漲比例 ${s.up.toFixed(0)}%</span>
+                  </div>`;
+                })
+                .join("");
+              return `<h3 style="margin:12px 0 8px">${k}</h3><div class="stats-grid">${cells}</div>`;
+            })
+            .join("");
+          prog.textContent = `已統計 ${done.length} 筆處置（${ids.length} 檔）`;
+        } catch (e) {
+          console.error(e);
+          UIData.renderState(out, "error", { message: "統計失敗", onRetry: runStats });
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      document.getElementById("stats-btn").addEventListener("click", runStats);
+      loadWatch();
+      loadActive();
+    </script>
+  </body>
+</html>

@@ -15,6 +15,7 @@
       label: "策略",
       items: [
         { href: "punish", label: "處置股", desc: "最新處置股票名單" },
+        { href: "disposal", label: "處置策略", desc: "明日可能處置、觸發價、出關倒數與歷史表現" },
         { href: "surge", label: "飆股", desc: "起漲日後漲到各門檻所需的交易日" },
         { href: "volume-candle", label: "爆量紅黑K", desc: "爆量長紅/長黑K線個股" },
         { href: "backtest", label: "策略回測", desc: "策略訊號的事後報酬與回撤" },
