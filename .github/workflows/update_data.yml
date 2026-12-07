@@ -1,10 +1,12 @@
 name: Update Stock Data
 
 on:
-  # Kept as fallback only — GitHub schedule is unreliable (often 15-60min late)
+  # Fallback only. GitHub's schedule has run this 0.5-12 h late and sometimes
+  # not at all; the primary trigger is the Cloudflare Worker in
+  # workers/dispatch-cron, which calls workflow_dispatch with skip_if_done.
   schedule:
     - cron: "30 7 * * 1-5"
-  # Primary trigger: called by an external cron service via HTTP POST to GitHub API
+  # Kept for any caller that prefers repository_dispatch; nothing uses it today.
   repository_dispatch:
     types: [trigger-stock-update]
   workflow_dispatch:
@@ -13,6 +15,11 @@ on:
         description: "Date string to fetch (YYYY-MM-DD). If empty, today's date will be used."
         required: false
         default: ""
+      skip_if_done:
+        description: "Skip when the date's prices and index are already in R2 (automated triggers set this)."
+        type: boolean
+        required: false
+        default: false
 
 # 明確宣告權限
 permissions:
@@ -30,7 +37,52 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Several triggers can fire on one day (Worker cron, its retry, the GitHub
+  # schedule fallback). Automated runs skip when R2 already has the day's
+  # prices and index for both markets; a manual run without skip_if_done
+  # always runs.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      date_str: ${{ steps.date.outputs.date_str }}
+      skip: ${{ steps.check.outputs.skip || 'false' }}
+    steps:
+      - name: Resolve date
+        id: date
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date_str || github.event.client_payload.date_str }}
+        run: |
+          DATE_STR="${INPUT_DATE:-$(date -u +'%Y-%m-%d')}"
+          if ! [[ "$DATE_STR" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::date_str must be YYYY-MM-DD, got '$DATE_STR'"
+            exit 1
+          fi
+          echo "date_str=$DATE_STR" >> "$GITHUB_OUTPUT"
+          echo "Trigger: ${{ github.event_name }}, date: $DATE_STR" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkout code
+        if: github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.skip_if_done
+        uses: actions/checkout@v4
+
+      - name: Skip if already published
+        id: check
+        if: github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.skip_if_done
+        env:
+          DATE_STR: ${{ steps.date.outputs.date_str }}
+        run: |
+          export AWS_DEFAULT_REGION=auto
+          # No manifest yet (or a read error) means "not done": the run goes ahead.
+          aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+            s3 cp "s3://$R2_BUCKET/manifest.json" /tmp/manifest.json --only-show-errors || true
+          python3 src/tool_check_already_done.py --manifest /tmp/manifest.json --date_str "$DATE_STR"
+          if grep -q '^skip=true' "$GITHUB_OUTPUT"; then
+            echo "$DATE_STR already in R2 (prices + index), skipping." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -51,11 +103,9 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Run fetch script
+        env:
+          DATE_STR: ${{ needs.check.outputs.date_str }}
         run: |
-          DATE_STR="${{ github.event.inputs.date_str || github.event.client_payload.date_str }}"
-          if [ -z "$DATE_STR" ]; then
-            DATE_STR=$(date +'%Y-%m-%d')
-          fi
           echo "Processing data for date: $DATE_STR"
           python src/fetch_market_data.py --date_str="$DATE_STR"
           python src/build_stock_history.py
