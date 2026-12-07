@@ -77,6 +77,13 @@ jobs:
           info = json.load(open("docs/data/stock_info.json"))
           assert info, "stock_info.json is empty"
           print("latest twse date:", d[0])
+          # Index is published later than prices; flag a lagging index so a
+          # missing day is visible instead of silently skipped.
+          for mk in ("twse", "tpex"):
+              idx = m.get(mk, {}).get("daily_index") or [""]
+              px = m.get(mk, {}).get("daily_price") or [""]
+              if px[0] > idx[0]:
+                  print(f"::warning::{mk} daily_index ({idx[0]}) is behind daily_price ({px[0]})")
           PY
           SIZE_MB=$(du -sm docs/data | cut -f1)
           echo "docs/data size: ${SIZE_MB} MB (R2 free tier: 10 GB)" | tee -a "$GITHUB_STEP_SUMMARY"
