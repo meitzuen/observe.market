@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自選股工具 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .ws-grid {
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .ws-grid {
+          grid-template-columns: minmax(320px, 1fr) minmax(0, 1.6fr);
+        }
+      }
+
+      .field-block {
+        margin-bottom: var(--s4);
+      }
+
+      .field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: var(--s1);
+      }
+
+      .dropzone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--s1);
+        min-height: 110px;
+        padding: var(--s4);
+        border: 2px dashed var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--bg);
+        color: var(--text-muted);
+        text-align: center;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+
+      .dropzone:hover,
+      .dropzone:focus-visible,
+      .dropzone.dragover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .dropzone.loaded {
+        border-style: solid;
+        border-color: var(--down);
+      }
+
+      .dropzone-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .file-name {
+        font-size: 12px;
+        word-break: break-all;
+      }
+
+      .clear-link {
+        background: none;
+        border: 0;
+        padding: 0;
+        margin-top: var(--s1);
+        color: var(--text-muted);
+        font: inherit;
+        font-size: 12px;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s1);
+      }
+
+      .error-msg {
+        color: var(--up);
+        font-size: 13px;
+        margin-top: var(--s3);
+      }
+
+      .hint-text {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: var(--s4);
+        line-height: 1.6;
+      }
+
+      .summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s2);
+        margin-bottom: var(--s3);
+      }
+
+      .missing {
+        font-size: 12px;
+        color: var(--warn);
+        background: var(--warn-soft);
+        padding: var(--s2) var(--s3);
+        border-radius: var(--radius);
+        margin-bottom: var(--s3);
+        line-height: 1.6;
+      }
+
+      .group {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .group summary {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--s2);
+        padding: var(--s2) 0;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .group .count {
+        font-weight: 400;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .group .src {
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-left: var(--s2);
+      }
+
+      .items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s1);
+        padding-bottom: var(--s3);
+      }
+
+      .item {
+        font-size: 12px;
+        padding: 2px var(--s2);
+        border-radius: var(--radius);
+        background: var(--hover);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .item.no-name {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+
+      .results-empty {
+        padding: var(--s6) 0;
+        text-align: center;
+        color: var(--text-muted);
+      }
+
+      .notes h3 {
+        font-size: 14px;
+        margin: var(--s4) 0 var(--s1);
+      }
+
+      .notes p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">自選股工具</h1>
+          <p class="page-subtitle">把國泰證券匯出的自選股（.dsl）轉成富邦證券可匯入的自選股（.ins）</p>
+        </div>
+      </div>
+
+      <div id="stock-info-status"></div>
+
+      <div class="grid ws-grid">
+        <div class="card">
+          <h2 class="card-title">選擇檔案</h2>
+
+          <div class="field-block">
+            <span class="field-label">國泰自選股匯出檔（.dsl）</span>
+            <div class="dropzone" id="dsl-drop" role="button" tabindex="0" aria-label="選擇國泰 .dsl 檔">
+              <div class="dropzone-title">拖曳 .dsl 到這裡，或點擊選擇</div>
+              <div class="file-name" id="dsl-name"></div>
+            </div>
+            <input type="file" id="dsl-input" accept=".dsl" hidden />
+          </div>
+
+          <div class="field-block">
+            <span class="field-label">富邦現有自選股（.ins，選填，用來合併）</span>
+            <div class="dropzone" id="ins-drop" role="button" tabindex="0" aria-label="選擇富邦 .ins 檔">
+              <div class="dropzone-title">拖曳 .ins 到這裡，或點擊選擇</div>
+              <div class="file-name" id="ins-name"></div>
+            </div>
+            <input type="file" id="ins-input" accept=".ins" hidden />
+            <button class="clear-link" id="ins-clear" type="button" hidden>移除富邦檔</button>
+          </div>
+
+          <div class="field-block">
+            <span class="field-label">子分類處理方式</span>
+            <div class="chip-row" id="split-chips">
+              <button class="chip active" type="button" data-split="group" aria-pressed="true">
+                每個群組一組（子分類攤平）
+              </button>
+              <button class="chip" type="button" data-split="sub" aria-pressed="false">每個子分類一組</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="download" type="button" disabled>下載富邦 .ins</button>
+          <div id="ws-error" class="error-msg" hidden></div>
+
+          <div class="hint-text">檔案只在你的瀏覽器裡轉換，不會上傳到任何伺服器。</div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">轉換預覽</h2>
+          <div id="preview">
+            <div class="results-empty">尚未選擇國泰 .dsl 檔</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card notes">
+        <h2 class="card-title">使用說明</h2>
+        <h3>步驟</h3>
+        <p>
+          在國泰證券軟體匯出自選股得到 .dsl 檔，拖進上方；按「下載富邦 .ins」後，到富邦證券軟體的自選股匯入這個檔案。
+        </p>
+        <h3>子分類</h3>
+        <p>
+          富邦自選股沒有子分類。「每個群組一組」會把同一群組的子分類攤平、重複的股票只留一次；
+          「每個子分類一組」會產生「群組-子分類」名稱的多個群組。
+        </p>
+        <h3>合併富邦現有自選股</h3>
+        <p>
+          選擇富邦現有的 .ins 後，同名群組以國泰為準覆蓋，富邦獨有的群組會保留，新群組附加在後面。
+          匯入前建議先在富邦匯出一份備份。
+        </p>
+        <h3>股票名稱</h3>
+        <p>
+          國泰檔只有代號，名稱取自本站上市櫃股票清單；查不到的（例如興櫃股票）會以代號當名稱並以黃色標示。
+          富邦群組編號為兩位數，群組或單一群組的股票超過 100 檔時可能無法匯入。
+        </p>
+      </div>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/watchlist-convert.js"></script>
+    <script>
+      const W = window.WatchlistConvert;
+      const SPLIT_KEY = "watchlist_sync_split";
+      const $ = (id) => document.getElementById(id);
+      const escHtml = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      const state = { dsl: null, ins: null, split: "group", result: null };
+      try {
+        if (localStorage.getItem(SPLIT_KEY) === "sub") state.split = "sub";
+      } catch {
+        /* storage blocked */
+      }
+
+      let stockInfoPromise = null;
+      function loadStockInfo() {
+        if (!stockInfoPromise) {
+          stockInfoPromise = fetch(UIData.dataUrl("stock_info.json"))
+            .then((res) => {
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              return res.json();
+            })
+            .catch((e) => {
+              console.error("無法載入 stock_info.json：", e);
+              $("stock-info-status").innerHTML =
+                '<div class="banner banner-warn" role="status">股票清單載入失敗，轉出的檔案會以代號代替名稱</div>';
+              return {};
+            });
+        }
+        return stockInfoPromise;
+      }
+
+      function showError(msg) {
+        const el = $("ws-error");
+        el.textContent = msg || "";
+        el.hidden = !msg;
+      }
+
+      function readFile(file) {
+        return file.arrayBuffer().then((buf) => new Uint8Array(buf));
+      }
+
+      async function setDsl(file) {
+        showError("");
+        try {
+          const groups = W.parseDsl(await readFile(file));
+          state.dsl = { file: file.name, groups };
+          $("dsl-name").textContent = `${file.name}（${groups.length} 個群組）`;
+          $("dsl-drop").classList.add("loaded");
+        } catch (e) {
+          state.dsl = null;
+          $("dsl-name").textContent = "";
+          $("dsl-drop").classList.remove("loaded");
+          showError(`無法讀取國泰檔：${e.message}`);
+        }
+        render();
+      }
+
+      async function setIns(file) {
+        showError("");
+        try {
+          const groups = W.parseIns(new TextDecoder("big5").decode(await readFile(file)));
+          state.ins = { file: file.name, groups };
+          $("ins-name").textContent = `${file.name}（${groups.length} 個群組）`;
+          $("ins-drop").classList.add("loaded");
+          $("ins-clear").hidden = false;
+        } catch (e) {
+          clearIns();
+          showError(`無法讀取富邦檔：${e.message}`);
+        }
+        render();
+      }
+
+      function clearIns() {
+        state.ins = null;
+        $("ins-name").textContent = "";
+        $("ins-drop").classList.remove("loaded");
+        $("ins-clear").hidden = true;
+        $("ins-input").value = "";
+      }
+
+      async function render() {
+        document.querySelectorAll("#split-chips .chip").forEach((b) => {
+          const on = b.dataset.split === state.split;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        if (!state.dsl) {
+          state.result = null;
+          $("download").disabled = true;
+          $("preview").innerHTML = '<div class="results-empty">尚未選擇國泰 .dsl 檔</div>';
+          return;
+        }
+
+        const info = await loadStockInfo();
+        const names = { ...info };
+        const fromFubon = new Set();
+        if (state.ins) {
+          for (const g of state.ins.groups) {
+            fromFubon.add(g.name);
+            for (const it of g.items) if (it.name && it.name !== it.code && !names[it.code]) names[it.code] = it.name;
+          }
+        }
+        const { groups: converted, missing } = W.convert(state.dsl.groups, names, state.split);
+        const groups = state.ins ? W.merge(state.ins.groups, converted) : converted;
+        const fromCathay = new Set(converted.map((g) => g.name));
+        state.result = groups;
+        $("download").disabled = false;
+
+        const total = groups.reduce((n, g) => n + g.items.length, 0);
+        const missingSet = new Set(missing);
+        const warns = W.warnings(groups);
+        let html =
+          `<div class="summary"><span id="ws-summary">${groups.length} 個群組、${total} 檔</span></div>` +
+          warns.map((w) => `<div class="missing">${escHtml(w)}</div>`).join("") +
+          (missing.length
+            ? `<div class="missing" id="ws-missing">查無名稱（以代號代替）：${missing.map(escHtml).join("、")}</div>`
+            : "");
+        html += groups
+          .map((g) => {
+            const src = fromCathay.has(g.name) ? (fromFubon.has(g.name) ? "國泰覆蓋" : "國泰") : "富邦保留";
+            const items = g.items
+              .map((it) => {
+                const noName = missingSet.has(it.code) && it.name === it.code;
+                return `<span class="item${noName ? " no-name" : ""}">${escHtml(it.code)} ${noName ? "" : escHtml(it.name)}</span>`;
+              })
+              .join("");
+            return (
+              `<details class="group"><summary><span>${escHtml(g.name)}<span class="src">${src}</span></span>` +
+              `<span class="count">${g.items.length} 檔</span></summary><div class="items">${items}</div></details>`
+            );
+          })
+          .join("");
+        $("preview").innerHTML = html;
+      }
+
+      function download() {
+        if (!state.result) return;
+        const bytes = W.encodeBig5(W.renderIns(state.result));
+        const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "fubon_watchlist.ins";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function wireDrop(dropId, inputId, onFile) {
+        const drop = $(dropId);
+        const input = $(inputId);
+        drop.addEventListener("click", () => input.click());
+        drop.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            input.click();
+          }
+        });
+        input.addEventListener("change", () => input.files[0] && onFile(input.files[0]));
+        drop.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          drop.classList.add("dragover");
+        });
+        drop.addEventListener("dragleave", () => drop.classList.remove("dragover"));
+        drop.addEventListener("drop", (e) => {
+          e.preventDefault();
+          drop.classList.remove("dragover");
+          const f = e.dataTransfer.files[0];
+          if (f) onFile(f);
+        });
+      }
+
+      wireDrop("dsl-drop", "dsl-input", setDsl);
+      wireDrop("ins-drop", "ins-input", setIns);
+      $("ins-clear").addEventListener("click", () => {
+        clearIns();
+        render();
+      });
+      $("split-chips").addEventListener("click", (e) => {
+        const b = e.target.closest(".chip");
+        if (!b) return;
+        state.split = b.dataset.split;
+        try {
+          localStorage.setItem(SPLIT_KEY, state.split);
+        } catch {
+          /* ignore */
+        }
+        render();
+      });
+      $("download").addEventListener("click", download);
+
+      loadStockInfo();
+      render();
+    </script>
+  </body>
+</html>

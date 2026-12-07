@@ -47,6 +47,7 @@
         { href: "margin-calculator", label: "融資計算機", desc: "融資融券維持率與追繳價試算" },
         { href: "gain-calculator", label: "漲跌幅計算機", desc: "連續 N 天漲跌後股價試算" },
         { href: "screenshot-ocr", label: "辨識工具", desc: "從截圖辨識台股代號與名稱" },
+        { href: "watchlist-sync", label: "自選股工具", desc: "國泰自選股匯出檔轉成富邦匯入檔" },
         { href: "dashboard", label: "管理後台", desc: "Google 登入後使用管理功能" },
       ],
     },

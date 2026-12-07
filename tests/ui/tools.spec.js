@@ -214,6 +214,46 @@ test.describe("tool pages behaviour", () => {
     expect(errors).toEqual([]);
   });
 
+  // ---- watchlist-sync ------------------------------------------------------
+  test("watchlist-sync: 國泰 .dsl → 富邦 .ins, merged with an existing .ins", async ({ page }) => {
+    const path = require("node:path");
+    const fs = require("node:fs");
+    const W = require("../../docs/assets/watchlist-convert.js");
+    const FIX = path.join(__dirname, "fixtures", "watchlist");
+    const errors = collectErrors(page);
+    await mockStockData(page);
+    await page.goto("/watchlist-sync.html");
+    await expect(page.locator("#download")).toBeDisabled();
+
+    await page.setInputFiles("#dsl-input", path.join(FIX, "cathay-sample.dsl"));
+    await expect(page.locator("#dsl-name")).toContainText("21 個群組");
+    // 測試群組 = 2330, 2317, 3595 (deduped); 無子分類 = 0050, 00400A; 群組02..20 = 2 each
+    await expect(page.locator("#ws-summary")).toHaveText("21 個群組、43 檔");
+    await expect(page.locator("#ws-missing")).not.toContainText("2330");
+
+    await page.click('#split-chips .chip[data-split="sub"]');
+    await expect(page.locator("#ws-summary")).toHaveText("41 個群組、44 檔");
+    await page.click('#split-chips .chip[data-split="group"]');
+
+    await page.setInputFiles("#ins-input", path.join(FIX, "fubon-sample.ins"));
+    await expect(page.locator("#ws-summary")).toHaveText("22 個群組、45 檔");
+    // 00400A has no stock_info entry, but the 富邦 file names it
+    await expect(page.locator("#ws-missing")).not.toContainText("00400A");
+
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#download")]);
+    expect(dl.suggestedFilename()).toBe("fubon_watchlist.ins");
+    const bytes = fs.readFileSync(await dl.path());
+    const groups = W.parseIns(new TextDecoder("big5").decode(bytes));
+    expect(groups.map((g) => g.name).slice(0, 3)).toEqual(["群組1", "測試群組", "無子分類"]);
+    expect(groups[1].items).toEqual([
+      { code: "2330", name: "測試股" },
+      { code: "2317", name: "2317" },
+      { code: "3595", name: "3595" },
+    ]);
+    expect(groups[2].items[1]).toEqual({ code: "00400A", name: "主動國泰動能高息" });
+    expect(errors).toEqual([]);
+  });
+
   // ---- margin-calculator ---------------------------------------------------
   test("margin-calculator: 融資 worked example (hand computed)", async ({ page }) => {
     const errors = collectErrors(page);
