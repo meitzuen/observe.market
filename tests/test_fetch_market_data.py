@@ -62,3 +62,27 @@ class FetchIndexWindowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SaveDisposalWatchTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+        self._orig = fas.data_root_path
+        fas.data_root_path = lambda: self.tmp
+
+    def tearDown(self):
+        fas.data_root_path = self._orig
+
+    def test_saved_under_the_lists_own_date(self):
+        watch = {"date": "2026-12-07", "market": "twse", "items": [{"id": "1623"}]}
+        self.assertEqual(fas.save_disposal_watch("twse", watch), "2026-12-07")
+        path = os.path.join(self.tmp, "twse", "disposal_watch", "2026-12-07.json")
+        with open(path, encoding="utf-8") as f:
+            import json
+            self.assertEqual(json.load(f)["items"][0]["id"], "1623")
+
+    def test_missing_or_undated_list_is_not_saved(self):
+        self.assertIsNone(fas.save_disposal_watch("twse", None))
+        self.assertIsNone(fas.save_disposal_watch("twse", {"date": None, "items": []}))
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "twse")))

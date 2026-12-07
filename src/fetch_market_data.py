@@ -120,6 +120,39 @@ def get_punish_stock(type: str, date_str: str) -> Dict[str, Any]:
         return None
 
 
+def get_disposal_watch(type: str) -> Dict[str, Any]:
+    """Latest '注意累計次數可能達處置標準' list with next-day trigger prices.
+    The exchanges only publish the current day, so it is kept as a snapshot."""
+    url = f"{API_DOMAIN}/{PATH}/{type}/daily/disposal_watch"
+    try:
+        response = requests.get(url, timeout=60)
+        response.raise_for_status()
+        return response.json()
+    except Exception as e:
+        print(f"抓取可能處置名單失敗: {e}")
+        return None
+
+
+def get_attention(type: str, date_str: str) -> List[Dict]:
+    url = f"{API_DOMAIN}/{PATH}/{type}/daily/attention?start_date={date_str}&end_date={date_str}"
+    try:
+        response = requests.get(url, timeout=60)
+        response.raise_for_status()
+        return response.json()
+    except Exception as e:
+        print(f"抓取注意股失敗: {e}")
+        return None
+
+
+def save_disposal_watch(market: str, watch: Dict[str, Any]) -> str:
+    """Save the snapshot under the list's own date (the run date can be a day
+    ahead when the exchange has not published yet). Returns the date used."""
+    if not watch or not watch.get("date"):
+        return None
+    save_to_file(watch, f"{market}/disposal_watch", watch["date"])
+    return watch["date"]
+
+
 def get_warrant_stock() -> Dict[str, Any]:
     warrant_url = f"{API_DOMAIN}/{PATH}/warrant/daily?language=zh-tw"
     try:
@@ -263,6 +296,11 @@ if __name__ == "__main__":
         save_to_file(twse_punish, "twse/daily_punish", date_str)
         update_punish_history("twse", twse_punish)
 
+    save_disposal_watch("twse", get_disposal_watch("twse"))
+    twse_attention = get_attention("twse", date_str)
+    if twse_attention:
+        save_to_file(twse_attention, "twse/daily_attention", date_str)
+
     # --- TPEX ---
     tpex_price = get_daily_price("tpex", date_str)
     if tpex_price:
@@ -279,6 +317,11 @@ if __name__ == "__main__":
         save_to_file(tpex_punish, "tpex/daily_punish", date_str)
         update_punish_history("tpex", tpex_punish)
 
+    save_disposal_watch("tpex", get_disposal_watch("tpex"))
+    tpex_attention = get_attention("tpex", date_str)
+    if tpex_attention:
+        save_to_file(tpex_attention, "tpex/daily_attention", date_str)
+
     # --- Warrant ---
     warrant_data = get_warrant_stock()
     if warrant_data:
@@ -291,6 +334,8 @@ if __name__ == "__main__":
             "daily_index",
             "daily_price",
             "daily_punish",
+            "disposal_watch",
+            "daily_attention",
             "gap_jump",
             "gap_drop",
         ]:

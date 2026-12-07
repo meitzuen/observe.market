@@ -1,0 +1,1 @@
+{"date": "2026-12-01", "market": "twse", "items": [{"id": "1623", "name": "大東電", "status": "連續二次", "trigger": {"close": 172.5, "sum6": 32.52, "trigger_up": 183.5, "trigger_up_pct": 6.38, "limit_up": 189.75, "limit_down": 155.25, "note": ""}}, {"id": "3016", "name": "嘉晶", "status": "連續二次"}]}
