@@ -46,6 +46,105 @@
       #volume-min {
         width: 6.5rem;
       }
+      .select-bar {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        flex-wrap: wrap;
+        margin: 0 0 var(--s3);
+      }
+      .select-info {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-right: auto;
+      }
+      .table-container th.col-select,
+      .table-container td.col-select {
+        width: 1%;
+        padding-right: 0;
+      }
+      .col-select input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+        padding: var(--s4);
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--surface);
+        color: var(--text);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-pop);
+        max-width: 520px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+      }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--s4) var(--s5);
+        border-bottom: 1px solid var(--border);
+      }
+      .modal-header h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--text-muted);
+        padding: var(--s1);
+      }
+      .modal-body {
+        padding: var(--s4) var(--s5);
+        font-size: 14px;
+      }
+      .export-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s2) var(--s4);
+        margin: var(--s3) 0;
+      }
+      .export-fields label {
+        display: flex;
+        white-space: nowrap;
+        align-items: center;
+        gap: var(--s2);
+        cursor: pointer;
+      }
+      @media (max-width: 480px) {
+        .export-fields {
+          grid-template-columns: 1fr;
+        }
+      }
+      .export-fields code {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--s2);
+        padding: var(--s3) var(--s5) var(--s4);
+        border-top: 1px solid var(--border);
+      }
       .stat-spark {
         display: block;
         width: 100%;
@@ -141,16 +240,34 @@
                   <option value="20">20</option>
                   <option value="25">25</option>
                   <option value="30">30</option>
+                  <option value="50">50</option>
                 </select>
               </div>
               <button id="clear-filters" class="btn btn-secondary">
                 清除條件
               </button>
             </div>
+            <div class="select-bar">
+              <span id="selected-info" class="select-info">已選 0 檔</span>
+              <button id="clear-selection" class="btn btn-secondary" disabled>
+                清除選取
+              </button>
+              <button id="export-csv" class="btn btn-primary" disabled>
+                匯出 CSV
+              </button>
+            </div>
             <div class="table-container">
               <table id="stock-table">
                 <thead>
                   <tr>
+                    <th class="col-select">
+                      <input
+                        type="checkbox"
+                        id="select-all"
+                        aria-label="全選目前篩選結果"
+                        title="全選目前篩選結果（含所有分頁）"
+                      />
+                    </th>
                     <th style="cursor: pointer" onclick="setSort('id')">
                       代號 <span id="sort-id"></span>
                     </th>
@@ -294,7 +411,34 @@
           </div>
     </div>
 
+    <div
+      class="modal-overlay"
+      id="export-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="export-title"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="export-title">匯出 CSV</h2>
+          <button class="modal-close" id="export-close" title="關閉">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="export-summary">將匯出 0 檔股票。</div>
+          <div>選擇要匯出的欄位：</div>
+          <div id="export-fields" class="export-fields"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="export-cancel" class="btn btn-secondary">取消</button>
+          <button id="export-confirm" class="btn btn-primary">下載 CSV</button>
+        </div>
+      </div>
+    </div>
+
     <script src="assets/data.js"></script>
+    <script src="assets/csv.js"></script>
     <script src="assets/chart-theme.js"></script>
     <script src="assets/shell.js"></script>
     <script>
@@ -313,6 +457,27 @@
       // Pagination & Sorting State
       let currentPage = 1;
       let rowsPerPage = 10;
+      // Selected rows, keyed by market:id so a selection survives paging,
+      // filtering, sorting and date changes.
+      let selectedKeys = new Set();
+      const stockKey = (s) => `${s.market}:${s.id}`;
+      // Fields offered in the export dialog; header row uses `key`.
+      const EXPORT_COLUMNS = [
+        { key: "stock_code", label: "代號", get: (s) => s.id },
+        { key: "name", label: "名稱", get: (s) => s.name },
+        { key: "market", label: "市場", get: (s) => s.market },
+        { key: "date", label: "日期", get: () => document.getElementById("date-picker").value },
+        { key: "open", label: "開盤價", get: (s) => s.open },
+        { key: "high", label: "最高價", get: (s) => s.high },
+        { key: "low", label: "最低價", get: (s) => s.low },
+        { key: "close", label: "成交價", get: (s) => s.close },
+        { key: "change", label: "漲跌", get: (s) => s.change },
+        { key: "change_percent", label: "漲幅(%)", get: (s) => s.change_percent },
+        { key: "volume_lots", label: "成交量(張)", get: (s) => (s.volume == null ? null : Math.round(s.volume / 1000)) },
+        { key: "volume", label: "成交量(股)", get: (s) => s.volume },
+      ];
+      // Fields ticked in the export dialog; only stock_code by default.
+      let exportFields = new Set(["stock_code"]);
       let sortColumn = "id";
       let sortDirection = "asc";
 
@@ -392,6 +557,66 @@
               currentPage = 1;
               renderStockTable();
             });
+
+          // Row selection + CSV export
+          document
+            .getElementById("stock-list")
+            .addEventListener("change", (e) => {
+              const cb = e.target.closest("input.row-select");
+              if (!cb) return;
+              if (cb.checked) selectedKeys.add(cb.dataset.key);
+              else selectedKeys.delete(cb.dataset.key);
+              updateSelectionUI();
+            });
+          document
+            .getElementById("select-all")
+            .addEventListener("change", (e) => {
+              // 全選 = every row matching the current filters, on all pages.
+              filteredStocks.forEach((s) => {
+                if (e.target.checked) selectedKeys.add(stockKey(s));
+                else selectedKeys.delete(stockKey(s));
+              });
+              renderStockTable();
+            });
+          document
+            .getElementById("clear-selection")
+            .addEventListener("click", () => {
+              selectedKeys.clear();
+              renderStockTable();
+            });
+          document
+            .getElementById("export-csv")
+            .addEventListener("click", openExportModal);
+          document
+            .getElementById("export-close")
+            .addEventListener("click", closeExportModal);
+          document
+            .getElementById("export-cancel")
+            .addEventListener("click", closeExportModal);
+          document
+            .getElementById("export-modal")
+            .addEventListener("click", (e) => {
+              if (e.target.id === "export-modal") closeExportModal();
+            });
+          document
+            .getElementById("export-fields")
+            .addEventListener("change", (e) => {
+              const cb = e.target.closest("input[data-field]");
+              if (!cb) return;
+              if (cb.checked) exportFields.add(cb.dataset.field);
+              else exportFields.delete(cb.dataset.field);
+              document.getElementById("export-confirm").disabled =
+                exportFields.size === 0;
+            });
+          document
+            .getElementById("export-confirm")
+            .addEventListener("click", () => {
+              exportSelectedCSV();
+              closeExportModal();
+            });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeExportModal();
+          });
           document
             .getElementById("clear-filters")
             .addEventListener("click", () => {
@@ -655,6 +880,10 @@
             s.prev_close = hasChange ? s.close - s.change : undefined;
           });
 
+          // Keep a selection across dates, but drop stocks absent on this date.
+          const present = new Set(currentStockData.map(stockKey));
+          selectedKeys = new Set([...selectedKeys].filter((k) => present.has(k)));
+
           filterStocks();
           await loadGapData(date);
           await loadPunishData(date);
@@ -804,33 +1033,79 @@
         renderStockTable();
       }
 
+      // Table sort order; CSV export reuses it.
+      function compareStocks(a, b) {
+        let valA = a[sortColumn];
+        let valB = b[sortColumn];
+
+        // Handle n/a cases for sorting
+        if (sortColumn === "ratio") {
+          valA = a.prev_close ? a.ratio : -Infinity;
+          valB = b.prev_close ? b.ratio : -Infinity;
+        } else if (sortColumn === "diff") {
+          valA = a.prev_close ? a.close - a.prev_close : -Infinity;
+          valB = b.prev_close ? b.close - b.prev_close : -Infinity;
+        }
+
+        if (typeof valA === "string") {
+          return sortDirection === "asc"
+            ? valA.localeCompare(valB)
+            : valB.localeCompare(valA);
+        } else {
+          return sortDirection === "asc" ? valA - valB : valB - valA;
+        }
+      }
+
+      function selectedStocks() {
+        return currentStockData
+          .filter((s) => selectedKeys.has(stockKey(s)))
+          .sort(compareStocks);
+      }
+
+      function updateSelectionUI() {
+        const n = selectedStocks().length;
+        document.getElementById("selected-info").textContent = `已選 ${n} 檔`;
+        document.getElementById("clear-selection").disabled = n === 0;
+        document.getElementById("export-csv").disabled = n === 0;
+
+        const all = document.getElementById("select-all");
+        const hit = filteredStocks.filter((s) => selectedKeys.has(stockKey(s))).length;
+        all.checked = filteredStocks.length > 0 && hit === filteredStocks.length;
+        all.indeterminate = hit > 0 && hit < filteredStocks.length;
+      }
+
+      function openExportModal() {
+        const n = selectedStocks().length;
+        if (n === 0) return;
+        document.getElementById("export-summary").textContent =
+          `將匯出 ${n} 檔股票（依目前表格排序）。`;
+        document.getElementById("export-fields").innerHTML = EXPORT_COLUMNS.map(
+          (c) => `<label><input type="checkbox" data-field="${c.key}"${
+            exportFields.has(c.key) ? " checked" : ""
+          } />${c.label} <code>${c.key}</code></label>`,
+        ).join("");
+        document.getElementById("export-confirm").disabled = exportFields.size === 0;
+        document.getElementById("export-modal").classList.add("open");
+      }
+
+      function closeExportModal() {
+        document.getElementById("export-modal").classList.remove("open");
+      }
+
+      function exportSelectedCSV() {
+        const cols = EXPORT_COLUMNS.filter((c) => exportFields.has(c.key));
+        if (cols.length === 0) return;
+        const date = document.getElementById("date-picker").value || "export";
+        UICsv.downloadCSV(`stocks_${date}.csv`, UICsv.toCSV(selectedStocks(), cols));
+      }
+
       function renderStockTable() {
         const stocks = filteredStocks;
         const tbody = document.getElementById("stock-list");
         tbody.innerHTML = "";
         document.getElementById("stock-count").textContent = stocks.length;
 
-        stocks.sort((a, b) => {
-          let valA = a[sortColumn];
-          let valB = b[sortColumn];
-
-          // Handle n/a cases for sorting
-          if (sortColumn === "ratio") {
-            valA = a.prev_close ? a.ratio : -Infinity;
-            valB = b.prev_close ? b.ratio : -Infinity;
-          } else if (sortColumn === "diff") {
-            valA = a.prev_close ? a.close - a.prev_close : -Infinity;
-            valB = b.prev_close ? b.close - b.prev_close : -Infinity;
-          }
-
-          if (typeof valA === "string") {
-            return sortDirection === "asc"
-              ? valA.localeCompare(valB)
-              : valB.localeCompare(valA);
-          } else {
-            return sortDirection === "asc" ? valA - valB : valB - valA;
-          }
-        });
+        stocks.sort(compareStocks);
 
         ["id", "name", "market", "close", "diff", "ratio", "volume"].forEach(
           (col) => {
@@ -874,7 +1149,9 @@
               : '<span class="badge badge-accent" style="margin-left: 0;">上櫃</span>';
 
           const tr = document.createElement("tr");
+          const key = stockKey(stock);
           tr.innerHTML = `
+                    <td class="col-select"><input type="checkbox" class="row-select" data-key="${key}" aria-label="選取 ${stock.id}"${selectedKeys.has(key) ? " checked" : ""} /></td>
                     <td style="font-weight: 500;"><a href="stock?id=${stock.id}" class="stock-link">${stock.id}</a></td>
                     <td style="font-weight: 600;"><a href="https://www.cnyes.com/twstock/${stock.id}/analysis/performance" target="_blank" class="stock-link">${stock.name}</a></td>
                     <td>${marketBadge}</td>
@@ -885,6 +1162,7 @@
                 `;
           tbody.appendChild(tr);
         });
+        updateSelectionUI();
       }
 
       function filterStocks() {
