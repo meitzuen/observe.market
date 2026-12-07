@@ -254,6 +254,31 @@ test.describe("tool pages behaviour", () => {
     expect(errors).toEqual([]);
   });
 
+  test("watchlist-sync: copy every code of one group", async ({ page, context }) => {
+    const path = require("node:path");
+    const FIX = path.join(__dirname, "fixtures", "watchlist");
+    const errors = collectErrors(page);
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await mockStockData(page);
+    await page.goto("/watchlist-sync.html");
+    await page.setInputFiles("#dsl-input", path.join(FIX, "cathay-sample.dsl"));
+    // Windows turns \n into \r\n on the way through the system clipboard.
+    const clip = async () => (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
+
+    const group = page.locator("details.group").first();
+    const btn = group.locator(".copy-btn");
+    await btn.click();
+    await expect(btn).toHaveText("已複製 3 檔");
+    expect(await clip()).toBe("2330,2317,3595");
+    // the button does not toggle the group open
+    await expect(group).not.toHaveAttribute("open", "");
+
+    await page.click('#sep-chips .chip[data-sep="newline"]');
+    await page.locator("details.group").nth(1).locator(".copy-btn").click();
+    expect(await clip()).toBe("0050\n00400A");
+    expect(errors).toEqual([]);
+  });
+
   // ---- margin-calculator ---------------------------------------------------
   test("margin-calculator: 融資 worked example (hand computed)", async ({ page }) => {
     const errors = collectErrors(page);
