@@ -129,6 +129,11 @@
         gap: var(--s2);
         cursor: pointer;
       }
+      @media (max-width: 480px) {
+        .export-fields {
+          grid-template-columns: 1fr;
+        }
+      }
       .export-fields code {
         color: var(--text-muted);
         font-size: 12px;
