@@ -37,6 +37,7 @@
 | 管理 | `dashboard` | Google 登入（白名單）後才能使用新增／編輯／刪除等管理功能 |
 | 個人 | `margin-calculator` | 融資融券維持率與追繳價試算 |
 | 個人 | `screenshot-ocr` | 從截圖辨識台股代號與名稱 |
+| 個人 | `watchlist-sync` | 自選股工具：國泰自選股匯出檔（.dsl）轉成富邦匯入檔（.ins），可合併富邦現有自選股 |
 | 當沖 | `day-trade-calculator`、`xiaoge-strategy` | 當沖損益與成本試算、小哥策略當沖選股（多方／空方） |
 
 另外：全站搜尋（⌘K / Ctrl+K）、「資料截至」提示、手機版版面，以及不在導覽中的元件展示頁 `ui-gallery`。
