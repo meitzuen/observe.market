@@ -25,7 +25,28 @@
     minTests: 2, // 至少回測次數
     minInZone: 0.6, // 觀察期間收盤落在同一半通道的最低比例
     mode: "support", // support | resistance | either
+    squeezeDays: 5, // 小哥 A：往前看幾天的帶寬（不含當天）
   };
+
+  // 權證小哥公開提過的布林條件（CMoney〈選股＝夾娃娃 布林通道一翹就賺〉）。
+  // A：帶寬 ≤ 5% 收窄整理後開始往上翹，斜率 ≥ 1%
+  //    「斜率」原文沒說是哪條線；這裡用上軌的日變化率 (上軌今 / 上軌昨 − 1)。
+  // C：月線斜率 ≥ 0.4%（月線日變化率），股價在月線與上軌之間 → 多頭
+  const XIAOGE = {
+    maxBandwidth: 5, // %
+    minUpperSlope: 1, // %
+    minMidSlope: 0.4, // %
+  };
+
+  function pctChange(a, b) {
+    return b > 0 ? (a / b - 1) * 100 : 0;
+  }
+
+  // A：前 squeezeDays 天裡帶寬曾 ≤ maxBandwidth，且當天上軌斜率 ≥ minUpperSlope。
+  function isSqueezeBreakout(r, p) {
+    const q = Object.assign({}, XIAOGE, p || {});
+    return r.minBandwidth != null && r.minBandwidth <= q.maxBandwidth && r.upperSlope >= q.minUpperSlope;
+  }
 
   function round(x, d) {
     const p = Math.pow(10, d);
@@ -112,8 +133,38 @@
     const last = bars.length - 1;
     const lastBand = bb[last];
     const zone = zoneOf(bars[last].close, lastBand);
+    const prevBand = bb[last - 1];
+    const bwAt = (b) => (b.mid > 0 ? ((b.upper - b.lower) / b.mid) * 100 : 0);
+    const recentBw = [];
+    for (let i = Math.max(o.period - 1, last - o.squeezeDays); i < last; i++) recentBw.push(bwAt(bb[i]));
+    const common = {
+      zone,
+      close: bars[last].close,
+      mid: round(lastBand.mid, 2),
+      upper: round(lastBand.upper, 2),
+      lower: round(lastBand.lower, 2),
+      midSlope: round(pctChange(lastBand.mid, prevBand.mid), 2),
+      upperSlope: round(pctChange(lastBand.upper, prevBand.upper), 2),
+      bandwidth: round(bwAt(lastBand), 2),
+      minBandwidth: recentBw.length ? round(Math.min(...recentBw), 2) : null,
+    };
+    const from0 = bars.length - o.lookback;
+    common.periodReturn =
+      bars[from0].close > 0 ? round(((bars[last].close - bars[from0].close) / bars[from0].close) * 100, 2) : 0;
+    const span0 = lastBand.upper - lastBand.lower;
+    common.pctB = round(span0 > 0 ? (bars[last].close - lastBand.lower) / span0 : 0.5, 3);
     if (zone !== "upper" && zone !== "lower") {
-      return { zone, qualified: false };
+      return Object.assign(common, {
+        qualified: false,
+        tests: 0,
+        supportTests: 0,
+        resistanceTests: 0,
+        supportDates: [],
+        resistanceDates: [],
+        lastTest: null,
+        inZone: 0,
+        inZoneRatio: 0,
+      });
     }
 
     const from = bars.length - o.lookback;
@@ -145,14 +196,9 @@
           : supportDates.length;
     const inZoneRatio = inZone / o.lookback;
 
-    const firstClose = bars[from].close;
-    const width = lastBand.mid > 0 ? (lastBand.upper - lastBand.lower) / lastBand.mid : 0;
-    const span = lastBand.upper - lastBand.lower;
-    const pctB = span > 0 ? (bars[last].close - lastBand.lower) / span : 0.5;
     const lastTest = [...supportDates, ...resistanceDates].sort().pop() || null;
 
-    return {
-      zone,
+    return Object.assign(common, {
       qualified: tests >= o.minTests && inZoneRatio >= o.minInZone,
       tests,
       supportTests: supportDates.length,
@@ -162,14 +208,7 @@
       lastTest,
       inZone,
       inZoneRatio,
-      close: bars[last].close,
-      mid: round(lastBand.mid, 2),
-      upper: round(lastBand.upper, 2),
-      lower: round(lastBand.lower, 2),
-      pctB: round(pctB, 3),
-      bandwidth: round(width * 100, 2),
-      periodReturn: firstClose > 0 ? round(((bars[last].close - firstClose) / firstClose) * 100, 2) : 0,
-    };
+    });
   }
 
   // snapshots: 依日期由舊到新 [{date, rows: daily_price 陣列}]
@@ -220,6 +259,8 @@
 
   const api = {
     DEFAULTS,
+    XIAOGE,
+    isSqueezeBreakout,
     bands,
     zoneOf,
     countEpisodes,

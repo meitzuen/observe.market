@@ -131,3 +131,23 @@ test("analyze: price hugging the MA for days counts as one test", () => {
   assert.equal(r.supportTests, 1);
   assert.equal(r.qualified, false);
 });
+
+test("analyze: reports MA / upper-band slope and recent minimum bandwidth", () => {
+  const closes = new Array(38).fill(100).map((c, i) => c + (i % 2 ? 0.2 : -0.2));
+  closes.push(100.2, 110); // breakout on the last day
+  const r = B.analyze(mk(closes), { minInZone: 0 });
+  assert.equal(r.zone, "above");
+  assert.ok(r.minBandwidth < 1, "flat series should be squeezed: " + r.minBandwidth);
+  assert.ok(r.upperSlope > 1, "upper band jumps: " + r.upperSlope);
+  assert.ok(r.midSlope > 0.4, "MA rises: " + r.midSlope);
+  assert.equal(B.isSqueezeBreakout(r), true);
+  assert.equal(B.isSqueezeBreakout(r, { minUpperSlope: 999 }), false);
+  assert.equal(B.isSqueezeBreakout(Object.assign({}, r, { minBandwidth: 12 })), false);
+});
+
+test("analyze: flat MA has zero slope", () => {
+  const closes = new Array(40).fill(0).map((_, i) => 100 + (i % 2 ? 1 : -1));
+  const r = B.analyze(mk(closes), { minInZone: 0 });
+  assert.ok(Math.abs(r.midSlope) < 0.1);
+  assert.equal(B.isSqueezeBreakout(r), false);
+});

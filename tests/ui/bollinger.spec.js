@@ -42,3 +42,36 @@ test.describe("bollinger.html", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("bollinger.html 權證小哥條件", () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop");
+  });
+
+  test("C narrows to upper half; A switches controls and lists squeeze breakouts", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.goto("/bollinger.html", { waitUntil: "networkidle" });
+    await page.fill("#min-volume", "0");
+    await page.dispatchEvent("#min-volume", "change");
+    await expect(page.locator("#result-list tr").first()).toBeVisible();
+    const before = Number(await page.locator("#result-count").textContent());
+
+    await page.check("#xg-mid");
+    await expect(page.locator("#result-summary")).toContainText("小哥 C");
+    const withC = Number(await page.locator("#result-count").textContent());
+    expect(withC).toBeLessThanOrEqual(before);
+    await expect(page.locator("#result-summary")).toContainText("下軌～月線 0 檔");
+
+    await page.click('.strategy-tab[data-strategy="squeeze"]');
+    await expect(page.locator("#mode")).toBeHidden();
+    await expect(page.locator("#max-bw")).toBeVisible();
+    await expect(page.locator("#result-summary")).toContainText("上軌斜率");
+    await expect(page.locator("#result-list tr").first()).toBeVisible();
+
+    await page.fill("#min-upper-slope", "999");
+    await page.dispatchEvent("#min-upper-slope", "change");
+    await expect(page.locator(".empty-state")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
