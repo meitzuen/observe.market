@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bollinger Observer | 布林回測</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .hint {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: var(--s2);
+      }
+
+      .filter-pill input[type="date"] {
+        width: auto;
+      }
+
+      .filter-pill.check {
+        cursor: pointer;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .filter-pill.check input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      .range-summary {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: var(--s2);
+      }
+
+      .badge-market-twse {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .badge-market-tpex {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+
+      .rank-cell {
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .page-size-select {
+        padding: 4px var(--s2);
+        font-size: 13px;
+      }
+
+      .help-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-left: var(--s2);
+        flex-shrink: 0;
+      }
+
+      .help-btn:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+        padding: var(--s4);
+      }
+
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .modal-box {
+        background: var(--surface);
+        color: var(--text);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-pop);
+        max-width: 640px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--s4) var(--s5);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: var(--surface);
+      }
+
+      .modal-header h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--text-muted);
+        padding: var(--s1);
+      }
+
+      .modal-close:hover {
+        color: var(--text);
+      }
+
+      .modal-body {
+        padding: var(--s5);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .modal-body h3 {
+        font-size: 15px;
+        margin: var(--s5) 0 var(--s2);
+      }
+
+      .modal-body h3:first-child {
+        margin-top: 0;
+      }
+
+      .modal-body p {
+        margin: var(--s2) 0;
+      }
+
+      .modal-body ul,
+      .modal-body ol {
+        margin: var(--s2) 0;
+        padding-left: var(--s5);
+      }
+
+      .modal-body li {
+        margin: var(--s1) 0;
+      }
+
+      .modal-body code {
+        background: var(--hover);
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 13px;
+        word-break: break-all;
+      }
+
+      #mode {
+        min-width: 150px;
+      }
+
+      .toolbar .tabs + .tabs {
+        margin-left: var(--s4);
+      }
+
+      .badge-zone-upper {
+        background: var(--up-soft, rgba(220, 38, 38, 0.12));
+        color: var(--up, #dc2626);
+      }
+
+      .badge-zone-lower {
+        background: var(--down-soft, rgba(22, 163, 74, 0.12));
+        color: var(--down, #16a34a);
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <div class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">布林通道回測</h1>
+          <p class="page-subtitle">股價在「月線～上軌」或「下軌～月線」之間，觀察期間內回測邊界至少 N 次的個股</p>
+        </div>
+        <div class="page-actions">
+          <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span style="display: flex; align-items: center"
+            >📈 布林回測設定
+            <button id="help-btn" class="help-btn" title="說明：這頁怎麼算出來的" aria-label="說明：這頁怎麼算出來的">?</button></span
+          >
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs">
+            <button class="tab market-tab active" data-market="twse">上市</button>
+            <button class="tab market-tab" data-market="tpex">上櫃</button>
+            <button class="tab market-tab" data-market="all">全部</button>
+          </div>
+          <div class="tabs">
+            <button class="tab zone-tab" data-zone="upper">月線～上軌</button>
+            <button class="tab zone-tab" data-zone="lower">下軌～月線</button>
+            <button class="tab zone-tab active" data-zone="all">兩者</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pill">
+            <span>回測方式</span>
+            <select id="mode" aria-label="回測方式">
+              <option value="support" selected>回測下緣（支撐）</option>
+              <option value="resistance">測試上緣（壓力）</option>
+              <option value="either">兩者都算</option>
+            </select>
+          </div>
+          <div class="filter-pill">
+            <span>至少回測</span>
+            <input type="number" id="min-tests" class="filter-input" min="1" value="2" aria-label="至少回測次數" />
+            <span>次</span>
+          </div>
+          <div class="filter-pill">
+            <span>觀察期間</span>
+            <input type="number" id="lookback" class="filter-input" min="5" max="60" value="20" aria-label="觀察期間交易日" />
+            <span>日</span>
+          </div>
+          <div class="filter-pill">
+            <span>觸碰容許</span>
+            <input type="number" id="tolerance" class="filter-input" min="0" max="50" step="5" value="10" aria-label="觸碰容許（半通道寬百分比）" />
+            <span>% 半通道</span>
+          </div>
+          <div class="filter-pill">
+            <span>兩次間拉開 ≥</span>
+            <input type="number" id="rebound" class="filter-input" min="0" max="100" step="5" value="30" aria-label="兩次回測間拉開幅度（半通道寬百分比）" />
+            <span>% 半通道</span>
+          </div>
+          <div class="filter-pill">
+            <span>區間內天數 ≥</span>
+            <input type="number" id="min-in-zone" class="filter-input" min="0" max="100" step="5" value="60" aria-label="區間內天數比例" />
+            <span>%</span>
+          </div>
+          <div class="filter-pill">
+            <span>均量 ≥</span>
+            <input type="number" id="min-volume" class="filter-input" min="0" value="500" aria-label="平均成交量（張）" />
+            <span>張</span>
+          </div>
+          <button class="btn btn-primary" id="btn-calc">開始篩選</button>
+        </div>
+
+        <div class="hint" id="range-hint">載入資料中…</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>符合個股 <span id="result-count" class="badge badge-primary">0</span></span>
+          <select id="page-size" class="page-size-select" aria-label="每頁筆數">
+            <option value="30">每頁 30 筆</option>
+            <option value="50" selected>每頁 50 筆</option>
+            <option value="100">每頁 100 筆</option>
+          </select>
+        </div>
+        <div class="range-summary" id="result-summary"></div>
+        <div id="result-state"></div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th onclick="setSort('id')">代號 <span id="sort-id"></span></th>
+                <th onclick="setSort('name')">名稱 <span id="sort-name"></span></th>
+                <th id="th-market" onclick="setSort('market')" style="display: none">市場 <span id="sort-market"></span></th>
+                <th onclick="setSort('zone')">區間 <span id="sort-zone"></span></th>
+                <th onclick="setSort('tests')">回測次數 <span id="sort-tests"></span></th>
+                <th onclick="setSort('supportTests')">支撐 <span id="sort-supportTests"></span></th>
+                <th onclick="setSort('resistanceTests')">壓力 <span id="sort-resistanceTests"></span></th>
+                <th onclick="setSort('lastTest')">最近回測 <span id="sort-lastTest"></span></th>
+                <th onclick="setSort('close')">收盤 <span id="sort-close"></span></th>
+                <th onclick="setSort('mid')">月線 <span id="sort-mid"></span></th>
+                <th onclick="setSort('upper')">上軌 <span id="sort-upper"></span></th>
+                <th onclick="setSort('lower')">下軌 <span id="sort-lower"></span></th>
+                <th onclick="setSort('pctB')">%b <span id="sort-pctB"></span></th>
+                <th onclick="setSort('bandwidth')">帶寬 <span id="sort-bandwidth"></span></th>
+                <th onclick="setSort('inZone')">區間內天數 <span id="sort-inZone"></span></th>
+                <th onclick="setSort('periodReturn')">期間漲跌 <span id="sort-periodReturn"></span></th>
+                <th onclick="setSort('avgVol')">均量(張) <span id="sort-avgVol"></span></th>
+              </tr>
+            </thead>
+            <tbody id="result-list"></tbody>
+          </table>
+        </div>
+        <div id="loader" class="loader" style="display: none">計算中…</div>
+
+        <div id="pagination" class="pagination">
+          <button id="prev-page" class="btn btn-secondary">上一頁</button>
+          <span id="page-info">第 1 / 1 頁</span>
+          <button id="next-page" class="btn btn-secondary">下一頁</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="help-modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2>📈 布林通道回測是怎麼算的？</h2>
+          <button class="modal-close" id="help-close" title="關閉">&times;</button>
+        </div>
+        <div class="modal-body">
+          <h3>1. 布林通道</h3>
+          <ul>
+            <li>中軌＝月線＝20 日收盤簡單平均</li>
+            <li>上軌／下軌＝月線 ± 2 × 20 日收盤標準差（母體標準差）</li>
+            <li>上半通道：月線 ≤ 收盤 ≤ 上軌；下半通道：下軌 ≤ 收盤 &lt; 月線</li>
+            <li>半通道寬＝上緣 − 下緣（2 個標準差），容許誤差和拉開幅度都用它的百分比，所以波動大或小的股票用同一把尺。</li>
+          </ul>
+          <h3>2. 什麼算一次「回測」</h3>
+          <p>只看觀察期間內（預設最近 20 個交易日），收盤落在與選定日<b>同一個半通道</b>的那些天：</p>
+          <ul>
+            <li><b>回測下緣（支撐）</b>：最低價 ≤ 下緣 + 容許（預設半通道寬 10%），收盤仍守在下緣之上。上半通道的下緣是月線，下半通道的下緣是下軌。</li>
+            <li><b>測試上緣（壓力）</b>：最高價 ≥ 上緣 − 容許，收盤仍在上緣之下。上半通道的上緣是上軌，下半通道的上緣是月線。</li>
+            <li>碰到一次之後，收盤要先拉開（預設半通道寬 30%）再回來碰，才算下一次；貼著邊界走的那幾天只算一次。</li>
+            <li>「兩者都算」＝支撐次數＋壓力次數。</li>
+            <li>每一天都用當天的月線、上下軌比較，不是用最後一天的值。</li>
+          </ul>
+          <h3>3. 入選條件</h3>
+          <ul>
+            <li>選定日收盤在所選的半通道內（突破上軌或跌破下軌的不算）。</li>
+            <li>回測次數 ≥ 設定值（預設 2 次）。</li>
+            <li>觀察期間收盤落在同一半通道的天數比例 ≥ 設定值（預設 60%），排除剛從另一側穿越過來的股票。</li>
+            <li>觀察期間平均成交量 ≥ 設定值（預設 500 張），只影響顯示，改了不用重新計算。</li>
+          </ul>
+          <h3>4. 資料</h3>
+          <p>
+            直接在瀏覽器讀 <code>data/{market}/daily_price/{date}.json</code>（全市場每日快照），抓「20 + 觀察期間 − 1」個交易日，只計算每一天都有成交的股票。
+            資料從 2026-01-02 起。這頁只做資訊整理，不構成投資建議。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/fmt.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/bollinger.js"></script>
+    <script>
+      const MARKETS = ["twse", "tpex"];
+      const PERIOD = 20;
+      let manifest = null;
+      let currentMarket = "twse";
+      let currentZone = "all";
+      let analyzed = []; // all stocks with a result for the current date/market/params
+      let results = [];
+      let sortColumn = "tests";
+      let sortDirection = "desc";
+      let currentPage = 1;
+      let rowsPerPage = 50;
+      let loadFailed = false;
+      const snapCache = new Map(); // "market/date" -> rows
+
+      function num(id, def) {
+        const v = parseFloat(document.getElementById(id).value);
+        return Number.isFinite(v) ? v : def;
+      }
+
+      async function init() {
+        try {
+          manifest = await UIData.loadJSON(UIData.dataUrl("manifest.json"));
+        } catch (e) {
+          UIData.renderState(document.getElementById("result-state"), "error", {
+            message: "資料載入失敗",
+            onRetry: init,
+          });
+          return;
+        }
+        const dates = [...new Set(MARKETS.flatMap((m) => manifest[m].daily_price))].sort().reverse();
+        const picker = document.getElementById("date-picker");
+        picker.innerHTML = dates.map((d) => `<option value="${d}">${d}</option>`).join("");
+        picker.addEventListener("change", calculate);
+
+        document.querySelectorAll(".market-tab").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".market-tab").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentMarket = btn.dataset.market;
+            document.getElementById("th-market").style.display = currentMarket === "all" ? "" : "none";
+            calculate();
+          }),
+        );
+        document.querySelectorAll(".zone-tab").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".zone-tab").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentZone = btn.dataset.zone;
+            applyFilter();
+          }),
+        );
+        document.getElementById("btn-calc").addEventListener("click", calculate);
+        document.getElementById("mode").addEventListener("change", calculate);
+        document.getElementById("min-volume").addEventListener("change", applyFilter);
+
+        document.getElementById("page-size").addEventListener("change", (e) => {
+          rowsPerPage = parseInt(e.target.value, 10);
+          currentPage = 1;
+          renderTable();
+        });
+        document.getElementById("prev-page").addEventListener("click", () => {
+          if (currentPage > 1) {
+            currentPage--;
+            renderTable();
+          }
+        });
+        document.getElementById("next-page").addEventListener("click", () => {
+          if (currentPage < Math.ceil(results.length / rowsPerPage)) {
+            currentPage++;
+            renderTable();
+          }
+        });
+
+        const helpModal = document.getElementById("help-modal");
+        document.getElementById("help-btn").addEventListener("click", () => helpModal.classList.add("open"));
+        document.getElementById("help-close").addEventListener("click", () => helpModal.classList.remove("open"));
+        helpModal.addEventListener("click", (e) => {
+          if (e.target === helpModal) helpModal.classList.remove("open");
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") helpModal.classList.remove("open");
+        });
+
+        calculate();
+      }
+
+      async function loadSnapshot(market, date) {
+        const key = market + "/" + date;
+        if (snapCache.has(key)) return snapCache.get(key);
+        const rows = await UIData.loadJSON(UIData.dataUrl(`${market}/daily_price/${date}.json`));
+        snapCache.set(key, rows);
+        return rows;
+      }
+
+      async function calculate() {
+        const date = document.getElementById("date-picker").value;
+        if (!date) return;
+        const lookback = Math.max(5, Math.min(60, Math.round(num("lookback", 20))));
+        const opts = {
+          period: PERIOD,
+          k: 2,
+          lookback,
+          tolerance: Math.max(0, num("tolerance", 10)) / 100,
+          rebound: Math.max(0, num("rebound", 30)) / 100,
+          minTests: Math.max(1, Math.round(num("min-tests", 2))),
+          minInZone: Math.max(0, Math.min(100, num("min-in-zone", 60))) / 100,
+          mode: document.getElementById("mode").value,
+        };
+        const need = PERIOD + lookback - 1;
+        const markets = currentMarket === "all" ? MARKETS : [currentMarket];
+
+        document.getElementById("loader").style.display = "flex";
+        document.getElementById("result-list").innerHTML = "";
+        document.getElementById("result-state").innerHTML = "";
+        document.getElementById("btn-calc").disabled = true;
+        loadFailed = false;
+        analyzed = [];
+        const notes = [];
+        let failed = 0;
+
+        try {
+          for (const market of markets) {
+            const dates = manifest[market].daily_price
+              .filter((d) => d <= date)
+              .sort()
+              .slice(-need);
+            if (dates.length < need) {
+              notes.push(`${market === "twse" ? "上市" : "上櫃"}資料只有 ${dates.length} 個交易日，需要 ${need} 個`);
+              continue;
+            }
+            const snaps = await Promise.all(
+              dates.map(async (d) => {
+                try {
+                  return { date: d, rows: await loadSnapshot(market, d) };
+                } catch (e) {
+                  failed++;
+                  return null;
+                }
+              }),
+            );
+            if (snaps.some((s) => !s)) {
+              notes.push(`${market === "twse" ? "上市" : "上櫃"}部分日期資料載入失敗，未計算`);
+              continue;
+            }
+            const lastDate = dates[dates.length - 1];
+            notes.push(`${market === "twse" ? "上市" : "上櫃"} ${dates[0]} ～ ${lastDate}`);
+            for (const s of Bollinger.seriesFromSnapshots(snaps)) {
+              const r = Bollinger.analyze(s.bars, opts);
+              if (!r || !r.qualified) continue;
+              r.avgVol = Math.round(Bollinger.avgVolume(s.bars, lookback) / 1000);
+              analyzed.push(Object.assign({ market, id: s.id, name: s.name }, r));
+            }
+          }
+        } finally {
+          document.getElementById("loader").style.display = "none";
+          document.getElementById("btn-calc").disabled = false;
+        }
+
+        document.getElementById("range-hint").textContent =
+          `布林 ${PERIOD} 日、2 倍標準差；觀察期間 ${lookback} 個交易日 · ` + notes.join("；");
+        loadFailed = failed > 0;
+        applyFilter();
+        if (loadFailed) {
+          UIData.renderState(document.getElementById("result-state"), "error", {
+            message: "部分資料載入失敗，結果可能不完整",
+            onRetry: calculate,
+          });
+        }
+      }
+
+      function applyFilter() {
+        const minVol = Math.max(0, num("min-volume", 0));
+        results = analyzed.filter(
+          (r) => (currentZone === "all" || r.zone === currentZone) && r.avgVol >= minVol,
+        );
+        const up = results.filter((r) => r.zone === "upper").length;
+        document.getElementById("result-summary").textContent =
+          `月線～上軌 ${up} 檔 · 下軌～月線 ${results.length - up} 檔`;
+        currentPage = 1;
+        renderTable();
+      }
+
+      function setSort(col) {
+        if (sortColumn === col) sortDirection = sortDirection === "asc" ? "desc" : "asc";
+        else sortDirection = ["id", "name", "market", "zone"].includes(col) ? "asc" : "desc";
+        sortColumn = col;
+        renderTable();
+      }
+
+      const COLS = ["id", "name", "market", "zone", "tests", "supportTests", "resistanceTests", "lastTest", "close", "mid", "upper", "lower", "pctB", "bandwidth", "inZone", "periodReturn", "avgVol"];
+
+      function renderTable() {
+        const tbody = document.getElementById("result-list");
+        tbody.innerHTML = "";
+        if (!loadFailed) document.getElementById("result-state").innerHTML = "";
+        document.getElementById("result-count").textContent = results.length;
+
+        const sorted = [...results].sort((a, b) => {
+          const va = a[sortColumn] ?? "";
+          const vb = b[sortColumn] ?? "";
+          if (typeof va === "string" || typeof vb === "string") {
+            const c = String(va).localeCompare(String(vb));
+            return sortDirection === "asc" ? c : -c;
+          }
+          return sortDirection === "asc" ? va - vb : vb - va;
+        });
+        COLS.forEach((col) => {
+          const el = document.getElementById("sort-" + col);
+          if (el) el.textContent = col === sortColumn ? (sortDirection === "asc" ? " ↑" : " ↓") : "";
+        });
+
+        const maxPage = Math.ceil(sorted.length / rowsPerPage) || 1;
+        if (currentPage > maxPage) currentPage = maxPage;
+        document.getElementById("page-info").textContent = `第 ${currentPage} / ${maxPage} 頁`;
+        document.getElementById("prev-page").disabled = currentPage === 1;
+        document.getElementById("next-page").disabled = currentPage === maxPage;
+
+        const pageData = sorted.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
+        if (pageData.length === 0) {
+          if (loadFailed) return;
+          UIData.renderState(document.getElementById("result-state"), "empty", {
+            title: "沒有符合的股票",
+            hint: "可以放寬回測次數、觸碰容許或均量條件，或換一個日期",
+          });
+          return;
+        }
+
+        for (const s of pageData) {
+          const tr = document.createElement("tr");
+          const marketCell =
+            currentMarket === "all"
+              ? `<td><span class="badge badge-market-${s.market}">${s.market === "twse" ? "上市" : "上櫃"}</span></td>`
+              : "";
+          const zoneBadge =
+            s.zone === "upper"
+              ? '<span class="badge badge-zone-upper">月線～上軌</span>'
+              : '<span class="badge badge-zone-lower">下軌～月線</span>';
+          const retClass = s.periodReturn > 0 ? "price-up" : s.periodReturn < 0 ? "price-down" : "";
+          const tip = (dates) => UIFmt.escHtml(dates.join(", "));
+          tr.innerHTML = `
+            <td style="font-weight:500;"><a href="stock?id=${UIFmt.escHtml(s.id)}" class="stock-link">${UIFmt.escHtml(s.id)}</a></td>
+            <td style="font-weight:600;">${UIFmt.escHtml(s.name)}</td>
+            ${marketCell}
+            <td>${zoneBadge}</td>
+            <td style="font-weight:700;">${s.tests}</td>
+            <td title="${tip(s.supportDates)}">${s.supportTests}</td>
+            <td title="${tip(s.resistanceDates)}">${s.resistanceTests}</td>
+            <td>${s.lastTest || "—"}</td>
+            <td>${s.close}</td>
+            <td>${s.mid.toFixed(2)}</td>
+            <td>${s.upper.toFixed(2)}</td>
+            <td>${s.lower.toFixed(2)}</td>
+            <td>${s.pctB.toFixed(2)}</td>
+            <td>${s.bandwidth.toFixed(1)}%</td>
+            <td style="color:var(--text-muted);">${s.inZone}</td>
+            <td class="${retClass}">${s.periodReturn > 0 ? "+" : ""}${s.periodReturn.toFixed(2)}%</td>
+            <td>${s.avgVol.toLocaleString()}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>

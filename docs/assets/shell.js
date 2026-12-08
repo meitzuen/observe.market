@@ -21,6 +21,7 @@
         { href: "backtest", label: "策略回測", desc: "策略訊號的事後報酬與回撤" },
         { href: "gap", label: "跳空缺口", desc: "開盤跳空強弱勢個股" },
         { href: "wantgoo", label: "玩股基本面", desc: "Wantgoo基本面數據排行" },
+        { href: "bollinger", label: "布林回測", desc: "月線～上軌、下軌～月線區間內回測至少 N 次" },
         { href: "volatility", label: "區間波動率", desc: "區間日/年化波動率與漲跌" },
         { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底/頭肩頂型態選股" },
         { href: "vcp", label: "VCP型態", desc: "收縮型態(VCP)選股" },
