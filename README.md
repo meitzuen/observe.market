@@ -184,7 +184,7 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 
 | Workflow | 觸發 | 內容 |
 |---|---|---|
-| `update_data.yml` | 平日排程、外部 cron（`repository_dispatch`）、手動 | 抓資料、跑策略、檢查後推到 R2 |
+| `update_data.yml` | Cloudflare Worker cron（主要，見 [`workers/dispatch-cron`](workers/dispatch-cron/README.md)）、平日排程（備援）、手動 | 抓資料、跑策略、檢查後推到 R2；自動觸發時當天資料已在 R2 就跳過 |
 | `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 先跑 UI 測試，通過後部署到 GitHub Pages |
 | `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | UI 測試 |
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |

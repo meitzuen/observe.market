@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "observe-market-dispatch-cron",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Cron-only: no *.workers.dev URL and no routes, so nothing can call it over HTTP.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Cron Triggers run in UTC. Taipei = UTC+8, market closes 13:30.
+  //   07:30 UTC = 15:30 Taipei  main run
+  //   09:30 UTC = 17:30 Taipei  retry; a no-op when 15:30 already got prices + index
+  "triggers": {
+    "crons": ["30 7 * * 1-5", "30 9 * * 1-5"]
+  },
+
+  "vars": {
+    "GITHUB_REPO": "meitzuen/observe.market",
+    "GITHUB_WORKFLOW": "update_data.yml",
+    "GITHUB_REF": "main"
+  },
+  // GITHUB_TOKEN is a secret: `npx wrangler secret put GITHUB_TOKEN`
+
+  "observability": { "enabled": true }
+}
