@@ -27,7 +27,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">處置股策略</h1>
-          <p class="page-subtitle">明日可能處置名單與觸發價、處置中與出關倒數、處置期間歷史表現。資料來源：證交所、櫃買中心公告，每日收盤後更新。</p>
+          <p class="page-subtitle">明日可能處置名單與觸發價、處置中與出關倒數、處置期間歷史表現。資料來源：證交所、櫃買中心公告，每日收盤後更新；名單每日快照存於 R2，可選日期回看並對照後續是否被處置。</p>
         </div>
       </div>
 
@@ -35,6 +35,14 @@
         <div class="card-title">
           <span>明日可能處置（再被注意一次就處置）</span>
           <span class="muted" id="watch-date"></span>
+        </div>
+        <div class="toolbar">
+          <label class="filter-pill">
+            <span>名單日期:</span>
+            <select id="watch-day" class="select-input">
+              <option value="">最新（即時）</option>
+            </select>
+          </label>
         </div>
         <div class="table-container">
           <table>
@@ -50,6 +58,7 @@
                 <th class="num">需漲跌</th>
                 <th class="num">漲停 / 跌停</th>
                 <th>備註</th>
+                <th>後續結果</th>
               </tr>
             </thead>
             <tbody id="watch-list"></tbody>
@@ -155,13 +164,65 @@
       }
 
       // ---- 明日可能處置 ----
+      let punishHistory = null; // market -> records, loaded once for 後續結果
+      async function loadPunishHistory() {
+        if (punishHistory) return punishHistory;
+        punishHistory = {};
+        await Promise.all(
+          Object.keys(MARKETS).map(async (m) => {
+            try {
+              punishHistory[m] = await UIData.loadJSON(UIData.dataUrl(`${m}/punish_history.json`));
+            } catch (e) {
+              punishHistory[m] = [];
+            }
+          }),
+        );
+        return punishHistory;
+      }
+
+      function outcome(market, id, day) {
+        // first disposal published after the list day, within ~1 week
+        const limit = new Date(day + "T00:00:00");
+        limit.setDate(limit.getDate() + 7);
+        const hit = (punishHistory?.[market] || [])
+          .filter((r) => r.id === id && r.publish_date > day && r.publish_date <= ymd(limit))
+          .sort((a, b) => a.publish_date.localeCompare(b.publish_date))[0];
+        return hit
+          ? `<span class="badge badge-danger">${esc(hit.publish_date.slice(5))} 公告處置</span>`
+          : day < today
+            ? '<span class="muted">未處置</span>'
+            : "";
+      }
+
+      async function loadWatchDays() {
+        try {
+          const m = await UIData.loadJSON(UIData.dataUrl("manifest.json"));
+          const days = new Set();
+          Object.keys(MARKETS).forEach((k) => (m[k]?.disposal_watch || []).forEach((d) => days.add(d)));
+          const sel = document.getElementById("watch-day");
+          [...days]
+            .sort()
+            .reverse()
+            .forEach((d) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(d)}">${esc(d)}</option>`));
+        } catch (e) {
+          console.warn("manifest", e);
+        }
+      }
+
       async function loadWatch() {
         const tbody = document.getElementById("watch-list");
         const stateEl = document.getElementById("watch-state");
+        const day = document.getElementById("watch-day").value;
+        tbody.innerHTML = "";
         UIData.renderState(stateEl, "loading", { rows: 3 });
         const results = await Promise.allSettled(
-          Object.keys(MARKETS).map((m) => getJSON(`${API}/${m}/daily/disposal_watch`)),
+          Object.keys(MARKETS).map((m) =>
+            day
+              ? UIData.loadJSON(UIData.dataUrl(`${m}/disposal_watch/${day}.json`), { retries: 0 })
+              : getJSON(`${API}/${m}/daily/disposal_watch`),
+          ),
         );
+        if (day) await loadPunishHistory();
         const rows = [];
         const dates = new Set();
         let failed = 0;
@@ -192,13 +253,17 @@
               <td class="num ${cls(t.trigger_up_pct)}">${pct(t.trigger_up_pct)}</td>
               <td class="num muted">${t.limit_up != null ? fmt(t.limit_up) + " / " + fmt(t.limit_down) : "—"}</td>
               <td>${t.note ? `<span class="badge badge-danger">${esc(t.note)}</span>` : ""}</td>
+              <td>${day ? outcome(it.market, it.id, day) : "—"}</td>
             </tr>`;
           })
           .join("");
         document.getElementById("watch-date").textContent =
           (dates.size ? "公告日 " + [...dates].join(" / ") : "") + (hidden ? `（另有 ${hidden} 檔權證等未列）` : "");
         if (failed === 2) {
-          UIData.renderState(stateEl, "error", { message: "名單載入失敗", onRetry: loadWatch });
+          UIData.renderState(stateEl, "error", {
+            message: day ? `${day} 沒有名單快照` : "名單載入失敗",
+            onRetry: loadWatch,
+          });
         } else if (!rows.length) {
           UIData.renderState(stateEl, "empty", { title: "今日沒有可能達處置標準的普通股" });
         } else {
@@ -386,6 +451,8 @@
       }
 
       document.getElementById("stats-btn").addEventListener("click", runStats);
+      document.getElementById("watch-day").addEventListener("change", loadWatch);
+      loadWatchDays();
       loadWatch();
       loadActive();
     </script>

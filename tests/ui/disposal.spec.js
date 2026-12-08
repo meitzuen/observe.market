@@ -79,6 +79,31 @@ test.describe("disposal page", () => {
     await expect(rows.first()).toContainText("處置中");
   });
 
+  test("past day loads the R2 snapshot and marks later disposals", async ({ page }) => {
+    await page.route("**/data/*/punish_history.json", (route) =>
+      route.fulfill({
+        json: route.request().url().includes("/twse/")
+          ? [{ publish_date: "2026-12-02", measure: "第一次處置", id: "1623", name: "大東電",
+               accumulated: 1, condition: "連續三次", from: "2026-12-09", to: "2026-12-15" }]
+          : [],
+      }),
+    );
+    let liveCalls = 0;
+    await page.route("**/daily/disposal_watch", (route) => {
+      liveCalls++;
+      route.fulfill({ json: WATCH.twse });
+    });
+    await page.goto("/disposal.html", { waitUntil: "networkidle" });
+    const before = liveCalls;
+    await expect(page.locator("#watch-day option[value='2026-12-01']")).toHaveCount(1);
+    await page.selectOption("#watch-day", "2026-12-01");
+    const rows = page.locator("#watch-list tr");
+    await expect(rows).toHaveCount(2);
+    await expect(page.locator("#watch-list tr", { hasText: "大東電" })).toContainText("12-02 公告處置");
+    await expect(page.locator("#watch-list tr", { hasText: "嘉晶" })).toContainText("未處置");
+    expect(liveCalls).toBe(before);
+  });
+
   test("watch API failure shows retry", async ({ page }) => {
     await page.route("**/daily/disposal_watch", (route) => route.fulfill({ status: 502, body: "x" }));
     await page.goto("/disposal.html", { waitUntil: "networkidle" });

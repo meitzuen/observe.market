@@ -20,6 +20,8 @@ def generate_manifest():
             "gap_jump": [],
             "gap_drop": [],
             "daily_punish": [],
+            "disposal_watch": [],
+            "daily_attention": [],
             "vcp": [],
             "hs_bottom": [],
             "hs_top": [],
