@@ -181,6 +181,26 @@
         margin-left: var(--s4);
       }
 
+      body.mode-squeeze .pullback-only,
+      body:not(.mode-squeeze) .squeeze-only {
+        display: none !important;
+      }
+
+      .filter-pill.check {
+        cursor: pointer;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      #min-mid-slope {
+        width: 64px;
+      }
+
+      .badge-zone-above {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+
       .badge-zone-upper {
         background: var(--up-soft, rgba(220, 38, 38, 0.12));
         color: var(--up, #dc2626);
@@ -199,7 +219,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">布林通道回測</h1>
-          <p class="page-subtitle">股價在「月線～上軌」或「下軌～月線」之間，觀察期間內回測邊界至少 N 次的個股</p>
+          <p class="page-subtitle">股價在「月線～上軌」或「下軌～月線」之間回測至少 N 次；另含權證小哥的窄帶寬開口與月線斜率條件</p>
         </div>
         <div class="page-actions">
           <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
@@ -215,11 +235,18 @@
 
         <div class="toolbar">
           <div class="tabs">
+            <button class="tab strategy-tab active" data-strategy="pullback">區間回測</button>
+            <button class="tab strategy-tab" data-strategy="squeeze">小哥 A：窄帶寬開口</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs">
             <button class="tab market-tab active" data-market="twse">上市</button>
             <button class="tab market-tab" data-market="tpex">上櫃</button>
             <button class="tab market-tab" data-market="all">全部</button>
           </div>
-          <div class="tabs">
+          <div class="tabs pullback-only">
             <button class="tab zone-tab" data-zone="upper">月線～上軌</button>
             <button class="tab zone-tab" data-zone="lower">下軌～月線</button>
             <button class="tab zone-tab active" data-zone="all">兩者</button>
@@ -227,7 +254,25 @@
         </div>
 
         <div class="toolbar">
-          <div class="filter-pill">
+          <div class="filter-pill squeeze-only">
+            <span>前</span>
+            <input type="number" id="squeeze-days" class="filter-input" min="1" max="20" value="5" aria-label="往前看幾天的帶寬" />
+            <span>日內帶寬曾 ≤</span>
+            <input type="number" id="max-bw" class="filter-input" min="0" step="0.5" value="5" aria-label="帶寬上限百分比" />
+            <span>%</span>
+          </div>
+          <div class="filter-pill squeeze-only">
+            <span>上軌斜率 ≥</span>
+            <input type="number" id="min-upper-slope" class="filter-input" step="0.1" value="1" aria-label="上軌斜率下限百分比" />
+            <span>%</span>
+          </div>
+          <label class="filter-pill check pullback-only" for="xg-mid">
+            <input type="checkbox" id="xg-mid" />
+            小哥 C：月線斜率 ≥
+            <input type="number" id="min-mid-slope" class="filter-input" step="0.1" value="0.4" aria-label="月線斜率下限百分比" />
+            %（只看月線～上軌）
+          </label>
+          <div class="filter-pill pullback-only">
             <span>回測方式</span>
             <select id="mode" aria-label="回測方式">
               <option value="support" selected>回測下緣（支撐）</option>
@@ -235,27 +280,27 @@
               <option value="either">兩者都算</option>
             </select>
           </div>
-          <div class="filter-pill">
+          <div class="filter-pill pullback-only">
             <span>至少回測</span>
             <input type="number" id="min-tests" class="filter-input" min="1" value="2" aria-label="至少回測次數" />
             <span>次</span>
           </div>
-          <div class="filter-pill">
+          <div class="filter-pill pullback-only">
             <span>觀察期間</span>
             <input type="number" id="lookback" class="filter-input" min="5" max="60" value="20" aria-label="觀察期間交易日" />
             <span>日</span>
           </div>
-          <div class="filter-pill">
+          <div class="filter-pill pullback-only">
             <span>觸碰容許</span>
             <input type="number" id="tolerance" class="filter-input" min="0" max="50" step="5" value="10" aria-label="觸碰容許（半通道寬百分比）" />
             <span>% 半通道</span>
           </div>
-          <div class="filter-pill">
+          <div class="filter-pill pullback-only">
             <span>兩次間拉開 ≥</span>
             <input type="number" id="rebound" class="filter-input" min="0" max="100" step="5" value="30" aria-label="兩次回測間拉開幅度（半通道寬百分比）" />
             <span>% 半通道</span>
           </div>
-          <div class="filter-pill">
+          <div class="filter-pill pullback-only">
             <span>區間內天數 ≥</span>
             <input type="number" id="min-in-zone" class="filter-input" min="0" max="100" step="5" value="60" aria-label="區間內天數比例" />
             <span>%</span>
@@ -291,17 +336,20 @@
                 <th onclick="setSort('name')">名稱 <span id="sort-name"></span></th>
                 <th id="th-market" onclick="setSort('market')" style="display: none">市場 <span id="sort-market"></span></th>
                 <th onclick="setSort('zone')">區間 <span id="sort-zone"></span></th>
-                <th onclick="setSort('tests')">回測次數 <span id="sort-tests"></span></th>
-                <th onclick="setSort('supportTests')">支撐 <span id="sort-supportTests"></span></th>
-                <th onclick="setSort('resistanceTests')">壓力 <span id="sort-resistanceTests"></span></th>
-                <th onclick="setSort('lastTest')">最近回測 <span id="sort-lastTest"></span></th>
+                <th class="pullback-only" onclick="setSort('tests')">回測次數 <span id="sort-tests"></span></th>
+                <th class="pullback-only" onclick="setSort('supportTests')">支撐 <span id="sort-supportTests"></span></th>
+                <th class="pullback-only" onclick="setSort('resistanceTests')">壓力 <span id="sort-resistanceTests"></span></th>
+                <th class="pullback-only" onclick="setSort('lastTest')">最近回測 <span id="sort-lastTest"></span></th>
                 <th onclick="setSort('close')">收盤 <span id="sort-close"></span></th>
                 <th onclick="setSort('mid')">月線 <span id="sort-mid"></span></th>
                 <th onclick="setSort('upper')">上軌 <span id="sort-upper"></span></th>
                 <th onclick="setSort('lower')">下軌 <span id="sort-lower"></span></th>
                 <th onclick="setSort('pctB')">%b <span id="sort-pctB"></span></th>
                 <th onclick="setSort('bandwidth')">帶寬 <span id="sort-bandwidth"></span></th>
-                <th onclick="setSort('inZone')">區間內天數 <span id="sort-inZone"></span></th>
+                <th onclick="setSort('minBandwidth')" title="前 N 日（不含當天）的最小帶寬">前N日最小帶寬 <span id="sort-minBandwidth"></span></th>
+                <th onclick="setSort('midSlope')" title="月線日變化率">月線斜率 <span id="sort-midSlope"></span></th>
+                <th onclick="setSort('upperSlope')" title="上軌日變化率">上軌斜率 <span id="sort-upperSlope"></span></th>
+                <th class="pullback-only" onclick="setSort('inZone')">區間內天數 <span id="sort-inZone"></span></th>
                 <th onclick="setSort('periodReturn')">期間漲跌 <span id="sort-periodReturn"></span></th>
                 <th onclick="setSort('avgVol')">均量(張) <span id="sort-avgVol"></span></th>
               </tr>
@@ -349,7 +397,14 @@
             <li>觀察期間收盤落在同一半通道的天數比例 ≥ 設定值（預設 60%），排除剛從另一側穿越過來的股票。</li>
             <li>觀察期間平均成交量 ≥ 設定值（預設 500 張），只影響顯示，改了不用重新計算。</li>
           </ul>
-          <h3>4. 資料</h3>
+          <h3>4. 權證小哥的條件</h3>
+          <p>出處：CMoney〈選股＝夾娃娃 布林通道一翹就賺〉。原文還要求搭配主力／關鍵分點籌碼，這頁沒有分點資料，所以沒有納入。</p>
+          <ul>
+            <li><b>A 窄帶寬開口</b>（上方切到「小哥 A」）：帶寬 ≤ 5% 收窄整理後開始往上翹，斜率 ≥ 1%。原文沒說「斜率」指哪一條線，這裡用<b>上軌的日變化率</b>（上軌今 ÷ 上軌昨 − 1），帶寬看前 5 個交易日（不含當天）的最小值。帶寬＝(上軌 − 下軌) ÷ 月線。</li>
+            <li><b>C 月線斜率</b>（區間回測模式的勾選項）：月線斜率 ≥ 0.4%（月線日變化率），且股價在月線與上軌之間。</li>
+            <li>原文沒有公開布林週期與標準差倍數，這頁一律用 20 日、2 倍。</li>
+          </ul>
+          <h3>5. 資料</h3>
           <p>
             直接在瀏覽器讀 <code>data/{market}/daily_price/{date}.json</code>（全市場每日快照），抓「20 + 觀察期間 − 1」個交易日，只計算每一天都有成交的股票。
             資料從 2026-01-02 起。這頁只做資訊整理，不構成投資建議。
@@ -368,6 +423,7 @@
       let manifest = null;
       let currentMarket = "twse";
       let currentZone = "all";
+      let currentStrategy = "pullback";
       let analyzed = []; // all stocks with a result for the current date/market/params
       let results = [];
       let sortColumn = "tests";
@@ -417,6 +473,21 @@
         document.getElementById("btn-calc").addEventListener("click", calculate);
         document.getElementById("mode").addEventListener("change", calculate);
         document.getElementById("min-volume").addEventListener("change", applyFilter);
+        ["max-bw", "min-upper-slope", "min-mid-slope", "xg-mid"].forEach((id) =>
+          document.getElementById(id).addEventListener("change", applyFilter),
+        );
+        document.getElementById("squeeze-days").addEventListener("change", calculate);
+        document.querySelectorAll(".strategy-tab").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".strategy-tab").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentStrategy = btn.dataset.strategy;
+            document.body.classList.toggle("mode-squeeze", currentStrategy === "squeeze");
+            sortColumn = currentStrategy === "squeeze" ? "upperSlope" : "tests";
+            sortDirection = "desc";
+            applyFilter();
+          }),
+        );
 
         document.getElementById("page-size").addEventListener("change", (e) => {
           rowsPerPage = parseInt(e.target.value, 10);
@@ -470,6 +541,7 @@
           minTests: Math.max(1, Math.round(num("min-tests", 2))),
           minInZone: Math.max(0, Math.min(100, num("min-in-zone", 60))) / 100,
           mode: document.getElementById("mode").value,
+          squeezeDays: Math.max(1, Math.min(20, Math.round(num("squeeze-days", 5)))),
         };
         const need = PERIOD + lookback - 1;
         const markets = currentMarket === "all" ? MARKETS : [currentMarket];
@@ -511,7 +583,7 @@
             notes.push(`${market === "twse" ? "上市" : "上櫃"} ${dates[0]} ～ ${lastDate}`);
             for (const s of Bollinger.seriesFromSnapshots(snaps)) {
               const r = Bollinger.analyze(s.bars, opts);
-              if (!r || !r.qualified) continue;
+              if (!r) continue;
               r.avgVol = Math.round(Bollinger.avgVolume(s.bars, lookback) / 1000);
               analyzed.push(Object.assign({ market, id: s.id, name: s.name }, r));
             }
@@ -535,12 +607,30 @@
 
       function applyFilter() {
         const minVol = Math.max(0, num("min-volume", 0));
-        results = analyzed.filter(
-          (r) => (currentZone === "all" || r.zone === currentZone) && r.avgVol >= minVol,
-        );
-        const up = results.filter((r) => r.zone === "upper").length;
-        document.getElementById("result-summary").textContent =
-          `月線～上軌 ${up} 檔 · 下軌～月線 ${results.length - up} 檔`;
+        const summary = document.getElementById("result-summary");
+        if (currentStrategy === "squeeze") {
+          const q = {
+            maxBandwidth: num("max-bw", Bollinger.XIAOGE.maxBandwidth),
+            minUpperSlope: num("min-upper-slope", Bollinger.XIAOGE.minUpperSlope),
+          };
+          results = analyzed.filter((r) => r.avgVol >= minVol && Bollinger.isSqueezeBreakout(r, q));
+          const above = results.filter((r) => r.zone === "above").length;
+          summary.textContent = `前期帶寬 ≤ ${q.maxBandwidth}%、上軌斜率 ≥ ${q.minUpperSlope}%：${results.length} 檔（其中收盤突破上軌 ${above} 檔）`;
+        } else {
+          const useMid = document.getElementById("xg-mid").checked;
+          const minMid = num("min-mid-slope", Bollinger.XIAOGE.minMidSlope);
+          results = analyzed.filter(
+            (r) =>
+              r.qualified &&
+              (currentZone === "all" || r.zone === currentZone) &&
+              r.avgVol >= minVol &&
+              (!useMid || (r.zone === "upper" && r.midSlope >= minMid)),
+          );
+          const up = results.filter((r) => r.zone === "upper").length;
+          summary.textContent =
+            `月線～上軌 ${up} 檔 · 下軌～月線 ${results.length - up} 檔` +
+            (useMid ? `（已套用小哥 C：月線斜率 ≥ ${minMid}%）` : "");
+        }
         currentPage = 1;
         renderTable();
       }
@@ -552,7 +642,7 @@
         renderTable();
       }
 
-      const COLS = ["id", "name", "market", "zone", "tests", "supportTests", "resistanceTests", "lastTest", "close", "mid", "upper", "lower", "pctB", "bandwidth", "inZone", "periodReturn", "avgVol"];
+      const COLS = ["id", "name", "market", "zone", "tests", "supportTests", "resistanceTests", "lastTest", "close", "mid", "upper", "lower", "pctB", "bandwidth", "minBandwidth", "midSlope", "upperSlope", "inZone", "periodReturn", "avgVol"];
 
       function renderTable() {
         const tbody = document.getElementById("result-list");
@@ -585,7 +675,10 @@
           if (loadFailed) return;
           UIData.renderState(document.getElementById("result-state"), "empty", {
             title: "沒有符合的股票",
-            hint: "可以放寬回測次數、觸碰容許或均量條件，或換一個日期",
+            hint:
+              currentStrategy === "squeeze"
+                ? "可以放寬帶寬上限、上軌斜率或均量條件，或換一個日期"
+                : "可以放寬回測次數、觸碰容許或均量條件，或換一個日期",
           });
           return;
         }
@@ -596,10 +689,12 @@
             currentMarket === "all"
               ? `<td><span class="badge badge-market-${s.market}">${s.market === "twse" ? "上市" : "上櫃"}</span></td>`
               : "";
-          const zoneBadge =
-            s.zone === "upper"
-              ? '<span class="badge badge-zone-upper">月線～上軌</span>'
-              : '<span class="badge badge-zone-lower">下軌～月線</span>';
+          const zoneBadge = {
+            above: '<span class="badge badge-zone-above">突破上軌</span>',
+            upper: '<span class="badge badge-zone-upper">月線～上軌</span>',
+            lower: '<span class="badge badge-zone-lower">下軌～月線</span>',
+            below: '<span class="badge badge-zone-lower">跌破下軌</span>',
+          }[s.zone];
           const retClass = s.periodReturn > 0 ? "price-up" : s.periodReturn < 0 ? "price-down" : "";
           const tip = (dates) => UIFmt.escHtml(dates.join(", "));
           tr.innerHTML = `
@@ -607,17 +702,20 @@
             <td style="font-weight:600;">${UIFmt.escHtml(s.name)}</td>
             ${marketCell}
             <td>${zoneBadge}</td>
-            <td style="font-weight:700;">${s.tests}</td>
-            <td title="${tip(s.supportDates)}">${s.supportTests}</td>
-            <td title="${tip(s.resistanceDates)}">${s.resistanceTests}</td>
-            <td>${s.lastTest || "—"}</td>
+            <td class="pullback-only" style="font-weight:700;">${s.tests}</td>
+            <td class="pullback-only" title="${tip(s.supportDates)}">${s.supportTests}</td>
+            <td class="pullback-only" title="${tip(s.resistanceDates)}">${s.resistanceTests}</td>
+            <td class="pullback-only">${s.lastTest || "—"}</td>
             <td>${s.close}</td>
             <td>${s.mid.toFixed(2)}</td>
             <td>${s.upper.toFixed(2)}</td>
             <td>${s.lower.toFixed(2)}</td>
             <td>${s.pctB.toFixed(2)}</td>
             <td>${s.bandwidth.toFixed(1)}%</td>
-            <td style="color:var(--text-muted);">${s.inZone}</td>
+            <td>${s.minBandwidth == null ? "—" : s.minBandwidth.toFixed(1) + "%"}</td>
+            <td class="${s.midSlope > 0 ? "price-up" : s.midSlope < 0 ? "price-down" : ""}">${s.midSlope.toFixed(2)}%</td>
+            <td class="${s.upperSlope > 0 ? "price-up" : s.upperSlope < 0 ? "price-down" : ""}">${s.upperSlope.toFixed(2)}%</td>
+            <td class="pullback-only" style="color:var(--text-muted);">${s.inZone}</td>
             <td class="${retClass}">${s.periodReturn > 0 ? "+" : ""}${s.periodReturn.toFixed(2)}%</td>
             <td>${s.avgVol.toLocaleString()}</td>
           `;
