@@ -40,6 +40,7 @@
       items: [
         { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
         { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
+        { href: "industry-research", label: "產業研究", desc: "自選股依產業分組：產品、競爭對手、產值、供應鏈" },
       ],
     },
     {
