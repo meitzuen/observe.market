@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自選股產業研究 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .ir-sum {
+        margin: 0;
+        padding-left: 1.2em;
+        line-height: 1.7;
+      }
+      .ir-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+      }
+      .ir-chips .chip b {
+        margin-left: 4px;
+        font-weight: 600;
+      }
+      .ir-search {
+        flex: 1 1 14rem;
+        max-width: 22rem;
+        padding: 8px var(--s3);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        font: inherit;
+      }
+      .ir-table td {
+        vertical-align: top;
+      }
+      .ir-table td.wrap {
+        min-width: 14rem;
+      }
+      .ir-ind {
+        scroll-margin-top: 80px;
+      }
+      .ir-ind h3 {
+        margin: var(--s4) 0 var(--s2);
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      .ir-ind p,
+      .ir-ind li {
+        line-height: 1.7;
+      }
+      .ir-ind ul {
+        margin: 0;
+        padding-left: 1.2em;
+      }
+      .ir-src {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .ir-chain {
+        display: grid;
+        gap: var(--s2);
+      }
+      @media (min-width: 900px) {
+        .ir-chain {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .ir-chain div {
+        padding: var(--s3);
+        background: var(--bg);
+        border-radius: var(--radius);
+        line-height: 1.6;
+      }
+      .ir-chain b {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .ir-cards {
+        display: grid;
+        gap: var(--s2);
+      }
+      @media (min-width: 900px) {
+        .ir-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .ir-card {
+        padding: var(--s3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        line-height: 1.6;
+      }
+      .ir-card .hd {
+        font-weight: 600;
+      }
+      .ir-card .note {
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .ir-empty {
+        padding: var(--s4);
+        color: var(--text-muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">自選股產業研究</h1>
+          <p class="page-subtitle" id="ir-sub">57 檔自選股依產業分組：做什麼、主要產品、前三大競爭對手、產值與全球占比、供應鏈、近 3 年變化</p>
+        </div>
+      </div>
+
+      <div id="ir-banner"></div>
+
+      <section class="card">
+        <h2 class="card-title">重點結論</h2>
+        <ul class="ir-sum" id="ir-sum"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">總表 <span class="badge" id="ir-count"></span></h2>
+        <div class="toolbar">
+          <input class="ir-search" id="ir-q" type="search" placeholder="搜尋代號、名稱、產品、競爭對手" aria-label="搜尋" />
+        </div>
+        <div class="ir-chips" id="ir-chips" style="margin-bottom: var(--s3)"></div>
+        <div class="table-container sticky">
+          <table class="ir-table">
+            <thead>
+              <tr>
+                <th>代號</th>
+                <th>名稱</th>
+                <th>產業</th>
+                <th>做什麼</th>
+                <th>主要產品</th>
+                <th>主要競爭對手（前三）</th>
+              </tr>
+            </thead>
+            <tbody id="ir-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="ir-industries"></div>
+
+      <section class="card">
+        <h2 class="card-title">說明</h2>
+        <ul class="ir-sum">
+          <li>每個產值、占比都標了年份與來源；「預估」是研究機構預測值。查不到權威數字的地方直接標「查無」，不用推估數字補上。</li>
+          <li>競爭對手依產品線的主要對手列出，最多三家；標「不確定」表示公開資料不足。</li>
+          <li>本頁不含股價，也不構成投資建議。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/industry-research.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const R = window.IndustryResearch;
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s == null ? "" : s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+        const st = { data: null, industry: "", query: "" };
+
+        function indName(id) {
+          const i = st.data.industries.find((x) => x.id === id);
+          return i ? i.name : id;
+        }
+
+        function src(t) {
+          const u = R.safeUrl(t.url);
+          const label = esc(t.source) + (t.year && t.year !== "—" ? "，" + esc(t.year) : "");
+          return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : label;
+        }
+
+        function renderChips() {
+          const groups = R.groupByIndustry(st.data.stocks);
+          const all = [{ id: "", name: "全部", n: st.data.stocks.length }].concat(
+            st.data.industries.map((i) => ({ id: i.id, name: i.name, n: (groups[i.id] || []).length })),
+          );
+          $("ir-chips").innerHTML = all
+            .map(
+              (c) =>
+                `<button type="button" class="chip${c.id === st.industry ? " active" : ""}" data-ind="${esc(c.id)}" aria-pressed="${c.id === st.industry}">${esc(c.name)}<b>${c.n}</b></button>`,
+            )
+            .join("");
+        }
+
+        function renderRows() {
+          const rows = R.filterStocks(st.data.stocks, { industry: st.industry, query: st.query });
+          $("ir-count").textContent = rows.length + " 檔";
+          $("ir-rows").innerHTML = rows.length
+            ? rows
+                .map(
+                  (s) => `<tr data-code="${esc(s.code)}">
+              <td><a class="stock-link" href="stock?id=${encodeURIComponent(s.code)}">${esc(s.code)}</a></td>
+              <td style="font-weight:600">${esc(s.name)}</td>
+              <td><a href="#ind-${esc(s.industry)}">${esc(indName(s.industry))}</a></td>
+              <td class="wrap">${esc(s.business)}</td>
+              <td class="wrap">${esc(s.products)}</td>
+              <td class="wrap">${s.competitors.map(esc).join("、")}</td>
+            </tr>`,
+                )
+                .join("")
+            : `<tr><td colspan="6" class="ir-empty">沒有符合的股票</td></tr>`;
+        }
+
+        function renderIndustries() {
+          const groups = R.groupByIndustry(st.data.stocks);
+          $("ir-industries").innerHTML = st.data.industries
+            .map((i, n) => {
+              const stocks = groups[i.id] || [];
+              return `<section class="card ir-ind" id="ind-${esc(i.id)}" style="margin-top:var(--s4)">
+            <h2 class="card-title">${n + 1}. ${esc(i.name)} <span class="badge">${stocks.length} 檔</span></h2>
+            <div class="ir-cards">${stocks
+              .map(
+                (s) => `<div class="ir-card"><div class="hd">${esc(s.name)}（${esc(s.code)}）</div>
+              <div>${esc(s.business)}</div>
+              <div><span class="ir-src">產品</span> ${esc(s.products)}</div>
+              <div><span class="ir-src">對手</span> ${s.competitors.map(esc).join("、")}</div>
+              ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}</div>`,
+              )
+              .join("")}</div>
+            <h3>① 產業定義與主要產品／服務</h3>
+            <p>${esc(i.definition)}</p>
+            <p><span class="ir-src">主要產品</span> ${esc(i.products)}</p>
+            <h3>② 台灣產值與全球占比</h3>
+            <ul>${i.taiwan.map((t) => `<li>${esc(t.text)} <span class="ir-src">（${src(t)}）</span></li>`).join("")}</ul>
+            <h3>③ 上下游供應鏈</h3>
+            <div class="ir-chain">
+              <div><b>上游</b>${esc(i.chain.up)}</div>
+              <div><b>中游</b>${esc(i.chain.mid)}</div>
+              <div><b>下游</b>${esc(i.chain.down)}</div>
+            </div>
+            <h3>④ 近 3 年成長與重要變化</h3>
+            <ul>${i.change.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+          </section>`;
+            })
+            .join("");
+        }
+
+        $("ir-chips").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-ind]");
+          if (!b) return;
+          st.industry = b.dataset.ind;
+          renderChips();
+          renderRows();
+        });
+        $("ir-q").addEventListener("input", (e) => {
+          st.query = e.target.value;
+          renderRows();
+        });
+
+        (async function init() {
+          try {
+            const res = await fetch("assets/industry-research.json", { cache: "no-cache" });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            st.data = await res.json();
+          } catch (e) {
+            $("ir-banner").innerHTML = `<div class="card tag-danger" role="alert">研究資料載入失敗：${esc(e.message)}</div>`;
+            return;
+          }
+          $("ir-sub").textContent =
+            `${st.data.list}，依 ${st.data.industries.length} 個產業分組｜資料截至 ${st.data.asOf}｜做什麼、主要產品、前三大競爭對手、產值與全球占比、供應鏈、近 3 年變化`;
+          $("ir-sum").innerHTML = st.data.summary.map((s) => `<li>${esc(s)}</li>`).join("");
+          renderChips();
+          renderRows();
+          renderIndustries();
+        })();
+      })();
+    </script>
+  </body>
+</html>

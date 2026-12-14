@@ -35,6 +35,7 @@
 | 權證 | `warrant-filter`、`premium-warrant` | 權證篩選器、精選權證 |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
+| 選股 | `industry-research` | 自選股產業研究：57 檔依 16 個產業分組，每檔的業務、主要產品、前三大競爭對手，以及各產業定義、台灣產值與全球占比（附年份與來源）、上下游供應鏈、近 3 年變化。資料為靜態檔 `docs/assets/industry-research.json`，改內容只需編輯此檔 |
 | 個人 | `bookmark`、`portfolio` | 常用連結、持股損益試算 |
 | 管理 | `dashboard` | Google 登入（白名單）後才能使用新增／編輯／刪除等管理功能 |
 | 個人 | `margin-calculator` | 融資融券維持率與追繳價試算 |

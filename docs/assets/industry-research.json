@@ -1,0 +1,390 @@
+{
+  "asOf": "2026-12-14",
+  "list": "自選股 57 檔（stocks_2026-10-06.csv）",
+  "summary": [
+    "57 檔裡有 40 檔以上直接吃 AI 資料中心資本支出：晶圓代工／ASIC、先進封裝設備、測試介面、PCB／CCL／載板、散熱、伺服器與網通、光通訊，同一條供應鏈的上中下游都有。",
+    "台灣在晶圓代工、封測排全球第 1、IC 設計第 2（TSIA，2026-10）；台積電 2026 年第 3 季代工市占 74%（TrendForce，2026-12-10）；IC 載板台商市占 35.6%、ABF 41.3%，CCL 台商 37.4%、台光電單一公司 18.9% 全球第一（TPCA，2025 年資料）。",
+    "近 3 年的共同轉折是 2023 年庫存修正、2024 年起 AI 伺服器帶動，2026 年台灣半導體產值估年增 40.9% 到逾 9.1 兆元（TSIA）；設備端 2025 年台灣設備支出年增約 90%（SEMI）。",
+    "非 AI 主線的有：光學鏡頭（大立光、玉晶光，看手機）、工業自動化（亞德客、新代，看製造業景氣與中國）、新藥（藥華藥）、稀有金屬回收（聯友金屬）。",
+    "本頁只做產業與公司業務整理，不含股價與買賣建議；查不到權威數字的地方直接標「查無」。"
+  ],
+  "industries": [
+    {
+      "id": "foundry",
+      "name": "晶圓代工與 ASIC 設計服務",
+      "definition": "替 IC 設計公司、系統廠把電路設計做成晶片。晶圓代工負責前段製程與先進封裝（CoWoS、SoIC）；ASIC 設計服務公司替雲端業者把自研晶片從規格做到量產（後段設計、IP 整合、投片與封測管理）。",
+      "products": "先進製程晶圓（3nm、2nm）、CoWoS／SoIC 先進封裝、成熟製程特殊製程；AI 加速器／雲端 ASIC 的委託設計與量產服務（NRE＋Turnkey）。",
+      "taiwan": [
+        { "text": "台灣半導體產值 2025 年約新台幣 6.5 兆元，2026 年估逾 9.1 兆元、年增 40.9%；晶圓代工與封測全球第 1、IC 設計第 2。", "year": "2025 實績／2026 預估", "source": "TSIA 年會（中央社 2026-10-29）", "url": "https://cna.com.tw/news/afe/202610290199.aspx" },
+        { "text": "2026 年第 3 季前十大晶圓代工營收 609.4 億美元、季增 13.9%；台積電營收逾 467 億美元、市占 74%。聯電第 4（3.7%）、世界先進第 9、力積電第 10。", "year": "2026 Q3", "source": "TrendForce（2026-12-10）", "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html" },
+        { "text": "工研院產科所估 2025 年台灣 IC 製造產值約 4.3 兆元、年增 26.9%，封測約 7,104 億元、年增 13.9%。", "year": "2025 預估", "source": "工研院產科國際所（鉅亨網 2025-10-28）", "url": "https://m.cnyes.com/news/id/6207833" }
+      ],
+      "chain": {
+        "up": "EDA／IP（Synopsys、Cadence、Arm、力旺）、矽晶圓（環球晶）、設備（ASML、AMAT、弘塑、萬潤）、化學品與耗材（中砂鑽石碟）",
+        "mid": "晶圓代工（台積電）、ASIC 設計服務（創意、世芯）、先進封裝（台積電 CoWoS、日月光）",
+        "down": "IC 設計與雲端業者（NVIDIA、AMD、Apple、Broadcom、Google、AWS、Microsoft）→ 伺服器 ODM（緯穎等）"
+      },
+      "change": [
+        "2023 年半導體庫存修正，2024 年起 AI GPU／ASIC 帶動先進製程與 CoWoS 供不應求，台積電市占一路升到 2026 Q3 的 74%。",
+        "台積電 2nm 於 2025 年下半年量產；美國亞利桑那、日本熊本、德國德勒斯登擴廠，海外比重提高。",
+        "雲端業者自研 ASIC 興起，TrendForce 估 2026 年 ASIC 占 AI 伺服器約 27%，帶動創意、世芯這類設計服務；但專案集中於少數客戶，世代轉換時營收波動大。"
+      ]
+    },
+    {
+      "id": "icdesign",
+      "name": "IC 設計與矽智財（IP）",
+      "definition": "不自建晶圓廠，只做晶片設計與銷售（Fabless）；矽智財公司授權可重複使用的電路區塊，收授權金與權利金。",
+      "products": "手機 SoC、高速傳輸介面 IC（USB4／PCIe）、伺服器 BMC 遠端管理晶片、嵌入式非揮發記憶體 IP（OTP／MTP／PUF）、IoT 用 PSRAM 與矽電容。",
+      "taiwan": [
+        { "text": "工研院估 2026 年台灣 IC 設計產值 1 兆 9,479 億元、年增 36.7%。", "year": "2026 預估", "source": "工研院產科國際所（旺得富 2026-11-02）", "url": "https://wantrich.chinatimes.com/news/20261102900383-420101" },
+        { "text": "台灣 IC 設計全球排名第 2（僅次美國）。", "year": "2026", "source": "TSIA（中央社 2026-10-29）", "url": "https://cna.com.tw/news/afe/202610290199.aspx" },
+        { "text": "2025 年全球前十大 IC 設計營收年增 44%，聯發科、瑞昱、聯詠上榜。", "year": "2025", "source": "TrendForce（科技新報）", "url": "https://technews.tw/?p=1534479" }
+      ],
+      "chain": {
+        "up": "EDA、IP（力旺、Arm）、晶圓代工（台積電）、封測",
+        "mid": "IC 設計（聯發科、祥碩、信驊、愛普）",
+        "down": "手機品牌、PC／主機板、伺服器 ODM 與雲端業者、IoT 裝置"
+      },
+      "change": [
+        "2023 年手機與 PC 庫存調整，2024 年後 AI 伺服器相關 IC（BMC、高速介面）成長最快：信驊 2026 年 1–8 月營收年增 74.4%（數位時代）。",
+        "聯發科從手機 SoC 延伸到雲端 ASIC 與車用，降低對手機的依賴。",
+        "力旺的權利金跟著先進製程投片量走，2nm 開始貢獻；愛普轉向 AI 用 3D DRAM 與矽電容。"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "記憶體控制 IC 與工控儲存",
+      "definition": "NAND Flash 控制晶片與模組（SSD、記憶卡、嵌入式儲存）設計，及工業級／邊緣 AI 用的儲存與 DRAM 模組。",
+      "products": "NAND 控制 IC、消費／企業級 SSD、工業級 SSD 與 DRAM 模組、邊緣 AI 模組。",
+      "taiwan": [
+        { "text": "查無權威機構對「台灣 NAND 控制 IC／工控儲存」的產值與全球占比最新統計。", "year": "—", "source": "查無", "url": "" },
+        { "text": "記憶體資本支出明顯回升：SEMI 估 2026 年 DRAM 設備年增 65%、NAND 設備年增 56.3%。", "year": "2026 預估", "source": "SEMI（自由財經 2026-12-09）", "url": "https://ec.ltn.com.tw/article/breakingnews/5667705" }
+      ],
+      "chain": {
+        "up": "NAND／DRAM 原廠（Samsung、SK hynix、Kioxia、Micron）、晶圓代工（控制 IC）",
+        "mid": "控制 IC 與模組（群聯、宜鼎）",
+        "down": "PC／手機品牌、資料中心、工控、車用、國防與航太"
+      },
+      "change": [
+        "2023 年 NAND 價格崩跌、原廠減產；2024 年起價格回升，AI 帶動企業級 SSD 需求。",
+        "工控儲存從單純賣模組轉向邊緣 AI 整體方案（宜鼎）；控制 IC 廠轉攻企業級 SSD 與 AI 運算記憶體擴充（群聯）。"
+      ]
+    },
+    {
+      "id": "material",
+      "name": "半導體材料（矽晶圓、耗材、稀有金屬）",
+      "definition": "晶圓製造用的基材與耗材：矽晶圓、CMP 鑽石碟、再生晶圓，以及鎢、鈷等稀有金屬的回收冶煉。",
+      "products": "8／12 吋矽晶圓、SiC／GaN 等化合物晶圓、CMP 鑽石碟、再生晶圓、鎢酸鈉、硫酸鈷。",
+      "taiwan": [
+        { "text": "2025 年全球矽晶圓出貨 12,973 百萬平方英吋、年增 5.8%，營收 114 億美元、年減 1.2%（傳統應用拖累價格）。", "year": "2025", "source": "SEMI SMG（科技新報 2026-02-11）", "url": "https://technews.tw/2026/02/11/semi-smg-2025-wafer-shipment/" },
+        { "text": "環球晶為全球第三大矽晶圓廠（前四大為信越、SUMCO、環球晶、Siltronic／SK Siltron）；本次未查到 2025 年各家精確市占。", "year": "—", "source": "公司說法／產業常見排名", "url": "" },
+        { "text": "中國供應全球超過八成鎢原料，出口管制與美國對中國鎢製品加徵關稅，使鎢價 2025 年創新高。", "year": "2025", "source": "科技新報（2025-08-19）", "url": "https://finance.technews.tw/2025/08/19/recycling-and-smelting/" }
+      ],
+      "chain": {
+        "up": "多晶矽、鑽石與金屬原料、廢料回收來源",
+        "mid": "矽晶圓（環球晶）、耗材（中砂）、稀有金屬冶煉（聯友金屬）",
+        "down": "晶圓代工與記憶體廠（台積電等）、刀具與 PCB、電池材料"
+      },
+      "change": [
+        "矽晶圓 2023–2025 年庫存去化，出貨在 2025 年才回到成長，但價格仍弱；AI 用先進製程晶圓與成熟製程分化。",
+        "環球晶美國德州廠量產，受惠在地供應需求，但折舊增加壓抑毛利。",
+        "聯友金屬受惠鎢價大漲，2026 年 9 月營收 10.73 億元、年增 722.77%（nstock 整理）。"
+      ]
+    },
+    {
+      "id": "equip",
+      "name": "半導體設備（先進封裝、濕製程、自動化）",
+      "definition": "晶圓廠與封測廠使用的製程、檢測與自動化設備。台廠多集中在先進封裝（CoWoS、SoIC、HBM）的濕製程、點膠、貼合、除泡、AOI，以及設備連網與自動化。",
+      "products": "濕製程清洗／蝕刻設備、點膠與散熱片貼合設備、AOI 檢測、Die sorter／Bonder、壓力除泡與翹曲抑制設備、設備自動化與 AIoT 系統。",
+      "taiwan": [
+        { "text": "2025 年全球半導體設備銷售 1,350.6 億美元、年增 15%；台灣 315 億美元、年增約 90%，全球第 2（中國 493.1 億美元第 1）。", "year": "2025", "source": "SEMI WWSEMS（經濟日報 2026-04-08）", "url": "https://udn.com/news/story/7240/9429400" },
+        { "text": "SEMI 預估 2026 年全球設備 1,820 億美元、年增 35.1%，2028 年上看 2,790 億美元；封裝設備 2026 年 77 億美元、年增 25.8%。", "year": "2026–2028 預估", "source": "SEMI（自由財經 2026-12-09）", "url": "https://ec.ltn.com.tw/article/breakingnews/5667705" },
+        { "text": "查無台灣本土設備業產值占全球比重的最新權威數字。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "精密零件、運動控制（亞德客氣動元件、新代控制器）、光學與感測器",
+        "mid": "設備廠（弘塑、萬潤、均華、印能、竑騰）、自動化（竹陞）",
+        "down": "台積電、日月光、矽品、Amkor、記憶體廠（HBM）"
+      },
+      "change": [
+        "CoWoS 產能 2023–2026 年倍增，台系設備從替代進口變成主要供應商：印能 2024 年營收 18 億元、年增 51.86%，毛利率約 6 成（數位時代）。",
+        "多家新兵上市櫃：印能（2025-02）、竑騰（2025-08）；設備股訂單能見度普遍約 2–3 季。",
+        "下一階段題材是 SoIC、面板級封裝（CoPoS）、CPO 與玻璃基板，對設備規格是新一輪洗牌。"
+      ]
+    },
+    {
+      "id": "facility",
+      "name": "無塵室與廠務工程",
+      "definition": "替晶圓廠、封測廠建置無塵室與廠務系統（空調、水電、氣體化學品供應、二次配管）的統包工程。",
+      "products": "無塵室統包工程、製程設備二次配（Hook-up）、氣體化學供應系統、海外建廠工程。",
+      "taiwan": [
+        { "text": "查無「台灣廠務工程產值與全球占比」的權威統計；可參考的是晶圓廠資本支出：2025 年台灣設備支出 315 億美元、年增約 90%（SEMI）。", "year": "2025", "source": "SEMI（經濟日報 2026-04-08）", "url": "https://udn.com/news/story/7240/9429400" }
+      ],
+      "chain": {
+        "up": "空調、管材、閥件、自動化與機電設備供應商",
+        "mid": "工程統包（漢唐、聖暉）",
+        "down": "台積電等晶圓廠、封測廠、光電與 PCB 廠；海外（美、日、東南亞）新廠"
+      },
+      "change": [
+        "台積電與先進封裝擴廠，加上美國、日本、德國建廠，工程在手訂單創新高；認列依工程進度，營收波動跟建廠時程走。",
+        "海外工程毛利與工期風險較高（人力、法規）。"
+      ]
+    },
+    {
+      "id": "test",
+      "name": "測試介面與測試設備（探針卡、測試座、分選機、ATE）",
+      "definition": "晶圓測試（CP）與成品測試（FT）用的耗材與設備：探針卡、測試座（Socket）、測試載板、分選機（Handler）與主動溫控、自動測試機台。",
+      "products": "MEMS／垂直式探針卡、測試座、Load board／探針卡載板、Handler 與 ATC 溫控、電源與 SoC 測試系統。",
+      "taiwan": [
+        { "text": "全球探針卡由美、義、日、台五大廠合計近七成市占：FormFactor 第 1、Technoprobe 第 2、MJC 第 3、JEM 第 4、旺矽第 5（唯一進前五的台廠）。", "year": "2026", "source": "理財周刊（2026-04-21）", "url": "https://www.moneyweekly.com.tw/ArticleData/Info/Article/221809/" },
+        { "text": "SEMI 預估 2026 年測試設備 177 億美元、年增 50.8%，2028 年 279 億美元。", "year": "2026–2028 預估", "source": "SEMI（自由財經 2026-12-09）", "url": "https://ec.ltn.com.tw/article/breakingnews/5667705" },
+        { "text": "鴻勁 2024 年營收 139.92 億元、年增 47.45%，毛利率 55.03%；公司自估分選機與溫控全球市占約 7 成（無研究機構統計）。", "year": "2024", "source": "數位時代（2025-11-27）", "url": "https://www.bnext.com.tw/article/84909/hon-precision-ipo" }
+      ],
+      "chain": {
+        "up": "探針材料、陶瓷基板與 MLO、精密 PCB、彈簧針",
+        "mid": "探針卡（旺矽、精測、漢測）、測試座（穎崴）、載板（雍智）、探針卡設備（創新服務）、分選機與 ATE（鴻勁、致茂、Advantest、Teradyne）",
+        "down": "晶圓廠與封測廠（台積電、日月光、京元電）、IC 設計公司（NVIDIA、聯發科、Broadcom）"
+      },
+      "change": [
+        "AI 晶片面積大、功耗高，測試時間與溫控需求倍增，探針卡與測試座從耗材變成瓶頸零件；漢測 2025 年營收 24.25 億元、年增 51.75%（pocket.tw）。",
+        "測試段從只做 FT 延伸到系統級測試（SLT）與 CPO 光電測試，鴻勁預計 2027 年初量產 CPO 測試技術。",
+        "2023 年手機與消費性晶片測試需求下滑，靠 AI／HPC 在 2024–2026 年回升。"
+      ]
+    },
+    {
+      "id": "pcb",
+      "name": "PCB、銅箔基板（CCL）與 IC 載板",
+      "definition": "PCB 是電子元件的承載與連接板；CCL 是 PCB 的原料；IC 載板（ABF、BT）是晶片與 PCB 之間的高密度連接板。AI 伺服器需要高層數、低損耗材料與大尺寸 ABF 載板。",
+      "products": "高層數伺服器／交換器板、HDI、高速低損耗 CCL、ABF 與 BT 載板、PCB 鑽孔與成型設備。",
+      "taiwan": [
+        { "text": "全球 PCB 產值 2025 年 923.6 億美元、年增 15.4%；2026 年估 1,052 億美元、年增 13.9%。", "year": "2025／2026 預估", "source": "TPCA（鉅亨網 2026-01-26）", "url": "https://news.cnyes.com/news/id/6322217" },
+        { "text": "台商 PCB 製造產值 2025 年估 9,157 億元、年增 12.1%。報導未給全球占比；以 1 美元兌 31 元粗算約占三成（自行換算，非官方數字）。中資 2025 年估 37.6%、日 14.4%、韓 9.8%（2024）。", "year": "2025", "source": "TPCA（優分析 2025-10-02；自由財經 2025-12-09）", "url": "https://uanalyze.com.tw/articles/3705934216" },
+        { "text": "IC 載板台商市占 35.6% 全球第 1（韓 27.9%、日 22.7%），ABF 載板 41.3%；2026 Q2 載板產值年增 36.7%。", "year": "2025（市占）／2026 Q2", "source": "TPCA（中央社 2026-09-26）", "url": "https://cna.com.tw/news/afe/202609260030.aspx" },
+        { "text": "CCL 台商市占 37.4%，台光電 18.9% 全球第一；2026 年 CCL 市場估 215 億美元、年增 34.2%。", "year": "2025（市占）／2026 預估", "source": "TPCA、工研院（玩股網 2026-05-07）", "url": "https://www.wantgoo.com/news/1254406" }
+      ],
+      "chain": {
+        "up": "銅箔、玻纖布、樹脂、ABF 膜（味之素）→ CCL（台光電、台燿）；鑽孔設備（大量）",
+        "mid": "PCB（金像電）、IC 載板（欣興、南電、景碩）",
+        "down": "伺服器 ODM、交換器廠、GPU／ASIC 封裝（台積電 CoWoS）、手機與車用"
+      },
+      "change": [
+        "2023 年 PCB 與載板庫存修正、ABF 價格下跌；2024 年起 AI 伺服器與 800G 交換器帶動高階板，2026 年中高階 CCL 多次漲價。",
+        "材料規格從 M6／M7 升到 M8／M9，層數與尺寸增加，單機 PCB 價值大幅提高。",
+        "中資 PCB 廠（滬電、勝宏）在 AI 板快速追上，台商擴廠轉往泰國、馬來西亞。"
+      ]
+    },
+    {
+      "id": "thermal",
+      "name": "散熱（氣冷、液冷、均熱片）",
+      "definition": "把晶片與系統的熱帶走：氣冷模組（熱導管、VC、風扇）、液冷（水冷板、快接頭、分歧管、CDU）、晶片封裝用均熱片（IHS）與熱交換器。",
+      "products": "水冷板模組、VC 均熱板、風扇、CDU 冷卻液分配單元、熱交換器、IHS 均熱片。",
+      "taiwan": [
+        { "text": "AI 晶片液冷滲透率 2025 年約 33%，2026 年估 53%，2027 年有望逼近 6 成。", "year": "2025／2026–2027 預估", "source": "TrendForce（ETtoday 2026-08-17）", "url": "https://finance.ettoday.net/news/3220835" },
+        { "text": "查無台灣散熱產業產值與全球占比的權威統計；主要水冷板供應商為 Cooler Master、奇鋐、Boyd、雙鴻，健策獨家供應 Rubin 平台均熱片（同上報導）。", "year": "2026", "source": "TrendForce（ETtoday）", "url": "https://finance.ettoday.net/news/3220835" }
+      ],
+      "chain": {
+        "up": "銅材、鋁材、泵浦、快接頭（富世達）、熱交換器（高力）",
+        "mid": "散熱模組與液冷系統（奇鋐、雙鴻、健策、台達電）",
+        "down": "GPU／ASIC 廠（NVIDIA、Google、AWS）、伺服器 ODM、資料中心"
+      },
+      "change": [
+        "2023 年以前以 PC 與伺服器氣冷為主；NVIDIA GB200（2024–2025）開始大量導入液冷，散熱單機價值大幅提升。",
+        "雲端業者 ASIC 也轉液冷；奇鋐已切入 AWS、Google、Meta、OpenAI 的 ASIC 供應鏈（ETtoday 2026-08-17）。",
+        "下一步是機櫃級液冷與 CDU、浸沒式冷卻，系統整合能力變成競爭關鍵。"
+      ]
+    },
+    {
+      "id": "server",
+      "name": "伺服器、網通交換器與電腦品牌",
+      "definition": "雲端資料中心的運算與網路設備：伺服器 ODM 直接替雲端業者設計製造（L6–L11），白牌交換器廠替雲端業者做資料中心交換器；華碩以 PC 與主機板品牌為主、兼做伺服器。",
+      "products": "AI／通用伺服器、整櫃（Rack）系統、400G／800G／1.6T 資料中心交換器、筆電、主機板、顯示卡。",
+      "taiwan": [
+        { "text": "2026 年全球伺服器出貨估年增約 13%，AI 伺服器年增約 28%；ASIC 占 AI 伺服器約 27%。", "year": "2026 預估", "source": "TrendForce（經濟日報 2026-04-15）", "url": "https://udn.com/news/story/7240/9443477" },
+        { "text": "2027 年 AI 伺服器出貨估年增 17.8% 到 540 萬台；台灣廠商組裝（L10／L11）將更多移往美、墨、東南亞，但 GPU 板與新品設計留在台灣。", "year": "2027 預估", "source": "資策會 MIC（Focus Taiwan 2026-09-08）", "url": "https://focustaiwan.tw/sci-tech/202609080021" },
+        { "text": "台灣伺服器全球占比：查無研究機構最新權威數字。媒體與券商常引用「全球 AI 伺服器約九成由台廠代工」，屬第三方說法。", "year": "—", "source": "查無（媒體說法）", "url": "" },
+        { "text": "緯穎 2025 年營收約 9,506 億元、年增 163%。", "year": "2025", "source": "ETtoday 轉述 Maeil Business（2026-05-09）", "url": "https://finance.ettoday.net/news/3162992" }
+      ],
+      "chain": {
+        "up": "GPU／CPU／ASIC、BMC（信驊）、PCB 與載板、散熱、電源（台達電）、滑軌（川湖）、連接器與線材（嘉澤、貿聯）、BBU（AES-KY）",
+        "mid": "伺服器 ODM（緯穎、鴻海、廣達、緯創）、交換器（智邦）、品牌（華碩）",
+        "down": "雲端業者（Microsoft、Meta、AWS、Google）、企業與主權 AI 資料中心"
+      },
+      "change": [
+        "2023 年一般伺服器需求疲弱，AI 伺服器 2024–2026 年爆發，ODM 營收倍數成長。",
+        "交換器從 400G 換代到 800G，2026 年起放量，1.6T 開發中；智邦在馬來西亞、美國德州擴廠（鉅亨網 2025-12-25）。",
+        "美國關稅與在地製造要求，使組裝產能移往美國、墨西哥。"
+      ]
+    },
+    {
+      "id": "mech",
+      "name": "伺服器機構件、連接器與線材",
+      "definition": "伺服器與電子產品的機構與連接零件：滑軌、樞紐（Hinge）、液冷快接頭、CPU 插槽與高速連接器、線束與高速傳輸線。",
+      "products": "伺服器滑軌、筆電／折疊機樞紐、液冷快接頭（UQD）、CPU Socket、板對板與高速連接器、銅纜與光纖線束。",
+      "taiwan": [
+        { "text": "查無台灣滑軌、連接器、線束產業的產值與全球占比權威統計；需求主要跟著 AI 伺服器出貨（見伺服器組）。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "鋼材、銅材、塑膠與端子材料",
+        "mid": "滑軌（川湖）、樞紐與快接頭（富世達）、連接器（嘉澤）、線束（貿聯）",
+        "down": "伺服器 ODM 與雲端業者、NB 品牌、車用與工業設備"
+      },
+      "change": [
+        "AI 伺服器整櫃化，滑軌、快接頭、高速銅纜（機櫃內連線）用量與單價都升高。",
+        "CPU／GPU 世代更新帶動 Socket 規格升級（腳數更多、單價更高）。",
+        "富世達從 NB 樞紐跨入液冷快接頭，產品結構明顯改變。"
+      ]
+    },
+    {
+      "id": "power",
+      "name": "電源與電池備援",
+      "definition": "電子產品與資料中心的電源轉換與備援：電源供應器、資料中心電源架構（HVDC、Power shelf）、BBU 電池備援模組。",
+      "products": "伺服器電源、資料中心電源與 UPS、800V HVDC、電動車電源與充電、BBU 電池模組、工業自動化。",
+      "taiwan": [
+        { "text": "查無台灣電源產業產值與全球占比的最新權威統計。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "功率半導體（SiC／GaN MOSFET）、被動元件、電芯（Panasonic、LG、Samsung SDI）",
+        "mid": "電源模組與系統（台達電）、電池模組與 BBU（AES-KY）",
+        "down": "伺服器 ODM、雲端資料中心、電動車與工業客戶"
+      },
+      "change": [
+        "AI 機櫃功耗從數十 kW 往 100kW 以上走，電源規格升級到高壓直流、並加入 BBU 與超級電容，單櫃電源價值提高。",
+        "台達電從零組件電源轉型為資料中心電源＋散熱的整合方案商。"
+      ]
+    },
+    {
+      "id": "optical",
+      "name": "光通訊與高頻通訊元件",
+      "definition": "資料中心與電信用的光傳輸零件：雷射磊晶與光晶片、光纖連接與被動元件；以及衛星與微波通訊元件。",
+      "products": "InP 磊晶片、雷射與光偵測晶片、光纖跳線與 MPO 連接器、微波波導元件、低軌衛星地面站與衛星零件。",
+      "taiwan": [
+        { "text": "AI 光收發模組市場 2025 年 165 億美元，2026 年估 260 億美元、年增逾 57%；EML、CW 雷射晶片產能吃緊。", "year": "2025／2026 預估", "source": "TrendForce（聯合新聞網 2026-04-20）", "url": "https://udn.com/news/story/7240/9452815" },
+        { "text": "查無台灣光通訊產業產值與全球占比的權威統計。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "InP 基板、磊晶（聯亞）、雷射晶片",
+        "mid": "光收發模組（Coherent、Lumentum、中際旭創）、光纖連接與被動元件（光聖）、微波元件（昇達科）",
+        "down": "雲端業者、交換器廠、電信業者、低軌衛星營運商（SpaceX、Amazon Kuiper）"
+      },
+      "change": [
+        "800G 在 2024–2025 年放量，1.6T 在 2026 年進入量產；CPO 與矽光子帶動 CW 雷射需求。",
+        "低軌衛星發射與地面站建置使微波元件需求在 2024 年後明顯增加。"
+      ]
+    },
+    {
+      "id": "lens",
+      "name": "光學鏡頭",
+      "definition": "手機、車用、AR／VR 等鏡頭的設計與量產，核心是塑膠非球面鏡片與模造玻璃。",
+      "products": "手機鏡頭、潛望式長焦、可變光圈、車用鏡頭、AR／VR 光學。",
+      "taiwan": [
+        { "text": "大立光 2025 年營收 611.48 億元、年增 3%，創歷史新高；Q4 年減 5%。", "year": "2025", "source": "聯合新聞網（2026-01-05）", "url": "https://udn.com/news/story/7240/9246513" },
+        { "text": "查無手機鏡頭全球市占的最新權威統計；大立光為 iPhone 鏡頭主力供應商。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "光學塑膠料、模具、鍍膜",
+        "mid": "鏡頭（大立光、玉晶光）",
+        "down": "鏡頭模組廠（LG Innotek、舜宇）→ 手機品牌（Apple、中國品牌）"
+      },
+      "change": [
+        "智慧手機出貨 2023 年探底後持平，鏡頭規格升級（潛望式、可變光圈）是主要成長來源。",
+        "中國廠商（舜宇等）價格競爭與中系手機品牌導入，壓抑非蘋客戶的價格。"
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "工業自動化",
+      "definition": "工廠自動化的動力與控制零件：氣動元件（氣缸、電磁閥）與 CNC 數控系統。",
+      "products": "氣缸、電磁閥、空氣處理元件、線性滑軌；CNC 控制器、伺服驅動、機器人控制器。",
+      "taiwan": [
+        { "text": "查無台灣氣動元件與 CNC 控制器產值與全球占比權威統計。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "鋁材、鋼材、電子元件、伺服馬達",
+        "mid": "氣動元件（亞德客）、CNC 控制器（新代）",
+        "down": "工具機廠、半導體與電子設備、汽車與鋰電池產線（中國為主要市場）"
+      },
+      "change": [
+        "2023–2024 年中國製造業與鋰電池擴產降溫，需求走弱；2025 年後半導體與電子設備需求是主要支撐。",
+        "中國本土品牌崛起，價格競爭加劇。"
+      ]
+    },
+    {
+      "id": "biotech",
+      "name": "新藥（血液腫瘤）",
+      "definition": "新藥研發、取得藥證後自行商業化。",
+      "products": "Besremi（Ropeginterferon alfa-2b）：真性紅血球增多症（PV）、原發性血小板增多症（ET），骨髓纖維化（PMF）三期試驗中。",
+      "taiwan": [
+        { "text": "藥華藥 2026 年前三季營收 197 億元、年增逾 80%；美國 FDA 2026-08-29 核准 ET 適應症。", "year": "2026 1–9 月", "source": "優分析（2026-10-06）", "url": "https://uanalyze.com.tw/articles/9213856576" },
+        { "text": "查無台灣新藥產業在全球的占比統計（產業規模相對小）。", "year": "—", "source": "查無", "url": "" }
+      ],
+      "chain": {
+        "up": "原料藥與 CDMO、臨床試驗機構",
+        "mid": "新藥公司（藥華藥）",
+        "down": "醫院、藥品通路與保險給付（美國、日本、歐洲、台灣）"
+      },
+      "change": [
+        "Besremi 2021 年美國上市後營收逐年成長，2026 年 ET 新適應症在美日獲准，市場擴大。",
+        "PMF 三期 2027 年完成數據分析、2028 年中申請藥證（公司說法）。"
+      ]
+    }
+  ],
+  "stocks": [
+    { "code": "2330", "name": "台積電", "industry": "foundry", "business": "全球最大晶圓代工廠，先進製程與 CoWoS 先進封裝龍頭", "products": "3nm／2nm 晶圓、CoWoS、SoIC", "competitors": ["Samsung Foundry", "Intel Foundry", "中芯國際"] },
+    { "code": "3443", "name": "創意", "industry": "foundry", "business": "台積電轉投資的 ASIC 設計服務公司，替雲端與 AI 客戶做客製晶片", "products": "ASIC NRE 委託設計、Turnkey 量產、HBM／先進封裝 IP", "competitors": ["Broadcom", "Marvell", "世芯-KY"] },
+    { "code": "3661", "name": "世芯-KY", "industry": "foundry", "business": "高效能運算 ASIC 設計服務，主力是北美雲端業者 AI 加速器", "products": "ASIC 設計與量產服務（先進製程、CoWoS）", "competitors": ["Broadcom", "Marvell", "創意"] },
+    { "code": "2454", "name": "聯發科", "industry": "icdesign", "business": "台灣最大 IC 設計公司，手機 SoC 全球主要供應商，延伸到雲端 ASIC 與車用", "products": "天璣手機 SoC、WiFi／電視／智慧裝置晶片、雲端 ASIC", "competitors": ["Qualcomm", "Apple（自研）", "紫光展銳"] },
+    { "code": "5269", "name": "祥碩", "industry": "icdesign", "business": "高速傳輸介面 IC 設計，AMD 晶片組合作夥伴", "products": "USB4／USB 3.x 控制器、PCIe Switch、SATA、AMD 晶片組", "competitors": ["Intel", "威鋒電子", "Renesas"] },
+    { "code": "5274", "name": "信驊", "industry": "icdesign", "business": "伺服器遠端管理晶片（BMC）龍頭，全球市占約 7 成", "products": "BMC、Cupola 360 影像晶片", "competitors": ["新唐", "雲端業者自研", "（其他對手規模小，不確定）"], "note": "2026 年 1–8 月營收 101.68 億元、年增 74.4%（數位時代）" },
+    { "code": "3529", "name": "力旺", "industry": "icdesign", "business": "嵌入式非揮發性記憶體矽智財（NVM IP），收授權金與權利金", "products": "NeoBit OTP、NeoFuse、MTP、PUF 安全 IP（熵碼）", "competitors": ["Synopsys", "晶圓廠自有 eNVM 方案", "（第三名不確定）"] },
+    { "code": "6531", "name": "愛普*", "industry": "icdesign", "business": "客製化記憶體設計，IoT 用 PSRAM 與 AI 用 3D DRAM，另有矽電容", "products": "IoT RAM（PSRAM）、VHM 3D DRAM、S-SiCap 矽電容", "competitors": ["華邦電", "ISSI（矽成）", "村田製作所（矽電容）"] },
+    { "code": "8299", "name": "群聯", "industry": "storage", "business": "NAND Flash 控制 IC 與儲存模組，延伸企業級 SSD 與 AI 記憶體擴充", "products": "SSD／USB／eMMC 控制 IC、企業級 SSD、aiDAPTIV+", "competitors": ["慧榮科技", "Marvell", "原廠自製（Samsung 等）"] },
+    { "code": "5289", "name": "宜鼎", "industry": "storage", "business": "工業級儲存與記憶體模組，轉型邊緣 AI 方案", "products": "工控 SSD、DRAM 模組、邊緣 AI 模組", "competitors": ["宇瞻", "創見", "Swissbit"] },
+    { "code": "6488", "name": "環球晶", "industry": "material", "business": "全球第三大矽晶圓廠", "products": "3–12 吋矽晶圓、SOI、SiC／GaN 晶圓", "competitors": ["信越化學", "SUMCO", "Siltronic／SK Siltron"] },
+    { "code": "1560", "name": "中砂", "industry": "material", "business": "CMP 鑽石碟與再生晶圓，半導體耗材", "products": "鑽石碟、再生晶圓、砂輪", "competitors": ["3M", "Saesol（韓）", "昇陽半導體（再生晶圓）"] },
+    { "code": "7610", "name": "聯友金屬-創", "industry": "material", "business": "鎢、鈷等稀有金屬回收冶煉，台積電鎢金屬合格供應商", "products": "鎢酸鈉、硫酸鈷、鈷金屬粉", "competitors": ["廈門鎢業", "中鎢高新", "Masan High-Tech（H.C. Starck）"], "note": "2026 年 9 月營收 10.73 億元、年增 722.77%（nstock）" },
+    { "code": "3131", "name": "弘塑", "industry": "equip", "business": "先進封裝濕製程設備與化學品", "products": "濕式清洗／蝕刻設備、電鍍前處理、製程化學品（添鴻）", "competitors": ["SCREEN", "盛美（ACM Research）", "辛耘"] },
+    { "code": "6187", "name": "萬潤", "industry": "equip", "business": "先進封裝點膠、貼合與 AOI 設備，另有被動元件設備", "products": "CoWoS 點膠／Lid attach、AOI 檢測", "competitors": ["竑騰", "Nordson", "（日系設備廠，不確定）"] },
+    { "code": "6640", "name": "均華", "industry": "equip", "business": "先進封裝 Die sorter／Bonder 設備（均豪集團）", "products": "Chip sorter、高精度黏晶機", "competitors": ["ASMPT", "BESI", "K&S"] },
+    { "code": "7734", "name": "印能科技", "industry": "equip", "business": "先進封裝除泡與翹曲控制設備", "products": "壓力除泡系統（VTS）、翹曲抑制（WSS）、高功率預燒測試機", "competitors": ["ILSIN（韓）", "SanyuRec（日）", "Osung（韓）"], "note": "2024 年營收 18 億元、年增 51.86%（數位時代）" },
+    { "code": "7751", "name": "竑騰", "industry": "equip", "business": "封裝點膠、散熱片貼合與 3D 檢測設備，轉型散熱介面材料方案", "products": "點膠與植散熱片設備、AOI／3D 檢測", "competitors": ["萬潤", "Nordson", "KLA（3D 檢測）"] },
+    { "code": "6739", "name": "竹陞科技", "industry": "equip", "business": "半導體與面板設備的 AIoT 智慧製造方案（外掛式設備自動化）", "products": "GoBot 機台遠端操作、IoT 數據採集、GoVision AI 檢測", "competitors": ["查無明確對手（不確定）"], "note": "2026 年 3 月營收首度破 1 億元，連 23 個月創新高（經濟日報）" },
+    { "code": "2404", "name": "漢唐", "industry": "facility", "business": "台積電主要無塵室與廠務統包工程商", "products": "無塵室、廠務系統、二次配、海外建廠", "competitors": ["聖暉", "帆宣", "亞翔"] },
+    { "code": "5536", "name": "聖暉*", "industry": "facility", "business": "無塵室與機電工程，布局東南亞", "products": "無塵室統包、機電與空調工程", "competitors": ["漢唐", "亞翔", "帆宣"] },
+    { "code": "6223", "name": "旺矽", "industry": "test", "business": "探針卡全球第五大，另有探針台與溫控測試設備", "products": "懸臂式／垂直式／MEMS 探針卡、Prober、熱流測試", "competitors": ["FormFactor", "Technoprobe", "MJC"] },
+    { "code": "6510", "name": "精測", "industry": "test", "business": "晶圓測試與成品測試介面（探針卡、載板），手機 AP 為主", "products": "探針卡、測試載板", "competitors": ["FormFactor", "Technoprobe", "旺矽"] },
+    { "code": "6515", "name": "穎崴", "industry": "test", "business": "半導體測試座龍頭，延伸 MEMS 探針卡", "products": "Coaxial／彈簧針測試座、老化測試座、MEMS 探針卡", "competitors": ["Cohu", "Leeno（韓）", "Smiths Interconnect"] },
+    { "code": "6683", "name": "雍智科技", "industry": "test", "business": "IC 測試載板與探針卡載板", "products": "Probe card PCB、Load board、Burn-in board", "competitors": ["精測", "R&D Altanova（不確定）", "（第三名不確定）"] },
+    { "code": "7856", "name": "漢測", "industry": "test", "business": "漢民集團測試方案，探針卡與工程服務", "products": "WAT／Logic／RF 探針卡、探針清潔耗材、測試設備代理與工程服務", "competitors": ["旺矽", "精測", "FormFactor"], "note": "2025 年營收 24.25 億元、年增 51.75%（pocket.tw）" },
+    { "code": "7828", "name": "創新服務", "industry": "test", "business": "MEMS 探針卡生產設備（Technoprobe 台灣夥伴），並開發銅柱端子模組", "products": "探針卡整線自動化設備、銅柱端子模組、TGV 玻璃基板", "competitors": ["查無明確對手（不確定）"], "note": "2026 Q1 營收 1.52 億元、年增 51.84%（科技新報）" },
+    { "code": "2360", "name": "致茂", "industry": "test", "business": "量測與自動化測試設備，含半導體 ATE、電源與電池測試", "products": "SoC 測試系統、分選機、電源／電池測試、光學檢測", "competitors": ["Advantest", "Teradyne", "Keysight"] },
+    { "code": "7769", "name": "鴻勁", "industry": "test", "business": "測試分選機與主動溫控（ATC），AI／HPC 訂單占約 7 成", "products": "Handler、ATC 溫控、水冷板", "competitors": ["Advantest", "Cohu", "致茂"], "note": "2024 年營收 139.92 億元、年增 47.45%（數位時代）" },
+    { "code": "2368", "name": "金像電", "industry": "pcb", "business": "伺服器與網通高層數 PCB", "products": "伺服器板、交換器板、AI 加速卡板", "competitors": ["滬電股份", "TTM", "勝宏科技"] },
+    { "code": "2383", "name": "台光電", "industry": "pcb", "business": "高速低損耗銅箔基板，全球 CCL 市占第一（18.9%）", "products": "M6–M9 高速 CCL、HDI 用無鹵材料", "competitors": ["生益科技", "台燿", "Panasonic"] },
+    { "code": "6274", "name": "台燿", "industry": "pcb", "business": "高頻高速銅箔基板", "products": "高速 CCL、膠片", "competitors": ["台光電", "聯茂", "Panasonic"] },
+    { "code": "3037", "name": "欣興", "industry": "pcb", "business": "台灣最大 PCB 與 IC 載板廠，ABF 載板主力", "products": "ABF 載板、BT 載板、HDI、PCB", "competitors": ["Ibiden", "新光電氣", "南電"] },
+    { "code": "3189", "name": "景碩", "industry": "pcb", "business": "IC 載板（BT 與 ABF）", "products": "BT 載板、ABF 載板、類載板", "competitors": ["欣興", "南電", "Samsung Electro-Mechanics"] },
+    { "code": "8046", "name": "南電", "industry": "pcb", "business": "台塑集團 IC 載板廠", "products": "ABF 載板、BT 載板", "competitors": ["欣興", "Ibiden", "景碩"] },
+    { "code": "3167", "name": "大量", "industry": "pcb", "business": "PCB 鑽孔與成型設備，另有半導體設備", "products": "PCB 鑽孔機、成型機、檢測設備", "competitors": ["Via Mechanics", "大族數控", "Schmoll Maschinen"] },
+    { "code": "3017", "name": "奇鋐", "industry": "thermal", "business": "散熱模組與液冷方案龍頭之一", "products": "水冷板、VC、風扇、散熱模組", "competitors": ["雙鴻", "Cooler Master", "Boyd"] },
+    { "code": "3324", "name": "雙鴻", "industry": "thermal", "business": "NB 與伺服器散熱，液冷系統", "products": "水冷板、分歧管、CDU、散熱模組", "competitors": ["奇鋐", "Cooler Master", "Boyd"] },
+    { "code": "3653", "name": "健策", "industry": "thermal", "business": "晶片封裝均熱片（IHS）與液冷零件", "products": "IHS 均熱片、水冷板、精密沖壓件", "competitors": ["IHS 對手：查無明確資料（不確定）", "奇鋐（液冷）", "雙鴻（液冷）"] },
+    { "code": "8996", "name": "高力", "industry": "thermal", "business": "板式熱交換器，延伸液冷 CDU 與燃料電池熱管理", "products": "板式熱交換器、CDU、氫能熱管理", "competitors": ["Alfa Laval", "Vertiv", "台達電（CDU）"] },
+    { "code": "6669", "name": "緯穎", "industry": "server", "business": "雲端業者直供伺服器 ODM（L6–L11）", "products": "AI 伺服器、整櫃系統、儲存伺服器", "competitors": ["鴻海", "廣達", "緯創"], "note": "2025 年營收約 9,506 億元、年增 163%（ETtoday）" },
+    { "code": "2345", "name": "智邦", "industry": "server", "business": "資料中心白牌交換器 ODM", "products": "400G／800G／1.6T 交換器、網通設備", "competitors": ["Celestica", "Arista", "Cisco"] },
+    { "code": "2357", "name": "華碩", "industry": "server", "business": "PC 與主機板品牌，兼做伺服器", "products": "筆電、主機板、顯示卡、伺服器", "competitors": ["Lenovo", "HP", "Dell"] },
+    { "code": "2059", "name": "川湖", "industry": "mech", "business": "伺服器滑軌龍頭，另有廚具滑軌", "products": "伺服器滑軌、機櫃配件、家具滑軌", "competitors": ["南俊國際", "Accuride", "（第三名不確定）"] },
+    { "code": "6805", "name": "富世達", "industry": "mech", "business": "NB／折疊機樞紐，跨入液冷快接頭", "products": "樞紐、液冷快接頭（UQD）", "competitors": ["新日興", "兆利", "Stäubli（快接頭）"] },
+    { "code": "3533", "name": "嘉澤", "industry": "mech", "business": "CPU 插槽與高速連接器", "products": "CPU Socket、DIMM、高速連接器", "competitors": ["鴻騰精密（FIT）", "Amphenol", "Molex"] },
+    { "code": "3665", "name": "貿聯-KY", "industry": "mech", "business": "線束與高速傳輸線，資料中心、工業與電動車", "products": "資料中心線束、高速銅纜、車用線束", "competitors": ["Amphenol", "TE Connectivity", "立訊精密"] },
+    { "code": "2308", "name": "台達電", "industry": "power", "business": "全球電源與散熱大廠，資料中心電源整合方案", "products": "伺服器電源、資料中心電源與液冷、電動車電源、工業自動化", "competitors": ["光寶科", "Vertiv", "Schneider Electric"] },
+    { "code": "6781", "name": "AES-KY", "industry": "power", "business": "新普集團電池模組廠，伺服器 BBU 為成長主力", "products": "BBU 電池備援模組、儲能與工業電池", "competitors": ["順達", "台達電", "光寶科"] },
+    { "code": "3081", "name": "聯亞", "industry": "optical", "business": "InP 光通訊磊晶片與雷射晶片", "products": "雷射／光偵測磊晶片、CW 雷射（矽光子）", "competitors": ["IQE", "全新", "英特磊"] },
+    { "code": "6442", "name": "光聖", "industry": "optical", "business": "光纖被動元件與資料中心光纖連接方案", "products": "光纖跳線、MPO 連接器、光纖組件", "competitors": ["上詮", "Corning", "Senko（不確定）"] },
+    { "code": "3491", "name": "昇達科", "industry": "optical", "business": "微波與毫米波元件，低軌衛星地面站與衛星零件", "products": "波導元件、濾波器、衛星通訊零件", "competitors": ["查無明確對手（不確定）"] },
+    { "code": "3008", "name": "大立光", "industry": "lens", "business": "手機鏡頭龍頭，iPhone 主力供應商", "products": "手機鏡頭、潛望式與可變光圈鏡頭", "competitors": ["舜宇光學", "玉晶光", "Kantatsu"] },
+    { "code": "3406", "name": "玉晶光", "industry": "lens", "business": "手機與 AR／VR 光學鏡頭", "products": "手機鏡頭、AR／VR 光學、車用鏡頭", "competitors": ["大立光", "舜宇光學", "Kantatsu"] },
+    { "code": "1590", "name": "亞德客-KY", "industry": "automation", "business": "氣動元件製造商，中國為主要市場", "products": "氣缸、電磁閥、空氣處理元件、線性滑軌", "competitors": ["SMC", "Festo", "CKD"] },
+    { "code": "7750", "name": "新代", "industry": "automation", "business": "CNC 數控系統與控制器", "products": "CNC 控制器、伺服驅動、機器人控制", "competitors": ["Fanuc", "Siemens", "Mitsubishi Electric"] },
+    { "code": "6446", "name": "藥華藥", "industry": "biotech", "business": "新藥公司，Besremi 用於 PV、ET", "products": "Besremi（Ropeginterferon alfa-2b）", "competitors": ["Incyte（Jakafi）", "羥基脲（HU 學名藥）", "Takeda／Protagonist（rusfertide，後期研發）"], "note": "2026 年前三季營收 197 億元、年增逾 80%（優分析）" }
+  ]
+}
