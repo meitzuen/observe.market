@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>經濟行事曆 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .ec-next {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--s2) var(--s4);
+        margin-bottom: var(--s4);
+        border-left: 4px solid var(--up);
+      }
+      .ec-next .lbl {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        width: 100%;
+      }
+      .ec-next .ttl {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .ec-next .cd {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--up);
+        line-height: 1;
+      }
+      .ec-chip i,
+      .ec-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 6px;
+        flex: none;
+      }
+      .ec-chip[aria-pressed="false"] {
+        opacity: 0.45;
+      }
+      .ec-mh {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        margin-bottom: var(--s3);
+      }
+      .ec-mh h2 {
+        flex: 1;
+        margin: 0;
+        font-size: 20px;
+      }
+      .ec-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        border-top: 1px solid var(--border);
+        border-left: 1px solid var(--border);
+      }
+      .ec-dow {
+        padding: 4px 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .ec-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        min-height: 104px;
+        padding: 4px;
+        border: 0;
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .ec-cell.out {
+        opacity: 0.4;
+      }
+      .ec-cell.wk {
+        background: var(--bg);
+      }
+      .ec-cell.sel {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      .ec-cell:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      .ec-n {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .ec-cell.today .ec-n {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 50%;
+      }
+      .ec-ev {
+        display: block;
+        padding: 1px 5px;
+        border-left: 3px solid;
+        border-radius: 3px;
+        background: var(--hover);
+        font-size: 12px;
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ec-ev.hi {
+        font-weight: 700;
+      }
+      .ec-more {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .ec-dots {
+        display: none;
+        flex-wrap: wrap;
+        gap: 3px;
+      }
+      @media (max-width: 700px) {
+        .ec-cell {
+          min-height: 54px;
+          padding: 2px;
+        }
+        .ec-ev,
+        .ec-more {
+          display: none;
+        }
+        .ec-dots {
+          display: flex;
+        }
+        .ec-dots .ec-dot {
+          margin: 0;
+          width: 7px;
+          height: 7px;
+        }
+      }
+      .ec-item {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) auto;
+        gap: var(--s3);
+        padding: var(--s3) 0;
+        border-top: 1px solid var(--border);
+      }
+      .ec-item:first-child {
+        border-top: 0;
+      }
+      .ec-time {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .ec-time small,
+      .ec-meta {
+        display: block;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .ec-title {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .ec-stars {
+        color: var(--up);
+      }
+      .ec-day {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: var(--s3);
+        border-bottom: 1px solid var(--border);
+      }
+      .ec-day.past {
+        opacity: 0.5;
+      }
+      .ec-day .d {
+        padding-top: var(--s3);
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .ec-day .d small {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+      .ec-mon {
+        margin: var(--s5) 0 0;
+        padding-bottom: var(--s1);
+        font-size: 18px;
+        border-bottom: 2px solid var(--text);
+      }
+      .ec-mon:first-child {
+        margin-top: 0;
+      }
+      .ec-admin .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+        align-items: center;
+        margin-top: var(--s3);
+      }
+      .ec-drop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 96px;
+        padding: var(--s4);
+        border: 2px dashed var(--border-strong);
+        border-radius: var(--radius-lg);
+        color: var(--text-muted);
+        text-align: center;
+        cursor: pointer;
+      }
+      .ec-drop.dragover,
+      .ec-drop:focus-visible {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .ec-errors {
+        margin: var(--s2) 0 0;
+        padding-left: 18px;
+        color: var(--up);
+        font-size: 13px;
+      }
+      .ec-msg {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      .ec-del {
+        align-self: start;
+        padding: 2px 8px;
+        font-size: 12px;
+      }
+      .ec-notes {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      .ec-notes li {
+        margin: 2px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">經濟行事曆</h1>
+          <p class="page-subtitle">FOMC、CPI、非農、央行會議、休市、期貨結算與重要財報日，全部以台北時間顯示</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" type="button" id="ics-download">下載 .ics</button>
+          <button class="btn btn-secondary" type="button" id="ics-copy" title="貼到 Google 行事曆「其他日曆 › 透過網址新增」即可自動同步">
+            複製訂閱網址
+          </button>
+        </div>
+      </div>
+
+      <div id="ec-banner"></div>
+
+      <div class="card ec-next" id="ec-next" aria-live="polite"></div>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" style="margin-bottom: 0">
+          <button class="tab active" type="button" role="tab" id="v-cal" aria-selected="true">月曆</button>
+          <button class="tab" type="button" role="tab" id="v-list" aria-selected="false">清單</button>
+        </div>
+        <div id="ec-cats" style="display: contents"></div>
+        <button class="chip" type="button" id="ec-hi" aria-pressed="false">只看 ★★★</button>
+      </div>
+
+      <section class="card" id="cal-view">
+        <div class="ec-mh">
+          <button class="btn" type="button" id="m-prev" aria-label="上個月">‹</button>
+          <h2 id="m-title"></h2>
+          <button class="btn" type="button" id="m-today">今天</button>
+          <button class="btn" type="button" id="m-next" aria-label="下個月">›</button>
+        </div>
+        <div class="ec-grid" id="ec-grid"></div>
+        <div id="ec-detail" style="margin-top: var(--s4)"></div>
+      </section>
+
+      <section class="card" id="list-view" hidden></section>
+
+      <section class="card ec-admin" id="ec-admin" hidden style="margin-top: var(--s4)">
+        <h2 class="card-title">更新資料 <span class="badge badge-accent">管理者</span></h2>
+        <div class="ec-drop" id="ec-drop" role="button" tabindex="0" aria-label="選擇 JSON 或 CSV 檔">
+          <div>拖曳 .json／.csv 到這裡，或點擊選擇</div>
+          <div class="ec-msg" id="ec-file"></div>
+        </div>
+        <input type="file" id="ec-input" accept=".json,.csv,text/csv,application/json" hidden />
+        <ul class="ec-errors" id="ec-errors" hidden></ul>
+        <div class="row">
+          <button class="btn btn-primary" type="button" id="ec-merge" disabled>合併匯入</button>
+          <button class="btn" type="button" id="ec-replace" disabled>取代所有手動事件</button>
+          <span class="ec-msg" id="ec-up-msg"></span>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="ec-sync">從規則與 BLS 自動更新</button>
+          <button class="btn btn-secondary" type="button" id="ec-tpl">下載 CSV 範本</button>
+          <button class="btn btn-secondary" type="button" id="ec-seed">下載內建資料 JSON</button>
+          <span class="ec-msg" id="ec-sync-msg"></span>
+        </div>
+        <ul class="ec-notes" style="margin-top: var(--s3)">
+          <li>欄位：date（YYYY-MM-DD）、time（HH:MM 台北，可空白）、category（us／cb／tw／usm／er 或中文類別）、importance（1~3）、title、note、estimated（1＝預估）、source、uid（選填）。</li>
+          <li>合併匯入依 uid 更新同一筆；沒有 uid 時以「日期＋標題」判斷。「取代」會先刪掉所有手動事件。</li>
+          <li>自動更新：台指期結算、月營收截止、四巫日、夏令時間、美股休市（規則），以及 BLS 官方的非農、CPI、PPI、JOLTS。每週一 09:00 也會自動跑一次。</li>
+        </ul>
+      </section>
+
+      <section class="card" style="margin-top: var(--s4)">
+        <h2 class="card-title">時間換算與說明</h2>
+        <ul class="ec-notes">
+          <li>美國數據 08:30 ET＝台北 21:30；美國夏令時間（3 月第二個週日起）為 20:30。</li>
+          <li>FOMC 決議 14:00 ET＝台北隔日 03:00（夏令 02:00），30 分鐘後主席記者會。</li>
+          <li>標示「預估」者為依往例推算、官方尚未公告，請以各機構公告為準。</li>
+          <li>★★★ 利率決策、CPI、非農、PCE、權值股財報、封關開紅盤；★★ PPI、會議紀錄、休市、結算、月營收截止；★ 提醒類。</li>
+          <li>僅為資訊整理，不構成投資建議。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/auth.js"></script>
+    <script src="assets/econ-calendar.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const C = window.EconCal;
+        const API = UIAuth.API_BASE + "/api/mktobs/econ_calendar";
+        const SEED = "assets/econ-calendar-seed.json";
+        const W = "日一二三四五六";
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s == null ? "" : s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+
+        const today = C.taipeiToday();
+        const st = {
+          events: [],
+          fromApi: false,
+          admin: false,
+          view: innerWidth < 700 ? "list" : "cal",
+          cats: Object.keys(C.CATS),
+          hi: false,
+          month: today.slice(0, 7),
+          sel: today,
+          upload: null,
+        };
+        try {
+          const s = JSON.parse(localStorage.getItem("econcal") || "null");
+          if (s) Object.assign(st, { view: s.view || st.view, cats: s.cats || st.cats, hi: !!s.hi });
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem("econcal", JSON.stringify({ view: st.view, cats: st.cats, hi: st.hi }));
+          } catch (e) {}
+        };
+        const visible = () => C.filterEvents(st.events, { cats: st.cats, minImportance: st.hi ? 3 : 1 });
+
+        // ---- data --------------------------------------------------------------
+        async function load() {
+          $("ec-banner").innerHTML = "";
+          let events = null;
+          try {
+            const rows = await UIData.loadJSON(API, { timeout: 8000 });
+            if (Array.isArray(rows) && rows.length) events = rows;
+          } catch (e) {
+            console.warn("econ calendar API:", e.message);
+          }
+          st.fromApi = !!events;
+          if (!events) {
+            try {
+              const seed = await UIData.loadJSON(SEED);
+              events = C.parseUpload("seed.json", JSON.stringify(seed)).events;
+              $("ec-banner").innerHTML =
+                '<div class="banner banner-warn" role="status"><span>目前顯示內建資料（更新於 ' +
+                esc(seed.updated || "") +
+                "），伺服器資料尚未建立或暫時無法連線。</span></div>";
+            } catch (e) {
+              UIData.renderState($("ec-banner"), "error", { message: "行事曆資料載入失敗", onRetry: load });
+              events = [];
+            }
+          }
+          st.events = C.sortEvents(events);
+          const first = st.events[0];
+          if (first && today < first.date) {
+            st.month = first.date.slice(0, 7);
+            st.sel = first.date;
+          }
+          render();
+        }
+
+        // ---- render ------------------------------------------------------------
+        function stars(i) {
+          return '<span class="ec-stars">' + "★".repeat(i) + "</span>";
+        }
+
+        function itemHTML(e) {
+          const c = C.CATS[e.category];
+          const src = /^https?:\/\//.test(e.source || "")
+            ? ' · <a href="' + esc(e.source) + '" target="_blank" rel="noopener">來源</a>'
+            : e.source
+              ? " · " + esc(e.source)
+              : "";
+          const del = st.admin && st.fromApi && e.uid
+            ? '<button class="btn btn-secondary ec-del" type="button" data-del="' + esc(e.uid) + '">刪除</button>'
+            : "<span></span>";
+          return (
+            '<div class="ec-item"><div class="ec-time">' +
+            (e.time ? esc(e.time) : "全日") +
+            "<small>台北</small></div><div><div class=\"ec-title\"><span class=\"ec-dot\" style=\"background:" +
+            c.color +
+            '"></span>' +
+            esc(e.title) +
+            '</div><span class="ec-meta">' +
+            stars(e.importance) +
+            " · " +
+            c.label +
+            (e.estimated ? ' <span class="tag tag-warn">預估</span>' : "") +
+            (e.note ? " · " + esc(e.note) : "") +
+            src +
+            "</span></div>" +
+            del +
+            "</div>"
+          );
+        }
+
+        function renderNext() {
+          const x = C.nextImportant(visible().length ? visible() : st.events);
+          if (!x) {
+            $("ec-next").innerHTML = '<span class="lbl">下一個重點事件</span><span class="ttl">目前資料範圍內沒有即將到來的 ★★★ 事件</span>';
+            return;
+          }
+          const n = C.daysBetween(today, x.date);
+          $("ec-next").innerHTML =
+            '<span class="lbl">下一個重點事件（★★★）</span><span class="cd">' +
+            (n === 0 ? "今天" : n + " 天後") +
+            '</span><span class="ttl">' +
+            esc(x.title) +
+            '</span><span class="ec-meta">' +
+            x.date.slice(5).replace("-", "/") +
+            "（" +
+            W[C.weekday(x.date)] +
+            "）" +
+            (x.time ? " " + esc(x.time) : "") +
+            (x.estimated ? " · 預估" : "") +
+            "</span>";
+        }
+
+        function renderCal() {
+          const [y, m] = st.month.split("-").map(Number);
+          $("m-title").textContent = y + " 年 " + m + " 月";
+          const byDay = C.groupByDate(visible());
+          const months = st.events.map((e) => e.date.slice(0, 7));
+          $("m-prev").disabled = !months.length || st.month <= months[0];
+          $("m-next").disabled = !months.length || st.month >= months[months.length - 1];
+          let h = [...W].map((w) => '<div class="ec-dow">' + w + "</div>").join("");
+          for (const cell of C.monthCells(y, m)) {
+            const evs = (byDay[cell.date] || []).slice().sort((a, b) => b.importance - a.importance);
+            const wd = C.weekday(cell.date);
+            const cls = ["ec-cell", !cell.inMonth && "out", (wd === 0 || wd === 6) && "wk", cell.date === today && "today", cell.date === st.sel && "sel"]
+              .filter(Boolean)
+              .join(" ");
+            h +=
+              '<button type="button" class="' +
+              cls +
+              '" data-d="' +
+              cell.date +
+              '" aria-label="' +
+              cell.date +
+              "，" +
+              evs.length +
+              ' 個事件"><span class="ec-n">' +
+              Number(cell.date.slice(8)) +
+              "</span>" +
+              evs
+                .slice(0, 3)
+                .map((e) => '<span class="ec-ev' + (e.importance === 3 ? " hi" : "") + '" style="border-color:' + C.CATS[e.category].color + '">' + esc(e.title) + "</span>")
+                .join("") +
+              (evs.length > 3 ? '<span class="ec-more">還有 ' + (evs.length - 3) + " 個</span>" : "") +
+              '<span class="ec-dots">' +
+              evs.map((e) => '<i class="ec-dot" style="background:' + C.CATS[e.category].color + '"></i>').join("") +
+              "</span></button>";
+          }
+          $("ec-grid").innerHTML = h;
+          const evs = byDay[st.sel] || [];
+          $("ec-detail").innerHTML =
+            '<h3 class="card-title" style="margin-bottom:0">' +
+            Number(st.sel.slice(5, 7)) +
+            "/" +
+            Number(st.sel.slice(8)) +
+            "（" +
+            W[C.weekday(st.sel)] +
+            "）</h3>" +
+            (evs.length ? evs.map(itemHTML).join("") : '<div class="empty-state"><div class="empty-hint">這天沒有符合篩選條件的事件</div></div>');
+        }
+
+        function renderList() {
+          const byDay = C.groupByDate(visible());
+          let h = "";
+          let last = "";
+          for (const d of Object.keys(byDay)) {
+            const mo = d.slice(0, 4) + " 年 " + Number(d.slice(5, 7)) + " 月";
+            if (mo !== last) {
+              h += '<h2 class="ec-mon">' + mo + "</h2>";
+              last = mo;
+            }
+            h +=
+              '<div class="ec-day' +
+              (d < today ? " past" : "") +
+              '" data-day="' +
+              d +
+              '"><div class="d">' +
+              Number(d.slice(5, 7)) +
+              "/" +
+              Number(d.slice(8)) +
+              "<small>週" +
+              W[C.weekday(d)] +
+              (d === today ? " · 今天" : "") +
+              "</small></div><div>" +
+              byDay[d].map(itemHTML).join("") +
+              "</div></div>";
+          }
+          $("list-view").innerHTML = h || '<div class="empty-state"><div class="empty-title">沒有符合篩選條件的事件</div></div>';
+        }
+
+        function render() {
+          $("v-cal").classList.toggle("active", st.view === "cal");
+          $("v-list").classList.toggle("active", st.view === "list");
+          $("v-cal").setAttribute("aria-selected", st.view === "cal");
+          $("v-list").setAttribute("aria-selected", st.view === "list");
+          $("cal-view").hidden = st.view !== "cal";
+          $("list-view").hidden = st.view !== "list";
+          $("ec-hi").setAttribute("aria-pressed", st.hi);
+          $("ec-hi").classList.toggle("active", st.hi);
+          for (const b of document.querySelectorAll(".ec-chip")) b.setAttribute("aria-pressed", st.cats.includes(b.dataset.c));
+          renderNext();
+          if (st.view === "cal") renderCal();
+          else renderList();
+        }
+
+        // ---- controls ----------------------------------------------------------
+        $("ec-cats").innerHTML = Object.entries(C.CATS)
+          .map(([k, v]) => '<button class="chip ec-chip" type="button" data-c="' + k + '" aria-pressed="true"><i style="background:' + v.color + '"></i>' + v.label + "</button>")
+          .join("");
+        $("ec-cats").addEventListener("click", (ev) => {
+          const b = ev.target.closest(".ec-chip");
+          if (!b) return;
+          const c = b.dataset.c;
+          st.cats = st.cats.includes(c) ? st.cats.filter((x) => x !== c) : st.cats.concat(c);
+          if (!st.cats.length) st.cats = Object.keys(C.CATS);
+          save();
+          render();
+        });
+        $("ec-hi").addEventListener("click", () => {
+          st.hi = !st.hi;
+          save();
+          render();
+        });
+        $("v-cal").addEventListener("click", () => {
+          st.view = "cal";
+          save();
+          render();
+        });
+        $("v-list").addEventListener("click", () => {
+          st.view = "list";
+          save();
+          render();
+          const t = document.querySelector(".ec-day:not(.past)");
+          if (t) t.scrollIntoView({ block: "start" });
+        });
+        const shift = (n) => {
+          const [y, m] = st.month.split("-").map(Number);
+          const d = new Date(Date.UTC(y, m - 1 + n, 1));
+          st.month = d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0");
+          render();
+        };
+        $("m-prev").addEventListener("click", () => shift(-1));
+        $("m-next").addEventListener("click", () => shift(1));
+        $("m-today").addEventListener("click", () => {
+          st.month = today.slice(0, 7);
+          st.sel = today;
+          render();
+        });
+        $("ec-grid").addEventListener("click", (ev) => {
+          const c = ev.target.closest(".ec-cell");
+          if (!c) return;
+          st.sel = c.dataset.d;
+          st.month = st.sel.slice(0, 7);
+          render();
+        });
+
+        function download(name, text, type) {
+          const url = URL.createObjectURL(new Blob([text], { type }));
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        $("ics-download").addEventListener("click", () => {
+          const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+          download("econ-calendar.ics", C.toICS(visible(), stamp), "text/calendar;charset=utf-8");
+        });
+        $("ics-copy").addEventListener("click", async () => {
+          const q = new URLSearchParams();
+          if (st.cats.length < Object.keys(C.CATS).length) q.set("category", st.cats.join(","));
+          if (st.hi) q.set("min_importance", "3");
+          const url = API + "/ics" + (q.toString() ? "?" + q : "");
+          try {
+            await navigator.clipboard.writeText(url);
+            $("ics-copy").textContent = "已複製訂閱網址";
+          } catch (e) {
+            window.prompt("複製這個網址，貼到 Google 行事曆「透過網址新增」", url);
+          }
+        });
+
+        // ---- admin -------------------------------------------------------------
+        async function apiJSON(path, init) {
+          const res = await UIAuth.apiFetch(API + path, Object.assign({ headers: { "Content-Type": "application/json" } }, init));
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : "HTTP " + res.status);
+          return body;
+        }
+
+        function readFile(file) {
+          const r = new FileReader();
+          r.onload = () => {
+            st.upload = C.parseUpload(file.name, String(r.result));
+            const u = st.upload;
+            $("ec-file").textContent = file.name + "：可匯入 " + u.events.length + " 筆" + (u.errors.length ? "，" + u.errors.length + " 筆有問題" : "");
+            $("ec-errors").hidden = !u.errors.length;
+            $("ec-errors").innerHTML = u.errors.slice(0, 20).map((e) => "<li>" + esc(e) + "</li>").join("") + (u.errors.length > 20 ? "<li>…</li>" : "");
+            $("ec-merge").disabled = $("ec-replace").disabled = !u.events.length;
+            $("ec-up-msg").textContent = "";
+          };
+          r.readAsText(file, "utf-8");
+        }
+        const drop = $("ec-drop");
+        drop.addEventListener("click", () => $("ec-input").click());
+        drop.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            $("ec-input").click();
+          }
+        });
+        drop.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          drop.classList.add("dragover");
+        });
+        drop.addEventListener("dragleave", () => drop.classList.remove("dragover"));
+        drop.addEventListener("drop", (e) => {
+          e.preventDefault();
+          drop.classList.remove("dragover");
+          if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+        });
+        $("ec-input").addEventListener("change", (e) => {
+          if (e.target.files[0]) readFile(e.target.files[0]);
+          e.target.value = "";
+        });
+
+        async function doImport(replace) {
+          if (!st.upload || !st.upload.events.length) return;
+          if (replace && !window.confirm("會先刪除所有手動事件，再匯入這 " + st.upload.events.length + " 筆。確定？")) return;
+          const msg = $("ec-up-msg");
+          msg.textContent = "匯入中…";
+          try {
+            const r = await apiJSON("/import", { method: "POST", body: JSON.stringify({ events: st.upload.events, replace_manual: replace }) });
+            msg.textContent = "完成：新增 " + r.inserted + "、更新 " + r.updated + (r.removed ? "、刪除 " + r.removed : "");
+            await load();
+          } catch (e) {
+            msg.textContent = "匯入失敗：" + e.message;
+          }
+        }
+        $("ec-merge").addEventListener("click", () => doImport(false));
+        $("ec-replace").addEventListener("click", () => doImport(true));
+        $("ec-sync").addEventListener("click", async () => {
+          const msg = $("ec-sync-msg");
+          msg.textContent = "更新中…";
+          try {
+            const r = await apiJSON("/sync", { method: "POST", body: "{}" });
+            const part = (k, label) => (r[k] ? label + (r[k].ok ? " " + r[k].written + " 筆" : " 失敗（" + r[k].error + "）") : "");
+            msg.textContent = [part("rules", "規則"), part("bls", "BLS")].filter(Boolean).join("，");
+            await load();
+          } catch (e) {
+            msg.textContent = "更新失敗：" + e.message;
+          }
+        });
+        $("ec-tpl").addEventListener("click", () => download("econ-calendar-template.csv", "﻿" + C.templateCSV(), "text/csv;charset=utf-8"));
+        $("ec-seed").addEventListener("click", async () => {
+          const seed = await UIData.loadJSON(SEED);
+          download("econ-calendar-seed.json", JSON.stringify(seed, null, 2), "application/json");
+        });
+        document.addEventListener("click", async (ev) => {
+          const b = ev.target.closest("[data-del]");
+          if (!b) return;
+          if (!window.confirm("刪除這筆事件？")) return;
+          b.disabled = true;
+          try {
+            await apiJSON("/" + encodeURIComponent(b.dataset.del), { method: "DELETE" });
+            await load();
+          } catch (e) {
+            b.disabled = false;
+            window.alert("刪除失敗：" + e.message);
+          }
+        });
+
+        (async function init() {
+          await load();
+          st.admin = await UIAuth.isAdmin();
+          $("ec-admin").hidden = !st.admin;
+          if (st.admin) render();
+        })();
+      })();
+    </script>
+  </body>
+</html>
