@@ -9,6 +9,7 @@
         { href: "./", label: "全部", desc: "上市＋上櫃整合大盤" },
         { href: "twse", label: "上市", desc: "上市大盤與個股行情" },
         { href: "tpex", label: "上櫃", desc: "上櫃大盤與個股行情" },
+        { href: "econ-calendar", label: "經濟行事曆", desc: "FOMC、CPI、非農、央行會議、休市與財報日" },
       ],
     },
     {

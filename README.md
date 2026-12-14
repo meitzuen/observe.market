@@ -20,6 +20,7 @@
 | 分類 | 頁面 | 說明 |
 |---|---|---|
 | 市場 | `index`、`twse`、`tpex` | 上市＋上櫃整合大盤、單一市場大盤與個股行情；Chart.js 趨勢圖、搜尋、價格與成交量篩選 |
+| 市場 | `econ-calendar` | 經濟行事曆：FOMC、CPI、非農、PCE、央行會議、台美股休市、期貨結算、月營收截止與重要財報（台北時間）。月曆／清單、類別與重要度篩選、下載或訂閱 .ics。資料來自 webservice.market `/api/mktobs/econ_calendar`；管理者登入後可上傳 JSON／CSV、觸發規則與 BLS 自動更新。API 連不到時改用 `docs/assets/econ-calendar-seed.json` |
 | 市場 | `stock` | 個股歷史走勢與近期成交明細（從任一股票代號進入） |
 | 策略 | `gap` | 跳空缺口：Gap Jump／Gap Drop 強弱勢個股 |
 | 策略 | `vcp` | 依 Mark Minervini 的 VCP（Volatility Contraction Pattern）篩選收縮型態 |
