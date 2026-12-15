@@ -1,0 +1,78 @@
+name: Backfill Breadth History
+
+# One-off (re-runnable) backfill of docs/data/breadth/{market}_closes.json for
+# the market breadth page. Fetches past daily prices from the market API,
+# keeps only common-stock closes in the archive (no daily_price files), then
+# rebuilds the breadth JSON and pushes to R2. A run that hits the time limit
+# saves what it has; running it again continues from there.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First date (YYYY-MM-DD)"
+        required: false
+        default: "2020-01-01"
+      end:
+        description: "Last date (YYYY-MM-DD). Empty = yesterday (also fills missing recent days)."
+        required: false
+        default: ""
+      markets:
+        description: "Markets, space separated"
+        required: false
+        default: "twse tpex"
+
+permissions:
+  contents: read
+
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+# Same group as Update Stock Data: both write the bucket.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull existing data from R2
+        id: pull
+        run: scripts/sync-data-r2.sh pull
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Backfill closes archive
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          MARKETS: ${{ inputs.markets }}
+        run: |
+          END="${END:-$(date -u -d yesterday +%Y-%m-%d)}"
+          for m in $MARKETS; do
+            case "$m" in twse|tpex) ;; *) echo "::error::unknown market $m"; exit 1 ;; esac
+            # Leave time for the build and the push; a re-run continues.
+            python src/backfill_breadth.py --market "$m" --start "$START" --end "$END" --max-minutes 150
+          done
+
+      - name: Build breadth
+        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
+        run: python src/build_breadth.py
+
+      - name: Push data to R2
+        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
+        run: scripts/sync-data-r2.sh push

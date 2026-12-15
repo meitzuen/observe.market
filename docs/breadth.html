@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>市場寬度 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      .br-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s4);
+        align-items: stretch;
+      }
+      @media (min-width: 768px) {
+        .br-hero {
+          grid-template-columns: 220px minmax(0, 1fr);
+        }
+        .br-stats {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .br-score {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+        padding: var(--s4);
+        background: var(--bg);
+        border-radius: var(--radius);
+      }
+      .br-score-value {
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .br-zone {
+        align-self: flex-start;
+        padding: 2px var(--s3);
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .zone-strong,
+      .zone-healthy {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .zone-neutral {
+        background: var(--hover);
+        color: var(--text-muted);
+      }
+      .zone-weak {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .zone-critical {
+        background: var(--up-soft);
+        color: var(--up);
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: var(--s3) 0 0;
+      }
+      .br-comps {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s3);
+      }
+      @media (min-width: 640px) {
+        .br-comps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 1024px) {
+        .br-comps {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .br-comp {
+        padding: var(--s3);
+        background: var(--bg);
+        border-radius: var(--radius);
+      }
+      .br-comp.br-off {
+        opacity: 0.6;
+      }
+      .br-comp-head {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--s2);
+        font-weight: 600;
+      }
+      .br-comp-score {
+        font-variant-numeric: tabular-nums;
+      }
+      .br-comp-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: var(--s1);
+      }
+      .br-comp-text {
+        font-size: 13px;
+        margin-top: var(--s1);
+        line-height: 1.5;
+      }
+      .br-bar {
+        height: 6px;
+        margin-top: var(--s2);
+        background: var(--border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .br-bar span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 3px;
+      }
+      .br-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+        align-items: center;
+        margin-bottom: var(--s3);
+      }
+      .br-range .btn.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .br-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s3);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .br-legend i {
+        display: inline-block;
+        width: 14px;
+        height: 3px;
+        margin-right: 4px;
+        vertical-align: middle;
+        border-radius: 2px;
+      }
+      .br-legend i.box {
+        height: 10px;
+      }
+      .br-chart {
+        position: relative;
+        height: 220px;
+      }
+      .br-chart.tall {
+        height: 300px;
+      }
+      .br-chart-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin: var(--s3) 0 var(--s1);
+      }
+      .br-notes {
+        margin: 0;
+        padding-left: 1.2em;
+        line-height: 1.7;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">市場寬度</h1>
+          <p class="page-subtitle">普通股收盤價站上 200 日均線的比例、8MA／200MA、Pink Zone 與指數背離，加上 0–100 綜合分數</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="市場">
+        <button class="tab active" role="tab" aria-selected="true" data-market="twse">上市</button>
+        <button class="tab" role="tab" aria-selected="false" data-market="tpex">上櫃</button>
+      </div>
+
+      <div id="br-state"></div>
+
+      <div id="br-body" hidden>
+        <section class="card" id="br-headline"></section>
+
+        <section class="card">
+          <h2 class="card-title">六個分項</h2>
+          <div class="br-comps" id="br-comps"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">指數與寬度</h2>
+          <div class="br-toolbar">
+            <div class="br-range" role="group" aria-label="期間">
+              <button class="btn btn-secondary" data-days="250">1 年</button>
+              <button class="btn btn-secondary active" data-days="750">3 年</button>
+              <button class="btn btn-secondary" data-days="0">全部</button>
+            </div>
+            <div class="br-legend" aria-hidden="true">
+              <span><i id="lg-8"></i>8MA</span>
+              <span><i id="lg-200"></i>200MA</span>
+              <span><i id="lg-raw"></i>每日寬度</span>
+              <span><i class="box" id="lg-pink"></i>Pink Zone</span>
+              <span>▲ 200MA 高點　▼ 200MA 低點　◆ 8MA 極端低點</span>
+            </div>
+          </div>
+          <div class="br-chart-label" id="br-index-label">指數</div>
+          <div class="br-chart"><canvas id="br-index-chart" aria-label="指數走勢" role="img"></canvas></div>
+          <div class="br-chart-label">寬度（站上 200 日均線比例）</div>
+          <div class="br-chart tall"><canvas id="br-breadth-chart" aria-label="市場寬度 8MA 與 200MA" role="img"></canvas></div>
+          <p class="hint" id="br-chart-note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">怎麼算</h2>
+          <ul class="br-notes">
+            <li>只算普通股（4 碼、不是 00 開頭）。每檔的 200 日均線只用有成交的日子；停牌或收盤價為 0 的那天跳過，不會讓那檔 200 天不列入。</li>
+            <li>寬度 = 收盤價高於自己 200 日均線的檔數 ÷ 當天有成交且已有 200 個成交日的檔數。8MA、200MA 是寬度的 EMA(8)、EMA(200)。</li>
+            <li>200MA 方向用遲滯判斷（單日變動超過 0.001 才換方向）。高低點用 find_peaks（distance 50、prominence 0.015），8MA 極端低點是低於 0.4 的低點。</li>
+            <li>Pink Zone：200MA 下彎而且 8MA 在 200MA 之下。背離比較 20、60 日的指數漲跌與 8MA 變化。</li>
+            <li>六個分項與綜合分數沿用 tradermonty market-breadth-analyzer 的計分方式（權重 25／20／20／15／10／10%）。歷史資料從 2020 年起，歷史百分位以此為基準。</li>
+            <li>本頁只做資訊整理，不構成投資建議。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/chart-theme.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/breadth.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const B = window.Breadth;
+        const stateEl = document.getElementById("br-state");
+        const bodyEl = document.getElementById("br-body");
+        const cache = {};
+        let market = new URLSearchParams(location.search).get("m") === "tpex" ? "tpex" : "twse";
+        let days = 750;
+        let charts = [];
+
+        const PINK = "rgba(214, 51, 132, 0.12)";
+        const colors = () => (window.ChartTheme ? window.ChartTheme.colors() : {});
+
+        function setLegend() {
+          const c = colors();
+          document.getElementById("lg-8").style.background = c.seriesA;
+          document.getElementById("lg-200").style.background = c.seriesC;
+          document.getElementById("lg-raw").style.background = "rgba(91, 100, 120, 0.45)";
+          document.getElementById("lg-pink").style.background = PINK;
+        }
+
+        // Shades the days in the Pink Zone behind the lines.
+        const pinkPlugin = {
+          id: "pinkZone",
+          beforeDatasetsDraw(chart, args, opts) {
+            const flags = opts.flags || [];
+            const { ctx, chartArea, scales } = chart;
+            const x = scales.x;
+            if (!flags.length || !x) return;
+            const step = flags.length > 1 ? (x.getPixelForValue(1) - x.getPixelForValue(0)) : 0;
+            ctx.save();
+            ctx.fillStyle = PINK;
+            let start = -1;
+            for (let i = 0; i <= flags.length; i++) {
+              const on = i < flags.length && flags[i];
+              if (on && start < 0) start = i;
+              if (!on && start >= 0) {
+                const x0 = x.getPixelForValue(start) - step / 2;
+                const x1 = x.getPixelForValue(i - 1) + step / 2;
+                ctx.fillRect(Math.max(x0, chartArea.left), chartArea.top, Math.min(x1, chartArea.right) - Math.max(x0, chartArea.left), chartArea.bottom - chartArea.top);
+                start = -1;
+              }
+            }
+            ctx.restore();
+          },
+        };
+
+        function markerData(dates, values, set) {
+          return dates.map((d, i) => (set.has(d) ? values[i] : null));
+        }
+
+        function baseOptions(c, yOpts) {
+          return {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: c.tooltipBg,
+                borderColor: c.tooltipBorder,
+                borderWidth: 1,
+                titleColor: c.tooltipText,
+                bodyColor: c.tooltipText,
+                filter: (item) => item.raw != null,
+              },
+            },
+            scales: {
+              x: { ticks: { color: c.tick, maxTicksLimit: window.innerWidth < 640 ? 4 : 8, maxRotation: 0 }, grid: { color: c.gridV } },
+              // Same y-axis width in both charts so their dates line up.
+              y: Object.assign({ ticks: { color: c.tick }, grid: { color: c.gridH }, afterFit: (sc) => { sc.width = 56; } }, yOpts || {}),
+            },
+          };
+        }
+
+        function drawCharts(data) {
+          charts.forEach((ch) => ch.destroy());
+          charts = [];
+          const s = data.series;
+          const [from, to] = B.sliceRange(s.date.length, days);
+          const cut = (arr) => arr.slice(from, to);
+          const dates = cut(s.date);
+          const hasIndex = cut(s.index).some((v) => v != null);
+          const first = dates[0];
+          const firstIndex = s.date[s.index.findIndex((v) => v != null)];
+          document.getElementById("br-index-label").textContent = B.INDEX_NAME[market];
+          document.getElementById("br-chart-note").textContent =
+            `顯示 ${first} 到 ${dates[dates.length - 1]}，共 ${dates.length} 個交易日。` +
+            (firstIndex && firstIndex > first ? `${B.INDEX_NAME[market]}資料從 ${firstIndex} 開始。` : "");
+          if (typeof Chart === "undefined") {
+            document.getElementById("br-chart-note").textContent += "（圖表元件載入失敗，請重新整理。）";
+            return;
+          }
+          const c = colors();
+          const m = data.markers || {};
+          const ma200 = cut(s.ma200);
+          const ma8 = cut(s.ma8);
+          charts.push(
+            new Chart(document.getElementById("br-index-chart"), {
+              type: "line",
+              data: {
+                labels: dates,
+                datasets: [
+                  { label: B.INDEX_NAME[market], data: cut(s.index), borderColor: c.seriesB, borderWidth: 2, pointRadius: 0, spanGaps: false },
+                ],
+              },
+              options: baseOptions(c),
+              plugins: [pinkPlugin],
+            }),
+          );
+          charts[0].options.plugins.pinkZone = { flags: cut(s.pink) };
+          charts[0].update();
+          if (!hasIndex) document.getElementById("br-chart-note").textContent += "這段期間沒有指數資料。";
+
+          const pt = (sym, color) => ({ pointStyle: sym, pointRadius: 7, pointHoverRadius: 8, showLine: false, borderColor: c.tooltipBg, borderWidth: 2, backgroundColor: color });
+          const br = new Chart(document.getElementById("br-breadth-chart"), {
+            type: "line",
+            data: {
+              labels: dates,
+              datasets: [
+                { label: "每日寬度", data: cut(s.raw), borderColor: "rgba(91, 100, 120, 0.45)", borderWidth: 1, pointRadius: 0 },
+                { label: "8MA", data: ma8, borderColor: c.seriesA, borderWidth: 2, pointRadius: 0 },
+                { label: "200MA", data: ma200, borderColor: c.seriesC, borderWidth: 2, pointRadius: 0 },
+                Object.assign({ label: "200MA 高點", data: markerData(dates, ma200, new Set(m.peaks || [])) }, pt("triangle", c.up)),
+                Object.assign({ label: "200MA 低點", data: markerData(dates, ma200, new Set(m.troughs || [])) }, pt("triangle", c.down), { rotation: 180 }),
+                Object.assign({ label: "8MA 極端低點", data: markerData(dates, ma8, new Set(m.extreme_troughs || [])) }, pt("rectRot", c.seriesA)),
+              ],
+            },
+            options: baseOptions(c, {
+              min: 0,
+              max: 1,
+              ticks: { color: c.tick, callback: (v) => Math.round(v * 100) + "%" },
+            }),
+            plugins: [pinkPlugin],
+          });
+          br.options.plugins.pinkZone = { flags: cut(s.pink) };
+          br.options.plugins.tooltip.callbacks = {
+            label: (item) => `${item.dataset.label}: ${(item.raw * 100).toFixed(1)}%`,
+          };
+          br.update();
+          charts.push(br);
+        }
+
+        function render(data) {
+          B.renderHeadline(document.getElementById("br-headline"), data);
+          B.renderComponents(document.getElementById("br-comps"), data);
+          bodyEl.hidden = false;
+          drawCharts(data);
+        }
+
+        async function load() {
+          stateEl.innerHTML = "";
+          if (!cache[market]) {
+            bodyEl.hidden = true;
+            UIData.renderState(stateEl, "loading", { rows: 6 });
+          }
+          try {
+            if (!cache[market]) cache[market] = await UIData.loadJSON(UIData.dataUrl(`breadth/${market}.json`));
+            stateEl.innerHTML = "";
+            render(cache[market]);
+          } catch (e) {
+            bodyEl.hidden = true;
+            if (e && e.status === 404) {
+              UIData.renderState(stateEl, "empty", { title: `${B.MARKETS[market]}的寬度資料還沒產生`, hint: "需要至少約 210 個交易日的收盤價，回補歷史資料後會出現。" });
+            } else {
+              UIData.renderState(stateEl, "error", { message: "寬度資料載入失敗", onRetry: load });
+            }
+          }
+        }
+
+        document.querySelectorAll(".tab[data-market]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            market = btn.dataset.market;
+            document.querySelectorAll(".tab[data-market]").forEach((b) => {
+              b.classList.toggle("active", b === btn);
+              b.setAttribute("aria-selected", b === btn ? "true" : "false");
+            });
+            const url = new URL(location.href);
+            if (market === "tpex") url.searchParams.set("m", "tpex");
+            else url.searchParams.delete("m");
+            history.replaceState(null, "", url);
+            load();
+          });
+          if (btn.dataset.market === market) btn.click();
+        });
+
+        document.querySelectorAll(".br-range [data-days]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            days = Number(btn.dataset.days);
+            document.querySelectorAll(".br-range [data-days]").forEach((b) => b.classList.toggle("active", b === btn));
+            if (cache[market]) drawCharts(cache[market]);
+          });
+        });
+
+        setLegend();
+      })();
+    </script>
+  </body>
+</html>
