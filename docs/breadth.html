@@ -170,6 +170,8 @@
         font-weight: 600;
         margin: var(--s3) 0 var(--s1);
       }
+      .br-tech { margin-top: var(--s3); color: var(--text-muted); }
+      .br-tech summary { cursor: pointer; font-size: 0.9em; }
       .br-notes {
         margin: 0;
         padding-left: 1.2em;
@@ -230,13 +232,25 @@
         <section class="card">
           <h2 class="card-title">怎麼算</h2>
           <ul class="br-notes">
-            <li>只算普通股（4 碼、不是 00 開頭）。每檔的 200 日均線只用有成交的日子；停牌或收盤價為 0 的那天跳過，不會讓那檔 200 天不列入。</li>
-            <li>寬度 = 收盤價高於自己 200 日均線的檔數 ÷ 當天有成交且已有 200 個成交日的檔數。8MA、200MA 是寬度的 EMA(8)、EMA(200)。</li>
-            <li>200MA 方向用遲滯判斷（單日變動超過 0.001 才換方向）。高低點用 find_peaks（distance 50、prominence 0.015），8MA 極端低點是低於 0.4 的低點。</li>
-            <li>Pink Zone：200MA 下彎而且 8MA 在 200MA 之下。背離比較 20、60 日的指數漲跌與 8MA 變化。</li>
-            <li>六個分項與綜合分數沿用 tradermonty market-breadth-analyzer 的計分方式（權重 25／20／20／15／10／10%）。歷史資料從 2020 年起，歷史百分位以此為基準。</li>
+            <li><strong>寬度在看什麼：</strong>大盤指數可能只被幾檔權值股撐住。寬度改看「有多少股票還站在自己的長期均線（200 日線，約一年）之上」，比例越高代表越多股票處在多頭，漲勢越普遍。</li>
+            <li><strong>算哪些股票：</strong>只算一般公司股票，不含 ETF。停牌、沒成交的日子直接跳過，不影響那檔股票。</li>
+            <li><strong>兩條線：</strong>每天的比例跳動很大，所以畫兩條平滑線。8MA 是短線（約兩週的平均），反應快；200MA 是長線（約一年的平均），代表大方向。</li>
+            <li><strong>高點與低點：</strong>圖上標出 200MA 明顯的波段高點與低點；8MA 掉到 40% 以下又回頭的地方，標成「極端低點」，這通常出現在一波急跌之後。</li>
+            <li><strong>Pink Zone（粉紅區）：</strong>長線 200MA 往下走，而且短線 8MA 還在長線之下，代表多數股票同時轉弱，是警戒區。</li>
+            <li><strong>背離：</strong>指數在漲、但站上均線的股票卻變少（或反過來），代表指數和多數股票走的方向不一致，例如漲勢只靠少數權值股撐著。</li>
+            <li><strong>綜合分數（0–100）：</strong>把六個面向（目前寬度高低、短長線交叉、所在循環位置、是否在警戒區、跟 2020 年以來的歷史比、背離）各打一個分數，再加權平均。分數越高代表市場越健康，越低越弱。</li>
             <li>本頁只做資訊整理，不構成投資建議。</li>
           </ul>
+          <details class="br-tech">
+            <summary>技術細節</summary>
+            <ul class="br-notes">
+              <li>只算普通股（4 碼、不是 00 開頭）。每檔的 200 日均線只用有成交的日子；停牌或收盤價為 0 的那天跳過，不會讓那檔 200 天不列入。</li>
+              <li>寬度 = 收盤價高於自己 200 日均線的檔數 ÷ 當天有成交且已有 200 個成交日的檔數。8MA、200MA 是寬度的 EMA(8)、EMA(200)。</li>
+              <li>200MA 方向用遲滯判斷（單日變動超過 0.001 才換方向）。高低點用 find_peaks（distance 50、prominence 0.015），8MA 極端低點是低於 0.4 的低點。</li>
+              <li>Pink Zone：200MA 下彎而且 8MA 在 200MA 之下。背離比較 20、60 日的指數漲跌與 8MA 變化。</li>
+              <li>六個分項與綜合分數沿用 tradermonty market-breadth-analyzer 的計分方式（權重 25／20／20／15／10／10%）。歷史資料從 2020 年起，歷史百分位以此為基準。</li>
+            </ul>
+          </details>
         </section>
       </div>
     </main>
