@@ -8,7 +8,7 @@
       name="description"
       content="台股即時數據觀測平台：上市／上櫃大盤走勢、個股行情、跳空漲跌、處置股票、VCP 選股與權證篩選，每日自動更新。"
     />
-    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="theme-color" content="#090d16" />
     <link rel="canonical" href="https://observe.smallplum.xyz/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Market Observer 市場觀測站" />
@@ -29,7 +29,7 @@
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/ui.css" />
     <script
       src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
@@ -155,6 +155,7 @@
   </head>
   <body>
     <header id="site-header"></header>
+    <div id="ticker" class="ticker" aria-label="今日行情" hidden></div>
 
     <div class="container" id="main">
       <div class="page-header">
@@ -169,25 +170,72 @@
       </div>
       <div class="grid">
         <div class="main-content">
-          <div class="card" style="margin-bottom: 1.5rem">
-            <div class="card-title">
-              <span>大盤指數趨勢 (上市 / 上櫃)</span>
-              <div
-                id="index-date"
-                style="
-                  font-size: 0.65rem;
-                  font-weight: normal;
-                  color: var(--text-muted);
-                  text-transform: none;
-                  letter-spacing: 0.05em;
-                "
-              ></div>
+          <section class="card hero-card" aria-labelledby="hero-label">
+            <div class="hero-head">
+              <span id="hero-label" class="hero-label">加權指數</span>
+              <span id="hero-index" class="hero-index">--</span>
+              <span id="hero-change" class="hero-change">--</span>
+              <div id="index-date" class="hero-date"></div>
             </div>
-            <div style="height: 300px; position: relative">
-              <canvas id="indexChart"></canvas>
+            <div class="hero-chart">
+              <canvas id="indexChart" aria-label="上市／上櫃大盤指數走勢"></canvas>
+            </div>
+          </section>
+        </div>
+        <div class="sidebar">
+          <div class="sidebar-section">
+            <section class="card breadth-card" aria-labelledby="breadth-title">
+              <div class="card-title">
+                <a id="breadth-title" href="breadth">市場寬度</a>
+              </div>
+              <div id="breadth-mini" class="breadth-mini">
+                <svg class="gauge" viewBox="0 0 108 108" role="img" aria-label="市場寬度綜合分數">
+                  <circle cx="54" cy="54" r="44" class="gauge-track"></circle>
+                  <circle id="breadth-arc" cx="54" cy="54" r="44" class="gauge-arc" stroke-dasharray="0 277" transform="rotate(-90 54 54)"></circle>
+                  <text id="breadth-score" x="54" y="62" text-anchor="middle">--</text>
+                </svg>
+                <div class="breadth-meta">
+                  <span id="breadth-zone" class="breadth-zone">載入中</span>
+                  <p id="breadth-detail"></p>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="sidebar-section">
+            <div id="market-summary" class="stats stats-bare" role="group" aria-label="市場摘要">
+              <div class="stat-item" hidden>
+                <span class="stat-label">上市指數</span>
+                <span id="summary-index-twse" class="stat-value">--</span>
+                <span id="summary-changes-twse" class="stat-change">--</span>
+                <svg id="spark-index-twse" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">上櫃指數</span>
+                <span id="summary-index-tpex" class="stat-value">--</span>
+                <span id="summary-changes-tpex" class="stat-change">--</span>
+                <svg id="spark-index-tpex" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">成交金額(合計)</span>
+                <span id="summary-turnover" class="stat-value">--</span>
+                <svg id="spark-turnover" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">成交股數(合計)</span>
+                <span id="summary-volume" class="stat-value">--</span>
+                <svg id="spark-volume" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">成交比數(合計)</span>
+                <span id="summary-transactions" class="stat-value">--</span>
+                <svg id="spark-transactions" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
+              </div>
             </div>
           </div>
-
+        </div>
+      </div>
+      <div class="grid grid-lower">
+        <div class="main-content">
           <div class="card">
             <div class="card-title card-title-center">
               <span
@@ -305,43 +353,7 @@
             </div>
           </div>
         </div>
-
         <div class="sidebar">
-          <div class="sidebar-section">
-            <div class="card">
-              <div class="card-title card-title-center">市場摘要</div>
-              <div id="market-summary" class="stats">
-                <div class="stat-item">
-                  <span class="stat-label">上市指數</span>
-                  <span id="summary-index-twse" class="stat-value">--</span>
-                  <span id="summary-changes-twse" class="stat-change">--</span>
-                  <svg id="spark-index-twse" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">上櫃指數</span>
-                  <span id="summary-index-tpex" class="stat-value">--</span>
-                  <span id="summary-changes-tpex" class="stat-change">--</span>
-                  <svg id="spark-index-tpex" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">成交金額(合計)</span>
-                  <span id="summary-turnover" class="stat-value">--</span>
-                  <svg id="spark-turnover" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">成交股數(合計)</span>
-                  <span id="summary-volume" class="stat-value">--</span>
-                  <svg id="spark-volume" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">成交比數(合計)</span>
-                  <span id="summary-transactions" class="stat-value">--</span>
-                  <svg id="spark-transactions" class="stat-spark" viewBox="0 0 100 24" preserveAspectRatio="none"></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="sidebar-section">
             <div class="card">
               <div class="card-title card-title-center">
@@ -355,8 +367,8 @@
                       letter-spacing: inherit;
                       text-transform: inherit;
                       border: none;
-                      padding: 0;
-                      background: transparent;
+                      padding: 0 22px 0 0;
+                      background-color: transparent; background-position: right 4px center;
                       cursor: pointer;
                       color: inherit;
                       font-family: inherit;
@@ -367,18 +379,10 @@
                   </select>
                   <span id="gap-count" class="badge badge-accent"></span>
                 </div>
-              </div>
-              <div
-                style="
-                  margin-bottom: 0.75rem;
-                  display: flex;
-                  justify-content: flex-end;
-                "
-              >
                 <select
                   id="gap-sort"
                   class="date-select"
-                  style="font-size: 0.75rem; padding: 0.25rem 0.5rem"
+                  style="margin-left: auto; font-size: 0.75rem; padding: 0.25rem 1.75rem 0.25rem 0.5rem; background-position: right 6px center;"
                 >
                   <option value="gap_diff-desc">漲點 ↓</option>
                   <option value="gap_diff-asc">漲點 ↑</option>
@@ -394,7 +398,6 @@
               </div>
             </div>
           </div>
-
           <div class="sidebar-section">
             <div class="card">
               <div class="card-title card-title-center">
@@ -408,7 +411,8 @@
                 <div class="loader" style="height: 100px">載入中...</div>
               </div>
             </div>
-          </div>
+        </div>
+      </div>
     </div>
 
     <div
@@ -441,6 +445,7 @@
     <script src="assets/csv.js"></script>
     <script src="assets/chart-theme.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/market-hero.js"></script>
     <script>
       const MARKETS = ["twse", "tpex"];
       const MARKET_LABEL = { twse: "上市", tpex: "上櫃" };
@@ -507,6 +512,7 @@
             return;
           }
           document.getElementById("result-state").innerHTML = "";
+          MarketHero.loadBreadth("twse");
 
           const twseDates = fullManifest.twse?.daily_price || [];
           const tpexDates = fullManifest.tpex?.daily_price || [];
@@ -736,6 +742,7 @@
 
         renderIndexStat("twse", twseEntry);
         renderIndexStat("tpex", tpexEntry);
+        MarketHero.syncHero("summary-index-twse", "summary-changes-twse");
 
         const turnover =
           (twseEntry?.turnover || 0) + (tpexEntry?.turnover || 0);
@@ -744,7 +751,7 @@
           (twseEntry?.transactions || 0) + (tpexEntry?.transactions || 0);
 
         document.getElementById("summary-turnover").textContent =
-          Math.round(turnover / 100000000) + " 億";
+          Math.round(turnover / 100000000).toLocaleString() + " 億";
         document.getElementById("summary-volume").textContent =
           Math.round(volume / 100000000) + " 億";
         document.getElementById("summary-transactions").textContent =
@@ -885,6 +892,14 @@
           selectedKeys = new Set([...selectedKeys].filter((k) => present.has(k)));
 
           filterStocks();
+          MarketHero.renderTicker(
+            document.getElementById("ticker"),
+            [
+              { name: "加權", entry: findIndexEntry(indexDataTwse, date) },
+              { name: "櫃買", entry: findIndexEntry(indexDataTpex, date) },
+            ],
+            currentStockData,
+          );
           await loadGapData(date);
           await loadPunishData(date);
           if (loadFailed) markLoadFailed();
@@ -968,25 +983,16 @@
 
         data.forEach((stock) => {
           const item = document.createElement("div");
-          item.className = "list-item";
-          item.style.display = "flex";
-          item.style.justifyContent = "space-between";
-          item.style.alignItems = "center";
+          item.className = "list-item row";
 
           const isUp = type === "gap_jump";
           const priceClass = isUp ? "price-up" : "price-down";
           const diffPrefix = stock.gap_diff > 0 ? "+" : "";
 
           item.innerHTML = `
-                    <div>
-                        <div style="font-weight: 700; color: var(--text);"><a href="https://www.cnyes.com/twstock/${stock.id}/analysis/performance" target="_blank" class="stock-link">${stock.name}</a> <a href="stock?id=${stock.id}" class="stock-link" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">${stock.id}</a> <span class="tag">${MARKET_LABEL[stock.market]}</span></div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">量: ${(stock.volume / 1000).toFixed(0)} 張</div>
-                    </div>
-                    <div style="text-align: right;">
-                        <div class="${priceClass}" style="font-size: 1rem;">${stock.today_close}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">${diffPrefix}${stock.gap_diff} (${stock.gap_ratio}%)</div>
-                    </div>
-                `;
+            <a class="row-name" href="stock?id=${stock.id}"><span class="row-code">${stock.id}</span>${stock.name}</a>
+            <span class="row-val ${priceClass}" title="收盤 ${stock.today_close}，跳空 ${diffPrefix}${stock.gap_diff}，量 ${(stock.volume / 1000).toFixed(0)} 張">${diffPrefix}${stock.gap_ratio}%</span>
+          `;
           container.appendChild(item);
         });
       }
@@ -1006,18 +1012,15 @@
 
         currentPunishData.forEach((stock) => {
           const item = document.createElement("div");
-          item.className = "list-item";
+          item.className = "list-item row-stack";
 
           item.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem;">
-                        <div style="font-weight: 700; color: var(--text);"><a href="https://www.cnyes.com/twstock/${stock.id}/analysis/performance" target="_blank" class="stock-link">${stock.name}</a> <a href="stock?id=${stock.id}" class="stock-link" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">${stock.id}</a> <span class="tag">${MARKET_LABEL[stock.market]}</span></div>
-                        <span class="tag tag-danger" style="margin: 0;">${stock.measure}</span>
-                    </div>
-                    <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
-                        <span>期間: ${stock.from} ~ ${stock.to}</span>
-                        <span>次數: ${stock.accumulated}</span>
-                    </div>
-                `;
+            <div class="row-line">
+              <a class="row-name" href="stock?id=${stock.id}"><span class="row-code">${stock.id}</span>${stock.name}</a>
+              <span class="row-tag">${stock.measure}</span>
+            </div>
+            <div class="row-sub">${stock.from} ~ ${stock.to}，第 ${stock.accumulated} 次</div>
+          `;
           container.appendChild(item);
         });
       }
@@ -1231,7 +1234,7 @@
         );
 
         const c = ChartTheme.colors();
-        const monoFont = { family: '"Inter", "Noto Sans TC", sans-serif', size: 10 };
+        const monoFont = { family: '"Chakra Petch", "Inter", "Noto Sans TC", sans-serif', size: 11 };
 
         // Daily turnover (NT$) per market, drawn as stacked translucent bars
         // along the bottom of the chart on a hidden axis. The axis max is
@@ -1263,9 +1266,9 @@
                 label: "上市加權指數",
                 data: twseSeries,
                 borderColor: c.seriesA,
-                backgroundColor: c.seriesA,
-                borderWidth: 1.5,
-                fill: false,
+                backgroundColor: ChartTheme.areaFill(c.seriesA),
+                borderWidth: 2.5,
+                fill: "origin",
                 tension: 0.15,
                 pointRadius: 0,
                 pointHoverRadius: 3,
@@ -1279,6 +1282,7 @@
                 borderColor: c.seriesB,
                 backgroundColor: c.seriesB,
                 borderWidth: 1.5,
+                borderDash: [4, 4],
                 fill: false,
                 tension: 0.15,
                 pointRadius: 0,
@@ -1291,7 +1295,7 @@
                 type: "bar",
                 label: "上市成交金額",
                 data: twseVol,
-                backgroundColor: withAlpha(c.seriesA, 0.3),
+                backgroundColor: withAlpha(c.seriesA, 0.14),
                 borderWidth: 0,
                 stack: "volume",
                 yAxisID: "yVol",
@@ -1301,7 +1305,7 @@
                 type: "bar",
                 label: "上櫃成交金額",
                 data: tpexVol,
-                backgroundColor: withAlpha(c.seriesB, 0.3),
+                backgroundColor: withAlpha(c.seriesB, 0.14),
                 borderWidth: 0,
                 stack: "volume",
                 yAxisID: "yVol",
@@ -1319,8 +1323,9 @@
                 position: "top",
                 align: "end",
                 labels: {
-                  boxWidth: 10,
-                  boxHeight: 1,
+                  filter: (item) => !/成交金額/.test(item.text),
+                  boxWidth: 14,
+                  boxHeight: 2,
                   font: monoFont,
                   color: c.tick,
                 },
@@ -1357,23 +1362,23 @@
                 position: "left",
                 grid: { color: c.gridH },
                 border: { color: c.gridH },
-                ticks: { font: monoFont, color: c.seriesA },
+                ticks: { font: monoFont, color: c.tick },
               },
               y1: {
                 beginAtZero: false,
                 position: "right",
                 grid: { display: false },
                 border: { color: c.gridH },
-                ticks: { font: monoFont, color: c.seriesB },
+                ticks: { font: monoFont, color: c.seriesB, maxTicksLimit: 6 },
               },
               x: {
-                grid: { color: c.gridV },
+                grid: { display: false },
                 border: { color: c.gridH },
                 ticks: {
                   font: monoFont,
                   color: c.tick,
-                  maxRotation: 45,
-                  minRotation: 45,
+                  maxRotation: 0,
+                  autoSkipPadding: 24,
                 },
               },
             },

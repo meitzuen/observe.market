@@ -5,11 +5,11 @@
   // Every date/time in an event is Taipei time (UTC+8, no DST).
 
   const CATS = {
-    us: { label: "美國總經", color: "#3b5bdb" },
-    cb: { label: "央行利率", color: "#0b7285" },
-    tw: { label: "台股市場", color: "#c0262d" },
-    usm: { label: "美股市場", color: "#7048e8" },
-    er: { label: "財報與產業", color: "#e67700" },
+    us: { label: "美國總經", color: "#7fb0ff" },
+    cb: { label: "央行利率", color: "#5fd0e6" },
+    tw: { label: "台股市場", color: "#ff7a7e" },
+    usm: { label: "美股市場", color: "#b99cff" },
+    er: { label: "財報與產業", color: "#f5b544" },
   };
   const LABEL_TO_CAT = Object.fromEntries(Object.entries(CATS).map(([k, v]) => [v.label, k]));
   const FIELDS = ["date", "time", "category", "importance", "title", "note", "estimated", "source", "uid"];

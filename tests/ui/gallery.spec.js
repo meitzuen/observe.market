@@ -17,7 +17,7 @@ test("gallery renders every component with design tokens applied", async ({ page
     ).toBeVisible();
   }
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe("rgb(246, 247, 251)");
+  expect(bg).toBe("rgb(9, 13, 22)");
   const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
   expect(font).toContain("Inter");
   expect(errors).toEqual([]);
@@ -46,11 +46,11 @@ test("renderState escapes message text", async ({ page }) => {
 test("ChartTheme reads tokens and UITable is available", async ({ page }) => {
   await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
   const c = await page.evaluate(() => ChartTheme.colors());
-  expect(c.up).toBe("#c0262d");
-  expect(c.down).toBe("#16794a");
-  expect(c.seriesA).toBe("#3b5bdb");
-  expect(c.seriesB).toBe("#0b7285");
-  expect(c.seriesC).toBe("#e67700");
+  expect(c.up).toBe("#ff5a5f");
+  expect(c.down).toBe("#2fd08a");
+  expect(c.seriesA).toBe("#f5b544");
+  expect(c.seriesB).toBe("#5aa9ff");
+  expect(c.seriesC).toBe("#c38bff");
   for (const k of ["gridH", "gridV", "tick", "tooltipBg", "tooltipBorder", "tooltipText"]) {
     expect(c[k], k).toBeTruthy();
   }
@@ -68,5 +68,5 @@ test("ChartTheme reads tokens and UITable is available", async ({ page }) => {
   });
   expect(overridden.up).toBe("#123456");
   expect(overridden.seriesB).toBe("#654321");
-  expect(await page.evaluate(() => ChartTheme.colors().up)).toBe("#c0262d");
+  expect(await page.evaluate(() => ChartTheme.colors().up)).toBe("#ff5a5f");
 });

@@ -7,7 +7,7 @@
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/ui.css" />
     <script
       src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
@@ -22,6 +22,7 @@
   </head>
   <body data-market="tpex">
     <header id="site-header"></header>
+    <div id="ticker" class="ticker" aria-label="今日行情" hidden></div>
 
     <div class="container" id="main">
       <div class="page-header">
@@ -36,23 +37,62 @@
       </div>
       <div class="grid">
         <div class="main-content">
-          <div class="card" style="margin-bottom: 1.5rem">
-            <div class="card-title">
-              <span>大盤指數趨勢</span>
-              <div
-                id="index-date"
-                style="
-                  font-size: 0.875rem;
-                  font-weight: normal;
-                  color: var(--text-muted);
-                "
-              ></div>
+          <section class="card hero-card" aria-labelledby="hero-label">
+            <div class="hero-head">
+              <span id="hero-label" class="hero-label">櫃買指數</span>
+              <span id="hero-index" class="hero-index">--</span>
+              <span id="hero-change" class="hero-change">--</span>
+              <div id="index-date" class="hero-date"></div>
             </div>
-            <div style="height: 300px; position: relative">
-              <canvas id="indexChart"></canvas>
+            <div class="hero-chart">
+              <canvas id="indexChart" aria-label="櫃買指數走勢"></canvas>
+            </div>
+          </section>
+        </div>
+        <div class="sidebar">
+          <div class="sidebar-section">
+            <section class="card breadth-card" aria-labelledby="breadth-title">
+              <div class="card-title">
+                <a id="breadth-title" href="breadth">市場寬度</a>
+              </div>
+              <div id="breadth-mini" class="breadth-mini">
+                <svg class="gauge" viewBox="0 0 108 108" role="img" aria-label="市場寬度綜合分數">
+                  <circle cx="54" cy="54" r="44" class="gauge-track"></circle>
+                  <circle id="breadth-arc" cx="54" cy="54" r="44" class="gauge-arc" stroke-dasharray="0 277" transform="rotate(-90 54 54)"></circle>
+                  <text id="breadth-score" x="54" y="62" text-anchor="middle">--</text>
+                </svg>
+                <div class="breadth-meta">
+                  <span id="breadth-zone" class="breadth-zone">載入中</span>
+                  <p id="breadth-detail"></p>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="sidebar-section">
+            <div id="market-summary" class="stats stats-bare" role="group" aria-label="市場摘要">
+              <div class="stat-item" hidden>
+                <span class="stat-label">大盤指數</span>
+                <span id="summary-index" class="stat-value">--</span>
+                <span id="summary-changes" class="stat-change">--</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">成交金額</span>
+                <span id="summary-turnover" class="stat-value">--</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">成交股數</span>
+                <span id="summary-volume" class="stat-value">--</span>
+              </div>
+              <div class="stat-item span-2">
+                <span class="stat-label">成交比數</span>
+                <span id="summary-transactions" class="stat-value">--</span>
+              </div>
             </div>
           </div>
-
+        </div>
+      </div>
+      <div class="grid grid-lower">
+        <div class="main-content">
           <div class="card">
             <div class="card-title card-title-center">
               <span
@@ -166,36 +206,7 @@
             </div>
           </div>
         </div>
-
         <div class="sidebar">
-          <div class="sidebar-section">
-            <div class="card">
-              <div class="card-title card-title-center">市場摘要</div>
-              <div id="market-summary" class="stats">
-                <div
-                  class="stat-item"
-                  style="border-left: 4px solid var(--text)"
-                >
-                  <span class="stat-label">大盤指數</span>
-                  <span id="summary-index" class="stat-value">--</span>
-                  <span id="summary-changes" class="stat-change">--</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">成交金額</span>
-                  <span id="summary-turnover" class="stat-value">--</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">成交股數</span>
-                  <span id="summary-volume" class="stat-value">--</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-label">成交比數</span>
-                  <span id="summary-transactions" class="stat-value">--</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="sidebar-section">
             <div class="card">
               <div class="card-title card-title-center">
@@ -209,8 +220,8 @@
                       letter-spacing: inherit;
                       text-transform: inherit;
                       border: none;
-                      padding: 0;
-                      background: transparent;
+                      padding: 0 22px 0 0;
+                      background-color: transparent; background-position: right 4px center;
                       cursor: pointer;
                       color: inherit;
                       font-family: inherit;
@@ -221,18 +232,10 @@
                   </select>
                   <span id="gap-count" class="badge badge-accent"></span>
                 </div>
-              </div>
-              <div
-                style="
-                  margin-bottom: 0.75rem;
-                  display: flex;
-                  justify-content: flex-end;
-                "
-              >
                 <select
                   id="gap-sort"
                   class="date-select"
-                  style="font-size: 0.75rem; padding: 0.25rem 0.5rem"
+                  style="margin-left: auto; font-size: 0.75rem; padding: 0.25rem 1.75rem 0.25rem 0.5rem; background-position: right 6px center;"
                 >
                   <option value="diff-desc">漲點 ↓</option>
                   <option value="diff-asc">漲點 ↑</option>
@@ -248,7 +251,6 @@
               </div>
             </div>
           </div>
-
           <div class="sidebar-section">
             <div class="card">
               <div class="card-title card-title-center">
@@ -270,6 +272,7 @@
     <script src="assets/data.js"></script>
     <script src="assets/chart-theme.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/market-hero.js"></script>
     <script src="assets/market-page.js"></script>
   </body>
 </html>

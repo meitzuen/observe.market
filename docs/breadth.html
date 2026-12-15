@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/ui.css" />
@@ -270,14 +270,14 @@
         let days = 750;
         let charts = [];
 
-        const PINK = "rgba(214, 51, 132, 0.12)";
+        const PINK = "rgba(255, 110, 170, 0.12)";
         const colors = () => (window.ChartTheme ? window.ChartTheme.colors() : {});
 
         function setLegend() {
           const c = colors();
           document.getElementById("lg-8").style.background = c.seriesA;
           document.getElementById("lg-200").style.background = c.seriesC;
-          document.getElementById("lg-raw").style.background = "rgba(91, 100, 120, 0.45)";
+          document.getElementById("lg-raw").style.background = "rgba(154, 168, 192, 0.45)";
           document.getElementById("lg-pink").style.background = PINK;
         }
 
@@ -381,7 +381,7 @@
             data: {
               labels: dates,
               datasets: [
-                { label: "每日寬度", data: cut(s.raw), borderColor: "rgba(91, 100, 120, 0.45)", borderWidth: 1, pointRadius: 0 },
+                { label: "每日寬度", data: cut(s.raw), borderColor: "rgba(154, 168, 192, 0.45)", borderWidth: 1, pointRadius: 0 },
                 { label: "8MA", data: ma8, borderColor: c.seriesA, borderWidth: 2, pointRadius: 0 },
                 { label: "200MA", data: ma200, borderColor: c.seriesC, borderWidth: 2, pointRadius: 0 },
                 Object.assign({ label: "200MA 高點", data: markerData(dates, ma200, new Set(m.peaks || [])) }, pt("triangle", c.up)),
