@@ -91,7 +91,7 @@ test("applyNavOrder: reorders groups and items, ignores unknowns, keeps the rest
   assert.deepEqual(hrefs.slice(0, 3), ["vcp", "punish", "disposal"]);
   assert.equal(hrefs.length, 11);
   // Pages never move between groups and nothing is lost.
-  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 30);
+  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 31);
   // The default NAV is untouched.
   assert.equal(Shell.NAV[0].label, "市場");
   assert.equal(Shell.NAV[1].items[0].href, "punish");
@@ -107,4 +107,12 @@ test("applyNavOrder: empty, missing or malformed order returns the default", () 
 test("navToOrder round-trips through applyNavOrder", () => {
   const order = Shell.navToOrder(Shell.NAV.slice().reverse());
   assert.deepEqual(Shell.navToOrder(Shell.applyNavOrder(Shell.NAV, order)), order);
+});
+
+test("applyNavOrder: a page missing from a saved order (fire) stays in its group, last", () => {
+  const personal = Shell.NAV.find((g) => g.label === "個人");
+  const saved = { groups: [{ label: "個人", items: personal.items.map((it) => it.href).filter((h) => h !== "fire").reverse() }] };
+  const out = Shell.applyNavOrder(Shell.NAV, saved).find((g) => g.label === "個人");
+  assert.equal(out.items.length, personal.items.length);
+  assert.equal(out.items[out.items.length - 1].href, "fire");
 });
