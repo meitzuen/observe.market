@@ -13,15 +13,21 @@
 
 頭肩頂是同一套規則在鏡像價格（取負的對數）上執行。
 
+量能確認：``cross_vol_ratio`` 為突破（跌破）頸線當天的量 / 前 20 日均量，
+``vol_confirmed`` = 已突破且量比 >= ``BREAKOUT_VOL_RATIO``。
+只看普通股、當日成交金額 >= ``strategy_common.MIN_AMOUNT``。
+
 讀取 ``docs/data/{market}/stock_history/{id}.json``，輸出
 ``docs/data/{market}/hs_bottom/{date}.json`` 與 ``hs_top/{date}.json``。
 """
 
 import argparse
-import json
 import math
-import os
 from itertools import combinations
+
+import strategy_common as sc
+
+TYPES = ("hs_bottom", "hs_top")
 
 LOOKBACK_DAYS = 120
 MIN_POINTS = 40
@@ -39,6 +45,8 @@ PRIOR_BARS = 40
 PRIOR_DROP = 0.08  # 左肩之前要有的跌幅
 FORMING_MAX_GAP = 0.10  # forming：收盤距頸線不超過
 BREAKOUT_RECENT = 3
+BREAKOUT_VOL_RATIO = 1.5  # 突破日量 / 前 20 日均量
+VOL_AVG_DAYS = 20
 MAX_RESULTS = 300
 
 
@@ -106,6 +114,7 @@ def _find_bottom(lo, hi, cl):
             "c": c,
             "status": status,
             "days_since_cross": None if first_cross is None else last - first_cross,
+            "first_cross": first_cross,
             "neck_last": neck(last),
             "depth": depth,
             "key": (c, -shoulder_diff),
@@ -129,9 +138,14 @@ def analyze_stock(points):
 
     last = points[-1]
     prev_close = points[-2]["close"]
-    prior_vol = [p.get("volume") or 0 for p in points[-21:-1]]
-    avg_vol = sum(prior_vol) / len(prior_vol)
-    vol_ratio = round((last.get("volume") or 0) / avg_vol, 2) if avg_vol > 0 else None
+    vols = [p.get("volume") or 0 for p in points]
+
+    def ratio_at(i):
+        prior = vols[max(0, i - VOL_AVG_DAYS) : i]
+        avg = sum(prior) / len(prior) if prior else 0
+        return round(vols[i] / avg, 2) if avg > 0 else None
+
+    vol_ratio = ratio_at(len(points) - 1)
 
     results = []
     for pattern, sign in (("bottom", 1), ("top", -1)):
@@ -151,6 +165,8 @@ def analyze_stock(points):
         neck = price(cand["neck_last"])
         target = price(cand["neck_last"] + cand["depth"])
         a, b, c = cand["a"], cand["b"], cand["c"]
+        fc = cand["first_cross"]
+        cross_vol = ratio_at(fc) if fc is not None else None
         results.append(
             {
                 "pattern": pattern,
@@ -169,118 +185,67 @@ def analyze_stock(points):
                 "right_shoulder_date": points[c]["date"],
                 "right_shoulder_price": round(price(lo[c]), 2),
                 "vol_ratio": vol_ratio,
+                "cross_vol_ratio": cross_vol,
+                "vol_confirmed": bool(
+                    cand["status"] == "breakout"
+                    and cross_vol is not None
+                    and cross_vol >= BREAKOUT_VOL_RATIO
+                ),
             }
         )
     return results
 
 
-def run_strategy_for_market(market_type, date_str=None, data_dir=None):
-    if data_dir is None:
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        data_dir = os.path.join(base_dir, "docs", "data")
-    market_dir = os.path.join(data_dir, market_type)
-    price_dir = os.path.join(market_dir, "daily_price")
-    history_dir = os.path.join(market_dir, "stock_history")
-
-    if not os.path.exists(price_dir) or not os.path.exists(history_dir):
-        print(f"Missing price/history data for {market_type}, skipping.")
-        return
-
-    dates = sorted(f[:-5] for f in os.listdir(price_dir) if f.endswith(".json"))
-    if not dates:
-        print(f"No daily price data available for {market_type}.")
-        return
-    today_date = date_str if date_str else dates[-1]
-    if today_date not in dates:
-        print(f"Data for {today_date} not found in {market_type} price data.")
-        return
-
-    with open(os.path.join(price_dir, f"{today_date}.json"), encoding="utf-8") as f:
-        today_data = json.load(f)
-
-    found = {"bottom": [], "top": []}
-    for stock in today_data:
-        history_path = os.path.join(history_dir, f"{stock['id']}.json")
-        if not os.path.exists(history_path):
-            continue
-        with open(history_path, encoding="utf-8") as f:
-            points = json.load(f)
-        points = [p for p in points if p["date"] <= today_date]
-        if not points or points[-1]["date"] != today_date:
-            continue
-        for r in analyze_stock(points):
-            found[r["pattern"]].append({"id": stock["id"], "name": stock["name"], **r})
-
-    for pattern, rows in found.items():
-        _write_rows(market_dir, pattern, today_date, rows)
-        print(f"[{market_type}] {len(rows)} head-and-shoulders {pattern} for {today_date}.")
-
-
-def _write_rows(market_dir, pattern, date, rows):
+def _sort(rows):
     # 已突破的排前面，其次依距頸線距離由近到遠
     rows.sort(key=lambda r: (r["status"] != "breakout", abs(r["dist_to_neckline_pct"])))
-    out_dir = os.path.join(market_dir, f"hs_{pattern}")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, f"{date}.json"), "w", encoding="utf-8") as f:
-        json.dump(rows[:MAX_RESULTS], f, ensure_ascii=False, separators=(",", ":"))
+    return rows[:MAX_RESULTS]
 
 
-def backfill_market(market_type, data_dir=None):
-    """為 daily_price 的每個歷史日期產生訊號（每檔歷史只讀一次）。
-
-    每個日期只使用該日以前的日 K，結果與逐日執行 run_strategy_for_market 相同。
-    """
-    if data_dir is None:
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        data_dir = os.path.join(base_dir, "docs", "data")
-    market_dir = os.path.join(data_dir, market_type)
-    price_dir = os.path.join(market_dir, "daily_price")
-    history_dir = os.path.join(market_dir, "stock_history")
-    if not os.path.exists(price_dir) or not os.path.exists(history_dir):
-        print(f"Missing price/history data for {market_type}, skipping.")
-        return
-
-    names = {}  # date -> {id: name}
-    for fn in sorted(os.listdir(price_dir)):
-        if fn.endswith(".json"):
-            with open(os.path.join(price_dir, fn), encoding="utf-8") as f:
-                names[fn[:-5]] = {s["id"]: s["name"] for s in json.load(f)}
-
-    found = {date: {"bottom": [], "top": []} for date in names}
-    evaluated = set()  # 至少有一檔股票歷史足夠、實際被分析過的日期
-    for fn in sorted(os.listdir(history_dir)):
-        if not fn.endswith(".json"):
+def scan(md, date, ctx=None, liquid_only=True):
+    found = {"bottom": [], "top": []}
+    evaluated = False
+    for stock in md.day_rows(date):
+        if liquid_only and not sc.is_liquid(stock):
             continue
-        stock_id = fn[:-5]
-        with open(os.path.join(history_dir, fn), encoding="utf-8") as f:
-            points = json.load(f)
-        for i in range(MIN_POINTS - 1, len(points)):
-            date = points[i]["date"]
-            if date not in names or stock_id not in names[date]:
-                continue
-            evaluated.add(date)
-            for r in analyze_stock(points[: i + 1]):
-                found[date][r["pattern"]].append(
-                    {"id": stock_id, "name": names[date][stock_id], **r}
-                )
+        points = md.history(stock["id"], date, LOOKBACK_DAYS)
+        if not points:
+            continue
+        if len(points) >= MIN_POINTS:
+            evaluated = True
+        for r in analyze_stock(points):
+            found[r["pattern"]].append({"id": stock["id"], "name": stock["name"], **r})
+    if not evaluated:
+        return None
+    return {f"hs_{k}": _sort(v) for k, v in found.items()}
 
-    for date in sorted(evaluated):
-        for pattern, rows in found[date].items():
-            _write_rows(market_dir, pattern, date, rows)
-    print(f"[{market_type}] backfilled {len(evaluated)} dates.")
+
+class _NoLiquidity:
+    """測試用：不套流動性門檻（fixture 只有 id/name）。"""
+
+    def __init__(self, liquid_only):
+        self.liquid_only = liquid_only
+
+    def scan(self, md, date, ctx=None):
+        return scan(md, date, ctx, self.liquid_only)
+
+
+def run_strategy_for_market(market_type, date_str=None, data_dir=None, liquid_only=True):
+    sc.run([_NoLiquidity(liquid_only)], date_str, False, data_dir, markets=(market_type,))
+
+
+def backfill_market(market_type, data_dir=None, liquid_only=True):
+    """為 daily_price 的每個歷史日期產生訊號；每個日期只用該日以前的日 K。"""
+    sc.run([_NoLiquidity(liquid_only)], None, True, data_dir, markets=(market_type,))
 
 
 if __name__ == "__main__":
+    import sys
+
     parser = argparse.ArgumentParser(description="Run head-and-shoulders screener.")
     parser.add_argument("--date_str", type=str, help="Date string in YYYY-MM-DD format")
     parser.add_argument(
         "--backfill", action="store_true", help="為所有歷史日期產生訊號（供回測使用）"
     )
     args = parser.parse_args()
-
-    run = backfill_market if args.backfill else None
-    for market in ("twse", "tpex"):
-        if run:
-            run(market)
-        else:
-            run_strategy_for_market(market, args.date_str)
+    sc.run([sys.modules[__name__]], args.date_str, args.backfill)

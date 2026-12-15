@@ -1,0 +1,64 @@
+name: Weekly Backtest
+
+# Recomputes every strategy's historical signals with the current rules, then
+# regenerates docs/data/backtest.json (read by backtest.html and the strategy
+# pages). Weekly, after Friday's data is in; run it by hand after changing a
+# strategy so the history and the backtest match the new rules.
+on:
+  schedule:
+    - cron: "0 2 * * 6" # Saturday 10:00 Asia/Taipei
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+# Same group as Update Stock Data: both write the bucket.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull existing data from R2
+        run: scripts/sync-data-r2.sh pull
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Rebuild stock history
+        run: python src/build_stock_history.py
+
+      - name: Recompute all historical signals
+        run: python src/run_strategies.py --backfill
+
+      - name: Backtest
+        run: |
+          python src/build_manifest.py
+          python src/tool_backtest.py --min-amount 5e7 --exclude-etf \
+            --json docs/data/backtest.json | tee backtest.txt
+          {
+            echo '```'
+            cat backtest.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push data to R2
+        run: scripts/sync-data-r2.sh push

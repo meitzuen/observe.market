@@ -51,7 +51,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">跳空漲跌</h1>
-          <p class="page-subtitle">開盤跳空強弱勢個股</p>
+          <p class="page-subtitle">整根 K 棒跳出前一天區間、缺口當天沒有回補的個股</p>
         </div>
         <div class="page-actions">
           <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
@@ -100,11 +100,17 @@
             <input type="number" id="gratio-max" class="filter-input" placeholder="最大" aria-label="跳空幅度 (%) 最大" />
           </div>
         </div>
+        <div class="note-box">
+          篩選邏輯：向上跳空＝今日最低價 &gt; 昨日最高價；向下跳空＝今日最高價 &lt; 昨日最低價（缺口到收盤都沒有回補）。
+          跳空點數／幅度＝缺口大小（今低 − 昨高，或今高 − 昨低）。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        </div>
         <div class="actions-row">
           <button class="btn btn-secondary" id="btn-clear">清除條件</button>
           <button class="btn btn-primary" id="btn-apply">套用篩選</button>
         </div>
       </div>
+
+      <div data-backtest="gap_jump,gap_drop"></div>
 
       <div class="card">
         <div class="card-title">
@@ -159,6 +165,7 @@
 
     <script src="assets/data.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/backtest-card.js"></script>
     <script>
       let manifest = null;
       let rawData = [];

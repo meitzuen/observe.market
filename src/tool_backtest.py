@@ -4,6 +4,7 @@
   - entry=close      訊號日收盤價進場（策略本身即以收盤判斷，屬事後可得的理想情境）
   - entry=next_open  訊號日隔天開盤進場（較貼近實際可執行）
   - 持有 N 日 = 進場日起算第 N 個交易日的收盤出場（N=0 為進場當日收盤）
+  - next_open + 持有 0 = 隔天開盤進、當天收盤出（當沖），證交稅用當沖減半稅率
   - 做空策略（xiaoge_short、gap_drop）報酬取負號
   - 當日漲停鎖死（開盤 >= 前收 +9.5%）無法買進、跌停鎖死無法放空，該筆排除
   - 資料未還原權息：持有期間任一日單日變動超過 ±10.5% 視為除權息／分割，該筆排除
@@ -36,12 +37,40 @@ STRATEGIES = {
     "xiaoge_long": 1,
     "xiaoge_short": -1,
     "hs_bottom": 1,
+    "hs_bottom_vol": 1,
     "hs_top": -1,
+    "vol_candle_black": -1,
+    "bollinger_pullback": 1,
+    "bollinger_squeeze": 1,
+    "disposal_watch": 1,
+}
+
+# 策略名稱 -> 訊號資料夾（預設同名）
+SOURCES = {"hs_bottom_vol": "hs_bottom"}
+
+# 中文名稱（docs/backtest.html 與各策略頁共用 backtest.json 的 strategy 欄位）
+LABELS = {
+    "gap_jump": "向上跳空",
+    "gap_drop": "向下跳空（放空）",
+    "vcp": "VCP",
+    "vol_candle_red": "爆量長紅",
+    "vol_candle_black": "爆量長黑（放空）",
+    "xiaoge_long": "小哥多方",
+    "xiaoge_short": "小哥空方（放空）",
+    "hs_bottom": "頭肩底突破",
+    "hs_bottom_vol": "頭肩底帶量突破",
+    "hs_top": "頭肩頂跌破（放空）",
+    "bollinger_pullback": "布林月線回測",
+    "bollinger_squeeze": "布林窄帶開口",
+    "disposal_watch": "可能處置名單",
 }
 
 # 頭肩底／頂：只回測突破（跌破）頸線「當天」的訊號，同一型態只算一次
 SIGNAL_FILTERS = {
     "hs_bottom": lambda r: r.get("status") == "breakout" and r.get("days_since_cross") == 0,
+    "hs_bottom_vol": lambda r: r.get("status") == "breakout"
+    and r.get("days_since_cross") == 0
+    and r.get("vol_confirmed") is True,
     "hs_top": lambda r: r.get("status") == "breakout" and r.get("days_since_cross") == 0,
 }
 
@@ -73,15 +102,26 @@ def keep_signal(strategy, row):
     return f(row) if f else True
 
 
+def _rows(data):
+    # disposal_watch 快照是 {"date", "items": [...]}，其他策略是列陣列
+    return data.get("items", []) if isinstance(data, dict) else data
+
+
 def load_signals(market, strategy):
-    d = os.path.join(DATA, market, strategy)
+    d = os.path.join(DATA, market, SOURCES.get(strategy, strategy))
     if not os.path.isdir(d):
         return {}
     return {
-        f[:-5]: [r for r in load_json(os.path.join(d, f)) if keep_signal(strategy, r)]
+        f[:-5]: [r for r in _rows(load_json(os.path.join(d, f))) if keep_signal(strategy, r)]
         for f in sorted(os.listdir(d))
         if f.endswith(".json")
     }
+
+
+def round_trip_cost(hold, entry, fee, tax, slippage, daytrade_tax):
+    """來回成本：手續費 x2 + 證交稅 + 滑價 x2；當沖（next_open、持有 0）用當沖稅率。"""
+    t = daytrade_tax if hold == 0 and entry == "next_open" else tax
+    return 2 * fee + t + 2 * slippage
 
 
 def trade_return(bars, di, entry, hold, direction):
@@ -228,7 +268,7 @@ def sensitivity(data, strat, field, entry, hold, args, cost, bins=4):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strategies", nargs="+", default=list(STRATEGIES), choices=list(STRATEGIES))
-    ap.add_argument("--holds", nargs="+", type=int, default=[1, 5, 10, 20, 60, 120])
+    ap.add_argument("--holds", nargs="+", type=int, default=[0, 1, 5, 10, 20, 60, 120])
     ap.add_argument("--entries", nargs="+", default=["close", "next_open"], choices=["close", "next_open"])
     ap.add_argument("--min-amount", type=float, default=0, help="訊號日成交金額下限（元），過濾流動性不足標的")
     ap.add_argument("--exclude-etf", action="store_true", help="排除 ETF／ETN（代號以 00 開頭）")
@@ -236,11 +276,12 @@ def main():
     ap.add_argument("--json", metavar="PATH", help="把彙總結果寫成 JSON（供 docs/backtest.html 使用）")
     ap.add_argument("--fee", type=float, default=0.001425, help="單邊手續費率（未打折）")
     ap.add_argument("--tax", type=float, default=0.003, help="賣出證交稅率")
+    ap.add_argument("--daytrade-tax", type=float, default=0.0015, help="當沖證交稅率（減半）")
     ap.add_argument("--slippage", type=float, default=0.001, help="單邊滑價")
     args = ap.parse_args()
 
     # 成本以「來回」計入報酬：手續費 x2 + 證交稅 + 滑價 x2。做空同樣近似。
-    cost = 2 * args.fee + args.tax + 2 * args.slippage
+    cost = round_trip_cost(1, "close", args.fee, args.tax, args.slippage, args.daytrade_tax)
 
     data = {m: load_prices(m) for m in MARKETS}
     print(f"來回成本 {cost:.3%}（手續費 {args.fee:.4%} x2 + 證交稅 {args.tax:.2%} + 滑價 {args.slippage:.2%} x2）")
@@ -259,7 +300,8 @@ def main():
                 for hold in args.holds:
                     if hold == 0 and entry == "close":
                         continue
-                    sensitivity(data, args.strategies[0], field, entry, hold, args, cost)
+                    c = round_trip_cost(hold, entry, args.fee, args.tax, args.slippage, args.daytrade_tax)
+                    sensitivity(data, args.strategies[0], field, entry, hold, args, c)
         return
 
     report = []
@@ -272,6 +314,7 @@ def main():
             for hold in args.holds:
                 if hold == 0 and entry == "close":
                     continue  # 收盤進、收盤出沒有意義
+                cost = round_trip_cost(hold, entry, args.fee, args.tax, args.slippage, args.daytrade_tax)
                 rets, excess = [], []
                 daily, bench = defaultdict(list), defaultdict(list)
                 base_cache = {}
@@ -314,6 +357,7 @@ def main():
                 report.append(
                     {
                         "strategy": strat,
+                        "label": LABELS.get(strat, strat),
                         "direction": direction,
                         "entry": entry,
                         "hold": hold,
@@ -335,7 +379,8 @@ def main():
         print()
 
     if args.json:
-        write_json(args.json, report, args, cost, data)
+        base_cost = round_trip_cost(1, "close", args.fee, args.tax, args.slippage, args.daytrade_tax)
+        write_json(args.json, report, args, base_cost, data)
 
 
 def write_json(path, report, args, cost, data):
@@ -346,6 +391,10 @@ def write_json(path, report, args, cost, data):
             "cost_round_trip": round(cost, 5),
             "fee": args.fee,
             "tax": args.tax,
+            "daytrade_tax": args.daytrade_tax,
+            "cost_daytrade": round(
+                round_trip_cost(0, "next_open", args.fee, args.tax, args.slippage, args.daytrade_tax), 5
+            ),
             "slippage": args.slippage,
             "min_amount": args.min_amount,
             "exclude_etf": args.exclude_etf,

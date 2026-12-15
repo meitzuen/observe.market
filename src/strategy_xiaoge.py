@@ -26,13 +26,17 @@ Consumes ``docs/data/{market}/daily_price/{date}.json``（歷史回看）與
 
 - ``docs/data/{market}/xiaoge_long/{date}.json``   （多方候選）
 - ``docs/data/{market}/xiaoge_short/{date}.json``  （空方候選）
+
+只看普通股、當日成交金額 >= ``strategy_common.MIN_AMOUNT``。
 """
 
-import os
-import json
 import argparse
+import json
+import os
 
-MARKETS = ("twse", "tpex")
+import strategy_common as sc
+
+TYPES = ("xiaoge_long", "xiaoge_short")
 
 # ── 多方 ──────────────────────────────────────────────────────────────
 LOOKBACK_VOL_DAYS = 20  # 均量比分母天數
@@ -59,22 +63,11 @@ GROUP_STRONG_PCT = 3.0  # 同族群個股漲幅 >= 此值算作走強
 GROUP_STRONG_MIN_PEERS = 2  # 至少幾檔同族群走強才標記族群共振
 
 
-def _base_dir():
-    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
 def _load_json(path):
     if not os.path.exists(path):
         return None
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
-
-
-def _price_dates(market_dir):
-    price_dir = os.path.join(market_dir, "daily_price")
-    if not os.path.exists(price_dir):
-        return []
-    return sorted(f.replace(".json", "") for f in os.listdir(price_dir) if f.endswith(".json"))
 
 
 def load_concept_maps(data_dir):
@@ -110,41 +103,19 @@ def _peer_stats(sid, concepts, concept_to_stocks, all_today_by_id):
     return peer_avg_change, peer_strong_count, peer_weak
 
 
-def run_strategy_for_market(
-    market_type,
-    date_str,
-    stock_to_concepts,
-    concept_to_stocks,
-    all_today_by_id,
-):
-    base_dir = _base_dir()
-    data_dir = os.path.join(base_dir, "docs", "data")
-    market_dir = os.path.join(data_dir, market_type)
-
-    all_dates = _price_dates(market_dir)
-    if not all_dates:
-        print(f"No daily price data for {market_type}.")
-        return
-
-    today_date = date_str or all_dates[-1]
-    if today_date not in all_dates:
-        print(f"Data for {today_date} not found in {market_type} price data.")
-        return
-
-    idx = all_dates.index(today_date)
-    if idx == 0:
-        print(f"No history before {today_date} for {market_type}. Skipping.")
-        return
-
-    hist_dates = all_dates[max(0, idx - TREND_LOOKBACK) : idx]  # 升冪，不含今天
-
-    price_dir = os.path.join(market_dir, "daily_price")
+def scan(md, date, ctx):
+    """ctx: stock_to_concepts、concept_to_stocks、all_today_by_id（跨市場當日資料）。"""
+    stock_to_concepts = ctx["stock_to_concepts"]
+    concept_to_stocks = ctx["concept_to_stocks"]
+    all_today_by_id = ctx["all_today_by_id"]
+    hist_dates = md.prev_dates(date, TREND_LOOKBACK)  # 升冪，不含今天
+    if not hist_dates:
+        return None
     history = {}  # stock_id -> [record, ...]（升冪）
     for d in hist_dates:
-        for s in _load_json(os.path.join(price_dir, f"{d}.json")) or []:
+        for s in md.day_rows(d):
             history.setdefault(s["id"], []).append(s)
-
-    today_data = _load_json(os.path.join(price_dir, f"{today_date}.json")) or []
+    today_data = md.day_rows(date)
 
     long_results = []
     short_results = []
@@ -158,7 +129,7 @@ def run_strategy_for_market(
 
         if not all(isinstance(x, (int, float)) for x in (o, h, l, c)):
             continue
-        if vol < MIN_VOLUME or chg_pct is None:
+        if vol < MIN_VOLUME or chg_pct is None or not sc.is_liquid(stock):
             continue
 
         hist = history.get(sid, [])
@@ -295,46 +266,36 @@ def run_strategy_for_market(
     long_results.sort(key=lambda r: -r["vol_ratio"])
     short_results.sort(key=lambda r: (r["gap_open_percent"], -r["prior_change_percent"]))
 
-    long_dir = os.path.join(market_dir, "xiaoge_long")
-    os.makedirs(long_dir, exist_ok=True)
-    with open(os.path.join(long_dir, f"{today_date}.json"), "w", encoding="utf-8") as f:
-        json.dump(long_results, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[{market_type}] {today_date}: {len(long_results)} 檔多方候選（小哥策略）")
-
-    short_dir = os.path.join(market_dir, "xiaoge_short")
-    os.makedirs(short_dir, exist_ok=True)
-    with open(os.path.join(short_dir, f"{today_date}.json"), "w", encoding="utf-8") as f:
-        json.dump(short_results, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[{market_type}] {today_date}: {len(short_results)} 檔空方候選（小哥策略）")
+    return {"xiaoge_long": long_results, "xiaoge_short": short_results}
 
 
-def main(date_str=None):
-    base_dir = _base_dir()
-    data_dir = os.path.join(base_dir, "docs", "data")
-    stock_to_concepts, concept_to_stocks = load_concept_maps(data_dir)
+_CONCEPTS = {}
 
-    # 合併雙市場當天資料，供族群同儕統計使用（概念股不分上市/上櫃）。
+
+def make_ctx(mds, date):
+    """跨市場當日資料，供族群同儕統計使用（概念股不分上市/上櫃）。"""
+    any_md = next(iter(mds.values()))
+    key = any_md.data_dir
+    if key not in _CONCEPTS:
+        _CONCEPTS[key] = load_concept_maps(key)
+    stock_to_concepts, concept_to_stocks = _CONCEPTS[key]
     all_today_by_id = {}
-    for market in MARKETS:
-        market_dir = os.path.join(data_dir, market)
-        dates = _price_dates(market_dir)
-        if not dates:
-            continue
-        d = date_str or dates[-1]
-        if d not in dates:
-            continue
-        for s in _load_json(os.path.join(market_dir, "daily_price", f"{d}.json")) or []:
-            all_today_by_id[s["id"]] = s
-
-    for market in MARKETS:
-        run_strategy_for_market(
-            market, date_str, stock_to_concepts, concept_to_stocks, all_today_by_id
-        )
+    for md in mds.values():
+        if date in md.dates:
+            for s in md.day_rows(date):
+                all_today_by_id[s["id"]] = s
+    return {
+        "stock_to_concepts": stock_to_concepts,
+        "concept_to_stocks": concept_to_stocks,
+        "all_today_by_id": all_today_by_id,
+    }
 
 
 if __name__ == "__main__":
+    import sys
+
     parser = argparse.ArgumentParser(description="Run 小哥策略 day-trade screener.")
     parser.add_argument("--date_str", type=str, help="Date string in YYYY-MM-DD format")
+    parser.add_argument("--backfill", action="store_true", help="重算所有歷史日期")
     args = parser.parse_args()
-
-    main(args.date_str)
+    sc.run([sys.modules[__name__]], args.date_str, args.backfill, ctx_factory=make_ctx)

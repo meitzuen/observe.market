@@ -284,6 +284,8 @@
         </div>
       </div>
 
+      <div data-backtest="vcp"></div>
+
       <div class="card">
         <div class="card-title">
           <span
@@ -407,6 +409,12 @@
 
           <h3>5. 篩選門檻</h3>
           <p>
+            <strong>趨勢樣板（硬條件，Minervini）</strong>：收盤 &gt; 150 日與 200 日均線、150 日線 &gt; 200 日線、
+            200 日線比一個月前高、50 日線在 150／200 日線之上、收盤 &gt; 50 日線、收盤比 52 週低點高 30% 以上、
+            且距 52 週高點 25% 以內。需要至少 220 個交易日資料；相對強弱（RS）需全市場排名，未納入。
+            只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+          </p>
+          <p>
             歷史資料筆數需 ≥30 天才會分析；型態分數
             <strong>低於 30 分</strong>的股票不會出現在結果裡；每個市場最多保留分數最高的
             <strong>300 檔</strong>。
@@ -422,6 +430,7 @@
 
     <script src="assets/data.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/backtest-card.js"></script>
     <script>
       let manifest = null;
       let rawData = [];
