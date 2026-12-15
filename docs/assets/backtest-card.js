@@ -19,7 +19,7 @@
     hs_bottom_vol: "頭肩底帶量突破",
     hs_top: "頭肩頂跌破（放空）",
     bollinger_pullback: "布林月線回測",
-    bollinger_squeeze: "布林窄帶開口（小哥 A）",
+    bollinger_squeeze: "布林窄帶開口",
     disposal_watch: "可能處置名單",
   };
 

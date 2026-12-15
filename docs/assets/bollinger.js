@@ -25,7 +25,7 @@
     minTests: 2, // 至少回測次數
     minInZone: 0.6, // 觀察期間收盤落在同一半通道的最低比例
     mode: "support", // support | resistance | either
-    squeezeDays: 5, // 小哥 A：往前看幾天的帶寬（不含當天）
+    squeezeDays: 5, //
   };
 
   // 權證小哥公開提過的布林條件（CMoney〈選股＝夾娃娃 布林通道一翹就賺〉）。
