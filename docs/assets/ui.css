@@ -1083,3 +1083,47 @@ option {
 .ticker[hidden] {
   display: none;
 }
+
+/* market pages: both columns of each row end on the same line */
+@media (min-width: 1024px) {
+  .grid > .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+  }
+  .grid > .sidebar > .sidebar-section {
+    margin: 0;
+  }
+  .grid > .sidebar > .sidebar-section:last-child {
+    flex: 1 1 auto;
+  }
+  .grid > .sidebar > .sidebar-section:last-child > .card,
+  .grid > .sidebar > .sidebar-section:last-child > .stats-bare {
+    height: 100%;
+  }
+  .stats-bare {
+    grid-auto-rows: 1fr;
+  }
+  .grid > .main-content > .card {
+    height: 100%;
+  }
+  /* Lower row: the stock table sets the height; the lists scroll inside it. */
+  .grid-lower > .sidebar {
+    contain: size;
+  }
+  .grid-lower > .sidebar > .sidebar-section {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .grid-lower > .sidebar > .sidebar-section > .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .grid-lower #gap-list,
+  .grid-lower #punish-list {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none !important;
+  }
+}
