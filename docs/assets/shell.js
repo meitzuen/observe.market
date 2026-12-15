@@ -6,24 +6,24 @@
     {
       label: "市場",
       items: [
-        { href: "./", label: "全部", desc: "上市＋上櫃整合大盤" },
+        { href: "./", label: "全部", desc: "上市櫃整合大盤" },
         { href: "twse", label: "上市", desc: "上市大盤與個股行情" },
         { href: "tpex", label: "上櫃", desc: "上櫃大盤與個股行情" },
-        { href: "breadth", label: "市場寬度", desc: "站上 200 日均線比例、Pink Zone 與 0–100 綜合分數" },
-        { href: "econ-calendar", label: "經濟行事曆", desc: "FOMC、CPI、非農、央行會議、休市與財報日" },
+        { href: "breadth", label: "市場寬度", desc: "上市櫃漲跌參與廣度與內部健康度" },
+        { href: "econ-calendar", label: "經濟行事曆", desc: "台美股關鍵經濟數據" },
       ],
     },
     {
       label: "策略",
       items: [
         { href: "punish", label: "處置股", desc: "最新處置股票名單" },
-        { href: "disposal", label: "處置策略", desc: "明日可能處置、觸發價、出關倒數與歷史表現" },
+        { href: "disposal", label: "處置策略", desc: "可能處置與歷史表現" },
         { href: "surge", label: "飆股", desc: "起漲日後漲到各門檻所需的交易日" },
         { href: "volume-candle", label: "爆量紅黑K", desc: "爆量長紅/長黑K線個股" },
         { href: "backtest", label: "策略回測", desc: "策略訊號的事後報酬與回撤" },
         { href: "gap", label: "跳空缺口", desc: "開盤跳空強弱勢個股" },
-        { href: "wantgoo", label: "玩股基本面", desc: "Wantgoo基本面數據排行" },
-        { href: "bollinger", label: "布林回測", desc: "月線～上軌、下軌～月線區間內回測至少 N 次" },
+        { href: "wantgoo", label: "玩股基本面", desc: "玩股網基本面數據排行" },
+        { href: "bollinger", label: "布林回測", desc: "布林軌道技術面分析指標" },
         { href: "volatility", label: "區間波動率", desc: "區間日/年化波動率與漲跌" },
         { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底/頭肩頂型態選股" },
         { href: "vcp", label: "VCP型態", desc: "收縮型態(VCP)選股" },
@@ -41,7 +41,7 @@
       items: [
         { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
         { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
-        { href: "industry-research", label: "產業研究", desc: "自選股依產業分組：產品、競爭對手、產值、供應鏈" },
+        { href: "industry-research", label: "產業研究", desc: "台股高價股產業研究" },
       ],
     },
     {
