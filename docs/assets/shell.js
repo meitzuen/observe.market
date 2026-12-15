@@ -27,6 +27,7 @@
         { href: "volatility", label: "區間波動率", desc: "區間日/年化波動率與漲跌" },
         { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底/頭肩頂型態選股" },
         { href: "vcp", label: "VCP型態", desc: "收縮型態(VCP)選股" },
+        { href: "tech-signals", label: "技術訊號", desc: "新高突破、RSI(2) 超跌、NR7 突破" },
       ],
     },
     {

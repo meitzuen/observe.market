@@ -16,6 +16,7 @@ import strategy_bollinger  # noqa: E402
 import strategy_common as sc  # noqa: E402
 import strategy_gap  # noqa: E402
 import strategy_head_shoulders  # noqa: E402
+import strategy_signals  # noqa: E402
 import strategy_vcp  # noqa: E402
 import strategy_volume_candle  # noqa: E402
 import strategy_xiaoge  # noqa: E402
@@ -27,6 +28,7 @@ MODULES = {
     "volume_candle": strategy_volume_candle,
     "xiaoge": strategy_xiaoge,
     "bollinger": strategy_bollinger,
+    "signals": strategy_signals,
 }
 
 

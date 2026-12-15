@@ -9,9 +9,9 @@ const stocks = {
   "6488": { name: "環球晶", type: "tpex" },
 };
 
-test("NAV has 6 groups and 30 pages", () => {
+test("NAV has 6 groups and 32 pages", () => {
   assert.equal(Shell.NAV.length, 6);
-  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 31);
+  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 32);
 });
 
 test("searchStocks: exact code ranks first", () => {
@@ -89,9 +89,9 @@ test("applyNavOrder: reorders groups and items, ignores unknowns, keeps the rest
   assert.deepEqual(nav.map((g) => g.label), ["策略", "當沖", "市場", "權證", "選股", "工具"]);
   const hrefs = nav[0].items.map((i) => i.href);
   assert.deepEqual(hrefs.slice(0, 3), ["vcp", "punish", "disposal"]);
-  assert.equal(hrefs.length, 11);
+  assert.equal(hrefs.length, 12);
   // Pages never move between groups and nothing is lost.
-  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 31);
+  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 32);
   // The default NAV is untouched.
   assert.equal(Shell.NAV[0].label, "市場");
   assert.equal(Shell.NAV[1].items[0].href, "punish");
