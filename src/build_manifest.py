@@ -31,6 +31,9 @@ def generate_manifest():
             "xiaoge_short": [],
             "bollinger_pullback": [],
             "bollinger_squeeze": [],
+            "new_high_breakout": [],
+            "rsi2_oversold": [],
+            "nr7_breakout": [],
         }
 
         for category in manifest[market].keys():

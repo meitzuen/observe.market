@@ -21,6 +21,9 @@
     bollinger_pullback: "布林月線回測",
     bollinger_squeeze: "布林窄帶開口",
     disposal_watch: "可能處置名單",
+    new_high_breakout: "新高帶量突破",
+    rsi2_oversold: "多頭中 RSI(2) 超跌",
+    nr7_breakout: "NR7 窄幅突破",
   };
 
   function pct(v, d) {

@@ -26,6 +26,7 @@
 | 策略 | `vcp` | 依 Mark Minervini 的 VCP（Volatility Contraction Pattern）篩選收縮型態 |
 | 策略 | `head-shoulders` | 頭肩底／頭肩頂型態選股 |
 | 策略 | `volume-candle` | 爆量長紅 K／長黑 K |
+| 策略 | `tech-signals` | 技術訊號：新高帶量突破、多頭中 RSI(2) 超跌、NR7 窄幅突破 |
 | 策略 | `surge` | 飆股分析：起漲日後漲到各門檻所需交易日 |
 | 策略 | `punish` | 最新處置股票名單 |
 | 策略 | `wantgoo` | Wantgoo 基本面排行 |
@@ -143,7 +144,8 @@ observe.market/
 │   ├── fetch_market_data.py, fetch_stock_info.py
 │   ├── run_strategies.py, strategy_common.py  # 策略共用資料讀取、流動性門檻、單日／回補執行
 │   ├── strategy_gap.py, strategy_vcp.py, strategy_head_shoulders.py,
-│   │   strategy_volume_candle.py, strategy_xiaoge.py, strategy_bollinger.py
+│   │   strategy_volume_candle.py, strategy_xiaoge.py, strategy_bollinger.py,
+│   │   strategy_signals.py
 │   ├── tool_backtest.py, tool_gain_timing.py, tool_strategy_scan.py
 │   ├── build_manifest.py, build_stock_history.py
 │   └── tool_moneydj_concept.py, tool_add_concepts_to_watchlist.py
