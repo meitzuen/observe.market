@@ -111,11 +111,8 @@ jobs:
           python src/build_stock_history.py
           # Breadth is optional: a failure here must not block publishing prices.
           python src/build_breadth.py || echo "::warning::build_breadth.py failed"
-          python src/strategy_gap.py --date_str="$DATE_STR"
-          python src/strategy_vcp.py --date_str="$DATE_STR"
-          python src/strategy_head_shoulders.py --date_str="$DATE_STR"
-          python src/strategy_volume_candle.py --date_str="$DATE_STR"
-          python src/strategy_xiaoge.py --date_str="$DATE_STR"
+          # All screeners share one load of stock_history (see src/strategy_common.py).
+          python src/run_strategies.py --date_str="$DATE_STR"
           python src/build_manifest.py
           python src/fetch_stock_info.py
 

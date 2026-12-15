@@ -82,6 +82,7 @@
             <option value="">全部狀態</option>
             <option value="breakout">已突破／跌破</option>
             <option value="forming">右肩成形中</option>
+            <option value="vol_confirmed">帶量突破／跌破（量比 ≥ 1.5）</option>
           </select>
         </div>
 
@@ -89,17 +90,20 @@
           篩選邏輯：近 120 日日 K 中，三個轉折低點依序為左肩、頭、右肩，頭明顯最低（至少低於肩部
           3%）、兩肩相差 10% 以內、頭到頸線至少 6%，且左肩之前已有 8% 以上跌勢。頸線為兩個反彈高點連線。
           「已突破」＝最近 3 日內收盤站上頸線；「右肩成形中」＝尚未突破，收盤距頸線 10% 內。目標價＝頸線＋頭到頸線的高度。
+          「突破量比」＝突破當天成交量 ÷ 前 20 日均量，≥ 1.5 視為帶量突破。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
         </div>
         <div id="note-top" class="note-box" style="display: none">
           篩選邏輯：與頭肩底相同規則的鏡像。三個轉折高點依序為左肩、頭、右肩，頭明顯最高，頸線為兩個回檔低點連線，右肩之前需有
           8% 以上漲勢。「已跌破」＝最近 3 日內收盤跌破頸線；「右肩成形中」＝尚未跌破，收盤距頸線 10%
-          內。目標價＝頸線－頭到頸線的高度。
+          內。目標價＝頸線－頭到頸線的高度。「突破量比」為跌破當天的量比。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
         </div>
 
         <div class="warn-box">
           ⚠️ 型態為依規則在盤後日 K 上自動偵測，僅供技術面參考，不含籌碼與基本面。頸線突破後仍可能假突破，請搭配量能（量比）與停損自行判斷。
         </div>
       </div>
+
+      <div data-backtest="hs_bottom,hs_bottom_vol,hs_top"></div>
 
       <div class="card">
         <div class="card-title">
@@ -129,6 +133,7 @@
                   型態深度 <span id="sort-head_depth_pct"></span>
                 </th>
                 <th onclick="setSort('vol_ratio')">量比 <span id="sort-vol_ratio"></span></th>
+                <th onclick="setSort('cross_vol_ratio')">突破量比 <span id="sort-cross_vol_ratio"></span></th>
                 <th>左肩／頭／右肩</th>
               </tr>
             </thead>
@@ -148,6 +153,7 @@
 
     <script src="assets/data.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/backtest-card.js"></script>
     <script>
       let manifest = null;
       let rawData = [];
@@ -307,6 +313,7 @@
 
       function filteredData() {
         const status = document.getElementById("status-filter").value;
+        if (status === "vol_confirmed") return rawData.filter((r) => r.vol_confirmed);
         return status ? rawData.filter((r) => r.status === status) : rawData;
       }
 
@@ -348,6 +355,7 @@
           "target",
           "head_depth_pct",
           "vol_ratio",
+          "cross_vol_ratio",
         ].forEach((col) => {
           const el = document.getElementById("sort-" + col);
           if (el) el.textContent = col === sortColumn ? (sortDirection === "asc" ? " ↑" : " ↓") : "";
@@ -391,6 +399,7 @@
             <td>${esc(s.target)}</td>
             <td>${s.head_depth_pct != null ? s.head_depth_pct.toFixed(1) + "%" : "-"}</td>
             <td>${s.vol_ratio != null ? s.vol_ratio.toFixed(2) + "x" : "-"}</td>
+            <td>${s.cross_vol_ratio != null ? `<span class="${s.vol_confirmed ? "badge badge-up" : ""}">${s.cross_vol_ratio.toFixed(2)}x</span>` : "-"}</td>
             <td class="pattern-dates">
               ${esc(s.left_shoulder_date)} · ${esc(s.left_shoulder_price)}<br />
               ${esc(s.head_date)} · ${esc(s.head_price)}<br />

@@ -91,11 +91,7 @@ python3 scripts/serve.py 8000
 D=2026-04-20
 python src/fetch_market_data.py --date_str $D        # 大盤、個股、處置股、權證
 python src/build_stock_history.py                    # daily_price → 個股歷史
-python src/strategy_gap.py --date_str $D             # 跳空
-python src/strategy_vcp.py --date_str $D             # VCP
-python src/strategy_head_shoulders.py --date_str $D  # 頭肩（--backfill 回補歷史訊號）
-python src/strategy_volume_candle.py --date_str $D   # 爆量長紅／長黑 K
-python src/strategy_xiaoge.py --date_str $D          # 小哥策略
+python src/run_strategies.py --date_str $D           # 所有選股策略（--backfill 依現行規則重算歷史；--only 只跑部分）
 python src/build_manifest.py                         # 更新資料索引
 python src/fetch_stock_info.py                       # 個股基本資料
 ```
@@ -145,8 +141,9 @@ observe.market/
 ├── src/                  # Python：抓取、策略、回測
 │   ├── config.py         # 共用設定（路徑、來源網址）
 │   ├── fetch_market_data.py, fetch_stock_info.py
+│   ├── run_strategies.py, strategy_common.py  # 策略共用資料讀取、流動性門檻、單日／回補執行
 │   ├── strategy_gap.py, strategy_vcp.py, strategy_head_shoulders.py,
-│   │   strategy_volume_candle.py, strategy_xiaoge.py
+│   │   strategy_volume_candle.py, strategy_xiaoge.py, strategy_bollinger.py
 │   ├── tool_backtest.py, tool_gain_timing.py, tool_strategy_scan.py
 │   ├── build_manifest.py, build_stock_history.py
 │   └── tool_moneydj_concept.py, tool_add_concepts_to_watchlist.py
@@ -191,6 +188,7 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 先跑 UI 測試，通過後部署到 GitHub Pages |
 | `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | UI 測試 |
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |
+| `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
 | `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（含 Playwright 快取） |
 
 ### 部署到 GitHub Pages

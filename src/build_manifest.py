@@ -29,6 +29,8 @@ def generate_manifest():
             "vol_candle_black": [],
             "xiaoge_long": [],
             "xiaoge_short": [],
+            "bollinger_pullback": [],
+            "bollinger_squeeze": [],
         }
 
         for category in manifest[market].keys():

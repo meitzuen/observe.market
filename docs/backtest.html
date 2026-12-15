@@ -114,7 +114,12 @@
         xiaoge_long: "小哥多方（做多）",
         xiaoge_short: "小哥空方（做空）",
         hs_bottom: "頭肩底突破（做多）",
+        hs_bottom_vol: "頭肩底帶量突破（做多）",
         hs_top: "頭肩頂跌破（做空）",
+        vol_candle_black: "爆量長黑（做空）",
+        bollinger_pullback: "布林月線回測（做多）",
+        bollinger_squeeze: "布林窄帶開口（做多）",
+        disposal_watch: "可能處置名單（做多）",
       };
 
       let report = null;
@@ -176,7 +181,7 @@
           .map(
             (r) =>
               "<tr>" +
-              "<td>" + (r.hold === 0 ? "當日收盤" : r.hold + " 日") + "</td>" +
+              "<td>" + (r.hold === 0 ? "當沖（開盤→收盤）" : r.hold + " 日") + "</td>" +
               '<td class="num">' + r.n.toLocaleString() + "</td>" +
               '<td class="num">' + pct(r.win, 1) + "</td>" +
               '<td class="num">' + signed(r.mean) + "</td>" +
@@ -201,6 +206,7 @@
           "來回成本 " + pct(p.cost_round_trip, 3) +
           "（手續費 " + pct(p.fee, 4) + "×2 + 證交稅 " + pct(p.tax, 2) +
           " + 滑價 " + pct(p.slippage, 2) + "×2）；" +
+          (p.cost_daytrade != null ? "當沖成本 " + pct(p.cost_daytrade, 3) + "（證交稅減半 " + pct(p.daytrade_tax, 2) + "）；" : "") +
           "成交金額 ≥ " + (p.min_amount / 1e4).toLocaleString() + " 萬" +
           (p.exclude_etf ? "；已排除 ETF" : "");
       }

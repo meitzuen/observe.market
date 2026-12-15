@@ -77,7 +77,7 @@
         <div class="note-box">
           篩選邏輯：當日成交量 ≥ 前5個交易日均量的 2 倍（爆量），且
           |漲跌幅| ≥ 4%、實體（收盤-開盤）占當日振幅 ≥ 60%（長紅／長黑K，排除長影線假訊號），並過濾成交量低於
-          500 張的個股。
+          500 張的個股。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
         </div>
 
         <div class="toolbar">
@@ -111,6 +111,8 @@
           <button class="btn btn-primary" id="btn-apply">套用篩選</button>
         </div>
       </div>
+
+      <div data-backtest="vol_candle_red,vol_candle_black"></div>
 
       <div class="card">
         <div class="card-title">
@@ -164,6 +166,7 @@
 
     <script src="assets/data.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/backtest-card.js"></script>
     <script>
       let manifest = null;
       let rawData = [];

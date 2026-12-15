@@ -1,153 +1,84 @@
-import os
-import json
+"""跳空缺口：當天整根 K 棒都在前一天的區間之外。
+
+- 向上跳空（gap_jump）：今日最低價 > 昨日最高價（缺口到收盤都沒有回補）
+- 向下跳空（gap_drop）：今日最高價 < 昨日最低價
+
+只看普通股、當日成交金額 >= ``strategy_common.MIN_AMOUNT``。
+另附量比（今日量 / 前 5 日均量）與開盤跳空幅度，方便前端排序。
+
+輸出 ``docs/data/{market}/gap_jump/{date}.json`` 與 ``gap_drop/{date}.json``。
+"""
+
 import argparse
-from datetime import datetime
+
+import strategy_common as sc
+
+TYPES = ("gap_jump", "gap_drop")
+VOL_LOOKBACK = 5
 
 
-def run_strategy_for_market(market_type, date_str=None):
-    # Base directory is one level up from this script (in the project root)
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data_dir = os.path.join(base_dir, "docs", "data")
-    market_dir = os.path.join(data_dir, market_type)
+def _pct(a, b):
+    return round((a / b - 1) * 100, 2) if b else 0
 
-    manifest_path = os.path.join(data_dir, "manifest.json")
 
-    if not os.path.exists(manifest_path):
-        print(f"Manifest not found at {manifest_path}.")
-        return
-
-    with open(manifest_path, "r", encoding="utf-8") as f:
-        manifest = json.load(f)
-
-    price_dir = os.path.join(market_dir, "daily_price")
-    if not os.path.exists(price_dir):
-        print(f"Price directory not found: {price_dir}")
-        return
-
-    daily_price_dates = sorted(
-        [f.replace(".json", "") for f in os.listdir(price_dir) if f.endswith(".json")],
-        reverse=True,
-    )
-
-    if not daily_price_dates:
-        print(f"No daily price data available for {market_type}.")
-        return
-
-    # If no date provided, use the latest
-    if not date_str:
-        today_date = daily_price_dates[0]
+def analyze(today, prev, prev_vols):
+    """today/prev 為 daily_price 列。回傳 ("gap_jump"|"gap_drop", row) 或 None。"""
+    o, h, l, c = (today.get(k) for k in ("open", "high", "low", "close"))
+    ph, pl, pc = (prev.get(k) for k in ("high", "low", "close"))
+    if not all(isinstance(x, (int, float)) and x > 0 for x in (o, h, l, c, ph, pl, pc)):
+        return None
+    if l > ph:
+        kind, edge, gap = "gap_jump", ph, l - ph
+    elif h < pl:
+        kind, edge, gap = "gap_drop", pl, h - pl
     else:
-        today_date = date_str
+        return None
+    vol = today.get("volume") or 0
+    avg = sum(prev_vols) / len(prev_vols) if prev_vols else 0
+    row = {
+        "id": today["id"],
+        "name": today.get("name"),
+        "today_close": c,
+        "open": o,
+        "high": h,
+        "low": l,
+        "prev_high" if kind == "gap_jump" else "prev_low": edge,
+        "diff": round(c - pc, 2),
+        "ratio": _pct(c, pc),
+        "gap_diff": round(gap, 2),
+        "gap_ratio": round(gap / edge * 100, 2),
+        "open_gap_ratio": _pct(o, pc),
+        "volume": vol,
+        "vol_ratio": round(vol / avg, 2) if avg > 0 else None,
+    }
+    return kind, row
 
-    if today_date not in daily_price_dates:
-        print(f"Data for {today_date} not found in {market_type} price data.")
-        return
 
-    # Find the previous available date
-    idx = daily_price_dates.index(today_date)
-    if idx + 1 >= len(daily_price_dates):
-        print(f"No previous date data available for {today_date} in {market_type}.")
-        return
-
-    prev_date = daily_price_dates[idx + 1]
-
-    print(f"Running strategy for {market_type}: {today_date} vs {prev_date}")
-
-    # Load data
-    with open(
-        os.path.join(price_dir, f"{today_date}.json"), "r", encoding="utf-8"
-    ) as f:
-        today_data = json.load(f)
-    with open(os.path.join(price_dir, f"{prev_date}.json"), "r", encoding="utf-8") as f:
-        prev_data = json.load(f)
-
-    prev_lookup = {stock["id"]: stock for stock in prev_data}
-
-    jump_results = []
-    drop_results = []
-
-    for stock in today_data:
-        stock_id = stock["id"]
-        if stock_id in prev_lookup:
-            today_close = stock.get("close")
-            prev_high = prev_lookup[stock_id].get("high")
-            prev_low = prev_lookup[stock_id].get("low")
-            prev_close = prev_lookup[stock_id].get("close")
-
-            if today_close is not None:
-                # Calculate daily diff and ratio (relative to prev_close)
-                daily_diff = (
-                    round(today_close - prev_close, 2) if prev_close is not None else 0
-                )
-                daily_ratio = (
-                    round(daily_diff / prev_close * 100, 2)
-                    if prev_close and prev_close != 0
-                    else 0
-                )
-
-                # Jump strategy
-                if prev_high is not None and today_close > prev_high:
-                    jump_results.append(
-                        {
-                            "id": stock_id,
-                            "name": stock["name"],
-                            "today_close": today_close,
-                            "prev_high": prev_high,
-                            "diff": daily_diff,  # Changed to daily change
-                            "ratio": daily_ratio,  # Changed to daily change
-                            "gap_diff": round(today_close - prev_high, 2),
-                            "gap_ratio": (
-                                round((today_close - prev_high) / prev_high * 100, 2)
-                                if prev_high != 0
-                                else 0
-                            ),
-                            "volume": stock.get("volume", 0),
-                        }
-                    )
-
-                # Drop strategy
-                if prev_low is not None and today_close < prev_low:
-                    drop_results.append(
-                        {
-                            "id": stock_id,
-                            "name": stock["name"],
-                            "today_close": today_close,
-                            "prev_low": prev_low,
-                            "diff": daily_diff,  # Changed to daily change
-                            "ratio": daily_ratio,  # Changed to daily change
-                            "gap_diff": round(today_close - prev_low, 2),
-                            "gap_ratio": (
-                                round((today_close - prev_low) / prev_low * 100, 2)
-                                if prev_low != 0
-                                else 0
-                            ),
-                            "volume": stock.get("volume", 0),
-                        }
-                    )
-
-    # Save Gap Jump
-    jump_dir = os.path.join(market_dir, "gap_jump")
-    os.makedirs(jump_dir, exist_ok=True)
-    with open(os.path.join(jump_dir, f"{today_date}.json"), "w", encoding="utf-8") as f:
-        json.dump(jump_results, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[{market_type}] Found {len(jump_results)} stocks for Gap Jump.")
-
-    # Save Gap Drop
-    drop_dir = os.path.join(market_dir, "gap_drop")
-    os.makedirs(drop_dir, exist_ok=True)
-    with open(os.path.join(drop_dir, f"{today_date}.json"), "w", encoding="utf-8") as f:
-        json.dump(drop_results, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[{market_type}] Found {len(drop_results)} stocks for Gap Drop.")
+def scan(md, date, ctx=None):
+    prev_dates = md.prev_dates(date, VOL_LOOKBACK)
+    if not prev_dates:
+        return None
+    prev_rows = [{r["id"]: r for r in md.day_rows(d)} for d in prev_dates]
+    prev = prev_rows[-1]
+    out = {t: [] for t in TYPES}
+    for s in md.day_rows(date):
+        p = prev.get(s["id"])
+        if p is None or not sc.is_liquid(s):
+            continue
+        vols = [r[s["id"]].get("volume") or 0 for r in prev_rows if s["id"] in r]
+        res = analyze(s, p, vols)
+        if res:
+            out[res[0]].append(res[1])
+    out["gap_jump"].sort(key=lambda r: -r["gap_ratio"])
+    out["gap_drop"].sort(key=lambda r: r["gap_ratio"])
+    return out
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Gap strategies.")
-    parser.add_argument(
-        "--date_str",
-        type=str,
-        help="Date string in YYYY-MM-DD format",
-    )
-    args = parser.parse_args()
+    import sys
 
-    run_strategy_for_market("twse", args.date_str)
-    run_strategy_for_market("tpex", args.date_str)
+    ap = argparse.ArgumentParser(description="Run Gap strategies.")
+    ap.add_argument("--date_str", type=str, help="Date string in YYYY-MM-DD format")
+    ap.add_argument("--backfill", action="store_true", help="重算所有歷史日期")
+    a = ap.parse_args()
+    sc.run([sys.modules[__name__]], a.date_str, a.backfill)

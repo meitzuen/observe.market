@@ -92,12 +92,12 @@
         <div id="note-long" class="note-box">
           篩選邏輯：今日量 ≥ 20日均量 5 倍（爆量）且當天收長紅（漲幅 ≥ 6%）並創
           20 日新高（吃掉前幾天盤整區）。前一天型態會標記「小紅小黑」（解套壓力小，較佳）或「大長紅／大黑K」（分別提示隔日沖倒貨與剛套牢賣壓風險），並統計同概念股當日一起走強（漲幅 ≥
-          3%）的檔數作為族群共振參考。
+          3%）的檔數作為族群共振參考。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
         </div>
         <div id="note-short" class="note-box" style="display: none">
           篩選邏輯：前一天大漲／接近鎖漲停（漲幅 ≥ 8%），且今天開盤未強勢開高
           8% 以上（避免再次鎖漲停）。額外標記今日開盤是否明顯轉弱（&lt; 3%）、股價是否接近近
-          60 日高點且月線走平（近似「做頭」型態），以及同概念股當日平均漲跌幅（族群是否偏弱）供判斷。
+          60 日高點且月線走平（近似「做頭」型態），以及同概念股當日平均漲跌幅（族群是否偏弱）供判斷。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
         </div>
 
         <div class="warn-box">
@@ -107,6 +107,8 @@
           2%~4%）再進場。
         </div>
       </div>
+
+      <div data-backtest="xiaoge_long,xiaoge_short"></div>
 
       <div class="card">
         <div class="card-title">
@@ -169,6 +171,7 @@
 
     <script src="assets/data.js"></script>
     <script src="assets/shell.js"></script>
+    <script src="assets/backtest-card.js"></script>
     <script>
       let manifest = null;
       let rawData = [];

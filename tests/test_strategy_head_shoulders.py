@@ -136,7 +136,7 @@ class RunStrategyTest(unittest.TestCase):
                 json.dump(pts, f)
             with open(os.path.join(m, "daily_price", "d074.json"), "w") as f:
                 json.dump([{"id": "1111", "name": "測試"}], f)
-            hs.run_strategy_for_market("twse", None, data_dir=d)
+            hs.run_strategy_for_market("twse", None, data_dir=d, liquid_only=False)
             with open(os.path.join(m, "hs_bottom", "d074.json"), encoding="utf-8") as f:
                 bottom = json.load(f)
             with open(os.path.join(m, "hs_top", "d074.json"), encoding="utf-8") as f:
@@ -157,7 +157,7 @@ class RunStrategyTest(unittest.TestCase):
                 with open(os.path.join(m, "daily_price", p["date"] + ".json"), "w") as f:
                     json.dump([{"id": "1111", "name": "測試"}], f)
 
-            hs.backfill_market("twse", data_dir=d)
+            hs.backfill_market("twse", data_dir=d, liquid_only=False)
             out = os.path.join(m, "hs_bottom")
             dates = sorted(os.listdir(out))
             # earliest date needs MIN_POINTS bars of history
@@ -167,7 +167,7 @@ class RunStrategyTest(unittest.TestCase):
                 backfilled = json.load(f)
 
             os.remove(os.path.join(out, "d074.json"))
-            hs.run_strategy_for_market("twse", "d074", data_dir=d)
+            hs.run_strategy_for_market("twse", "d074", data_dir=d, liquid_only=False)
             with open(os.path.join(out, "d074.json"), encoding="utf-8") as f:
                 self.assertEqual(json.load(f), backfilled)
 

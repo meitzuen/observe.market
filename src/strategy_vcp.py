@@ -13,14 +13,23 @@ Implements a simplified version of Mark Minervini's VCP screen:
 4. Combine those signals into a single 0-100 score so the results can be
    sorted/filtered on the front-end instead of a hard pass/fail cut.
 
+5. Minervini's trend template is a hard filter (everything except relative
+   strength, which needs a market-wide ranking):
+   close > MA50 > MA150 > MA200, MA200 rising over the last month, close at
+   least 30% above its 52-week low and within 25% of its 52-week high.
+   It needs ``TEMPLATE_MIN_BARS`` bars, so younger listings are skipped.
+6. Only common stocks with turnover >= ``strategy_common.MIN_AMOUNT``.
+
 Consumes ``docs/data/{market}/stock_history/{id}.json`` (produced by
 ``build_stock_history.py``) and writes
 ``docs/data/{market}/vcp/{date}.json``.
 """
 
 import argparse
-import json
-import os
+
+import strategy_common as sc
+
+TYPES = ("vcp",)
 
 # How many trailing trading days of history to analyse (roughly 6 months).
 LOOKBACK_DAYS = 130
@@ -34,6 +43,50 @@ MIN_CONTRACTIONS = 2
 MIN_SCORE = 30
 # Cap the output file size to the best candidates.
 MAX_RESULTS = 300
+
+# Trend template (Minervini). 200-day MA plus a 20-day slope check.
+MA_SLOPE_DAYS = 20
+TEMPLATE_MIN_BARS = 200 + MA_SLOPE_DAYS
+YEAR_BARS = 250
+MIN_ABOVE_52W_LOW = 1.30  # close >= 1.3 x 52-week low
+MIN_OF_52W_HIGH = 0.75  # close >= 0.75 x 52-week high
+
+
+def _sma(values, n, end=None):
+    end = len(values) if end is None else end
+    window = values[end - n : end]
+    return sum(window) / n if len(window) == n else None
+
+
+def trend_template(points):
+    """Return the trend-template checks for the last bar, or None if too short."""
+    if len(points) < TEMPLATE_MIN_BARS:
+        return None
+    closes = [p["close"] for p in points]
+    year = points[-YEAR_BARS:]
+    close = closes[-1]
+    ma50 = _sma(closes, 50)
+    ma150 = _sma(closes, 150)
+    ma200 = _sma(closes, 200)
+    ma200_prev = _sma(closes, 200, len(closes) - MA_SLOPE_DAYS)
+    low52 = min(p["low"] for p in year)
+    high52 = max(p["high"] for p in year)
+    checks = {
+        "above_ma150_200": close > ma150 and close > ma200,
+        "ma150_above_ma200": ma150 > ma200,
+        "ma200_rising": ma200 > ma200_prev,
+        "ma50_above_ma150_200": ma50 > ma150 and ma50 > ma200,
+        "above_ma50": close > ma50,
+        "above_52w_low": close >= MIN_ABOVE_52W_LOW * low52,
+        "near_52w_high": close >= MIN_OF_52W_HIGH * high52,
+    }
+    return {
+        "passed": all(checks.values()),
+        "ma150": round(ma150, 2),
+        "ma200": round(ma200, 2),
+        "pct_above_52w_low": round((close / low52 - 1) * 100, 1),
+        "pct_below_52w_high": round((1 - close / high52) * 100, 1),
+    }
 
 
 def zigzag(highs, lows, pct_threshold=ZIGZAG_PCT):
@@ -162,6 +215,10 @@ def analyze_stock(points):
     if len(points) < MIN_POINTS:
         return None
 
+    template = trend_template(points)
+    if template is None or not template["passed"]:
+        return None
+
     points = points[-LOOKBACK_DAYS:]
     highs = [p["high"] for p in points]
     lows = [p["low"] for p in points]
@@ -234,85 +291,37 @@ def analyze_stock(points):
         "pct_from_period_high": pct_from_period_high,
         "pct_from_period_low": pct_from_period_low,
         "period_days": len(points),
+        "ma150": template["ma150"],
+        "ma200": template["ma200"],
+        "pct_above_52w_low": template["pct_above_52w_low"],
+        "pct_below_52w_high": template["pct_below_52w_high"],
         "score": score,
     }
 
 
-def run_strategy_for_market(market_type, date_str=None):
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data_dir = os.path.join(base_dir, "docs", "data")
-    market_dir = os.path.join(data_dir, market_type)
-
-    price_dir = os.path.join(market_dir, "daily_price")
-    history_dir = os.path.join(market_dir, "stock_history")
-
-    if not os.path.exists(price_dir) or not os.path.exists(history_dir):
-        print(f"Missing price/history data for {market_type}, skipping.")
-        return
-
-    daily_price_dates = sorted(
-        f.replace(".json", "") for f in os.listdir(price_dir) if f.endswith(".json")
-    )
-    if not daily_price_dates:
-        print(f"No daily price data available for {market_type}.")
-        return
-
-    today_date = date_str if date_str else daily_price_dates[-1]
-    if today_date not in daily_price_dates:
-        print(f"Data for {today_date} not found in {market_type} price data.")
-        return
-
-    with open(
-        os.path.join(price_dir, f"{today_date}.json"), "r", encoding="utf-8"
-    ) as f:
-        today_data = json.load(f)
-
+def scan(md, date, ctx=None):
     results = []
-    for stock in today_data:
-        stock_id = stock["id"]
-        history_path = os.path.join(history_dir, f"{stock_id}.json")
-        if not os.path.exists(history_path):
+    for stock in md.day_rows(date):
+        if not sc.is_liquid(stock):
             continue
-
-        with open(history_path, "r", encoding="utf-8") as f:
-            points = json.load(f)
-
-        # Only analyse history up to (and including) the target date.
-        points = [p for p in points if p["date"] <= today_date]
-
+        points = md.history(stock["id"], date, YEAR_BARS + MA_SLOPE_DAYS)
+        if not points:
+            continue
         analysis = analyze_stock(points)
         if analysis is None or analysis["score"] < MIN_SCORE:
             continue
-
-        results.append(
-            {
-                "id": stock_id,
-                "name": stock["name"],
-                **analysis,
-            }
-        )
-
+        results.append({"id": stock["id"], "name": stock["name"], **analysis})
     results.sort(key=lambda r: r["score"], reverse=True)
-    results = results[:MAX_RESULTS]
-
-    vcp_dir = os.path.join(market_dir, "vcp")
-    os.makedirs(vcp_dir, exist_ok=True)
-    with open(os.path.join(vcp_dir, f"{today_date}.json"), "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, separators=(",", ":"))
-
-    print(f"[{market_type}] Found {len(results)} VCP candidates for {today_date}.")
+    return {"vcp": results[:MAX_RESULTS]}
 
 
 if __name__ == "__main__":
+    import sys
+
     parser = argparse.ArgumentParser(
         description="Run VCP (Volatility Contraction Pattern) strategy."
     )
-    parser.add_argument(
-        "--date_str",
-        type=str,
-        help="Date string in YYYY-MM-DD format",
-    )
+    parser.add_argument("--date_str", type=str, help="Date string in YYYY-MM-DD format")
+    parser.add_argument("--backfill", action="store_true", help="重算所有歷史日期")
     args = parser.parse_args()
-
-    run_strategy_for_market("twse", args.date_str)
-    run_strategy_for_market("tpex", args.date_str)
+    sc.run([sys.modules[__name__]], args.date_str, args.backfill)
