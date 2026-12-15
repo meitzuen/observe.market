@@ -43,5 +43,22 @@
     };
   }
 
-  global.ChartTheme = { colors };
+  // Scriptable Chart.js backgroundColor: a vertical fade from `hex` at the
+  // top of the chart area to transparent at the bottom (the hero area chart).
+  function areaFill(hex, alpha) {
+    const a = alpha == null ? 0.32 : alpha;
+    const rgb = /^#([0-9a-f]{6})$/i.test(hex)
+      ? [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16)).join(",")
+      : "245,181,68";
+    return (ctx) => {
+      const area = ctx.chart.chartArea;
+      if (!area) return `rgba(${rgb},${a / 2})`;
+      const g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+      g.addColorStop(0, `rgba(${rgb},${a})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      return g;
+    };
+  }
+
+  global.ChartTheme = { colors, areaFill };
 })(window);

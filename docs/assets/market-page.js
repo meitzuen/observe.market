@@ -7,6 +7,8 @@ let currentGapData = [];
 let currentPunishData = [];
 let filteredStocks = [];
 let chart = null;
+let summaryEntry = null;
+const INDEX_SHORT = { twse: "加權", tpex: "櫃買" };
 
 // Pagination & Sorting State
 let currentPage = 1;
@@ -14,7 +16,13 @@ let rowsPerPage = 10;
 let sortColumn = "id";
 let sortDirection = "asc";
 
+let breadthRequested = false;
+
 async function init() {
+  if (!breadthRequested) {
+    breadthRequested = true;
+    MarketHero.loadBreadth(currentMarket);
+  }
   try {
     try {
       const response = await fetch(UIData.dataUrl("manifest.json"));
@@ -192,6 +200,7 @@ function updateSummary(date) {
   if (!summaryData) {
     summaryData = indexData[indexData.length - 1];
   }
+  summaryEntry = summaryData;
 
   document.getElementById("last-update").textContent =
     `最後更新: ${toISO(summaryData.date)}`;
@@ -215,11 +224,12 @@ function updateSummary(date) {
     "stat-change " + (isUp ? "price-up" : "price-down");
 
   document.getElementById("summary-turnover").textContent =
-    Math.round(summaryData.turnover / 100000000) + " 億";
+    Math.round(summaryData.turnover / 100000000).toLocaleString() + " 億";
   document.getElementById("summary-volume").textContent =
     Math.round(summaryData.volume / 100000000) + "  億";
   document.getElementById("summary-transactions").textContent =
     Math.round(summaryData.transactions / 10000) + " 萬";
+  MarketHero.syncHero("summary-index", "summary-changes");
 }
 
 // Set when any primary data fetch of the current load fails; the error banner
@@ -269,6 +279,11 @@ async function loadStockData(date) {
     });
 
     filterStocks();
+    MarketHero.renderTicker(
+      document.getElementById("ticker"),
+      [{ name: INDEX_SHORT[currentMarket] || "指數", entry: summaryEntry }],
+      currentStockData,
+    );
     await loadGapData(date);
 
     if (manifest.daily_punish && manifest.daily_punish.includes(date)) {
@@ -364,24 +379,15 @@ function renderGapList() {
 
   data.forEach((stock) => {
     const item = document.createElement("div");
-    item.className = "list-item";
-    item.style.display = "flex";
-    item.style.justifyContent = "space-between";
-    item.style.alignItems = "center";
+    item.className = "list-item row";
 
     const isUp = type === "gap_jump";
     const priceClass = isUp ? "price-up" : "price-down";
     const diffPrefix = stock.gap_diff > 0 ? "+" : "";
 
     item.innerHTML = `
-              <div>
-                  <div style="font-weight: 700; color: var(--text);"><a href="https://www.cnyes.com/twstock/${stock.id}/analysis/performance" target="_blank" class="stock-link">${stock.name}</a> <a href="stock?id=${stock.id}" class="stock-link" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">${stock.id}</a></div>
-                  <div style="font-size: 0.75rem; color: var(--text-muted);">量: ${(stock.volume / 1000).toFixed(0)} 張</div>
-              </div>
-              <div style="text-align: right;">
-                  <div class="${priceClass}" style="font-size: 1rem;">${stock.today_close}</div>
-                  <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">${diffPrefix}${stock.gap_diff} (${stock.gap_ratio}%)</div>
-              </div>
+            <a class="row-name" href="stock?id=${stock.id}"><span class="row-code">${stock.id}</span>${stock.name}</a>
+            <span class="row-val ${priceClass}" title="收盤 ${stock.today_close}，跳空 ${diffPrefix}${stock.gap_diff}，量 ${(stock.volume / 1000).toFixed(0)} 張">${diffPrefix}${stock.gap_ratio}%</span>
           `;
     container.appendChild(item);
   });
@@ -402,17 +408,14 @@ function renderPunishList() {
 
   currentPunishData.forEach((stock) => {
     const item = document.createElement("div");
-    item.className = "list-item";
+    item.className = "list-item row-stack";
 
     item.innerHTML = `
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem;">
-                  <div style="font-weight: 700; color: var(--text);"><a href="https://www.cnyes.com/twstock/${stock.id}/analysis/performance" target="_blank" class="stock-link">${stock.name}</a> <a href="stock?id=${stock.id}" class="stock-link" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">${stock.id}</a></div>
-                  <span class="tag" style="margin: 0; background: transparent; border: 1px solid var(--up-soft); color: var(--up);">${stock.measure}</span>
-              </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
-                  <span>期間: ${stock.from} ~ ${stock.to}</span>
-                  <span>次數: ${stock.accumulated}</span>
-              </div>
+            <div class="row-line">
+              <a class="row-name" href="stock?id=${stock.id}"><span class="row-code">${stock.id}</span>${stock.name}</a>
+              <span class="row-tag">${stock.measure}</span>
+            </div>
+            <div class="row-sub">${stock.from} ~ ${stock.to}，第 ${stock.accumulated} 次</div>
           `;
     container.appendChild(item);
   });
@@ -544,7 +547,7 @@ function renderChart(data) {
   const prices = data.map((d) => d.index);
 
   const c = ChartTheme.colors();
-  const monoFont = { family: '"Inter", "Noto Sans TC", sans-serif', size: 10 };
+  const monoFont = { family: '"Chakra Petch", "Inter", "Noto Sans TC", sans-serif', size: 11 };
 
   chart = new Chart(ctx, {
     type: "line",
@@ -555,9 +558,9 @@ function renderChart(data) {
           label: "大盤指數",
           data: prices,
           borderColor: c.seriesA,
-          backgroundColor: c.seriesA,
-          borderWidth: 1.5,
-          fill: false,
+          backgroundColor: ChartTheme.areaFill(c.seriesA),
+          borderWidth: 2.5,
+          fill: "origin",
           tension: 0.15,
           pointRadius: 0,
           pointHoverRadius: 3,
@@ -626,13 +629,13 @@ function renderChart(data) {
           ticks: { font: monoFont, color: c.tick },
         },
         x: {
-          grid: { color: c.gridV },
+          grid: { display: false },
           border: { color: c.gridH },
           ticks: {
             font: monoFont,
             color: c.tick,
-            maxRotation: 45,
-            minRotation: 45,
+            maxRotation: 0,
+            autoSkipPadding: 24,
           },
         },
       },
