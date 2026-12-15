@@ -407,7 +407,7 @@ function renderPunishList() {
     item.innerHTML = `
               <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem;">
                   <div style="font-weight: 700; color: var(--text);"><a href="https://www.cnyes.com/twstock/${stock.id}/analysis/performance" target="_blank" class="stock-link">${stock.name}</a> <a href="stock?id=${stock.id}" class="stock-link" style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">${stock.id}</a></div>
-                  <span class="tag" style="margin: 0; background: transparent; border: 1px solid rgba(185, 28, 28, 0.35); color: rgba(185, 28, 28, 0.9);">${stock.measure}</span>
+                  <span class="tag" style="margin: 0; background: transparent; border: 1px solid var(--up-soft); color: var(--up);">${stock.measure}</span>
               </div>
               <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
                   <span>期間: ${stock.from} ~ ${stock.to}</span>

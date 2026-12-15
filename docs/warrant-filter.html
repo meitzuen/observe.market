@@ -7,7 +7,7 @@
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/ui.css" />
     <style>
       /* A select is shorter than a text input; stretch so every pill in a row matches. */
@@ -60,7 +60,7 @@
 
       .btn-pick:hover:not(:disabled) {
         background: var(--accent);
-        color: #fff;
+        color: var(--on-accent);
       }
 
       .btn-pick:focus-visible {
@@ -72,12 +72,12 @@
         padding: 0 6px;
         border-radius: 999px;
         background: var(--accent);
-        color: #fff;
+        color: var(--on-accent);
         font-size: 11px;
       }
 
       .btn-pick:hover .pick-n:not(:empty) {
-        background: #fff;
+        background: var(--on-accent);
         color: var(--accent);
       }
 

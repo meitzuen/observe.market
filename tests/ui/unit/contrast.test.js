@@ -47,6 +47,10 @@ for (const [fg, bg, min] of cases) {
     assert.ok(r >= min, `${fg}/${bg} is ${r.toFixed(2)}:1`);
   });
 }
-test("white text on --accent button >= 4.5:1", () => {
-  assert.ok(ratio("#ffffff", token("accent")) >= 4.5);
-});
+// Filled accent / up / down buttons use --on-accent for their label.
+for (const bg of ["accent", "up", "down"]) {
+  test(`--on-accent text on --${bg} fill >= 4.5:1`, () => {
+    const r = ratio(token("on-accent"), token(bg));
+    assert.ok(r >= 4.5, `on-accent/${bg} is ${r.toFixed(2)}:1`);
+  });
+}
