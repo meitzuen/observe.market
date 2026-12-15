@@ -1127,3 +1127,28 @@ option {
     max-height: none !important;
   }
 }
+
+/* Native select arrows differ per OS (Windows draws a boxed button on dark
+   themes); draw one chevron everywhere instead. */
+select,
+.date-select {
+  -webkit-appearance: none;
+  appearance: none;
+  /* !important: page-level padding shorthands would otherwise hide the chevron */
+  padding-right: 28px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa8c0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  cursor: pointer;
+}
+select[multiple],
+select[size]:not([size="1"]) {
+  padding-right: var(--s3) !important;
+  background-image: none;
+}
+.filter-pill select {
+  width: auto;
+  min-width: 72px;
+  background-position: right 8px center;
+}
