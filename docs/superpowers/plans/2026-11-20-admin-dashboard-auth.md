@@ -91,7 +91,7 @@
 
 **Files:**
 - Create: `docs/dashboard.html`, `tests/ui/auth-mock.js`, `tests/ui/dashboard.spec.js`
-- Modify: `docs/assets/shell.js` (nav group "個人": add `{ href: "dashboard", label: "管理後台", desc: "Google 登入後使用管理功能" }`), `tests/ui/pages.json`, `tests/ui/migrated.json` (add `"dashboard.html"` to both), `README.md` (feature table row under 個人; project-structure line for `auth.js`; short "管理功能與登入" section listing the backend env vars by pointing to the OpenAPI file).
+- Modify: `docs/assets/shell.js` (nav group "工具": add `{ href: "dashboard", label: "管理後台", desc: "Google 登入後使用管理功能" }`), `tests/ui/pages.json`, `tests/ui/migrated.json` (add `"dashboard.html"` to both), `README.md` (feature table row under 工具; project-structure line for `auth.js`; short "管理功能與登入" section listing the backend env vars by pointing to the OpenAPI file).
 
 **Interfaces:**
 - Consumes: `UIAuth.me`, `UIAuth.loginUrl`, `UIAuth.logout`, `esc` from `fmt.js`, page shell pattern from an existing small page (copy `docs/bookmark.html`'s `<head>`, shell/footer includes and `ui.css` classes; add `<script src="assets/auth.js">` after `data.js`).

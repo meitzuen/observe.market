@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIRE 退休試算 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .calc-grid {
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .calc-grid {
+          grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr);
+        }
+      }
+
+      .field-block {
+        margin-bottom: var(--s4);
+      }
+
+      .field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: var(--s1);
+      }
+
+      .field-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: var(--s1);
+        line-height: 1.5;
+      }
+
+      .two-col {
+        display: flex;
+        gap: var(--s3);
+      }
+
+      .two-col .field-block {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .input-with-suffix {
+        display: flex;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .input-with-suffix:focus-within {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .input-with-suffix input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        border-radius: 0;
+        outline: none;
+        background: transparent;
+      }
+
+      .input-with-suffix .suffix {
+        display: flex;
+        align-items: center;
+        padding: 0 var(--s3);
+        font-size: 13px;
+        color: var(--text-muted);
+        background: var(--hover);
+        border-left: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .tab-group {
+        display: flex;
+        gap: var(--s2);
+      }
+
+      .tab-btn {
+        flex: 1;
+        min-width: 0;
+        padding: var(--s2);
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 13px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .tab-btn:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+
+      .tab-btn.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .section-sub {
+        font-size: 13px;
+        font-weight: 600;
+        margin: var(--s5) 0 var(--s3);
+        padding-top: var(--s4);
+        border-top: 1px solid var(--border);
+      }
+
+      .hint-text {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .fire-stats {
+        grid-template-columns: 1fr;
+        margin-bottom: var(--s4);
+      }
+
+      @media (min-width: 640px) {
+        .fire-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .fire-stats .stat-value {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .fire-stats .stat-note {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .fire-stats .btn {
+        align-self: flex-start;
+        margin-top: var(--s1);
+      }
+
+      .verdict {
+        padding: var(--s3);
+        border-radius: var(--radius);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: var(--s4);
+      }
+
+      .verdict.ok {
+        background: var(--accent-soft);
+      }
+
+      .verdict.short {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+
+      .chart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--s3);
+        flex-wrap: wrap;
+        margin-bottom: var(--s2);
+      }
+
+      .chart-head .tab-group {
+        width: 200px;
+      }
+
+      .chart-wrap {
+        position: relative;
+      }
+
+      #fire-chart {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: var(--font);
+      }
+
+      .chart-tip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-pop);
+        padding: var(--s2) var(--s3);
+        font-size: 12px;
+        line-height: 1.5;
+        white-space: nowrap;
+        transform: translate(-50%, -110%);
+      }
+
+      .chart-tip[hidden] {
+        display: none;
+      }
+
+      .fire-right {
+        display: grid;
+        gap: var(--s4);
+        min-width: 0;
+      }
+
+      .fire-right > p {
+        margin: 0;
+      }
+
+      details.yearly summary {
+        cursor: pointer;
+        font-weight: 600;
+        margin-bottom: var(--s2);
+      }
+
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">FIRE 退休試算</h1>
+          <p class="page-subtitle">FIRE（Financial Independence, Retire Early，財務獨立、提早退休）是一種透過高儲蓄率與長期投資累積資產，讓被動收入覆蓋日常開銷、提前取得人生選擇權的理財生活方式。</p>
+        </div>
+      </div>
+
+      <div class="grid calc-grid">
+        <div class="card">
+          <h2 class="card-title">我的狀況</h2>
+
+          <div class="field-block">
+            <span class="field-label">目前狀態</span>
+            <div class="tab-group" id="fire-mode">
+              <button class="tab-btn active" type="button" data-mode="working">還在工作</button>
+              <button class="tab-btn" type="button" data-mode="retired">已經退休</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field-block">
+              <label class="field-label" for="fire-age">現在年齡</label>
+              <div class="input-with-suffix">
+                <input type="number" id="fire-age" min="18" max="100" step="1" inputmode="numeric" value="30" />
+                <span class="suffix">歲</span>
+              </div>
+            </div>
+            <div class="field-block" data-working-only>
+              <label class="field-label" for="fire-retire">預計退休</label>
+              <div class="input-with-suffix">
+                <input type="number" id="fire-retire" min="18" max="110" step="1" inputmode="numeric" value="60" />
+                <span class="suffix">歲</span>
+              </div>
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="fire-life">規劃到</label>
+              <div class="input-with-suffix">
+                <input type="number" id="fire-life" min="19" max="120" step="1" inputmode="numeric" value="90" />
+                <span class="suffix">歲</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-hint" style="margin-top: calc(-1 * var(--s3)); margin-bottom: var(--s4)">
+            台灣平均壽命約 80 歲出頭，保守規劃可抓 85–90 歲。
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="fire-networth">目前淨資產</label>
+            <div class="input-with-suffix">
+              <input type="text" id="fire-networth" inputmode="numeric" value="3,000,000" />
+              <span class="suffix">元</span>
+            </div>
+            <div class="field-hint">股票、基金、現金、債券等可投資資產（扣除負債）。自住房產通常不計入。</div>
+          </div>
+
+          <div class="field-block" data-working-only>
+            <label class="field-label" for="fire-save">每月投入（儲蓄＋投資）</label>
+            <div class="input-with-suffix">
+              <input type="text" id="fire-save" inputmode="numeric" value="30,000" />
+              <span class="suffix">元 / 月</span>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="fire-spend">退休後每月開銷</label>
+            <div class="input-with-suffix">
+              <input type="text" id="fire-spend" inputmode="numeric" value="50,000" />
+              <span class="suffix">元 / 月</span>
+            </div>
+            <div class="field-hint">以今天的物價計，之後每年隨通膨調整。</div>
+          </div>
+
+          <div class="section-sub">報酬與通膨假設</div>
+          <div class="two-col">
+            <div class="field-block">
+              <label class="field-label" for="fire-return">年化報酬率</label>
+              <div class="input-with-suffix">
+                <input type="number" id="fire-return" min="-10" max="30" step="0.5" inputmode="decimal" value="6" />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+            <div class="field-block">
+              <label class="field-label" for="fire-infl">通膨率</label>
+              <div class="input-with-suffix">
+                <input type="number" id="fire-infl" min="-5" max="20" step="0.5" inputmode="decimal" value="2" />
+                <span class="suffix">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="hint-text">
+            報酬率為未扣通膨的名目報酬；股債分散的長期組合常見假設為 5–7%。
+            台灣長期通膨約 1–2%，保守可抓高一點。實質報酬 =（1 + 報酬率）÷（1 + 通膨率）− 1，目前為
+            <strong id="fire-real">—</strong>。
+          </div>
+        </div>
+
+        <div class="fire-right">
+          <div class="card">
+            <h2 class="card-title">試算結果</h2>
+            <div class="verdict" id="fire-verdict"></div>
+            <div class="stats fire-stats">
+              <div class="stat-item">
+                <span class="stat-label">FIRE 數字（今天就退休）</span>
+                <span class="stat-value" id="fire-number">—</span>
+                <span class="stat-note" id="fire-number-note"></span>
+                <button class="btn btn-secondary" type="button" id="fire-apply-number">套用為目前淨資產</button>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">每月最多可花</span>
+                <span class="stat-value" id="fire-maxspend">—</span>
+                <span class="stat-note" id="fire-maxspend-note"></span>
+                <button class="btn btn-secondary" type="button" id="fire-apply-spend">套用為每月開銷</button>
+              </div>
+              <div class="stat-item" data-working-only>
+                <span class="stat-label">退休時預估資產</span>
+                <span class="stat-value" id="fire-atretire">—</span>
+                <span class="stat-note" id="fire-atretire-note"></span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">最早可退休年齡</span>
+                <span class="stat-value" id="fire-earliest">—</span>
+                <span class="stat-note" id="fire-earliest-note"></span>
+              </div>
+            </div>
+
+            <div class="chart-head">
+              <div>
+                <strong>淨資產變化</strong>
+                <div class="hint-text" id="fire-chart-note">以今天的幣值顯示（已扣通膨）</div>
+              </div>
+              <div class="tab-group" id="fire-money">
+                <button class="tab-btn active" type="button" data-money="real">今天幣值</button>
+                <button class="tab-btn" type="button" data-money="nominal">未來幣值</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="fire-chart" viewBox="0 0 720 300" role="img" aria-label="淨資產隨年齡變化圖"></svg>
+              <div class="chart-tip" id="fire-tip" hidden></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <details class="yearly">
+              <summary>逐年明細</summary>
+              <div class="table-container" id="fire-table"></div>
+            </details>
+          </div>
+
+          <p class="hint-text">
+            計算方式：每年資產先依實質報酬成長，工作期間年底加入一年的投入，退休後年底扣除一年的開銷，全部以今天的幣值計算。
+            「FIRE 數字」是今天退休、到規劃年齡剛好花完所需的本金；「每月最多可花」是以目前資產與退休前的投入，到規劃年齡剛好歸零的最高月開銷。
+            未計入稅負、勞保勞退年金、報酬波動與順序風險，試算結果僅供參考，並非投資建議。所有運算都在瀏覽器完成，不會上傳任何資料。
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/fmt.js"></script>
+    <script src="assets/chart-theme.js"></script>
+    <script src="assets/fire.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const STATE_KEY = "fire_calc_state_v1";
+        const $ = (id) => document.getElementById(id);
+        const el = {
+          age: $("fire-age"),
+          retire: $("fire-retire"),
+          life: $("fire-life"),
+          networth: $("fire-networth"),
+          save: $("fire-save"),
+          spend: $("fire-spend"),
+          ret: $("fire-return"),
+          infl: $("fire-infl"),
+        };
+        const MONEY_FIELDS = ["networth", "save", "spend"];
+        let mode = "working";
+        let money = "real";
+        let last = null;
+
+        const parseMoney = (s) => {
+          const v = parseFloat(String(s).replace(/[,\s元$]/g, ""));
+          return Number.isFinite(v) ? v : 0;
+        };
+        const fmtInt = (v) => Math.round(v).toLocaleString("zh-TW");
+        const fmtMoney = (v) => fmtInt(v) + " 元";
+        function fmtWan(v) {
+          const abs = Math.abs(v);
+          if (abs >= 1e8) return (v / 1e8).toLocaleString("zh-TW", { maximumFractionDigits: 2 }) + " 億";
+          if (abs >= 1e4) return (v / 1e4).toLocaleString("zh-TW", { maximumFractionDigits: 0 }) + " 萬";
+          return fmtInt(v);
+        }
+
+        function readInputs() {
+          return {
+            age: parseFloat(el.age.value),
+            retireAge: parseFloat(el.retire.value),
+            lifeAge: parseFloat(el.life.value),
+            netWorth: parseMoney(el.networth.value),
+            monthlySave: parseMoney(el.save.value),
+            monthlySpend: parseMoney(el.spend.value),
+            returnPct: parseFloat(el.ret.value),
+            inflationPct: parseFloat(el.infl.value),
+            retired: mode === "retired",
+          };
+        }
+
+        function valid(p) {
+          return (
+            Number.isFinite(p.age) &&
+            Number.isFinite(p.lifeAge) &&
+            p.lifeAge > p.age &&
+            (p.retired || Number.isFinite(p.retireAge)) &&
+            Number.isFinite(p.returnPct) &&
+            Number.isFinite(p.inflationPct) &&
+            p.inflationPct > -100 &&
+            p.returnPct > -100
+          );
+        }
+
+        // ---- chart (inline SVG, no external library) -----------------------
+        let W = 720;
+        const H = 300, PAD = { l: 64, r: 16, t: 16, b: 32 };
+        function niceStep(max) {
+          const raw = max / 4;
+          const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+          const n = raw / mag;
+          return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
+        }
+
+        function drawChart(res) {
+          const svg = $("fire-chart");
+          // narrow screens get a narrower canvas so the labels stay readable
+          W = svg.clientWidth && svg.clientWidth < 560 ? 420 : 720;
+          svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+          const c = ChartTheme.colors();
+          const rows = res.rows;
+          const vals = rows.map((r) => r[money]);
+          const maxV = Math.max(1, ...vals);
+          const step = niceStep(maxV);
+          const top = Math.ceil(maxV / step) * step;
+          const a0 = rows[0].age, a1 = rows[rows.length - 1].age;
+          const x = (age) => PAD.l + ((age - a0) / Math.max(1, a1 - a0)) * (W - PAD.l - PAD.r);
+          const y = (v) => PAD.t + (1 - v / top) * (H - PAD.t - PAD.b);
+          const parts = [];
+          for (let v = 0; v <= top + 1e-9; v += step) {
+            parts.push(`<line x1="${PAD.l}" x2="${W - PAD.r}" y1="${y(v)}" y2="${y(v)}" stroke="${c.gridH}" />`);
+            parts.push(`<text x="${PAD.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${c.tick}">${fmtWan(v)}</text>`);
+          }
+          const span = a1 - a0;
+          const ageStep = span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;
+          for (let a = Math.ceil(a0 / ageStep) * ageStep; a <= a1; a += ageStep) {
+            parts.push(`<text x="${x(a)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="${c.tick}">${a} 歲</text>`);
+          }
+          const pts = rows.map((r) => `${x(r.age).toFixed(1)},${y(r[money]).toFixed(1)}`);
+          parts.push(
+            `<polygon points="${x(a0)},${y(0)} ${pts.join(" ")} ${x(a1)},${y(0)}" fill="${c.seriesA}" fill-opacity="0.12" />`,
+            `<polyline points="${pts.join(" ")}" fill="none" stroke="${c.seriesA}" stroke-width="2.5" stroke-linejoin="round" />`,
+          );
+          const ra = res.inputs.retireAge;
+          if (mode === "working" && ra > a0 && ra < a1) {
+            parts.push(
+              `<line x1="${x(ra)}" x2="${x(ra)}" y1="${PAD.t}" y2="${H - PAD.b}" stroke="${c.seriesC}" stroke-width="1.5" stroke-dasharray="4 3" />`,
+              `<text x="${x(ra) + 4}" y="${PAD.t + 12}" font-size="11" font-weight="600" fill="${c.seriesC}">退休 ${ra} 歲</text>`,
+            );
+          }
+          if (res.depletedAge != null) {
+            parts.push(
+              `<circle cx="${x(res.depletedAge)}" cy="${y(0)}" r="5" fill="${c.up}" />`,
+              `<text x="${x(res.depletedAge)}" y="${y(0) - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="${c.up}">${res.depletedAge} 歲花完</text>`,
+            );
+          }
+          parts.push(`<line id="fire-hover" x1="0" x2="0" y1="${PAD.t}" y2="${H - PAD.b}" stroke="${c.tick}" stroke-opacity="0.4" visibility="hidden" />`);
+          parts.push(`<rect x="${PAD.l}" y="${PAD.t}" width="${W - PAD.l - PAD.r}" height="${H - PAD.t - PAD.b}" fill="transparent" id="fire-hit" />`);
+          svg.innerHTML = parts.join("");
+
+          const tip = $("fire-tip");
+          const hover = $("fire-hover");
+          const hit = $("fire-hit");
+          const show = (ev) => {
+            const box = svg.getBoundingClientRect();
+            const sx = ((ev.clientX - box.left) / box.width) * W;
+            const age = Math.round(a0 + ((sx - PAD.l) / (W - PAD.l - PAD.r)) * (a1 - a0));
+            const row = rows[Math.min(rows.length - 1, Math.max(0, age - a0))];
+            hover.setAttribute("x1", x(row.age));
+            hover.setAttribute("x2", x(row.age));
+            hover.setAttribute("visibility", "visible");
+            tip.hidden = false;
+            tip.style.left = (x(row.age) / W) * box.width + "px";
+            tip.style.top = (y(row[money]) / H) * box.height + "px";
+            tip.innerHTML =
+              `<strong>${row.age} 歲</strong>（${row.working ? "工作中" : "退休"}）<br>` +
+              `今天幣值：${fmtMoney(row.real)}<br>未來幣值：${fmtMoney(row.nominal)}`;
+          };
+          hit.addEventListener("mousemove", show);
+          hit.addEventListener("mouseleave", () => {
+            tip.hidden = true;
+            hover.setAttribute("visibility", "hidden");
+          });
+        }
+
+        function drawTable(res) {
+          const spend = 12 * res.inputs.monthlySpend;
+          const save = 12 * res.inputs.monthlySave;
+          const body = res.rows
+            .map(
+              (r, i) =>
+                `<tr><td>${r.age} 歲</td><td>${i === 0 ? "目前" : r.age <= res.inputs.retireAge ? "工作" : "退休"}</td>` +
+                `<td class="num">${i === 0 ? "—" : r.age <= res.inputs.retireAge ? "+" + fmtInt(save) : "−" + fmtInt(spend)}</td>` +
+                `<td class="num">${fmtInt(r.real)}</td><td class="num">${fmtInt(r.nominal)}</td></tr>`,
+            )
+            .join("");
+          $("fire-table").innerHTML =
+            `<table><thead><tr><th>年齡</th><th>階段</th><th class="num">當年投入／提領（今天幣值）</th><th class="num">年底資產（今天幣值）</th><th class="num">年底資產（未來幣值）</th></tr></thead><tbody>${body}</tbody></table>`;
+        }
+
+        function render() {
+          document.querySelectorAll("[data-working-only]").forEach((n) => (n.hidden = mode === "retired"));
+          const p = readInputs();
+          if (!valid(p)) {
+            $("fire-verdict").className = "verdict short";
+            $("fire-verdict").textContent = "請確認年齡（規劃年齡需大於現在年齡）與報酬率、通膨率都已填寫。";
+            last = null;
+            return;
+          }
+          const res = Fire.analyze(p);
+          last = res;
+          const q = res.inputs;
+          const life = q.lifeAge;
+          $("fire-real").textContent = (res.realRate * 100).toFixed(2) + "%";
+
+          $("fire-number").textContent = fmtMoney(res.fireNumber);
+          $("fire-number-note").textContent = `今天退休、每月花 ${fmtInt(q.monthlySpend)} 元，到 ${life} 歲剛好花完所需的資產。`;
+
+          if (res.maxMonthlySpend != null) {
+            $("fire-maxspend").textContent = fmtMoney(Math.floor(res.maxMonthlySpend));
+            $("fire-maxspend-note").textContent =
+              mode === "retired"
+                ? `以目前資產，到 ${life} 歲剛好花完的最高月開銷。`
+                : `${q.retireAge} 歲退休後，到 ${life} 歲剛好花完的最高月開銷。`;
+          } else {
+            $("fire-maxspend").textContent = "—";
+            $("fire-maxspend-note").textContent = "退休年齡等於規劃年齡，沒有退休期間。";
+          }
+
+          $("fire-atretire").textContent = fmtMoney(res.assetsAtRetire);
+          $("fire-atretire-note").textContent = `${q.retireAge} 歲時（今天幣值），需求為 ${fmtMoney(res.neededAtRetire)}。`;
+
+          if (res.earliestRetireAge != null) {
+            $("fire-earliest").textContent = res.earliestRetireAge === q.age ? "現在" : res.earliestRetireAge + " 歲";
+            $("fire-earliest-note").textContent =
+              mode === "retired" ? "目前資產足以支撐到規劃年齡。" : `照目前投入，最早 ${res.earliestRetireAge} 歲退休就能撐到 ${life} 歲。`;
+          } else {
+            $("fire-earliest").textContent = "不可行";
+            $("fire-earliest-note").textContent = `照目前條件，工作到 ${life} 歲也存不夠。`;
+          }
+
+          const v = $("fire-verdict");
+          if (res.depletedAge != null) {
+            v.className = "verdict short";
+            v.textContent =
+              `照目前規劃，資產會在 ${res.depletedAge} 歲用完，比規劃的 ${life} 歲早 ${life - res.depletedAge} 年。` +
+              (res.maxMonthlySpend != null ? `可以把每月開銷降到 ${fmtInt(Math.floor(res.maxMonthlySpend))} 元，` : "") +
+              (res.earliestRetireAge != null && mode === "working" ? `或延到 ${res.earliestRetireAge} 歲退休。` : "或提高投入。");
+          } else {
+            v.className = "verdict ok";
+            v.textContent =
+              `照目前規劃，資產可以撐到 ${life} 歲，屆時還剩 ${fmtMoney(res.leftover)}（今天幣值）。` +
+              (res.leftover > 1 && res.maxMonthlySpend != null
+                ? `若想剛好花完，每月可以多花 ${fmtInt(Math.floor(res.maxMonthlySpend - q.monthlySpend))} 元。`
+                : "");
+          }
+
+          drawChart(res);
+          drawTable(res);
+        }
+
+        function save() {
+          try {
+            const s = { mode };
+            Object.keys(el).forEach((k) => (s[k] = el[k].value));
+            localStorage.setItem(STATE_KEY, JSON.stringify(s));
+          } catch (e) {
+            /* storage unavailable */
+          }
+        }
+
+        function load() {
+          try {
+            const s = JSON.parse(localStorage.getItem(STATE_KEY)) || {};
+            Object.keys(el).forEach((k) => {
+              if (s[k] != null && s[k] !== "") el[k].value = s[k];
+            });
+            if (s.mode === "retired" || s.mode === "working") mode = s.mode;
+          } catch (e) {
+            /* ignore */
+          }
+        }
+
+        function setActive(groupId, attr, value) {
+          document.querySelectorAll(`#${groupId} .tab-btn`).forEach((b) => b.classList.toggle("active", b.dataset[attr] === value));
+        }
+
+        Object.keys(el).forEach((k) =>
+          el[k].addEventListener("input", () => {
+            render();
+            save();
+          }),
+        );
+        MONEY_FIELDS.forEach((k) =>
+          el[k].addEventListener("blur", () => {
+            const v = parseMoney(el[k].value);
+            el[k].value = v ? fmtInt(v) : "0";
+          }),
+        );
+
+        $("fire-mode").addEventListener("click", (e) => {
+          const b = e.target.closest(".tab-btn");
+          if (!b) return;
+          mode = b.dataset.mode;
+          setActive("fire-mode", "mode", mode);
+          render();
+          save();
+        });
+        $("fire-money").addEventListener("click", (e) => {
+          const b = e.target.closest(".tab-btn");
+          if (!b) return;
+          money = b.dataset.money;
+          setActive("fire-money", "money", money);
+          $("fire-chart-note").textContent = money === "real" ? "以今天的幣值顯示（已扣通膨）" : "以當年的幣值顯示（含通膨）";
+          if (last) drawChart(last);
+        });
+        $("fire-apply-number").addEventListener("click", () => {
+          if (!last) return;
+          el.networth.value = fmtInt(last.fireNumber);
+          render();
+          save();
+        });
+        $("fire-apply-spend").addEventListener("click", () => {
+          if (!last || last.maxMonthlySpend == null) return;
+          el.spend.value = fmtInt(Math.floor(last.maxMonthlySpend));
+          render();
+          save();
+        });
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => last && drawChart(last), 150);
+        });
+
+        load();
+        setActive("fire-mode", "mode", mode);
+        render();
+      })();
+    </script>
+  </body>
+</html>
