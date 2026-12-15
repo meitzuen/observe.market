@@ -86,7 +86,7 @@ test("applyNavOrder: reorders groups and items, ignores unknowns, keeps the rest
     ],
   };
   const nav = Shell.applyNavOrder(Shell.NAV, order);
-  assert.deepEqual(nav.map((g) => g.label), ["策略", "當沖", "市場", "權證", "選股", "個人"]);
+  assert.deepEqual(nav.map((g) => g.label), ["策略", "當沖", "市場", "權證", "選股", "工具"]);
   const hrefs = nav[0].items.map((i) => i.href);
   assert.deepEqual(hrefs.slice(0, 3), ["vcp", "punish", "disposal"]);
   assert.equal(hrefs.length, 11);
@@ -110,9 +110,9 @@ test("navToOrder round-trips through applyNavOrder", () => {
 });
 
 test("applyNavOrder: a page missing from a saved order (fire) stays in its group, last", () => {
-  const personal = Shell.NAV.find((g) => g.label === "個人");
-  const saved = { groups: [{ label: "個人", items: personal.items.map((it) => it.href).filter((h) => h !== "fire").reverse() }] };
-  const out = Shell.applyNavOrder(Shell.NAV, saved).find((g) => g.label === "個人");
+  const personal = Shell.NAV.find((g) => g.label === "工具");
+  const saved = { groups: [{ label: "工具", items: personal.items.map((it) => it.href).filter((h) => h !== "fire").reverse() }] };
+  const out = Shell.applyNavOrder(Shell.NAV, saved).find((g) => g.label === "工具");
   assert.equal(out.items.length, personal.items.length);
   assert.equal(out.items[out.items.length - 1].href, "fire");
 });

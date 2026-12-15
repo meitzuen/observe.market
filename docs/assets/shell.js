@@ -45,7 +45,7 @@
       ],
     },
     {
-      label: "個人",
+      label: "工具",
       items: [
         { href: "bookmark", label: "常用連結", desc: "常用外部連結" },
         { href: "portfolio", label: "持股試算", desc: "持股損益試算" },

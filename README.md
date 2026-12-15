@@ -36,11 +36,11 @@
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
 | 選股 | `industry-research` | 自選股產業研究：2026年曾經千金股業分組 |
-| 個人 | `bookmark`、`portfolio` | 常用連結、持股損益試算 |
+| 工具 | `bookmark`、`portfolio` | 常用連結、持股損益試算 |
 | 管理 | `dashboard` | Google 登入（白名單）後才能使用新增／編輯／刪除等管理功能 |
-| 個人 | `margin-calculator` | 融資融券維持率與追繳價試算 |
-| 個人 | `screenshot-ocr` | 從截圖辨識台股代號與名稱 |
-| 個人 | `watchlist-sync` | 自選股工具：國泰自選股匯出檔（.dsl）轉成富邦匯入檔（.ins），可合併富邦現有自選股 |
+| 工具 | `margin-calculator` | 融資融券維持率與追繳價試算 |
+| 工具 | `screenshot-ocr` | 從截圖辨識台股代號與名稱 |
+| 工具 | `watchlist-sync` | 自選股工具：國泰自選股匯出檔（.dsl）轉成富邦匯入檔（.ins），可合併富邦現有自選股 |
 | 當沖 | `day-trade-calculator`、`xiaoge-strategy` | 當沖損益與成本試算、小哥策略當沖選股（多方／空方） |
 
 另外：全站搜尋（⌘K / Ctrl+K）、「資料截至」提示、手機版版面，以及不在導覽中的元件展示頁 `ui-gallery`。
@@ -126,7 +126,7 @@ scripts/sync-data-r2.sh push    # docs/data → bucket（不會刪除遠端檔�
 - **Bucket 設定**：綁定自訂網域，並在 R2 dashboard → bucket → Settings → CORS policy 套用 `scripts/r2-cors.json`。
 - **資料格式**：`twse/`、`tpex/` 下依類型分資料夾（`daily_index`、`daily_price`、`daily_punish`、`gap_jump`、`gap_drop`、`vcp`、`hs_bottom`、`hs_top`、`stock_history` …），另有 `warrant/`、`manifest.json`（資料索引）、`stock_info.json`。`scripts/compact_data.py` 可把舊的縮排 JSON 轉成精簡格式。
 
-> ⚠️ 這個 repo 與 R2 資料都是公開的，不要放入個人持股、損益等私人資料。
+> ⚠️ 這個 repo 與 R2 資料都是公開的，不要放入工具持股、損益等私人資料。
 
 ## 管理功能與登入
 
