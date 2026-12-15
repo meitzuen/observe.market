@@ -17,7 +17,7 @@ test("gallery renders every component with design tokens applied", async ({ page
     ).toBeVisible();
   }
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe("rgb(14, 21, 36)");
+  expect(bg).toBe("rgb(9, 13, 22)");
   const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
   expect(font).toContain("Inter");
   expect(errors).toEqual([]);

@@ -5,26 +5,26 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0e1524;
-  --bg-glow: #1b2a4a;
-  --surface: #131d31;
-  --surface-2: #0b111d; /* table heads, inputs, inset wells */
-  --border: #23304a;
-  --border-strong: #2c3b5a;
+  --bg: #090d16;
+  --bg-glow: #141d33;
+  --surface: #0f1626;
+  --surface-2: #070b13; /* table heads, inputs, inset wells */
+  --border: #1c2639;
+  --border-strong: #253149;
   --text: #e6ecf5;
   --text-muted: #9aa8c0;
   --text-subtle: #6f7e99; /* placeholders / disabled / decorative only */
   --accent: #f5b544;
   --accent-hover: #ffc866;
-  --accent-soft: #333234;
+  --accent-soft: #2f2c2a;
   --on-accent: #1a1300; /* text on accent / up / down fills */
   --up: #ff5a5f; /* TW convention: red = up */
-  --up-soft: #362638;
+  --up-soft: #33202f;
   --down: #2fd08a; /* green = down */
-  --down-soft: #17363d;
+  --down-soft: #133034;
   --warn: #f7c46b;
   --warn-soft: #2a2618;
-  --hover: #1a2640;
+  --hover: #152036;
   --series-2: #5aa9ff;
   --series-3: #c38bff;
   --grid-h: rgba(230, 236, 245, 0.08);

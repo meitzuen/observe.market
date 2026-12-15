@@ -11,8 +11,8 @@
     tick: "#9aa8c0",
     up: "#ff5a5f",
     down: "#2fd08a",
-    tooltipBg: "#131d31",
-    tooltipBorder: "#23304a",
+    tooltipBg: "#0f1626",
+    tooltipBorder: "#1c2639",
     tooltipText: "#e6ecf5",
   };
 
