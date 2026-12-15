@@ -23,7 +23,7 @@
   --down: #2fd08a; /* green = down */
   --down-soft: #17363d;
   --warn: #f7c46b;
-  --warn-soft: #2a2c33;
+  --warn-soft: #2a2618;
   --hover: #1a2640;
   --series-2: #5aa9ff;
   --series-3: #c38bff;
@@ -446,8 +446,11 @@ tbody tr:hover td {
   font-weight: 500;
 }
 .stock-link {
-  color: var(--accent);
+  color: var(--text);
   font-weight: 500;
+}
+.stock-link:hover {
+  color: var(--accent);
 }
 .sort-icon {
   color: var(--text-subtle);
