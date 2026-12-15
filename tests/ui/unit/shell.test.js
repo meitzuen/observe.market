@@ -11,7 +11,7 @@ const stocks = {
 
 test("NAV has 6 groups and 30 pages", () => {
   assert.equal(Shell.NAV.length, 6);
-  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 30);
+  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 31);
 });
 
 test("searchStocks: exact code ranks first", () => {

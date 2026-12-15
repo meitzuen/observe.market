@@ -214,6 +214,48 @@ test.describe("tool pages behaviour", () => {
     expect(errors).toEqual([]);
   });
 
+  // ---- fire ----------------------------------------------------------------
+  test("fire: FIRE number, max spend, apply buttons and retired mode", async ({ page }) => {
+    const errors = collectErrors(page);
+    await mockStockData(page);
+    await page.goto("/fire.html");
+    await page.fill("#fire-age", "30");
+    await page.fill("#fire-retire", "65");
+    await page.fill("#fire-life", "84");
+    await page.fill("#fire-networth", "1,000,000");
+    await page.fill("#fire-save", "20000");
+    await page.fill("#fire-spend", "40000");
+    await page.fill("#fire-return", "7");
+    await page.fill("#fire-infl", "3");
+
+    // independent check: real r = 1.07/1.03 - 1, yearly end-of-year flows
+    const r = 1.07 / 1.03 - 1;
+    const pv = (n) => (1 - Math.pow(1 + r, -n)) / r;
+    const fire = Math.round(480000 * pv(54));
+    const g = Math.pow(1 + r, 35);
+    const atRetire = 1000000 * g + 240000 * ((g - 1) / r);
+    // shown rounded down so applying it never runs short
+    const maxSpend = Math.floor(atRetire / pv(19) / 12);
+    const money = (v) => v.toLocaleString("zh-TW") + " 元";
+    await expect(page.locator("#fire-number")).toHaveText(money(fire));
+    await expect(page.locator("#fire-maxspend")).toHaveText(money(maxSpend));
+    await expect(page.locator("#fire-verdict")).toContainText("可以撐到 84 歲");
+    await expect(page.locator("#fire-table tbody tr")).toHaveCount(55);
+
+    // applying the max spend leaves (about) nothing at 84
+    await page.click("#fire-apply-spend");
+    await expect(page.locator("#fire-spend")).toHaveValue(maxSpend.toLocaleString("zh-TW"));
+    await expect(page.locator("#fire-verdict")).toContainText("可以撐到 84 歲");
+
+    // retired with no assets runs out after one year
+    await page.click('#fire-mode .tab-btn[data-mode="retired"]');
+    await expect(page.locator("#fire-retire")).toBeHidden();
+    await page.fill("#fire-networth", "0");
+    await expect(page.locator("#fire-verdict")).toContainText("31 歲用完");
+    await expect(page.locator("#fire-earliest")).toHaveText("不可行");
+    expect(errors).toEqual([]);
+  });
+
   // ---- watchlist-sync ------------------------------------------------------
   test("watchlist-sync: 國泰 .dsl → 富邦 .ins, merged with an existing .ins", async ({ page }) => {
     const path = require("node:path");
