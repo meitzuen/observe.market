@@ -30,7 +30,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">精選權證</h1>
-          <p class="page-subtitle">精選權證清單</p>
+          <p class="page-subtitle">認購、認售分開篩選：價差比 ≤1.5%、實質槓桿 3–8、剩餘 ≥90 天、成交 ≥100 張、流通在外 1–60%、價內 ≤10%／價外 ≤15%，有雙邊報價且不是賣多買少；同標的同方向只留隱波最低 3 檔</p>
         </div>
         <div class="page-actions">
           <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
@@ -98,6 +98,15 @@
                 </th>
                 <th onclick="setSort('實質槓桿')">
                   實質槓桿 <span id="sort-實質槓桿"></span>
+                </th>
+                <th onclick="setSort('買價隱波')">
+                  買價隱波 <span id="sort-買價隱波"></span>
+                </th>
+                <th onclick="setSort('差槓比')" title="買賣價差比 ÷ 實質槓桿，越低越好">
+                  差槓比 <span id="sort-差槓比"></span>
+                </th>
+                <th onclick="setSort('溢價比')" title="到期時標的要漲（認購）或跌（認售）幾 % 才回本">
+                  溢價比 <span id="sort-溢價比"></span>
                 </th>
               </tr>
             </thead>
@@ -274,6 +283,15 @@
         renderTable();
       }
 
+      // 價外為正、價內為負；舊資料沒有「價內外數值」時解析字串
+      function moneyness(w) {
+        if (typeof w["價內外數值"] === "number") return w["價內外數值"];
+        const m = String(w["價內外程度"] || "").match(/(-?\d+(?:\.\d+)?)\s*%\s*(價內|價外|價平)?/);
+        if (!m) return 0;
+        const v = Math.abs(parseFloat(m[1]));
+        return m[2] === "價內" ? -v : m[2] === "價平" ? 0 : v;
+      }
+
       function setSort(col) {
         if (sortColumn === col) {
           sortDirection = sortDirection === "asc" ? "desc" : "asc";
@@ -293,6 +311,10 @@
         filteredData.sort((a, b) => {
           let vA = a[sortColumn];
           let vB = b[sortColumn];
+          if (sortColumn === "價內外程度") {
+            vA = moneyness(a);
+            vB = moneyness(b);
+          }
 
           // Numeric fields
           if (
@@ -303,6 +325,10 @@
               "最新履約價",
               "剩餘天數",
               "實質槓桿",
+              "買賣價差比率",
+              "買價隱波",
+              "差槓比",
+              "溢價比",
             ].includes(sortColumn)
           ) {
             vA = parseFloat(vA) || 0;
@@ -356,6 +382,9 @@
             <td>${w["剩餘天數"]}</td>
             <td>${w["價內外程度"]}</td>
             <td style="font-weight: 700;">${w["實質槓桿"]}</td>
+            <td>${w["買價隱波"] != null && w["買價隱波"] !== "" ? w["買價隱波"] + "%" : "-"}</td>
+            <td>${w["差槓比"] != null ? w["差槓比"] : "-"}</td>
+            <td>${w["溢價比"] != null ? w["溢價比"] + "%" : "-"}</td>
           `;
           list.appendChild(tr);
         });
