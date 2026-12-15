@@ -53,6 +53,63 @@
         color: var(--text-muted);
       }
 
+      .nav-order {
+        margin-top: var(--s4);
+      }
+
+      .no-groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: var(--s3);
+        margin-top: var(--s3);
+      }
+
+      .no-group {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: var(--s3);
+      }
+
+      .no-group-head,
+      .no-item {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+      }
+
+      .no-group-head {
+        font-weight: 600;
+        padding-bottom: var(--s2);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: var(--s2);
+      }
+
+      .no-item {
+        padding: 2px 0;
+        font-size: 14px;
+      }
+
+      .no-name {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .no-btn {
+        padding: 2px 8px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .no-status {
+        margin-top: var(--s3);
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .no-status.err {
+        color: var(--up);
+      }
+
       .auth-error {
         margin-top: var(--s3);
         color: var(--up);
@@ -98,6 +155,17 @@
           <button class="btn btn-secondary" type="button" id="logout-btn">登出</button>
         </div>
       </div>
+      <div class="card nav-order" id="nav-order" hidden>
+        <h2 class="card-title">選單順序</h2>
+        <p class="page-subtitle">調整頂部選單的類別與各類別內頁面順序，儲存後所有訪客下次載入頁面即套用。</p>
+        <div class="no-groups" id="no-groups"></div>
+        <div class="auth-actions">
+          <button class="btn btn-primary" type="button" id="no-save" disabled>儲存</button>
+          <button class="btn btn-secondary" type="button" id="no-revert" disabled>取消變更</button>
+          <button class="btn btn-secondary" type="button" id="no-default">還原預設順序</button>
+        </div>
+        <div class="no-status" id="no-status" role="status"></div>
+      </div>
     </main>
 
     <script src="assets/data.js"></script>
@@ -110,6 +178,7 @@
         $("auth-loading").hidden = which !== "loading";
         $("auth-logged-out").hidden = which !== "out";
         $("auth-logged-in").hidden = which !== "in";
+        $("nav-order").hidden = which !== "in";
         if (which !== "error") $("auth-state").innerHTML = "";
       }
 
@@ -142,10 +211,144 @@
           showAuthError("");
           $("user-email").textContent = me.email; // text, never HTML
           show("in");
+          loadOrder();
         } else {
           show("out");
         }
       }
+
+      // ---- 選單順序 -----------------------------------------------------------
+
+      let saved = null; // order as on the server
+      let draft = null; // nav being edited (array of groups)
+
+      const orderKey = (n) => JSON.stringify(Shell.navToOrder(n));
+
+      function setStatus(msg, err) {
+        const el = $("no-status");
+        el.textContent = msg; // text, never HTML
+        el.classList.toggle("err", !!err);
+      }
+
+      function move(arr, i, d) {
+        const j = i + d;
+        if (j < 0 || j >= arr.length) return;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+
+      function moveBtns(kind, gi, ii, len, idx, name) {
+        const mk = (d, sym, word) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn no-btn";
+          b.textContent = sym;
+          b.setAttribute("aria-label", name + " " + word);
+          b.disabled = d < 0 ? idx === 0 : idx === len - 1;
+          b.dataset.kind = kind;
+          b.dataset.g = gi;
+          if (ii != null) b.dataset.i = ii;
+          b.dataset.d = d;
+          return b;
+        };
+        return [mk(-1, "↑", "上移"), mk(1, "↓", "下移")];
+      }
+
+      function renderOrder() {
+        const box = $("no-groups");
+        box.textContent = "";
+        draft.forEach((g, gi) => {
+          const card = document.createElement("div");
+          card.className = "no-group";
+          const head = document.createElement("div");
+          head.className = "no-group-head";
+          const name = document.createElement("span");
+          name.className = "no-name";
+          name.textContent = g.label;
+          head.append(name, ...moveBtns("g", gi, null, draft.length, gi, g.label));
+          card.append(head);
+          g.items.forEach((it, ii) => {
+            const row = document.createElement("div");
+            row.className = "no-item";
+            const n = document.createElement("span");
+            n.className = "no-name";
+            n.textContent = it.label;
+            row.append(n, ...moveBtns("i", gi, ii, g.items.length, ii, it.label));
+            card.append(row);
+          });
+          box.append(card);
+        });
+        const dirty = orderKey(draft) !== orderKey(Shell.applyNavOrder(Shell.NAV, saved));
+        $("no-save").disabled = !dirty;
+        $("no-revert").disabled = !dirty;
+      }
+
+      $("no-groups").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-kind]");
+        if (!b) return;
+        const g = Number(b.dataset.g);
+        const d = Number(b.dataset.d);
+        if (b.dataset.kind === "g") move(draft, g, d);
+        else {
+          draft[g] = Object.assign({}, draft[g], { items: draft[g].items.slice() });
+          move(draft[g].items, Number(b.dataset.i), d);
+        }
+        setStatus("");
+        renderOrder();
+        // Keep focus on the same control after the re-render.
+        const sel = b.dataset.kind === "g"
+          ? `button[data-kind="g"][data-g="${g + d}"][data-d="${d}"]`
+          : `button[data-kind="i"][data-g="${g}"][data-i="${Number(b.dataset.i) + d}"][data-d="${d}"]`;
+        const next = $("no-groups").querySelector(sel);
+        if (next && !next.disabled) next.focus();
+      });
+
+      async function loadOrder() {
+        $("nav-order").hidden = false;
+        setStatus("載入中…");
+        try {
+          const res = await fetch(Shell.NAV_ORDER_URL, { credentials: "omit" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          saved = await res.json();
+          setStatus(saved.updated_at ? "最後更新：" + saved.updated_at : "目前使用預設順序");
+        } catch (e) {
+          saved = { groups: [] };
+          setStatus("無法讀取目前順序，先以預設順序顯示", true);
+        }
+        draft = Shell.applyNavOrder(Shell.NAV, saved);
+        renderOrder();
+      }
+
+      async function saveOrder(order) {
+        $("no-save").disabled = true;
+        setStatus("儲存中…");
+        try {
+          const res = await UIAuth.apiFetch(Shell.NAV_ORDER_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(order),
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          saved = await res.json();
+          Shell.setNavOrder(saved);
+          draft = Shell.applyNavOrder(Shell.NAV, saved);
+          setStatus("已儲存");
+        } catch (e) {
+          setStatus("儲存失敗（" + e.message + "），請稍後再試", true);
+        }
+        renderOrder();
+      }
+
+      $("no-save").addEventListener("click", () => saveOrder(Shell.navToOrder(draft)));
+      $("no-revert").addEventListener("click", () => {
+        draft = Shell.applyNavOrder(Shell.NAV, saved);
+        setStatus("");
+        renderOrder();
+      });
+      $("no-default").addEventListener("click", () => {
+        draft = Shell.NAV.slice();
+        setStatus("已還原為預設順序，按「儲存」後套用");
+        renderOrder();
+      });
 
       $("logout-btn").addEventListener("click", () => {
         UIAuth.logout();

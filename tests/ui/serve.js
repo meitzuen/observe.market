@@ -39,6 +39,15 @@ http
           buf.toString().replace(/const DATA_BASE = "[^"]*";/, 'const DATA_BASE = "data/";'),
         );
       }
+      // The nav order comes from the live API in production; tests use a fixture
+      // (default order) so they never depend on what an admin saved.
+      if (file === path.join(root, "assets", "shell.js")) {
+        buf = Buffer.from(
+          buf
+            .toString()
+            .replace(/const NAV_ORDER_URL = "[^"]*";/, 'const NAV_ORDER_URL = "data/nav_order.json";'),
+        );
+      }
       res
         .writeHead(200, {
           "content-type": types[path.extname(file)] || "application/octet-stream",

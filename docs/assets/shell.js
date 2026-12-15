@@ -138,7 +138,41 @@
     return ms / 86400000 > (maxDays == null ? 3 : maxDays);
   }
 
-  const api = { NAV, searchPages, searchStocks, latestDate, isStale, mount: function () { } };
+  // ---- nav order (set by an admin on /dashboard) ------------------------------
+
+  // Rewritten to a local fixture by tests/ui/serve.js.
+  const NAV_ORDER_URL = "https://market.smallplum.xyz/api/mktobs/site_config/nav_order";
+  const NAV_ORDER_KEY = "mktobs_nav_order";
+
+  // Returns a reordered copy of `nav` (never `nav` itself, so callers may reorder it). `order` is {groups:[{label, items:[href]}]}.
+  // Only order is taken from it: unknown labels/hrefs are ignored, and groups or
+  // pages it does not mention keep their default relative position after the
+  // ones it does. Pages never move between groups.
+  function applyNavOrder(nav, order) {
+    const groups = order && Array.isArray(order.groups) ? order.groups : [];
+    if (!groups.length) return nav.slice();
+    const rank = (list, key) => {
+      const m = new Map();
+      list.forEach((k, i) => { if (typeof k === "string" && !m.has(k)) m.set(k, i); });
+      return (x) => (m.has(key(x)) ? m.get(key(x)) : Infinity);
+    };
+    const byLabel = new Map(groups.filter((g) => g && typeof g.label === "string").map((g) => [g.label, g]));
+    const sortStable = (arr, r) =>
+      arr.map((x, i) => [x, i]).sort((a, b) => r(a[0]) - r(b[0]) || a[1] - b[1]).map((p) => p[0]);
+    const groupRank = rank(groups.map((g) => g && g.label), (g) => g.label);
+    return sortStable(nav, groupRank).map((g) => {
+      const o = byLabel.get(g.label);
+      if (!o || !Array.isArray(o.items)) return g;
+      return Object.assign({}, g, { items: sortStable(g.items, rank(o.items, (it) => it.href)) });
+    });
+  }
+
+  // The order as {groups:[{label, items:[href]}]}, for saving.
+  function navToOrder(nav) {
+    return { groups: nav.map((g) => ({ label: g.label, items: g.items.map((it) => it.href) })) };
+  }
+
+  const api = { NAV, NAV_ORDER_URL, NAV_ORDER_KEY, applyNavOrder, navToOrder, currentNav: () => NAV, setNavOrder: function () { }, searchPages, searchStocks, latestDate, isStale, mount: function () { } };
 
   // ---- DOM (browser only) ---------------------------------------------------
 
@@ -149,6 +183,16 @@
     let selected = 0;
     let items = [];
     let opener = null;
+    let nav = NAV;
+
+    function readCachedOrder() {
+      try {
+        const raw = localStorage.getItem(NAV_ORDER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
 
     const loadJSON = (url) =>
       global.UIData
@@ -169,11 +213,11 @@
     }
 
     function headerHtml(current) {
-      const groups = NAV.map((g, i) => {
+      const groups = nav.map((g, i) => {
         const active = g.items.some((it) => it.href === current);
         return `<button class="nav-group-btn${active ? " active" : ""}" type="button" aria-expanded="false" aria-controls="mega-${i}">${esc(g.label)}</button>`;
       }).join("");
-      const panels = NAV.map(
+      const panels = nav.map(
         (g, i) =>
           `<div class="mega" id="mega-${i}" hidden><div class="mega-grid">${g.items
             .map(
@@ -183,8 +227,8 @@
             .join("")}</div></div>`,
       ).join("");
       // Open the active group; if none is active, open the first so links are reachable.
-      const activeIdx = Math.max(0, NAV.findIndex((g) => g.items.some((it) => it.href === current)));
-      const drawer = NAV.map(
+      const activeIdx = Math.max(0, nav.findIndex((g) => g.items.some((it) => it.href === current)));
+      const drawer = nav.map(
         (g, gi) =>
           `<details${gi === activeIdx ? " open" : ""}><summary>${esc(g.label)}</summary>${g.items
             .map((it) => `<a href="${it.href}"${it.href === current ? ' class="active"' : ""}>${esc(it.label)}</a>`)
@@ -222,6 +266,8 @@
           }
         });
       });
+      if (host.dataset.docBound) return;
+      host.dataset.docBound = "1";
       document.addEventListener("click", (e) => {
         if (!e.target.closest(".nav-group-btn") && !e.target.closest(".mega")) closeMenus(host, false);
       });
@@ -239,12 +285,16 @@
         drawer.hidden = open;
       });
       // Close the drawer if the viewport grows to desktop width while open.
-      if (typeof global.matchMedia === "function") {
+      if (typeof global.matchMedia === "function" && !host.dataset.mqBound) {
+        host.dataset.mqBound = "1";
         const mq = global.matchMedia("(min-width: 768px)");
         const onChange = (e) => {
           if (e.matches) {
-            drawer.hidden = true;
-            toggle.setAttribute("aria-expanded", "false");
+            // Looked up again: the header may have been re-rendered since.
+            const d = host.querySelector("#site-drawer");
+            const t = host.querySelector(".nav-toggle");
+            if (d) d.hidden = true;
+            if (t) t.setAttribute("aria-expanded", "false");
           }
         };
         if (mq.addEventListener) mq.addEventListener("change", onChange);
@@ -282,7 +332,7 @@
       }
       let html = "";
       const stocks = searchStocks(q, stockCache, 8);
-      const pages = searchPages(q, NAV, 5);
+      const pages = searchPages(q, nav, 5);
       if (stocks.length) {
         html += '<div class="search-group">個股</div>';
         stocks.forEach((s) => {
@@ -435,19 +485,58 @@
       const host = document.getElementById("site-header");
       if (host && !host.dataset.mounted) {
         host.dataset.mounted = "1";
-        host.innerHTML = headerHtml(currentPage());
+        nav = applyNavOrder(NAV, readCachedOrder());
+        renderHeader(host);
         const main = document.querySelector("#main, .container, .page, main");
         if (main && !main.id) main.id = "main";
-        bindMenus(host);
-        bindDrawer(host);
-        host.querySelector("[data-open-search]").addEventListener("click", openSearch);
         bindShortcuts();
+        refreshNavOrder();
       }
       mountFooter();
       loadManifestInfo();
     }
 
+    function renderHeader(host) {
+      host.innerHTML = headerHtml(currentPage());
+      bindMenus(host);
+      bindDrawer(host);
+      host.querySelector("[data-open-search]").addEventListener("click", openSearch);
+    }
+
+    // Applies `order` now (re-rendering the header only if the order changed)
+    // and remembers it for the next page load.
+    function setNavOrder(order) {
+      try {
+        if (order && Array.isArray(order.groups) && order.groups.length) {
+          localStorage.setItem(NAV_ORDER_KEY, JSON.stringify(order));
+        } else {
+          localStorage.removeItem(NAV_ORDER_KEY);
+        }
+      } catch (e) { /* storage blocked: the order still applies to this page */ }
+      const next = applyNavOrder(NAV, order);
+      const changed = JSON.stringify(navToOrder(next)) !== JSON.stringify(navToOrder(nav));
+      nav = next;
+      const host = document.getElementById("site-header");
+      if (changed && host && host.dataset.mounted) {
+        // Do not yank a menu out from under the user: wait until none is open.
+        const open = host.querySelector('.nav-group-btn[aria-expanded="true"], .nav-toggle[aria-expanded="true"]');
+        if (open) setTimeout(() => setNavOrder(order), 1500);
+        else renderHeader(host);
+      }
+    }
+
+    // The page never waits for this: the header is drawn from the cached order
+    // (or the default) first, and redrawn only if the server's order differs.
+    function refreshNavOrder() {
+      fetch(NAV_ORDER_URL, { credentials: "omit" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((order) => { if (order) setNavOrder(order); })
+        .catch(() => { /* offline or API down: keep the current order */ });
+    }
+
     api.mount = mount;
+    api.setNavOrder = setNavOrder;
+    api.currentNav = () => nav;
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
     else mount();

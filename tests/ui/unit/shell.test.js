@@ -76,3 +76,35 @@ test("isStale: unknown latest date is not reported as stale", () => {
 test("mount is exported as a function (no-op outside the browser)", () => {
   assert.equal(typeof Shell.mount, "function");
 });
+
+test("applyNavOrder: reorders groups and items, ignores unknowns, keeps the rest", () => {
+  const order = {
+    groups: [
+      { label: "策略", items: ["vcp", "nope", "punish"] },
+      { label: "不存在", items: ["x"] },
+      { label: "當沖", items: [] },
+    ],
+  };
+  const nav = Shell.applyNavOrder(Shell.NAV, order);
+  assert.deepEqual(nav.map((g) => g.label), ["策略", "當沖", "市場", "權證", "選股", "個人"]);
+  const hrefs = nav[0].items.map((i) => i.href);
+  assert.deepEqual(hrefs.slice(0, 3), ["vcp", "punish", "disposal"]);
+  assert.equal(hrefs.length, 11);
+  // Pages never move between groups and nothing is lost.
+  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 30);
+  // The default NAV is untouched.
+  assert.equal(Shell.NAV[0].label, "市場");
+  assert.equal(Shell.NAV[1].items[0].href, "punish");
+});
+
+test("applyNavOrder: empty, missing or malformed order returns the default", () => {
+  for (const o of [null, undefined, {}, { groups: [] }, { groups: "x" }, { groups: [null, 3] }]) {
+    const nav = Shell.applyNavOrder(Shell.NAV, o);
+    assert.deepEqual(Shell.navToOrder(nav), Shell.navToOrder(Shell.NAV));
+  }
+});
+
+test("navToOrder round-trips through applyNavOrder", () => {
+  const order = Shell.navToOrder(Shell.NAV.slice().reverse());
+  assert.deepEqual(Shell.navToOrder(Shell.applyNavOrder(Shell.NAV, order)), order);
+});
