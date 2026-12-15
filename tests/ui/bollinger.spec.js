@@ -58,7 +58,7 @@ test.describe("bollinger.html 權證小哥條件", () => {
     const before = Number(await page.locator("#result-count").textContent());
 
     await page.check("#xg-mid");
-    await expect(page.locator("#result-summary")).toContainText("小哥 C");
+    await expect(page.locator("#result-summary")).toContainText("月線斜率");
     const withC = Number(await page.locator("#result-count").textContent());
     expect(withC).toBeLessThanOrEqual(before);
     await expect(page.locator("#result-summary")).toContainText("下軌～月線 0 檔");
