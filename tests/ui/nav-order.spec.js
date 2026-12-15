@@ -1,0 +1,84 @@
+const { test, expect } = require("@playwright/test");
+
+// Admin-set nav order: the header applies the cached order at once and the
+// server's order in the background; /dashboard edits and saves it.
+// tests/ui/serve.js points the nav order URL at data/nav_order.json.
+
+const NAV_URL = "**/data/nav_order.json";
+const CORS = { "access-control-allow-origin": "*" };
+const json = (body, status = 200) => ({
+  status,
+  contentType: "application/json",
+  headers: CORS,
+  body: JSON.stringify(body),
+});
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+const FAKE_TOKEN = `${b64({ alg: "none" })}.${b64({ exp: 4102444800, email: "admin@example.com" })}.sig`;
+
+const ORDER = {
+  groups: [
+    { label: "策略", items: ["vcp", "punish"] },
+    { label: "市場", items: [] },
+  ],
+  updated_at: "2026-12-15T08:00:00+00:00",
+};
+
+test.describe("nav order", () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop");
+  });
+
+  test("header follows the server order", async ({ page }) => {
+    await page.route(NAV_URL, (r) => r.fulfill(json(ORDER)));
+    await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
+    const buttons = page.locator("#site-header .nav-group-btn");
+    await expect(buttons.first()).toHaveText("策略");
+    await expect(buttons.nth(1)).toHaveText("市場");
+    await buttons.first().click();
+    const items = page.locator("#mega-0 .mega-item b");
+    await expect(items).toHaveCount(11);
+    await expect(items.nth(0)).toHaveText("VCP型態");
+    await expect(items.nth(1)).toHaveText("處置股");
+    await expect(items.nth(2)).toHaveText("處置策略");
+  });
+
+  test("cached order renders before the API answers; API failure keeps it", async ({ page }) => {
+    await page.addInitScript((o) => localStorage.setItem("mktobs_nav_order", JSON.stringify(o)), ORDER);
+    await page.route(NAV_URL, (r) => r.abort());
+    await page.goto("/ui-gallery.html");
+    await expect(page.locator("#site-header .nav-group-btn").first()).toHaveText("策略");
+  });
+
+  test("admin reorders and saves on the dashboard", async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("mktobs_id_token", t), FAKE_TOKEN);
+    await page.route(/\/api\/mktobs\/auth\/me/, (r) => r.fulfill(json({ email: "admin@example.com", admin: true })));
+    let saved = null;
+    await page.route(NAV_URL, async (r) => {
+      const req = r.request();
+      if (req.method() === "PUT") {
+        expect(req.headers()["authorization"]).toBe("Bearer " + FAKE_TOKEN);
+        saved = JSON.parse(req.postData());
+        return r.fulfill(json({ ...saved, updated_at: "2026-12-15T08:05:00+00:00" }));
+      }
+      return r.fulfill(json({ groups: [], updated_at: null }));
+    });
+    await page.goto("/dashboard.html");
+    const card = page.locator("#nav-order");
+    await expect(card).toBeVisible();
+    await expect(page.locator("#no-save")).toBeDisabled();
+
+    await card.getByRole("button", { name: "策略 上移", exact: true }).click();
+    await card.getByRole("button", { name: "處置策略 上移", exact: true }).click();
+    await expect(page.locator("#no-save")).toBeEnabled();
+    await page.locator("#no-save").click();
+    await expect(page.locator("#no-status")).toHaveText("已儲存");
+
+    expect(saved.groups[0].label).toBe("策略");
+    expect(saved.groups[0].items.slice(0, 2)).toEqual(["disposal", "punish"]);
+    expect(saved.groups[1].label).toBe("市場");
+    // The header updates without a reload, and the order is cached for next time.
+    await expect(page.locator("#site-header .nav-group-btn").first()).toHaveText("策略");
+    const cached = await page.evaluate(() => JSON.parse(localStorage.getItem("mktobs_nav_order")));
+    expect(cached.groups[0].label).toBe("策略");
+  });
+});
