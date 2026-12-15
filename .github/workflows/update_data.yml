@@ -109,6 +109,8 @@ jobs:
           echo "Processing data for date: $DATE_STR"
           python src/fetch_market_data.py --date_str="$DATE_STR"
           python src/build_stock_history.py
+          # Breadth is optional: a failure here must not block publishing prices.
+          python src/build_breadth.py || echo "::warning::build_breadth.py failed"
           python src/strategy_gap.py --date_str="$DATE_STR"
           python src/strategy_vcp.py --date_str="$DATE_STR"
           python src/strategy_head_shoulders.py --date_str="$DATE_STR"
