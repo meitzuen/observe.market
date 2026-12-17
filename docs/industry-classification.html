@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>產業分類 | Market Observer</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <link rel="stylesheet" href="assets/industry-list.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main class="container" id="main">
+      <div class="page-header">
+        <h1 class="page-title">產業分類 <span class="badge" id="ir-count"></span></h1>
+        <span class="page-subtitle" id="ir-meta"></span>
+      </div>
+      <div id="ir-banner" role="status">載入中…</div>
+      <section class="card" id="ir-list" hidden>
+        <div class="ir-controls">
+          <input id="ir-q" type="search" placeholder="搜尋產業、概念、股票代號或名稱" aria-label="搜尋" />
+          <select id="ir-industry" aria-label="篩選產業"><option value="">全部產業</option></select>
+          <div class="ir-pager">
+            <select id="ir-size" aria-label="每頁筆數">
+              <option value="10">每頁 10 筆</option>
+              <option value="20">每頁 20 筆</option>
+              <option value="50">每頁 50 筆</option>
+              <option value="0">全部</option>
+            </select>
+            <button class="btn btn-secondary" id="ir-prev">上一頁</button>
+            <span id="ir-page" aria-live="polite"></span>
+            <button class="btn btn-secondary" id="ir-next">下一頁</button>
+          </div>
+        </div>
+        <div id="ir-results"></div>
+      </section>
+    </main>
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/industry-list.js"></script>
+    <script>
+      (async function () {
+        const $ = (id) => document.getElementById(id);
+        const norm = (s) => s.toLowerCase().replace(/\s+/g, "").replaceAll("臺", "台");
+        try {
+          const [concepts, info] = await Promise.all([
+            UIData.loadJSON(UIData.dataUrl("concept/stock_concepts.json")),
+            UIData.loadJSON(UIData.dataUrl("stock_info.json")).catch(() => null),
+          ]);
+          const groups = concepts.map(({ name, items }) => ({
+            name,
+            industry: name.includes("｜") ? name.split("｜")[0] : "其他概念",
+            members: [...new Set(items.map((i) => String(i.stock_id)))].map((id) => ({
+              id, label: [id, info?.[id]?.name].filter(Boolean).join(" "),
+            })),
+          })).sort((a, b) => b.members.length - a.members.length);
+          const industries = [...new Set(groups.map((g) => g.industry))];
+          for (const industry of industries.sort((a, b) => a.localeCompare(b, "zh-Hant"))) {
+            $("ir-industry").add(new Option(industry, industry));
+          }
+          const ids = new Set(groups.flatMap((g) => g.members.map((m) => m.id)));
+          $("ir-meta").textContent = "全表共 " + ids.size.toLocaleString() + " 檔股票";
+          let q;
+          setupIndustryList({
+            items: groups,
+            unit: "類",
+            filter(items, industry, query) {
+              q = norm(query);
+              return items.filter((g) => (!industry || g.industry === industry) &&
+                (!q || norm(g.name).includes(q) || g.members.some((m) => norm(m.label).includes(q))));
+            },
+            render(rows) {
+              const list = $("ir-results");
+              list.replaceChildren();
+              if (!rows.length) list.textContent = "沒有符合的分類";
+              for (const g of rows) {
+                const group = document.createElement("details");
+                group.className = "ir-group";
+                const title = document.createElement("summary");
+                const count = document.createElement("span");
+                count.textContent = g.members.length + " 檔";
+                title.append(count, g.name);
+                const members = document.createElement("div");
+                members.className = "ir-members";
+                for (const m of g.members) {
+                  const link = document.createElement("a");
+                  link.href = "stock?id=" + encodeURIComponent(m.id);
+                  link.textContent = m.label;
+                  link.className = "stock-link";
+                  if (q && norm(m.label).includes(q)) {
+                    link.classList.add("match");
+                    group.open = true;
+                  }
+                  if (link.classList.contains("match")) members.prepend(link);
+                  else members.append(link);
+                }
+                group.append(title, members);
+                list.append(group);
+              }
+            },
+          });
+          $("ir-banner").textContent = info ? "" : "暫時無法載入公司名稱，可用股票代號查詢。";
+        } catch {
+          $("ir-banner").textContent = "產業分類載入失敗，請重新整理。";
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -36,7 +36,8 @@
 | 權證 | `warrant-filter`、`premium-warrant` | 權證篩選器、精選權證 |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
-| 選股 | `industry-research` | 自選股產業研究：2026年曾經千金股業分組 |
+| 選股 | `industry-research` | 高價股研究總表 |
+| 選股 | `industry-classification` | 產業分類與概念股查詢 |
 | 工具 | `bookmark`、`portfolio` | 常用連結、持股損益試算 |
 | 管理 | `dashboard` | Google 登入（白名單）後才能使用新增／編輯／刪除等管理功能 |
 | 工具 | `margin-calculator` | 融資融券維持率與追繳價試算 |

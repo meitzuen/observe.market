@@ -42,7 +42,8 @@
       items: [
         { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
         { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
-        { href: "industry-research", label: "產業研究", desc: "台股高價股產業研究" },
+        { href: "industry-research", label: "高價股研究", desc: "高價股的業務、產品與競爭對手" },
+        { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },
       ],
     },
     {
