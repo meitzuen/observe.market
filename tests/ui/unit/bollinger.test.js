@@ -12,6 +12,33 @@ function mk(closes, over) {
   );
 }
 
+test("Q4 and Q5 include exact volume limits and reject previous touches", () => {
+  const bars = mk(Array.from({ length: 39 }, (_, i) => 100 + 2 * i));
+  const stock = { id: "1234", bars };
+  const trend = { above: true };
+  bars[38].low = 156;
+  for (const limit of [40, 60]) {
+    for (const bar of bars) bar.volume = (2000 - limit) * 1000;
+    bars[38].volume = limit * 19000;
+    assert.equal(B.firstPullback(stock, trend, limit).volumeRatio, limit);
+    assert.equal(B.firstPullback(stock, { above: false }, limit), null);
+    assert.equal(B.firstPullback({ ...stock, id: "0050" }, trend, limit), null);
+    bars[38].volume++;
+    assert.equal(B.firstPullback(stock, trend, limit), null);
+  }
+  bars[38].volume = 500000;
+  bars[30].low = 140;
+  assert.equal(B.firstPullback(stock, trend, 60), null);
+});
+
+test("TAIEX needs an exact date, 20 closes and a strict rise above its MA", () => {
+  const history = Array.from({ length: 21 }, (_, i) => ({ date: "115/01/" + (i+1), index: i < 20 ? 100 : 110 }));
+  assert.equal(B.taiexTrend(history, "2026-01-19"), null);
+  assert.equal(B.taiexTrend(history, "2026-01-20").above, false);
+  assert.equal(B.taiexTrend(history, "2026-01-21").above, true);
+  assert.equal(B.taiexTrend(history, "2026-01-22"), null);
+});
+
 test("bands: SMA and population stdev", () => {
   const b = B.bands([1, 2, 3, 4, 5], 5, 2);
   assert.equal(b[3], null);
@@ -66,6 +93,17 @@ test("analyze: counts pullbacks to the MA in the upper half", () => {
   assert.equal(r.supportTests, 3); // 24-25 merged, 30, 36
   assert.deepEqual(r.supportDates, ["d024", "d030", "d036"]);
   assert.equal(r.qualified, true);
+});
+
+test("analyze: lastTest uses only the selected boundary", () => {
+  const bars = upperChannelSeries([24, 30]);
+  for (const bar of bars) bar.high = bar.close;
+  bars[38].high = 130;
+  const opts = { tolerance: 0 };
+  assert.equal(B.analyze(bars, opts).lastTest, "d030");
+  assert.equal(B.analyze(bars, { ...opts, mode: "either" }).lastTest, "d038");
+  bars[38].high = bars[38].close;
+  assert.equal(B.analyze(bars, { ...opts, mode: "resistance" }).lastTest, null);
 });
 
 test("analyze: a close below the floor is not a test", () => {

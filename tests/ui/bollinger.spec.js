@@ -3,6 +3,40 @@ const { test, expect } = require("@playwright/test");
 // 布林回測頁：在瀏覽器用 daily_price 快照計算。Fixture 的上市有 40 個交易日，
 // 上櫃只有 3 個檔案（應顯示載入失敗，不顯示殘缺結果）。
 test.describe("bollinger.html", () => {
+  test("Q4/Q5 use fixed filters, exact index date and the selected volume limit", async ({ page }) => {
+    const days = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10));
+    await page.route("**/data/manifest.json", (route) => route.fulfill({
+      json: { twse: { daily_price: days }, tpex: { daily_price: [] } },
+    }));
+    await page.route("**/data/twse/index_history.json", (route) => route.fulfill({
+      json: days.slice(0, 39).map((d, i) => ({ date: "115/" + d.slice(5).replace("-", "/"), index: 100 + i })),
+    }));
+    await page.route("**/data/twse/daily_price/*.json", (route) => {
+      const i = days.indexOf(route.request().url().split("/").pop().slice(0, 10));
+      const c = 100 + i * 2;
+      return route.fulfill({ json: ["1234", "5678"].map((id, j) => ({
+        id, name: id, open: c, close: c, high: c + 1, low: i === 38 ? c - 20 : c - 1,
+        volume: i === 38 ? [600000, 1000000][j] : 2000000,
+      })) });
+    });
+    await page.goto("/bollinger.html");
+    await page.fill("#min-volume", "99999");
+    await page.fill("#lookback", "5");
+    await page.click('[data-strategy="q4"]');
+    await expect(page.locator("#q-market")).toContainText("缺少");
+    await page.selectOption("#date-picker", days[38]);
+    await expect(page.locator("#result-list tr")).toHaveCount(2);
+    await expect(page.locator("#min-volume")).toBeHidden();
+    await page.click('[data-strategy="q5"]');
+    await expect(page.locator("#result-list tr")).toHaveCount(1);
+    await expect(page.locator("#result-list")).toContainText("1234");
+    await page.click('[data-strategy="pullback"]');
+    await expect(page.locator("#lookback")).toHaveValue("5");
+  });
+
+});
+
+test.describe("bollinger.html desktop", () => {
   test.beforeEach(async ({}, testInfo) => {
     test.skip(testInfo.project.name !== "desktop");
   });

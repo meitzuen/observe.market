@@ -105,7 +105,7 @@ def is_squeeze_breakout(r, q=None):
     )
 
 
-def analyze(bars, opts=None):
+def analyze(bars, opts=None, *, include_dates=False):
     o = {**DEFAULTS, **(opts or {})}
     need = o["period"] + o["lookback"] - 1
     if not bars or len(bars) < need:
@@ -151,6 +151,8 @@ def analyze(bars, opts=None):
         sup.append(_support(bar, zone, b, o))
         res.append(_resistance(bar, zone, b, o))
     sd, rd = count_episodes(sup, dates), count_episodes(res, dates)
+    if include_dates:
+        r["supportDates"] = sd
     tests = (
         len(rd) if o["mode"] == "resistance" else len(sd) + len(rd) if o["mode"] == "either" else len(sd)
     )

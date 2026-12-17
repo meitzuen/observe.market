@@ -184,6 +184,13 @@
       margin-left: var(--s4);
     }
 
+    .strategy-tabs { flex-wrap: wrap; }
+    .q-rules { line-height: 1.8; margin: var(--s2) 0; font-size: 14px; }
+    #q-market { font-weight: 600; }
+    body:not(.mode-q) .q-only,
+    body.mode-q .pullback-only,
+    body.mode-q .custom-only,
+    body.mode-q [data-backtest],
     body.mode-squeeze .pullback-only,
     body:not(.mode-squeeze) .squeeze-only {
       display: none !important;
@@ -223,7 +230,7 @@
     <div class="page-header">
       <div>
         <h1 class="page-title">布林通道回測</h1>
-        <p class="page-subtitle">布林通道回測與權證小哥策略條件</p>
+        <p class="page-subtitle">區間回測、窄帶寬開口與首次縮量回踩月線</p>
       </div>
       <div class="page-actions">
         <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
@@ -236,9 +243,11 @@
       </div>
 
       <div class="toolbar">
-        <div class="tabs">
+        <div class="tabs strategy-tabs">
           <button class="tab strategy-tab active" data-strategy="pullback">區間回測</button>
           <button class="tab strategy-tab" data-strategy="squeeze">窄帶寬開口</button>
+          <button class="tab strategy-tab" data-strategy="q4">Q4 一般版</button>
+          <button class="tab strategy-tab" data-strategy="q5">Q5 精選版</button>
         </div>
       </div>
 
@@ -255,6 +264,11 @@
         </div>
       </div>
 
+      <div class="q-only q-rules">
+        <b>首次縮量回踩月線</b> · 當日成交量 ≤ 含當日 20 日均量的 <b id="q-limit"></b><br />
+        月線日斜率 ≥ 1.2% 且 &lt; 1.5% · 近 20 日至少 12 日收在上半通道 · 普通股估計成交金額 ≥ 5,000 萬元
+        <div id="q-market" role="status"></div>
+      </div>
       <div class="toolbar">
         <div class="filter-pill squeeze-only">
           <span>前</span>
@@ -310,7 +324,7 @@
             aria-label="區間內天數比例" />
           <span>%</span>
         </div>
-        <div class="filter-pill">
+        <div class="filter-pill custom-only">
           <span>均量 ≥</span>
           <input type="number" id="min-volume" class="filter-input" min="0" value="500" aria-label="平均成交量（張）" />
           <span>張</span>
@@ -322,6 +336,7 @@
     </div>
 
     <div data-backtest="bollinger_pullback,bollinger_squeeze"></div>
+    <p class="pullback-only">「布林月線回測」歷史績效採固定條件，調整上方設定不會重算。普通股當日成交金額估計達 5,000 萬元，收盤在上半通道，近 20 日至少 12 日收在上半通道且至少 2 次回測月線。每天符合就計一次，即使當天未碰月線，同一檔也可能連續入選。</p>
 
     <div class="card">
       <div class="card-title">
@@ -343,6 +358,9 @@
               <th onclick="setSort('name')">名稱 <span id="sort-name"></span></th>
               <th id="th-market" onclick="setSort('market')" style="display: none">市場 <span id="sort-market"></span>
               </th>
+              <th class="q-only" onclick="setSort('volumeRatio')">量比 <span id="sort-volumeRatio"></span></th>
+              <th class="q-only" onclick="setSort('midSlope')">月線斜率 <span id="sort-q-slope"></span></th>
+              <th class="q-only" onclick="setSort('amount')">成交額估計(萬) <span id="sort-amount"></span></th>
               <th onclick="setSort('zone')">區間 <span id="sort-zone"></span></th>
               <th class="pullback-only" onclick="setSort('tests')">回測次數 <span id="sort-tests"></span></th>
               <th class="pullback-only" onclick="setSort('supportTests')">支撐 <span id="sort-supportTests"></span></th>
@@ -357,7 +375,7 @@
               <th onclick="setSort('bandwidth')">帶寬 <span id="sort-bandwidth"></span></th>
               <th onclick="setSort('minBandwidth')" title="前 N 日（不含當天）的最小帶寬">前N日最小帶寬 <span
                   id="sort-minBandwidth"></span></th>
-              <th onclick="setSort('midSlope')" title="月線日變化率">月線斜率 <span id="sort-midSlope"></span></th>
+              <th class="custom-only" onclick="setSort('midSlope')" title="月線日變化率">月線斜率 <span id="sort-midSlope"></span></th>
               <th onclick="setSort('upperSlope')" title="上軌日變化率">上軌斜率 <span id="sort-upperSlope"></span></th>
               <th class="pullback-only" onclick="setSort('inZone')">區間內天數 <span id="sort-inZone"></span></th>
               <th onclick="setSort('periodReturn')">期間漲跌 <span id="sort-periodReturn"></span></th>
@@ -407,13 +425,17 @@
           <li>觀察期間收盤落在同一半通道的天數比例 ≥ 設定值（預設 60%），排除剛從另一側穿越過來的股票。</li>
           <li>觀察期間平均成交量 ≥ 設定值（預設 500 張），只影響顯示，改了不用重新計算。</li>
         </ul>
-        <h3>4. 權證小哥的條件</h3>
+        <h3>4. Q4 一般版與 Q5 精選版</h3>
+        <p>兩組都要求選定日加權指數收盤高於 20 日均線，上櫃也採用同一指數。個股近 20 日至少 12 日收在月線至上軌之間，且唯一一次回測月線發生在選定日，觸碰容許 10%、拉開 30%。</p>
+        <p>月線較前一日上升至少 1.2%、未達 1.5%。普通股收盤價乘成交股數至少 5,000 萬元。量比為當日成交股數除以含當日的 20 日均量，Q4 上限 60%，Q5 上限 40%。以未四捨五入的數值判斷，兩組均為固定條件。</p>
+        <p>選股只用當日及之前的資料。研究基準為隔日開盤進場、進場日算第 0 日，第 20 個交易日收盤出場。</p>
+        <h3>5. 權證小哥的條件</h3>
         <ul>
           <li><b>窄帶寬開口</b>帶寬 ≤ 5% 收窄整理後開始往上翹，斜率 ≥ 1%。</li>
           <li><b>月線斜率</b>月線斜率 ≥ 0.4%（月線日變化率），且股價在月線與上軌之間。</li>
           <li>原文沒有公開布林週期與標準差倍數，這頁一律用 20 日、2 倍。</li>
         </ul>
-        <h3>5. 資料</h3>
+        <h3>6. 資料</h3>
         <p>
           直接在瀏覽器讀 <code>data/{market}/daily_price/{date}.json</code>（全市場每日快照），抓「20 + 觀察期間 − 1」個交易日，只計算每一天都有成交的股票。
           資料從 2026-01-02 起。這頁只做資訊整理，不構成投資建議。
@@ -442,6 +464,9 @@
     let rowsPerPage = 50;
     let loadFailed = false;
     const snapCache = new Map(); // "market/date" -> rows
+    const limits = { q4: 60, q5: 40 };
+    let calculation = 0;
+    let qMessage = "";
 
     function num(id, def) {
       const v = parseFloat(document.getElementById(id).value);
@@ -492,10 +517,12 @@
           document.querySelectorAll(".strategy-tab").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           currentStrategy = btn.dataset.strategy;
+          const limit = limits[currentStrategy];
+          document.body.classList.toggle("mode-q", !!limit);
           document.body.classList.toggle("mode-squeeze", currentStrategy === "squeeze");
-          sortColumn = currentStrategy === "squeeze" ? "upperSlope" : "tests";
-          sortDirection = "desc";
-          applyFilter();
+          sortColumn = limit ? "volumeRatio" : currentStrategy === "squeeze" ? "upperSlope" : "tests";
+          sortDirection = limit ? "asc" : "desc";
+          calculate();
         }),
       );
 
@@ -541,7 +568,9 @@
     async function calculate() {
       const date = document.getElementById("date-picker").value;
       if (!date) return;
-      const lookback = Math.max(5, Math.min(60, Math.round(num("lookback", 20))));
+      const request = ++calculation;
+      const limit = limits[currentStrategy];
+      const lookback = limit ? 20 : Math.max(5, Math.min(60, Math.round(num("lookback", 20))));
       const opts = {
         period: PERIOD,
         k: 2,
@@ -562,15 +591,46 @@
       document.getElementById("btn-calc").disabled = true;
       loadFailed = false;
       analyzed = [];
+      results = [];
+      qMessage = "";
+      document.getElementById("result-count").textContent = "0";
+      document.getElementById("result-summary").textContent = "";
+      document.getElementById("range-hint").textContent = "載入資料中…";
       const notes = [];
       let failed = 0;
+      let scanned = 0;
+      let trend;
 
       try {
-        for (const market of markets) {
+        if (limit) {
+          document.getElementById("q-limit").textContent = limit + "%";
+          const status = document.getElementById("q-market");
+          status.textContent = "確認加權指數與月線…";
+          try {
+            const history = await UIData.loadJSON(UIData.dataUrl("twse/index_history.json"));
+            if (request !== calculation) return;
+            trend = Bollinger.taiexTrend(history, date);
+            if (!trend) qMessage = "缺少選定日加權指數或未滿 20 個交易日，無法篩選";
+            else if (!trend.above) qMessage = "加權指數未站上月線，當日不產生訊號";
+            status.textContent = trend
+              ? `加權指數 ${trend.close.toFixed(2)} · 月線 ${trend.mid.toFixed(2)} · ${trend.above ? "通過" : "未通過"}`
+              : qMessage;
+          } catch {
+            if (request !== calculation) return;
+            failed++;
+            qMessage = "加權指數載入失敗，無法篩選";
+            status.textContent = qMessage;
+          }
+        }
+        for (const market of qMessage ? [] : markets) {
           const dates = manifest[market].daily_price
             .filter((d) => d <= date)
             .sort()
             .slice(-need);
+          if (limit && dates[dates.length - 1] !== date) {
+            notes.push(`${market === "twse" ? "上市" : "上櫃"}缺少選定日行情，未計算`);
+            continue;
+          }
           if (dates.length < need) {
             notes.push(`${market === "twse" ? "上市" : "上櫃"}資料只有 ${dates.length} 個交易日，需要 ${need} 個`);
             continue;
@@ -585,31 +645,36 @@
               }
             }),
           );
+          if (request !== calculation) return;
           if (snaps.some((s) => !s)) {
             notes.push(`${market === "twse" ? "上市" : "上櫃"}部分日期資料載入失敗，未計算`);
             continue;
           }
           const lastDate = dates[dates.length - 1];
+          scanned++;
           notes.push(`${market === "twse" ? "上市" : "上櫃"} ${dates[0]} ～ ${lastDate}`);
           for (const s of Bollinger.seriesFromSnapshots(snaps)) {
-            const r = Bollinger.analyze(s.bars, opts);
+            const r = limit ? Bollinger.firstPullback(s, trend, limit) : Bollinger.analyze(s.bars, opts);
             if (!r) continue;
             r.avgVol = Math.round(Bollinger.avgVolume(s.bars, lookback) / 1000);
             analyzed.push(Object.assign({ market, id: s.id, name: s.name }, r));
           }
         }
       } finally {
-        document.getElementById("loader").style.display = "none";
-        document.getElementById("btn-calc").disabled = false;
+        if (request === calculation) {
+          document.getElementById("loader").style.display = "none";
+          document.getElementById("btn-calc").disabled = false;
+        }
       }
 
+      if (limit && !scanned && !failed && !qMessage) qMessage = "個股行情不足，無法篩選";
       document.getElementById("range-hint").textContent =
-        `布林 ${PERIOD} 日、2 倍標準差；觀察期間 ${lookback} 個交易日 · ` + notes.join("；");
+        [`布林 ${PERIOD} 日、2 倍標準差；觀察期間 ${lookback} 個交易日`, ...notes].join(" · ");
       loadFailed = failed > 0;
       applyFilter();
       if (loadFailed) {
         UIData.renderState(document.getElementById("result-state"), "error", {
-          message: "部分資料載入失敗，結果可能不完整",
+          message: qMessage || "部分資料載入失敗，結果可能不完整",
           onRetry: calculate,
         });
       }
@@ -618,7 +683,10 @@
     function applyFilter() {
       const minVol = Math.max(0, num("min-volume", 0));
       const summary = document.getElementById("result-summary");
-      if (currentStrategy === "squeeze") {
+      if (limits[currentStrategy]) {
+        results = analyzed;
+        summary.textContent = qMessage ? "" : `${currentStrategy.toUpperCase()} · 量比 ≤ ${limits[currentStrategy]}% · ${results.length} 檔`;
+      } else if (currentStrategy === "squeeze") {
         const q = {
           maxBandwidth: num("max-bw", Bollinger.XIAOGE.maxBandwidth),
           minUpperSlope: num("min-upper-slope", Bollinger.XIAOGE.minUpperSlope),
@@ -669,10 +737,11 @@
         }
         return sortDirection === "asc" ? va - vb : vb - va;
       });
-      COLS.forEach((col) => {
+      [...COLS, "volumeRatio", "amount"].forEach((col) => {
         const el = document.getElementById("sort-" + col);
         if (el) el.textContent = col === sortColumn ? (sortDirection === "asc" ? " ↑" : " ↓") : "";
       });
+      document.getElementById("sort-q-slope").textContent = document.getElementById("sort-midSlope").textContent;
 
       const maxPage = Math.ceil(sorted.length / rowsPerPage) || 1;
       if (currentPage > maxPage) currentPage = maxPage;
@@ -684,8 +753,8 @@
       if (pageData.length === 0) {
         if (loadFailed) return;
         UIData.renderState(document.getElementById("result-state"), "empty", {
-          title: "沒有符合的股票",
-          hint:
+          title: qMessage || "沒有符合的股票",
+          hint: limits[currentStrategy] ? "可切換交易日期或市場查看其他訊號" :
             currentStrategy === "squeeze"
               ? "可以放寬帶寬上限、上軌斜率或均量條件，或換一個日期"
               : "可以放寬回測次數、觸碰容許或均量條件，或換一個日期",
@@ -711,6 +780,9 @@
             <td style="font-weight:500;"><a href="stock?id=${UIFmt.escHtml(s.id)}" class="stock-link">${UIFmt.escHtml(s.id)}</a></td>
             <td style="font-weight:600;">${UIFmt.escHtml(s.name)}</td>
             ${marketCell}
+            ${limits[currentStrategy] ? `<td>${s.volumeRatio.toFixed(2)}%</td>
+              <td>${s.midSlope.toFixed(4)}%</td>
+              <td>${Math.round(s.amount / 10000).toLocaleString()}</td>` : ""}
             <td>${zoneBadge}</td>
             <td class="pullback-only" style="font-weight:700;">${s.tests}</td>
             <td class="pullback-only" title="${tip(s.supportDates)}">${s.supportTests}</td>
@@ -723,7 +795,7 @@
             <td>${s.pctB.toFixed(2)}</td>
             <td>${s.bandwidth.toFixed(1)}%</td>
             <td>${s.minBandwidth == null ? "—" : s.minBandwidth.toFixed(1) + "%"}</td>
-            <td class="${s.midSlope > 0 ? "price-up" : s.midSlope < 0 ? "price-down" : ""}">${s.midSlope.toFixed(2)}%</td>
+            <td class="custom-only ${s.midSlope > 0 ? "price-up" : s.midSlope < 0 ? "price-down" : ""}">${s.midSlope.toFixed(2)}%</td>
             <td class="${s.upperSlope > 0 ? "price-up" : s.upperSlope < 0 ? "price-down" : ""}">${s.upperSlope.toFixed(2)}%</td>
             <td class="pullback-only" style="color:var(--text-muted);">${s.inZone}</td>
             <td class="${retClass}">${s.periodReturn > 0 ? "+" : ""}${s.periodReturn.toFixed(2)}%</td>

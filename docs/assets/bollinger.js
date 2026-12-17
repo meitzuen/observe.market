@@ -188,15 +188,15 @@
     }
     const supportDates = countEpisodes(sup, dates);
     const resistanceDates = countEpisodes(res, dates);
-    const tests =
+    const testDates =
       o.mode === "resistance"
-        ? resistanceDates.length
+        ? resistanceDates
         : o.mode === "either"
-          ? supportDates.length + resistanceDates.length
-          : supportDates.length;
+          ? [...supportDates, ...resistanceDates].sort()
+          : supportDates;
+    const tests = testDates.length;
     const inZoneRatio = inZone / o.lookback;
-
-    const lastTest = [...supportDates, ...resistanceDates].sort().pop() || null;
+    const lastTest = testDates[tests - 1] || null;
 
     return Object.assign(common, {
       qualified: tests >= o.minTests && inZoneRatio >= o.minInZone,
@@ -257,7 +257,41 @@
     return slice.reduce((a, b) => a + (b.volume || 0), 0) / slice.length;
   }
 
+  function taiexTrend(history, date) {
+    const closes = new Map();
+    for (const row of history) {
+      const [y, m, d] = row.date.split("/").map(Number);
+      const iso = [y + 1911, String(m).padStart(2, "0"), String(d).padStart(2, "0")].join("-");
+      if (iso <= date) closes.set(iso, row.index);
+    }
+    const values = [...closes.keys()].sort().slice(-20).map((day) => closes.get(day));
+    if (!closes.has(date) || values.length < 20 || !values.every((v) => Number.isFinite(v) && v > 0)) return null;
+    const close = closes.get(date);
+    const mid = values.reduce((a, b) => a + Math.round(b * 100), 0) / 2000;
+    return { close, mid, above: close > mid };
+  }
+
+  // A + M1 的個股條件。斜率以分為單位計算，避免用表格的四捨五入值篩選。
+  function firstPullback(stock, trend, limit) {
+    const { bars, id } = stock;
+    if (!trend?.above || !/^(?!00)\d{4}$/.test(id) || bars.length !== 39) return null;
+    const last = bars[38];
+    const amount = last.close * last.volume;
+    if (amount < 50000000) return null;
+    const avg = avgVolume(bars, 20);
+    const volumeRatio = last.volume * 100 / avg;
+    if (volumeRatio > limit) return null;
+    const cents = bars.slice(-21).map((bar) => Math.round(bar.close * 100));
+    const midSlope = (cents[20] - cents[0]) * 100 / cents.slice(0, 20).reduce((a, b) => a + b, 0);
+    if (midSlope < 1.2 || midSlope >= 1.5) return null;
+    const r = analyze(bars, { minTests: 1 });
+    if (!r.qualified || r.zone !== "upper" || r.supportTests !== 1 || r.lastTest !== last.date) return null;
+    return { ...r, volumeRatio, midSlope, amount };
+  }
+
   const api = {
+    firstPullback,
+    taiexTrend,
     DEFAULTS,
     XIAOGE,
     isSqueezeBreakout,
