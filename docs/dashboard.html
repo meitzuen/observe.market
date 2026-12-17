@@ -94,6 +94,15 @@
         min-width: 0;
       }
 
+      .no-item.is-hidden .no-name {
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+
+      .no-hide {
+        min-width: 3.5em;
+      }
+
       .no-btn {
         padding: 2px 8px;
         font-size: 12px;
@@ -156,13 +165,13 @@
         </div>
       </div>
       <div class="card nav-order" id="nav-order" hidden>
-        <h2 class="card-title">選單順序</h2>
-        <p class="page-subtitle">調整頂部選單的類別與各類別內頁面順序，儲存後所有訪客下次載入頁面即套用。</p>
+        <h2 class="card-title">選單順序與隱藏</h2>
+        <p class="page-subtitle">調整頂部選單的類別與各類別內頁面順序，或把頁面從選單與搜尋中隱藏（網址仍可直接開啟；類別內頁面全部隱藏時該類別也不顯示）。儲存後所有訪客下次載入頁面即套用。</p>
         <div class="no-groups" id="no-groups"></div>
         <div class="auth-actions">
           <button class="btn btn-primary" type="button" id="no-save" disabled>儲存</button>
           <button class="btn btn-secondary" type="button" id="no-revert" disabled>取消變更</button>
-          <button class="btn btn-secondary" type="button" id="no-default">還原預設順序</button>
+          <button class="btn btn-secondary" type="button" id="no-default">還原預設</button>
         </div>
         <div class="no-status" id="no-status" role="status"></div>
       </div>
@@ -268,11 +277,20 @@
           card.append(head);
           g.items.forEach((it, ii) => {
             const row = document.createElement("div");
-            row.className = "no-item";
+            row.className = "no-item" + (it.hidden ? " is-hidden" : "");
             const n = document.createElement("span");
             n.className = "no-name";
             n.textContent = it.label;
-            row.append(n, ...moveBtns("i", gi, ii, g.items.length, ii, it.label));
+            const hide = document.createElement("button");
+            hide.type = "button";
+            hide.className = "btn no-btn no-hide";
+            hide.textContent = it.hidden ? "顯示" : "隱藏";
+            hide.setAttribute("aria-label", it.label + " " + (it.hidden ? "顯示" : "隱藏"));
+            hide.setAttribute("aria-pressed", it.hidden ? "true" : "false");
+            hide.dataset.kind = "h";
+            hide.dataset.g = gi;
+            hide.dataset.i = ii;
+            row.append(n, hide, ...moveBtns("i", gi, ii, g.items.length, ii, it.label));
             card.append(row);
           });
           box.append(card);
@@ -287,6 +305,20 @@
         if (!b) return;
         const g = Number(b.dataset.g);
         const d = Number(b.dataset.d);
+        if (b.dataset.kind === "h") {
+          const i = Number(b.dataset.i);
+          const items = draft[g].items.slice();
+          const it = Object.assign({}, items[i]);
+          if (it.hidden) delete it.hidden;
+          else it.hidden = true;
+          items[i] = it;
+          draft[g] = Object.assign({}, draft[g], { items });
+          setStatus("");
+          renderOrder();
+          const again = $("no-groups").querySelector(`button[data-kind="h"][data-g="${g}"][data-i="${i}"]`);
+          if (again) again.focus();
+          return;
+        }
         if (b.dataset.kind === "g") move(draft, g, d);
         else {
           draft[g] = Object.assign({}, draft[g], { items: draft[g].items.slice() });
@@ -346,7 +378,7 @@
       });
       $("no-default").addEventListener("click", () => {
         draft = Shell.NAV.slice();
-        setStatus("已還原為預設順序，按「儲存」後套用");
+        setStatus("已還原為預設順序並顯示全部頁面，按「儲存」後套用");
         renderOrder();
       });
 

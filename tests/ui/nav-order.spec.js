@@ -81,4 +81,46 @@ test.describe("nav order", () => {
     const cached = await page.evaluate(() => JSON.parse(localStorage.getItem("mktobs_nav_order")));
     expect(cached.groups[0].label).toBe("策略");
   });
+
+  test("hidden pages leave the menu and search; an all-hidden group disappears", async ({ page }) => {
+    const order = { groups: [], hidden: ["vcp", "day-trade-calculator", "xiaoge-strategy"] };
+    await page.route(NAV_URL, (r) => r.fulfill(json(order)));
+    await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
+    const buttons = page.locator("#site-header .nav-group-btn");
+    await expect(buttons).toHaveCount(5);
+    await expect(buttons.filter({ hasText: "當沖" })).toHaveCount(0);
+    await page.locator("[data-open-search]").click();
+    await page.locator("#search-input").fill("型態");
+    await expect(page.locator(".search-item").first()).toContainText("頭肩型態");
+    await expect(page.locator(".search-item", { hasText: "VCP型態" })).toHaveCount(0);
+    await expect(page.locator('#site-header .mega-item[href="vcp"]')).toHaveCount(0);
+    await expect(page.locator('#site-header .mega-item[href="disposal"]')).toHaveCount(1);
+  });
+
+  test("admin hides a page on the dashboard and saves", async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("mktobs_id_token", t), FAKE_TOKEN);
+    await page.route(/\/api\/mktobs\/auth\/me/, (r) => r.fulfill(json({ email: "admin@example.com", admin: true })));
+    let saved = null;
+    await page.route(NAV_URL, async (r) => {
+      const req = r.request();
+      if (req.method() === "PUT") {
+        saved = JSON.parse(req.postData());
+        return r.fulfill(json({ ...saved, updated_at: "2026-12-17T08:05:00+00:00" }));
+      }
+      return r.fulfill(json({ groups: [], hidden: [], updated_at: null }));
+    });
+    await page.goto("/dashboard.html");
+    const card = page.locator("#nav-order");
+    await expect(card).toBeVisible();
+    await expect(page.locator('#site-header .mega-item[href="surge"]')).toHaveCount(1);
+    await card.getByRole("button", { name: "飆股 隱藏", exact: true }).click();
+    await expect(card.getByRole("button", { name: "飆股 顯示", exact: true })).toBeVisible();
+    await page.locator("#no-save").click();
+    await expect(page.locator("#no-status")).toHaveText("已儲存");
+    expect(saved.hidden).toEqual(["surge"]);
+    // The header drops it without a reload; the dashboard still lists it to show again.
+    await expect(page.locator('#site-header .mega-item[href="surge"]')).toHaveCount(0);
+    await card.getByRole("button", { name: "飆股 顯示", exact: true }).click();
+    await expect(page.locator("#no-save")).toBeEnabled();
+  });
 });

@@ -145,13 +145,20 @@
   const NAV_ORDER_URL = "https://market.smallplum.xyz/api/mktobs/site_config/nav_order";
   const NAV_ORDER_KEY = "mktobs_nav_order";
 
-  // Returns a reordered copy of `nav` (never `nav` itself, so callers may reorder it). `order` is {groups:[{label, items:[href]}]}.
-  // Only order is taken from it: unknown labels/hrefs are ignored, and groups or
-  // pages it does not mention keep their default relative position after the
-  // ones it does. Pages never move between groups.
+  // Returns a reordered copy of `nav` (never `nav` itself, so callers may reorder it). `order` is
+  // {groups:[{label, items:[href]}], hidden:[href]}. Only order and visibility are taken from it:
+  // unknown labels/hrefs are ignored, and groups or pages it does not mention keep their default
+  // relative position after the ones it does. Pages never move between groups. Pages listed in
+  // `hidden` come back marked `hidden: true` (kept, so /dashboard can show them again); use
+  // visibleNav() to drop them for the header and search.
   function applyNavOrder(nav, order) {
     const groups = order && Array.isArray(order.groups) ? order.groups : [];
-    if (!groups.length) return nav.slice();
+    const hidden = new Set(order && Array.isArray(order.hidden) ? order.hidden.filter((h) => typeof h === "string") : []);
+    const markHidden = (g) =>
+      hidden.size && g.items.some((it) => hidden.has(it.href))
+        ? Object.assign({}, g, { items: g.items.map((it) => (hidden.has(it.href) ? Object.assign({}, it, { hidden: true }) : it)) })
+        : g;
+    if (!groups.length) return nav.map(markHidden);
     const rank = (list, key) => {
       const m = new Map();
       list.forEach((k, i) => { if (typeof k === "string" && !m.has(k)) m.set(k, i); });
@@ -163,17 +170,27 @@
     const groupRank = rank(groups.map((g) => g && g.label), (g) => g.label);
     return sortStable(nav, groupRank).map((g) => {
       const o = byLabel.get(g.label);
-      if (!o || !Array.isArray(o.items)) return g;
-      return Object.assign({}, g, { items: sortStable(g.items, rank(o.items, (it) => it.href)) });
+      if (!o || !Array.isArray(o.items)) return markHidden(g);
+      return markHidden(Object.assign({}, g, { items: sortStable(g.items, rank(o.items, (it) => it.href)) }));
     });
   }
 
-  // The order as {groups:[{label, items:[href]}]}, for saving.
-  function navToOrder(nav) {
-    return { groups: nav.map((g) => ({ label: g.label, items: g.items.map((it) => it.href) })) };
+  // `nav` without hidden pages, and without groups left empty by them.
+  function visibleNav(nav) {
+    return nav
+      .map((g) => (g.items.some((it) => it.hidden) ? Object.assign({}, g, { items: g.items.filter((it) => !it.hidden) }) : g))
+      .filter((g) => g.items.length);
   }
 
-  const api = { NAV, NAV_ORDER_URL, NAV_ORDER_KEY, applyNavOrder, navToOrder, currentNav: () => NAV, setNavOrder: function () { }, searchPages, searchStocks, latestDate, isStale, mount: function () { } };
+  // The order as {groups:[{label, items:[href]}], hidden:[href]}, for saving.
+  function navToOrder(nav) {
+    return {
+      groups: nav.map((g) => ({ label: g.label, items: g.items.map((it) => it.href) })),
+      hidden: nav.flatMap((g) => g.items.filter((it) => it.hidden).map((it) => it.href)),
+    };
+  }
+
+  const api = { NAV, NAV_ORDER_URL, NAV_ORDER_KEY, applyNavOrder, visibleNav, navToOrder, currentNav: () => NAV, setNavOrder: function () { }, searchPages, searchStocks, latestDate, isStale, mount: function () { } };
 
   // ---- DOM (browser only) ---------------------------------------------------
 
@@ -184,7 +201,7 @@
     let selected = 0;
     let items = [];
     let opener = null;
-    let nav = NAV;
+    let navAll = NAV; // admin order applied; hidden pages still in, marked `hidden`
 
     function readCachedOrder() {
       try {
@@ -214,6 +231,7 @@
     }
 
     function headerHtml(current) {
+      const nav = visibleNav(navAll);
       const groups = nav.map((g, i) => {
         const active = g.items.some((it) => it.href === current);
         return `<button class="nav-group-btn${active ? " active" : ""}" type="button" aria-expanded="false" aria-controls="mega-${i}">${esc(g.label)}</button>`;
@@ -333,7 +351,7 @@
       }
       let html = "";
       const stocks = searchStocks(q, stockCache, 8);
-      const pages = searchPages(q, nav, 5);
+      const pages = searchPages(q, visibleNav(navAll), 5);
       if (stocks.length) {
         html += '<div class="search-group">個股</div>';
         stocks.forEach((s) => {
@@ -486,7 +504,7 @@
       const host = document.getElementById("site-header");
       if (host && !host.dataset.mounted) {
         host.dataset.mounted = "1";
-        nav = applyNavOrder(NAV, readCachedOrder());
+        navAll = applyNavOrder(NAV, readCachedOrder());
         renderHeader(host);
         const main = document.querySelector("#main, .container, .page, main");
         if (main && !main.id) main.id = "main";
@@ -508,15 +526,16 @@
     // and remembers it for the next page load.
     function setNavOrder(order) {
       try {
-        if (order && Array.isArray(order.groups) && order.groups.length) {
+        const has = (k) => order && Array.isArray(order[k]) && order[k].length;
+        if (has("groups") || has("hidden")) {
           localStorage.setItem(NAV_ORDER_KEY, JSON.stringify(order));
         } else {
           localStorage.removeItem(NAV_ORDER_KEY);
         }
       } catch (e) { /* storage blocked: the order still applies to this page */ }
       const next = applyNavOrder(NAV, order);
-      const changed = JSON.stringify(navToOrder(next)) !== JSON.stringify(navToOrder(nav));
-      nav = next;
+      const changed = JSON.stringify(navToOrder(next)) !== JSON.stringify(navToOrder(navAll));
+      navAll = next;
       const host = document.getElementById("site-header");
       if (changed && host && host.dataset.mounted) {
         // Do not yank a menu out from under the user: wait until none is open.
@@ -537,7 +556,7 @@
 
     api.mount = mount;
     api.setNavOrder = setNavOrder;
-    api.currentNav = () => nav;
+    api.currentNav = () => navAll;
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
     else mount();
