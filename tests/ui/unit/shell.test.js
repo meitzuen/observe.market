@@ -116,3 +116,24 @@ test("applyNavOrder: a page missing from a saved order (fire) stays in its group
   assert.equal(out.items.length, personal.items.length);
   assert.equal(out.items[out.items.length - 1].href, "fire");
 });
+
+test("applyNavOrder marks hidden pages; visibleNav drops them and emptied groups", () => {
+  const tools = Shell.NAV.find((g) => g.label === "工具");
+  const order = { groups: [], hidden: ["vcp", "nope", ...tools.items.map((it) => it.href)] };
+  const nav = Shell.applyNavOrder(Shell.NAV, order);
+  assert.equal(nav.find((g) => g.label === "策略").items.find((it) => it.href === "vcp").hidden, true);
+  assert.equal(Shell.NAV.flatMap((g) => g.items).some((it) => it.hidden), false, "NAV itself is untouched");
+  const vis = Shell.visibleNav(nav);
+  assert.equal(vis.some((g) => g.label === "工具"), false);
+  assert.equal(vis.flatMap((g) => g.items).some((it) => it.href === "vcp"), false);
+  assert.equal(Shell.searchPages("VCP", vis, 5).length, 0);
+  const saved = Shell.navToOrder(nav);
+  assert.deepEqual(saved.hidden.slice().sort(), ["vcp", ...tools.items.map((it) => it.href)].sort());
+  assert.deepEqual(Shell.navToOrder(Shell.applyNavOrder(Shell.NAV, saved)), saved);
+});
+
+test("hidden pages keep their place in a saved order", () => {
+  const order = { groups: [{ label: "策略", items: ["vcp", "punish"] }], hidden: ["punish"] };
+  const g = Shell.applyNavOrder(Shell.NAV, order).find((x) => x.label === "策略");
+  assert.deepEqual(g.items.slice(0, 2).map((it) => [it.href, !!it.hidden]), [["vcp", false], ["punish", true]]);
+});
