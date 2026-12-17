@@ -166,3 +166,60 @@ test("weekdays: counts Mon-Fri after the start day through the end day", () => {
   assert.equal(weekdays("2026-10-19", "2026-10-26"), 5); // Mon -> next Mon
   assert.equal(weekdays("2026-10-17", "2026-10-18"), 0); // Sat -> Sun
 });
+
+const dated = (pairs) => pairs.map(([date, close]) => ({ date, close }));
+
+test("analyzeSurge: a gap in the history loosens the limit instead of flagging ex-rights", () => {
+  // Fri 2026-11-27 -> Wed 2026-12-02 skips Mon/Tue: +18% over 3 sessions is within limits.
+  const a = analyzeSurge(
+    dated([
+      ["2026-11-26", 100],
+      ["2026-11-27", 100],
+      ["2026-12-02", 118],
+      ["2026-12-03", 120],
+    ]),
+    { startDate: "2026-11-26" },
+  );
+  assert.equal(a.anomalies.length, 0);
+});
+
+test("analyzeSurge: a move beyond the compounded limit is still flagged, with sessions", () => {
+  // Mon 2026-11-30 -> Wed 2026-12-02 = 2 sessions, limit +21.5%; +24% is flagged.
+  const a = analyzeSurge(
+    dated([
+      ["2026-11-27", 100],
+      ["2026-11-30", 100],
+      ["2026-12-02", 124],
+    ]),
+    { startDate: "2026-11-27" },
+  );
+  assert.equal(a.anomalies.length, 1);
+  assert.equal(a.anomalies[0].sessions, 2);
+});
+
+test("analyzeSurge: consecutive days keep the ±10.5% single-day threshold", () => {
+  const up = analyzeSurge(dated([["2026-12-01", 100], ["2026-12-02", 111]]), { startDate: "2026-12-01" });
+  assert.equal(up.anomalies.length, 1);
+  const down = analyzeSurge(dated([["2026-12-01", 100], ["2026-12-02", 90.5]]), { startDate: "2026-12-01" });
+  assert.equal(down.anomalies.length, 0);
+});
+
+test("analyzeSurge: a calendar counts days missing from the stock and lists them", () => {
+  const calendar = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07"];
+  const a = analyzeSurge(
+    dated([
+      ["2026-12-01", 100],
+      ["2026-12-02", 105],
+      ["2026-12-07", 150],
+    ]),
+    { startDate: "2026-12-01", calendar },
+  );
+  assert.deepEqual(a.missingDays, ["2026-12-03", "2026-12-04"]);
+  assert.equal(a.percent[0].days, 4); // 12-01 -> 12-07 is 4 trading days, not 2 rows
+  // without a calendar it falls back to counting rows
+  const b = analyzeSurge(dated([["2026-12-01", 100], ["2026-12-02", 105], ["2026-12-07", 150]]), {
+    startDate: "2026-12-01",
+  });
+  assert.equal(b.percent[0].days, 2);
+  assert.deepEqual(b.missingDays, []);
+});

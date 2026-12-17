@@ -151,8 +151,19 @@
 
       .contraction-chips {
         display: flex;
-        gap: var(--s1);
+        align-items: center;
+        gap: 2px;
         flex-wrap: nowrap;
+      }
+
+      .contraction-sep {
+        color: var(--text-subtle);
+        font-size: 11px;
+      }
+
+      .near-pivot {
+        color: var(--accent);
+        font-weight: 600;
       }
 
       .contraction-chip {
@@ -380,15 +391,15 @@
           <h3>3. 從轉折點抓出「拉回段」</h3>
           <p>
             把每個「波段高點 → 接下來的波段低點」視為一次拉回（收縮），拉回幅度
-            = <code>(高點 − 低點) / 高點</code>。只取最近
-            <strong>5 段</strong>拉回，且至少要偵測到
-            <strong>2 段</strong>完整拉回才會繼續分析，不然視為資料不足，直接排除。
+            = <code>(高點 − 低點) / 高點</code>。從最新一段往回數，只保留「一段比一段淺」（容許
+            10% 誤差）的連續拉回，最多 <strong>4 段</strong>；這樣的拉回至少要有
+            <strong>2 段</strong>，而且最後一段不能深於 <strong>12%</strong>，否則直接排除——拉回越來越大的走勢不是收縮型態。
           </p>
 
           <h3>4. 計算 0～100 的型態分數</h3>
           <p>把以下 6 個訊號加權合計，分數越高代表越貼近典型 VCP 型態：</p>
           <ul>
-            <li><strong>收縮次數</strong>（最多 20 分）：偵測到的拉回段數，最多算到 5 段</li>
+            <li><strong>收縮次數</strong>（最多 20 分）：符合遞減的拉回段數，最多算到 4 段</li>
             <li>
               <strong>收縮幅度是否遞減</strong>（最多 25 分）：每段拉回是否比前一段更淺（容許
               10% 誤差），越多段符合分數越高
@@ -714,15 +725,16 @@
           const volK = (s.volume / 1000).toLocaleString(undefined, {
             maximumFractionDigits: 0,
           });
+          // Through the pivot = breakout (red, TW "up"); within 5% below = coiled.
           const distClass =
             s.distance_to_pivot < 0
               ? "price-up"
               : s.distance_to_pivot <= 5
-                ? "price-up"
+                ? "near-pivot"
                 : "";
           const chips = (s.contractions || [])
             .map((c) => `<span class="contraction-chip">${c}%</span>`)
-            .join("");
+            .join('<span class="contraction-sep" aria-hidden="true">›</span>');
           const maTag = s.above_ma50
             ? '<span class="tag-ma tag-ma-above">站上</span>'
             : '<span class="tag-ma tag-ma-below">站下</span>';

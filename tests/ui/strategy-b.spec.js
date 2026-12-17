@@ -218,24 +218,25 @@ test.describe("strategy batch B behaviour", () => {
 
   // ------------------------------------------------------------ wantgoo
   // The production API sends no CORS headers for localhost, so every
-  // endpoint is served from a fixture. A floor >= 9999 matches nothing.
+  // endpoint is served from a fixture (snake_case, like the real API).
+  // A floor >= 9999 matches nothing.
   const API = "**/api/wantgoo/stock/ranking/**";
   const FIXTURES = {
     "mom-revenue-growth": [
-      { stockNo: "2330", date: "2026-09-10T00:00:00", preMonthRevenueDiff: 12.5, preYearMonthRevenueDiff: 30.1, preTotalRevenueDiff: 25.2 },
-      { stockNo: "2317", date: "2026-09-10T00:00:00", preMonthRevenueDiff: -3.2, preYearMonthRevenueDiff: 8.4, preTotalRevenueDiff: 6.0 },
+      { stock_no: "2330", date: "2026-09-10T00:00:00", pre_month_revenue_diff: 12.5, pre_year_month_revenue_diff: 30.1, pre_total_revenue_diff: 25.2 },
+      { stock_no: "2317", date: "2026-09-10T00:00:00", pre_month_revenue_diff: -3.2, pre_year_month_revenue_diff: 8.4, pre_total_revenue_diff: 6.0 },
     ],
     "roe-roa": [
-      { stockNo: "2330", currentYear: 2026, currentSeason: 2, top4SumRoe: 25.1, top4SumRoa: 15.2 },
-      { stockNo: "2454", currentYear: 2026, currentSeason: 2, top4SumRoe: 18.3, top4SumRoa: 11.0 },
-      { stockNo: "2317", currentYear: 2026, currentSeason: 2, top4SumRoe: 10.0, top4SumRoa: 4.1 },
+      { stock_no: "2330", current_year: 2026, current_season: 2, top4_sum_roe: 25.1, top4_sum_roa: 15.2 },
+      { stock_no: "2454", current_year: 2026, current_season: 2, top4_sum_roe: 18.3, top4_sum_roa: 11.0 },
+      { stock_no: "2317", current_year: 2026, current_season: 2, top4_sum_roe: 10.0, top4_sum_roa: 4.1 },
     ],
     "profit-margin": [
-      { stockNo: "2330", year: 2026, season: 2, grossProfitMargin: 55.1, operatingProfitMargin: 45.0, netProfitMargin: 40.2, grossMarginTrend: 1.2, operatingMarginTrend: -0.4, netMarginTrend: null },
+      { stock_no: "2330", year: 2026, season: 2, gross_profit_margin: 55.1, operating_profit_margin: 45.0, net_profit_margin: 40.2, gross_margin_trend: 1.2, operating_margin_trend: -0.4, net_margin_trend: null },
     ],
     "qoq-eps-growth": [
-      { stockNo: "2330", currentYear: 2026, currentSeason: 2, prevYear: 2026, prevSeason: 1, currentEps: 10.5, prevEps: 9.2, top4SumEps: 38.0, growthRatio: 14.1 },
-      { stockNo: "2454", currentYear: 2026, currentSeason: 2, prevYear: 2026, prevSeason: 1, currentEps: 20.0, prevEps: 25.0, top4SumEps: 80.0, growthRatio: -20.0 },
+      { stock_no: "2330", current_year: 2026, current_season: 2, prev_year: 2026, prev_season: 1, current_eps: 10.5, prev_eps: 9.2, top4_sum_eps: 38.0, growth_ratio: 14.1 },
+      { stock_no: "2454", current_year: 2026, current_season: 2, prev_year: 2026, prev_season: 1, current_eps: 20.0, prev_eps: 25.0, top4_sum_eps: 80.0, growth_ratio: -20.0 },
     ],
   };
 
@@ -283,6 +284,9 @@ test.describe("strategy batch B behaviour", () => {
       await panel.locator("button.btn-primary").click();
       await expect(page.locator(`#${t.p}-tbody tr`)).toHaveCount(t.n);
       await expect(page.locator(`#${t.p}-table-wrap`)).toBeVisible();
+      // the API answers in snake_case: codes and numbers must still render
+      await expect(page.locator(`#${t.p}-tbody`)).not.toContainText("undefined");
+      await expect(page.locator(`#${t.p}-tbody tr`).first().locator("td").first()).toHaveText(/^\d{4}$/);
       expect(requests.length).toBe(before + 1);
       expect(requests[requests.length - 1].searchParams.get("top_n")).toBe("200");
 

@@ -283,9 +283,10 @@
             <strong>漲點門檻：</strong>起漲價 1000 元以上看漲 250／500／750／1000／1250 元，100 元以上看漲 100／200／300／400／500 元，低於 100 元看漲 25／50／75／100／125 元，格子上方小字是該格的門檻。
           </div>
           <div>
-            <strong>黃色 !（疑似除權息）：</strong>價格未還原權息，起漲日之後單日變動超過 ±10.5% 就標記，滑鼠移上去看日期與價格；落在異常日之後的天數會變淡並加底線，表示可能失真。
+            <strong>黃色 !（疑似除權息）：</strong>價格未還原權息，起漲日之後單日變動超過 ±10.5% 就標記；兩筆資料之間缺了幾天時，門檻改用那幾天漲跌停的累積幅度（例如隔 2 天為 +21.5%／-19.5%），滑鼠移上去看日期與價格；落在異常日之後的天數會變淡並加底線，表示可能失真。
           </div>
           <div>
+            <strong>灰色「缺」：</strong>這檔股票的歷史資料少了某些交易日（交易日曆取自所有股票的日期聯集），天數已照交易日曆補算，滑鼠移上去看缺哪幾天。
             <strong>灰色 !（資料起點）：</strong>起漲日落在資料第一天，實際起漲可能更早，天數會偏短。<strong>未達：</strong>沒有漲到該門檻。
           </div>
         </div>
@@ -351,7 +352,7 @@
         a.anomalies
           .map(
             (x) =>
-              `${x.date} ${x.prevClose} → ${x.close}（${(x.change * 100).toFixed(1)}%）`,
+              `${x.date} ${x.prevClose} → ${x.close}（${(x.change * 100).toFixed(1)}%${x.sessions > 1 ? `，跨 ${x.sessions} 個交易日` : ""}）`,
           )
           .join("\n")
       );
@@ -362,6 +363,12 @@
       const t = [];
       if (a && a.anomalies.length) {
         t.push(`<span class="mark mark-warn" title="${esc(anomalyTip(a))}">!</span>`);
+      }
+      if (a && a.missingDays && a.missingDays.length) {
+        const list = a.missingDays.slice(0, 12).join("、") + (a.missingDays.length > 12 ? "…" : "");
+        t.push(
+          `<span class="mark" title="${esc(`資料缺 ${a.missingDays.length} 個交易日（已照交易日曆補算天數）：\n${list}`)}">缺</span>`,
+        );
       }
       if (a && a.startAtDataEdge) {
         t.push('<span class="mark" title="資料起點：起漲日落在資料第一天，實際起漲可能更早">!</span>');
@@ -655,7 +662,9 @@
         return;
       }
 
-      const results = await Promise.all(
+      // Load every history first: the union of their dates is the trading
+      // calendar, so days missing from one stock's history still count.
+      const loaded = await Promise.all(
         STOCKS.map(async (stock) => {
           const meta = info[stock.symbol];
           if (!meta) return { error: "找不到這檔股票的資料" };
@@ -667,17 +676,26 @@
             const rows = await UIData.loadJSON(
               UIData.dataUrl(`${meta.type}/stock_history/${stock.symbol}.json`),
             );
-            const analysis = Surge.analyzeSurge(rows, { startDate: stock.start });
-            // A pinned start that is missing from the data (e.g. a weekend).
-            if (!analysis && stock.start) {
-              return { error: `起漲日 ${stock.start} 沒有資料，可能不是交易日` };
-            }
-            return { analysis };
+            return { rows };
           } catch (e) {
             return { error: "資料載入失敗" };
           }
         }),
       );
+      const calendar = [
+        ...new Set(loaded.flatMap((r) => (r.rows || []).map((x) => x.date))),
+      ].sort();
+
+      const results = loaded.map((r, i) => {
+        if (!r.rows) return r;
+        const stock = STOCKS[i];
+        const analysis = Surge.analyzeSurge(r.rows, { startDate: stock.start, calendar });
+        // A pinned start that is missing from the data (e.g. a weekend).
+        if (!analysis && stock.start) {
+          return { error: `起漲日 ${stock.start} 沒有資料，可能不是交易日` };
+        }
+        return { analysis };
+      });
 
       stateEl.innerHTML = "";
       state.items = STOCKS.map((stock, i) => ({

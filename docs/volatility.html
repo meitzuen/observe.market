@@ -173,6 +173,12 @@
         word-break: break-all;
       }
 
+          .range-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+        align-items: center;
+      }
     </style>
   </head>
   <body>
@@ -217,10 +223,37 @@
             <span>結束日期</span>
             <input type="date" id="date-to" class="filter-input" aria-label="結束日期" />
           </div>
+          <div class="range-chips" id="range-chips" role="group" aria-label="快速區間">
+            <button type="button" class="chip" data-range="20">近 20 日</button>
+            <button type="button" class="chip active" data-range="60">近 60 日</button>
+            <button type="button" class="chip" data-range="120">近 120 日</button>
+            <button type="button" class="chip" data-range="ytd">今年</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
           <label class="filter-pill check" for="full-coverage">
             <input type="checkbox" id="full-coverage" checked />
             只計算區間內每個交易日都有成交的股票（避免中途下市／停牌股票因資料不全而失真）
           </label>
+          <label class="filter-pill check" for="common-only">
+            <input type="checkbox" id="common-only" checked />
+            只看普通股（排除 ETF、權證、特別股）
+          </label>
+          <div class="filter-pill">
+            <span>日均成交金額 ≥</span>
+            <input
+              type="number"
+              id="min-amount"
+              class="filter-input"
+              min="0"
+              step="10"
+              placeholder="不限"
+              aria-label="日均成交金額下限（百萬元）"
+              style="width: 80px"
+            />
+            <span>百萬</span>
+          </div>
           <button class="btn btn-primary" id="btn-calc">計算波動率</button>
         </div>
 
@@ -321,10 +354,13 @@
 
           <h3>4. 計算波動率</h3>
           <ul>
-            <li>日報酬率：<code>r = (今日收盤 − 昨日收盤) / 昨日收盤</code></li>
+            <li>
+              日報酬率：用交易所公布的當日漲跌幅（相對參考價）。資料中間少了某天時，不會把兩天的漲跌算成一天；除權息當天交易所沒有公布漲跌，那一天不列入計算，避免把配息當成大跌。
+            </li>
             <li>日波動率 = 這些日報酬率的標準差</li>
             <li>年化波動率 = 日波動率 × √252</li>
-            <li>期間漲跌 = (區間最後一天收盤 − 第一天收盤) / 第一天收盤</li>
+            <li>期間漲跌 = (區間最後一天收盤 − 第一天收盤) / 第一天收盤（未還原權息）</li>
+            <li>日均成交金額 = 每天收盤價 × 成交股數的平均，可用來排除冷門股</li>
             <li>均價 = 收盤價的算術平均</li>
           </ul>
 
@@ -344,6 +380,7 @@
     </div>
 
     <script src="assets/data.js"></script>
+    <script src="assets/volatility.js"></script>
     <script src="assets/shell.js"></script>
     <script>
       let manifest = null;
@@ -356,6 +393,31 @@
       let rowsPerPage = 50;
 
       const MARKETS = ["twse", "tpex"];
+      const DEFAULT_RANGE = 60;
+      // Each calculation gets a number; a slower earlier one that finishes
+      // after a newer one has started is dropped instead of mixing results.
+      let runId = 0;
+
+      // Trading dates of the markets on screen, sorted.
+      function marketDates() {
+        const markets = currentMarket === "all" ? MARKETS : [currentMarket];
+        return [...new Set(markets.flatMap((m) => manifest[m].daily_price))].sort();
+      }
+
+      function applyRange(range) {
+        const dates = marketDates();
+        if (!dates.length) return;
+        const to = dates[dates.length - 1];
+        const from =
+          range === "ytd"
+            ? dates.find((d) => d >= to.slice(0, 4) + "-01-01")
+            : Volatility.lastNDates(dates, Number(range))[0];
+        document.getElementById("date-from").value = from;
+        document.getElementById("date-to").value = to;
+        document.querySelectorAll("#range-chips .chip").forEach((c) => {
+          c.classList.toggle("active", c.dataset.range === String(range));
+        });
+      }
 
       // ── init ──────────────────────────────────────────────────────────────
       async function init() {
@@ -378,8 +440,7 @@
         const toEl = document.getElementById("date-to");
         fromEl.min = toEl.min = minDate;
         fromEl.max = toEl.max = maxDate;
-        fromEl.value = minDate;
-        toEl.value = maxDate;
+        applyRange(DEFAULT_RANGE);
 
         document.getElementById("range-hint").textContent =
           `資料範圍：${minDate} ～ ${maxDate}（超出範圍的日期會自動忽略）`;
@@ -400,6 +461,21 @@
         document
           .getElementById("btn-calc")
           .addEventListener("click", calculate);
+        document.getElementById("range-chips").addEventListener("click", (e) => {
+          const chip = e.target.closest("[data-range]");
+          if (!chip) return;
+          applyRange(chip.dataset.range);
+          calculate();
+        });
+        // Typing a date by hand means no quick range is selected any more.
+        ["date-from", "date-to"].forEach((id) =>
+          document.getElementById(id).addEventListener("change", () => {
+            document
+              .querySelectorAll("#range-chips .chip")
+              .forEach((c) => c.classList.remove("active"));
+          }),
+        );
+        document.getElementById("common-only").addEventListener("change", calculate);
         document
           .getElementById("full-coverage")
           .addEventListener("change", calculate);
@@ -455,6 +531,10 @@
         const markets = currentMarket === "all" ? MARKETS : [currentMarket];
         const fullCoverageOnly =
           document.getElementById("full-coverage").checked;
+        const commonOnly = document.getElementById("common-only").checked;
+        const minAmount =
+          (parseFloat(document.getElementById("min-amount").value) || 0) * 1e6;
+        const myRun = ++runId;
 
         document.getElementById("loader").style.display = "flex";
         document.getElementById("result-list").innerHTML = "";
@@ -489,23 +569,34 @@
                   failedFetches++;
                   return;
                 }
+                if (myRun !== runId) return;
                 for (const r of rows) {
                   if (r.close == null || r.close <= 0) continue;
+                  if (commonOnly && !Volatility.isCommonStock(r.id)) continue;
                   const key = `${market}_${r.id}`;
                   let entry = stats.get(key);
                   if (!entry) {
                     entry = { market, id: r.id, name: r.name, closes: [] };
                     stats.set(key, entry);
                   }
-                  entry.closes.push({ date, close: r.close });
+                  entry.closes.push({
+                    date,
+                    close: r.close,
+                    change: r.change,
+                    change_percent: r.change_percent,
+                    volume: r.volume,
+                  });
                 }
               }),
             );
           }
         } finally {
-          document.getElementById("loader").style.display = "none";
-          document.getElementById("btn-calc").disabled = false;
+          if (myRun === runId) {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("btn-calc").disabled = false;
+          }
         }
+        if (myRun !== runId) return; // a newer calculation took over
 
         const totalDates = markets.reduce(
           (sum, m) => sum + marketDateCounts[m],
@@ -520,34 +611,18 @@
           if (nDays < 2) continue;
           if (fullCoverageOnly && nDays !== totalForMarket) continue;
 
-          const closes = entry.closes.map((c) => c.close);
-          const returns = [];
-          for (let i = 1; i < closes.length; i++) {
-            returns.push((closes[i] - closes[i - 1]) / closes[i - 1]);
-          }
-          const meanReturn =
-            returns.reduce((a, b) => a + b, 0) / returns.length;
-          const variance =
-            returns.reduce((a, b) => a + (b - meanReturn) ** 2, 0) /
-            returns.length;
-          const dailyStd = Math.sqrt(variance);
-          const meanPrice = closes.reduce((a, b) => a + b, 0) / closes.length;
-          const periodReturn =
-            ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100;
-
+          const st = Volatility.computeStats(entry.closes);
+          if (!st) continue;
+          if (minAmount && st.avgAmount < minAmount) continue;
           results.push({
             market: entry.market,
             id: entry.id,
             name: entry.name,
             nDays,
             totalDays: totalForMarket,
-            dailyStd: dailyStd * 100,
-            annualStd: dailyStd * Math.sqrt(252) * 100,
-            periodReturn,
-            meanPrice,
+            ...st,
           });
         }
-
         document.getElementById("result-summary").textContent =
           `區間 ${from} ～ ${to}，共 ${totalDates} 個交易日 · 符合條件個股 ${results.length} 檔`;
 

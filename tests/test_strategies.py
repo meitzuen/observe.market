@@ -84,6 +84,64 @@ class VcpTemplateTest(unittest.TestCase):
         self.assertIsNone(vcp.analyze_stock(trend_points(150, wiggle=0.03)))
 
 
+class VcpContractionTest(unittest.TestCase):
+    def test_tail_keeps_latest_shrinking_legs(self):
+        self.assertEqual(vcp.contracting_tail([30, 20, 12, 7]), [30, 20, 12, 7])
+        # a deeper leg in the middle ends the run
+        self.assertEqual(vcp.contracting_tail([16.3, 11.0, 21.3, 15.7, 7.6]), [21.3, 15.7, 7.6])
+        # widening at the end leaves a single leg
+        self.assertEqual(vcp.contracting_tail([10, 5, 9]), [9])
+
+    def test_tail_allows_ten_percent_tolerance_and_caps_length(self):
+        self.assertEqual(vcp.contracting_tail([8.0, 8.5]), [8.0, 8.5])
+        self.assertEqual(vcp.contracting_tail([40, 30, 20, 10, 5]), [30, 20, 10, 5])
+        self.assertEqual(vcp.contracting_tail([]), [])
+
+    def _with_base(self, depths):
+        """Uptrend that passes the template, then pullbacks of the given depths."""
+        pts = trend_points(260)
+        c = pts[-1]["close"]
+        i = len(pts)
+        for d in depths:
+            top = c * 1.12
+            for k in range(1, 6):  # rally to a new swing high
+                c = pts[-1]["close"] + (top - pts[-1]["close"]) * k / 5
+                pts.append({"date": f"e{i:03d}", "open": c, "high": c, "low": c, "close": c, "volume": 1000})
+                i += 1
+            low = top * (1 - d / 100)
+            for k in range(1, 6):  # pull back
+                c = top + (low - top) * k / 5
+                pts.append({"date": f"e{i:03d}", "open": c, "high": c, "low": c, "close": c, "volume": 800})
+                i += 1
+            c = low
+        for k in range(1, 4):  # small bounce so the last leg is complete
+            c = c * 1.01
+            pts.append({"date": f"e{i:03d}", "open": c, "high": c, "low": c, "close": c, "volume": 600})
+            i += 1
+        return pts
+
+    def test_tightening_base_passes(self):
+        pts = self._with_base([12, 8, 5])
+        self.assertTrue(vcp.trend_template(pts)["passed"])
+        r = vcp.analyze_stock(pts)
+        self.assertEqual(r["contractions"], [12.0, 8.0, 5.0])
+        self.assertTrue(r["is_decreasing"])
+
+    def test_widening_base_is_rejected(self):
+        pts = self._with_base([5, 10])
+        self.assertTrue(vcp.trend_template(pts)["passed"])  # rejected by the base, not the trend
+        self.assertIsNone(vcp.analyze_stock(pts))
+
+    def test_loose_last_leg_is_rejected(self):
+        pts = self._with_base([12, 8, 5])
+        old = vcp.MAX_LAST_CONTRACTION
+        vcp.MAX_LAST_CONTRACTION = 4.0
+        try:
+            self.assertIsNone(vcp.analyze_stock(pts))
+        finally:
+            vcp.MAX_LAST_CONTRACTION = old
+
+
 class HeadShouldersVolumeTest(unittest.TestCase):
     def _breakout(self, spike):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
