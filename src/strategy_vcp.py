@@ -9,7 +9,9 @@ Implements a simplified version of Mark Minervini's VCP screen:
 3. A genuine VCP shows a series of pullbacks that get shallower over time
    (each contraction smaller than the last), with trading volume drying up
    as the base tightens, while price stays near its recent high and above
-   its 50-day moving average.
+   its 50-day moving average. This is a hard filter: only the latest 2-4
+   legs that each get shallower (10% tolerance) count, and the last one
+   must be at most ``MAX_LAST_CONTRACTION`` percent deep.
 4. Combine those signals into a single 0-100 score so the results can be
    sorted/filtered on the front-end instead of a hard pass/fail cut.
 
@@ -39,6 +41,13 @@ MIN_POINTS = 30
 ZIGZAG_PCT = 4.0
 # A stock needs at least this many completed pullback legs to be considered.
 MIN_CONTRACTIONS = 2
+# At most this many of the latest legs form the base (a classic VCP has 2-4).
+MAX_CONTRACTIONS = 4
+# Each leg may be at most this much deeper than the one before it and still
+# count as "contracting" (10% tolerance, e.g. 8% after 7.5% is fine).
+CONTRACTION_TOLERANCE = 1.1
+# The last pullback must be this tight (%) - otherwise it is not a coil yet.
+MAX_LAST_CONTRACTION = 12.0
 # Only keep candidates scoring at least this well.
 MIN_SCORE = 30
 # Cap the output file size to the best candidates.
@@ -165,13 +174,31 @@ def build_contractions(pivots):
     return legs, swing_highs
 
 
+def contracting_tail(depths):
+    """Longest run of the latest legs where each is shallower than the one
+    before it (within CONTRACTION_TOLERANCE), capped at MAX_CONTRACTIONS.
+
+    Counting back from the newest leg keeps only the base that is actually
+    tightening now; an older, deeper leg after a shallower one ends the run.
+    """
+    if not depths:
+        return []
+    start = len(depths) - 1
+    while start > 0 and len(depths) - start < MAX_CONTRACTIONS:
+        if depths[start] <= depths[start - 1] * CONTRACTION_TOLERANCE:
+            start -= 1
+        else:
+            break
+    return depths[start:]
+
+
 def compute_score(contractions, volume_ratio, distance_to_pivot, above_ma50):
     """Weighted 0-100 quality score for how "VCP-like" the setup looks."""
     score = 0.0
     n = len(contractions)
 
-    # More confirmed contraction legs (up to 5) = more convincing base. Max 20.
-    score += min(n, 5) / 5 * 20
+    # More confirmed contraction legs (up to MAX_CONTRACTIONS) = more convincing base. Max 20.
+    score += min(n, MAX_CONTRACTIONS) / MAX_CONTRACTIONS * 20
 
     # Each leg should be shallower than the previous one (10% tolerance). Max 25.
     pairs = list(zip(contractions, contractions[1:]))
@@ -230,9 +257,13 @@ def analyze_stock(points):
     if len(legs) < MIN_CONTRACTIONS:
         return None
 
-    # Trim to the most recent legs only — earlier history is noise for VCP.
-    legs = legs[-5:]
-    contractions = [depth for _, depth in legs]
+    # Keep only the latest legs that really contract, each shallower than
+    # the last; a base whose latest legs widen again is not a VCP.
+    tail = contracting_tail([depth for _, depth in legs])
+    if len(tail) < MIN_CONTRACTIONS or tail[-1] > MAX_LAST_CONTRACTION:
+        return None
+    legs = legs[-len(tail):]
+    contractions = tail
 
     # Pivot (resistance) price = most recent confirmed swing high.
     _pivot_idx, pivot_price, _ = swing_highs[-1]

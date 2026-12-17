@@ -91,28 +91,55 @@
     return null;
   }
 
-  // Single-day moves beyond SPLIT_PCT after the start day: likely ex-rights or
-  // a split that the raw prices do not reflect.
+  // Moves beyond the daily price limit after the start day: likely ex-rights
+  // or a split that the raw prices do not reflect. When the history skips
+  // days (a gap in our data), the move spans several sessions, so the limit
+  // compounds: up to 1.1^n - 1 up and 1 - 0.9^n down over n sessions, with
+  // n counted as weekdays (holidays only make it looser, never stricter).
+  function sessionsBetween(a, b) {
+    const n = weekdays(a, b);
+    return Number.isFinite(n) && n > 1 ? n : 1;
+  }
+
+  function limitFor(n) {
+    const tol = SPLIT_PCT - 0.1; // same slack as the single-day threshold
+    return { up: Math.pow(1.1, n) - 1 + tol, down: 1 - Math.pow(0.9, n) + tol };
+  }
+
   function findAnomalies(rows, startIdx) {
     const out = [];
     for (let i = startIdx + 1; i < rows.length; i++) {
       const change = rows[i].close / rows[i - 1].close - 1;
-      if (Math.abs(change) > SPLIT_PCT) {
+      const sessions = sessionsBetween(rows[i - 1].date, rows[i].date);
+      const lim = limitFor(sessions);
+      if (change > lim.up || change < -lim.down) {
         out.push({
           idx: i,
           date: rows[i].date,
           prevClose: rows[i - 1].close,
           close: rows[i].close,
           change,
+          sessions,
         });
       }
     }
     return out;
   }
 
+  // Trading days (from a calendar shared by all loaded stocks) that fall
+  // between the start day and this stock's last row but are missing from it.
+  function findMissingDays(rows, startIdx, calendar) {
+    if (!calendar || !calendar.length) return [];
+    const have = new Set(rows.map((r) => r.date));
+    const from = rows[startIdx].date;
+    const to = rows[rows.length - 1].date;
+    return calendar.filter((d) => d > from && d <= to && !have.has(d));
+  }
+
   // Mon-Fri days after a, up to and including b (public holidays count).
   function weekdays(a, b) {
     const end = Date.parse(b);
+    if (!Number.isFinite(end) || !Number.isFinite(Date.parse(a))) return NaN;
     let n = 0;
     for (let t = Date.parse(a) + 86400000; t <= end; t += 86400000) {
       const dow = new Date(t).getUTCDay();
@@ -123,7 +150,7 @@
 
   // Milestone for one target: days, plus when/where it was hit. suspect = hit
   // after an anomaly, or never hit while an anomaly sits in the way.
-  function milestone(rows, startIdx, label, target, firstAnomalyIdx) {
+  function milestone(rows, startIdx, label, target, firstAnomalyIdx, dayIndex) {
     const hit = indexToReach(rows, startIdx, target);
     const afterAnomaly = firstAnomalyIdx != null;
     if (hit == null) {
@@ -132,7 +159,7 @@
     return {
       label,
       target,
-      days: hit - startIdx,
+      days: dayIndex ? dayIndex(hit) - dayIndex(startIdx) : hit - startIdx,
       date: rows[hit].date,
       close: rows[hit].close,
       suspect: afterAnomaly && hit >= firstAnomalyIdx,
@@ -150,7 +177,9 @@
     }
   }
 
-  // opts.startDate pins the start day; otherwise it is auto-detected. Returns
+  // opts.calendar (sorted trading dates) makes day counts calendar-based, so
+  // days missing from this stock's history still count, and lists them as
+  // missingDays. opts.startDate pins the start day; otherwise it is auto-detected. Returns
   // null when there is no rise (auto) or the date is not a trading day (pinned).
   function analyzeSurge(history, opts) {
     const rows = history
@@ -175,6 +204,15 @@
     const anomalies = findAnomalies(rows, startIdx);
     const firstAnomalyIdx = anomalies.length ? anomalies[0].idx : null;
 
+    const calendar = opts && opts.calendar;
+    let dayIndex = null;
+    if (calendar && calendar.length) {
+      const pos = new Map(calendar.map((d, i) => [d, i]));
+      // Every row date must be on the calendar, otherwise fall back to rows.
+      if (rows.every((r) => pos.has(r.date))) dayIndex = (i) => pos.get(rows[i].date);
+    }
+    const missingDays = dayIndex ? findMissingDays(rows, startIdx, calendar) : [];
+
     const percent = PERCENT_STEPS.map((p) =>
       milestone(
         rows,
@@ -182,14 +220,15 @@
         "+" + Math.round(p * 100) + "%",
         startClose * (1 + p),
         firstAnomalyIdx,
+        dayIndex,
       ),
     );
     const points = pointTiers(startClose).map((pt) =>
-      milestone(rows, startIdx, "+" + pt + "元", startClose + pt, firstAnomalyIdx),
+      milestone(rows, startIdx, "+" + pt + "元", startClose + pt, firstAnomalyIdx, dayIndex),
     );
 
     const prices = priceTargets(startClose).map((p) =>
-      milestone(rows, startIdx, p + "元", p, firstAnomalyIdx),
+      milestone(rows, startIdx, p + "元", p, firstAnomalyIdx, dayIndex),
     );
 
     addGaps(percent);
@@ -206,6 +245,7 @@
       // The run-up may have begun before our data does.
       startAtDataEdge: startIdx === 0,
       anomalies,
+      missingDays,
       percent,
       points,
       prices,
@@ -220,6 +260,7 @@
     daysToReach,
     findAnomalies,
     weekdays,
+    findMissingDays,
     analyzeSurge,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
