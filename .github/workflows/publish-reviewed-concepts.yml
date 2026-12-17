@@ -1,0 +1,52 @@
+name: Publish reviewed concepts once
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "Gzipped reviewed JSON in base64"
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate the reviewed snapshot
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PAYLOAD" | base64 -d | gzip -dc | head -c 94375 > new.json
+          echo 'dc0bcb8a323565c2e98109d85eebce6146cc4c19dae9a3a6b889824d26296092  new.json' | sha256sum -c -
+          jq -e 'length == 414 and ([.[].items[]] | length) == 3192' new.json
+      - name: Back up, compare, conditionally publish and verify
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          set -euo pipefail
+          key=concept/stock_concepts.json
+          backup="concept/backups/stock_concepts-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          r2() { aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" s3api "$1" --bucket "$R2_BUCKET" "${@:2}"; }
+          etag=$(r2 get-object --key "$key" --query ETag --output text old.json)
+          echo '5a95b1b6c01debc0a4d132432645f9ecc5ffc384342fba0e900a0c2c1fb53a4d  old.json' | sha256sum -c -
+          r2 put-object --key "$backup" --body old.json --content-type application/json --if-none-match '*'
+          r2 get-object --key "$backup" backup.json >/dev/null
+          cmp old.json backup.json
+          echo "Verified backup: $backup"
+          r2 put-object --key "$key" --body new.json --content-type application/json --cache-control 'public, max-age=300' --if-match "$etag"
+          r2 get-object --key "$key" published.json >/dev/null
+          cmp new.json published.json
+          sha256sum backup.json published.json
