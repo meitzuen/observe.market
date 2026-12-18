@@ -1,0 +1,94 @@
+name: Backfill OHLCV History
+
+# 從證交所／櫃買中心公開網站回補歷史日 K（不經過 market.smallplum.xyz），
+# 只補 daily_price／stock_history 沒有的日子，寫進 {market}/ohlcv_archive/。
+# 原始 K 棒不改。可續跑：時間到會存檔停下，再按一次 Run workflow 從斷點繼續。
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First date (YYYY-MM-DD)"
+        required: false
+        default: "2025-01-01"
+      end:
+        description: "Last date (YYYY-MM-DD). Empty = yesterday (also fills days missing from daily_price)."
+        required: false
+        default: ""
+      markets:
+        description: "Markets as a JSON list"
+        required: false
+        default: '["twse", "tpex"]'
+
+permissions:
+  contents: read
+
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+# Same group as Update Stock Data: both write the bucket.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      # 兩個市場是不同網站，可以並行；各自只拉、只推自己的資料夾
+      matrix:
+        market: ${{ fromJSON(inputs.markets) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull raw prices and archive from R2
+        id: pull
+        env:
+          M: ${{ matrix.market }}
+        run: |
+          case "$M" in twse|tpex) ;; *) echo "::error::unknown market $M"; exit 1 ;; esac
+          scripts/sync-data-r2.sh pull --exclude "*" \
+            --include "$M/daily_price/*" --include "$M/stock_history/*" --include "$M/ohlcv_archive/*"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Backfill
+        env:
+          M: ${{ matrix.market }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          END="${END:-$(date -u -d yesterday +%Y-%m-%d)}"
+          # 留時間給推送；沒跑完再按一次會接續
+          python src/backfill_ohlcv.py --market "$M" --start "$START" --end "$END" --max-minutes 300
+          python - <<'PY'
+          import json, os
+          m = os.environ["M"]
+          d = f"docs/data/{m}/ohlcv_archive"
+          st = json.load(open(f"{d}/_state.json"))
+          files = [f for f in os.listdir(d) if f.endswith(".json") and not f.startswith("_")]
+          days = {r[0] for f in files for r in json.load(open(f"{d}/{f}"))["rows"]}
+          msg = f"{m}: checked {len(st['checked'])} weekday(s); archive {len(files)} stocks, {len(days)} trading day(s)"
+          if days:
+              msg += f", {min(days)} ~ {max(days)}"
+          print(msg)
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(msg + "\n")
+          PY
+
+      - name: Push archive to R2
+        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
+        env:
+          M: ${{ matrix.market }}
+        run: scripts/sync-data-r2.sh push --exclude "*" --include "$M/ohlcv_archive/*"
