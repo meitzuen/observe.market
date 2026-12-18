@@ -48,8 +48,10 @@ jobs:
         env:
           START: ${{ inputs.start }}
         run: |
+          # 櫃買中心常對 GitHub 主機不回應：每個市場最多等 8 分鐘，失敗就沿用 R2 上已有的因子
           for m in twse tpex; do
-            python src/build_adj_factor.py --market "$m" --start "$START"
+            timeout 480 python src/build_adj_factor.py --market "$m" --start "$START" \
+              || echo "::warning::build_adj_factor $m failed or timed out (keeps existing factors)"
           done
 
       - name: Indicators, daily results, signal index, backtest
