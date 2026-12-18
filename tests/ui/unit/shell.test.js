@@ -9,9 +9,10 @@ const stocks = {
   "6488": { name: "環球晶", type: "tpex" },
 };
 
-test("NAV has 6 groups and 33 pages", () => {
+test("NAV has 6 groups and 34 pages, including the Bollinger screener under 選股", () => {
   assert.equal(Shell.NAV.length, 6);
-  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 33);
+  assert.equal(Shell.NAV.reduce((n, g) => n + g.items.length, 0), 34);
+  assert.ok(Shell.NAV.find((g) => g.label === "選股").items.some((p) => p.href === "bollinger-screener"));
 });
 
 test("searchStocks: exact code ranks first", () => {
@@ -91,7 +92,7 @@ test("applyNavOrder: reorders groups and items, ignores unknowns, keeps the rest
   assert.deepEqual(hrefs.slice(0, 3), ["vcp", "punish", "disposal"]);
   assert.equal(hrefs.length, 12);
   // Pages never move between groups and nothing is lost.
-  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 33);
+  assert.equal(nav.reduce((n, g) => n + g.items.length, 0), 34);
   // The default NAV is untouched.
   assert.equal(Shell.NAV[0].label, "市場");
   assert.equal(Shell.NAV[1].items[0].href, "punish");

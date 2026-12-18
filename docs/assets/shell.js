@@ -41,6 +41,7 @@
       label: "選股",
       items: [
         { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
+        { href: "bollinger-screener", label: "布林選股", desc: "布林收斂、帶量突破、沿上軌走、縮量回踩與下軌反彈" },
         { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
         { href: "industry-research", label: "高價股研究", desc: "高價股的業務、產品與競爭對手" },
         { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },

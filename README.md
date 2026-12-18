@@ -35,6 +35,7 @@
 | 策略 | `backtest` | 各策略訊號的事後報酬與回撤 |
 | 權證 | `warrant-filter`、`premium-warrant` | 權證篩選器、精選權證 |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
+| 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
 | 選股 | `industry-research` | 高價股研究總表 |
 | 選股 | `industry-classification` | 產業分類與概念股查詢 |

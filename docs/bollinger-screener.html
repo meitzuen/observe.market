@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>布林選股 | Market Observer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/ui.css" />
+  <link rel="stylesheet" href="assets/bollinger-screener.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container" id="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">布林選股</h1>
+        <p class="page-subtitle">訊號可複選，點走勢圖查看入選原因。</p>
+      </div>
+      <div class="page-actions">
+        <select id="market" aria-label="市場">
+          <option value="twse">上市</option><option value="tpex">上櫃</option><option value="all">全部市場</option>
+        </select>
+        <div class="dates">
+          <button class="btn" id="older" aria-label="前一交易日" disabled>‹</button>
+          <select id="date-picker" aria-label="選擇日期" disabled></select>
+          <button class="btn" id="newer" aria-label="後一交易日" disabled>›</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modes" role="group" aria-label="選股模式"></div>
+    <section class="card">
+      <div class="toolbar quick">
+        <input type="search" id="query" placeholder="搜尋代號、名稱、產業或概念" aria-label="搜尋代號、名稱、產業或概念" />
+        <label><input type="checkbox" id="new-only" /> 今日新增</label>
+        <label><input type="checkbox" id="after-only" /> 僅收斂後突破</label>
+        <button class="btn" id="filters-toggle" aria-expanded="false" aria-controls="filters">進階篩選</button>
+        <button class="btn btn-secondary" id="help">條件說明</button>
+      </div>
+      <form id="filters" hidden>
+        <div class="fields">
+          <label>布林週期（日）<input name="period" type="number" min="5" max="60" required /></label>
+          <label>標準差倍數<input name="k" type="number" step="0.1" min="0.1" max="5" required /></label>
+          <label>收斂判斷<select name="widthMode"><option value="rank">近 60 日排名</option><option value="fixed">固定帶寬</option></select></label>
+          <label>帶寬排名上限（%）<input name="rankLimit" type="number" min="1" max="100" required /></label>
+          <label hidden>帶寬上限（%）<input name="widthLimit" type="number" min="0" step="any" required /></label>
+          <label>距上軌容許（%）<input name="near" type="number" min="0" max="100" step="any" required /></label>
+          <label>突破量比 ≥<input name="breakoutRatio" type="number" min="0" step="any" required /></label>
+          <label>回踩量比 ≤<input name="pullbackRatio" type="number" min="0" step="any" required /></label>
+          <label>估計成交額 ≥（萬）<input name="minAmount" type="number" min="0" step="any" required /></label>
+          <label>20 日均量 ≥（張）<input name="minVolume" type="number" min="0" step="any" required /></label>
+          <label>最低股價（元）<input name="minPrice" type="number" min="0" step="any" required /></label>
+          <label>最高股價（元）<input name="maxPrice" type="number" min="0" step="any" placeholder="不限" /></label>
+          <label>中軌日斜率 ≥（%）<input name="minSlope" type="number" step="any" placeholder="不限" /></label>
+        </div>
+        <div class="toolbar">
+          <label><input name="commonOnly" type="checkbox" /> 僅普通股（排除 ETF 等）</label>
+          <label><input name="aboveIndex" type="checkbox" /> 加權指數站上月線</label>
+          <label><input name="excludePunish" type="checkbox" /> 排除處置股</label>
+          <button type="button" class="btn btn-secondary" id="reset">恢復預設</button>
+          <button type="submit" class="btn btn-primary" id="btn-calc">套用篩選</button>
+        </div>
+      </form>
+      <div id="summary"></div>
+      <div id="notes" role="status"></div>
+      <div id="result-state"></div>
+      <div id="results" hidden>
+        <div class="result-bar">
+          <h2>符合個股 <span id="result-count" aria-live="polite"></span></h2>
+          <label>排序 <select id="sort" aria-label="排序方式">
+            <option value="priority">收斂後突破優先</option>
+            <option value="ratio">量比高到低</option>
+            <option value="rank">帶寬排名低到高</option>
+            <option value="bandwidth">帶寬小到大</option>
+            <option value="midSlope">中軌斜率高到低</option>
+            <option value="change">漲幅高到低</option>
+            <option value="amount">成交額高到低</option>
+            <option value="id">股票代號</option>
+          </select></label>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead><tr>
+              <th>股票</th><th>收盤 / 漲跌</th><th>訊號與前日比較</th><th>布林走勢</th>
+              <th>帶寬 / 排名</th><th>量比</th><th>中軌斜率</th><th>產業與概念</th>
+            </tr></thead>
+            <tbody id="result-list"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination">
+          <button class="btn" id="prev-page">上一頁</button>
+          <span id="page-info"></span>
+          <button class="btn" id="next-page">下一頁</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="dialog-head"><h2 id="rules-title">條件說明</h2><button class="btn" aria-label="關閉">×</button></div>
+    <p>複選時符合任一訊號就列入，同一檔只列一次。中軌為收盤簡單移動平均。上下軌為中軌加減指定倍數的母體標準差，帶寬為上下軌價差除以中軌。量比為當日成交股數除以含當日的 20 日均量。</p>
+    <dl id="definitions"></dl>
+    <p><b>收斂後突破</b>指帶量突破前 5 個交易日內至少一天符合帶寬門檻。前日若也符合完整的布林收斂條件，會另列前日訊號。</p>
+    <p><b>今日新增</b>對照同一檔股票前一交易日的各項訊號與篩選門檻。再度符合也算新增，缺少比較資料時不標記。選取多個模式時，只要其中一項為新增即可。</p>
+    <p>帶寬排名取截至當天近 60 筆帶寬，由小到大排序，同值並列最前名，再除以 60。資料不足時顯示「—」，可改用固定帶寬。貼近上軌須在中軌以上，沿上軌走也計入超過上軌的日子。</p>
+    <p>普通股採四碼且不以 00 開頭。成交額以收盤價乘成交股數估算。指數條件統一採加權指數高於 20 日均線。處置期間含首尾日。產業與概念取自目前分類，僅供查找。</p>
+    <a href="bollinger">查看布林回測 →</a>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="btn" aria-label="關閉">×</button></div>
+    <div id="detail-body"></div>
+  </dialog>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="dialog-head"><h2 id="picker-title"></h2><button class="btn" aria-label="關閉">×</button></div>
+    <div id="lists" aria-live="polite"></div>
+  </dialog>
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/fmt.js"></script>
+  <script src="assets/ui-table.js"></script>
+  <script src="assets/bollinger.js"></script>
+  <script src="assets/bollinger-screener.js"></script>
+  <script src="assets/bollinger-screener-page.js"></script>
+</body>
+</html>
