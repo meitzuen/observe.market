@@ -36,7 +36,7 @@ test.describe("nav order", () => {
     await expect(buttons.nth(1)).toHaveText("市場");
     await buttons.first().click();
     const items = page.locator("#mega-0 .mega-item b");
-    await expect(items).toHaveCount(13);
+    await expect(items).toHaveCount(14);
     await expect(items.nth(0)).toHaveText("VCP型態");
     await expect(items.nth(1)).toHaveText("處置股");
     await expect(items.nth(2)).toHaveText("處置策略");

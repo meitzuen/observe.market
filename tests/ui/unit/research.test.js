@@ -1,0 +1,52 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const R = require("../../../docs/assets/research.js");
+
+test("fmtValue: percent, signed, int, missing", () => {
+  assert.equal(R.fmtValue(0.01234, "pct", true), "+1.23%");
+  assert.equal(R.fmtValue(-0.005, "pct", true), "-0.50%");
+  assert.equal(R.fmtValue(0.5, "pct0"), "50.0%");
+  assert.equal(R.fmtValue(12345, "int"), "12,345");
+  assert.equal(R.fmtValue(null, "pct"), "—");
+  assert.equal(R.fmtValue("1 天", "text"), "1 天");
+});
+
+test("renderTable escapes text and colours signed cells", () => {
+  const html = R.renderTable({
+    columns: [{ key: "g", label: "<b>", fmt: "text" }, { key: "v", label: "x", fmt: "pct", signed: true }],
+    rows: [{ g: "<script>", v: 0.02 }, { g: "b", v: -0.01 }],
+  });
+  assert.ok(!html.includes("<script>"));
+  assert.ok(html.includes("&lt;script&gt;"));
+  assert.ok(html.includes('class="num price-up">+2.00%'));
+  assert.ok(html.includes('class="num price-down">-1.00%'));
+});
+
+test("renderChart handles negative values and skips nulls", () => {
+  const svg = R.renderChart({ fmt: "pct", labels: ["1", "2"], series: [{ name: "a", values: [0.01, -0.02] }, { name: "b", values: [null, 0.005] }] });
+  assert.equal((svg.match(/<rect/g) || []).length, 3);
+  assert.equal(R.renderChart({ labels: [], series: [] }), "");
+});
+
+test("renderReport shows conclusion, sections and method", () => {
+  const html = R.renderReport(
+    { title: "T", date: "2026-12-18", conclusion: ["結論一"] },
+    { question: "Q", data_range: { start: "2020-01-02", end: "2026-12-17", adjusted: true }, kpis: [{ label: "k", value: 3, fmt: "int" }], sections: [{ title: "S", table: { columns: [], rows: [] } }], method: ["m"] },
+  );
+  for (const s of ["T", "結論一", "Q", "S", "研究方法", "2020-01-02"]) assert.ok(html.includes(s), s);
+  assert.ok(!html.includes("未做除權息還原"));
+});
+
+test("sortTopics newest first; pickTopic falls back to first", () => {
+  const t = R.sortTopics([{ slug: "a", date: "2026-01-01" }, { slug: "b", date: "2026-12-01" }]);
+  assert.deepEqual(t.map((x) => x.slug), ["b", "a"]);
+  assert.equal(R.pickTopic(t, "a").slug, "a");
+  assert.equal(R.pickTopic(t, "zzz").slug, "b");
+  assert.equal(R.pickTopic([], "a"), null);
+});
+
+test("renderReport warns per market when a market is unadjusted", () => {
+  const html = R.renderReport({}, { data_range: { adjusted: { twse: true, tpex: false } } });
+  assert.ok(html.includes("上櫃股票的價格未做除權息還原"));
+  assert.ok(!R.renderReport({}, { data_range: { adjusted: { twse: true } } }).includes("未做除權息還原"));
+});
