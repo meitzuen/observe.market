@@ -89,7 +89,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Pull existing data from R2
-        run: scripts/sync-data-r2.sh pull --exclude "*/ohlcv_archive/*"  # 歷史日 K 封存（backfill_ohlcv.yml）用不到就不拉
+        run: scripts/sync-data-r2.sh pull --exclude "*/indicators/*"  # 指標表很大，需要的近期檔另外拉
 
       - name: Set up Python
         uses: actions/setup-python@v5
