@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>動能策略 | Market Observer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    .note-box { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: var(--s3) 0; }
+    .warn-box {
+      font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: var(--s3) 0;
+      padding: var(--s3) var(--s4); background: var(--warn-soft); border-radius: var(--radius);
+    }
+    .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--s3); margin: var(--s3) 0; }
+    .fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-muted); }
+    .fields label.check { flex-direction: row; align-items: center; gap: 6px; }
+    .asof { font-size: 13px; color: var(--text-muted); }
+    th[data-sort] { cursor: pointer; white-space: nowrap; }
+    th[data-sort]::after { content: " ↕"; opacity: 0.35; }
+    th[data-dir="asc"]::after { content: " ↑"; opacity: 1; }
+    th[data-dir="desc"]::after { content: " ↓"; opacity: 1; }
+    tbody tr[data-id] { cursor: pointer; }
+    .tag { font-size: 11px; padding: 1px 6px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+    .tag-new { background: var(--warn-soft); }
+    .tag-lock { background: var(--surface-2); border: 1px solid var(--border-strong); }
+    .perf td, .perf th { text-align: right; }
+    .perf td:first-child, .perf th:first-child { text-align: left; }
+    .perf tr.bench td { color: var(--text-muted); }
+    #chart-box { width: 100%; height: 420px; }
+    dialog {
+      width: min(960px, 94vw); max-height: 88dvh; padding: 0 var(--s5) var(--s5);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-lg); color: var(--text); background: var(--surface);
+    }
+    dialog::backdrop { background: #030711bf; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: var(--s4) 0; }
+    .dialog-head h2 { font-size: 17px; }
+    .dialog-head button { font-size: 20px; line-height: 1; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container" id="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">動能策略</h1>
+        <p class="page-subtitle">趨勢、突破、量能、均值回歸：參數可調，點個股看 K 線與歷次訊號日。</p>
+      </div>
+      <div class="page-actions">
+        <select id="market" aria-label="市場">
+          <option value="all">全部市場</option><option value="twse">上市</option><option value="tpex">上櫃</option>
+        </select>
+        <select id="date-picker" aria-label="選擇日期" disabled></select>
+      </div>
+    </div>
+
+    <div class="warn-box" id="disclaimer">訊號依收盤價計算，最早於下一交易日進場；僅供研究參考，非投資建議。</div>
+    <div class="warn-box" id="unadjusted" hidden>⚠️ 價格未還原，除權息日附近的訊號可能失真。</div>
+
+    <section class="card">
+      <div class="tabs" id="tabs" role="tablist" aria-label="策略"></div>
+      <div class="note-box" id="rule"></div>
+      <details id="params-box">
+        <summary>調整參數</summary>
+        <form id="params" autocomplete="off">
+          <div class="fields" id="fields"></div>
+          <button type="button" class="btn btn-secondary" id="reset">恢復預設</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="card" id="perf-card">
+      <div class="card-title"><span>📊 歷史績效（預設參數，T+1 開盤進場，已扣 0.585% 成本）</span></div>
+      <div id="perf"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>符合個股 <span id="result-count" class="badge badge-up" aria-live="polite">0</span></span>
+        <span class="asof" id="asof"></span>
+      </div>
+      <div id="result-state"></div>
+      <div class="table-container">
+        <table>
+          <thead><tr id="result-head"></tr></thead>
+          <tbody id="result-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="btn" aria-label="關閉">×</button></div>
+    <p class="note-box" id="detail-note"></p>
+    <div id="chart-box"></div>
+  </dialog>
+
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/chart-theme.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/fmt.js"></script>
+  <script src="assets/ui-table.js"></script>
+  <script src="assets/momentum.js"></script>
+  <script src="assets/momentum-page.js"></script>
+</body>
+</html>

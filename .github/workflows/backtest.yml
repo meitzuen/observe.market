@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Pull existing data from R2
-        run: scripts/sync-data-r2.sh pull --exclude "*/ohlcv_archive/*"  # 歷史日 K 封存（backfill_ohlcv.yml）用不到就不拉
+        run: scripts/sync-data-r2.sh pull --exclude "*/indicators/*"  # 指標表很大；動能回測在記憶體內重算，用不到
 
       - uses: actions/setup-python@v5
         with:
@@ -57,6 +57,16 @@ jobs:
           {
             echo '```'
             cat backtest.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Momentum backtest
+        run: |
+          python src/tool_momentum_backtest.py | tee momentum.txt
+          {
+            echo '### 動能策略'
+            echo '```'
+            cat momentum.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

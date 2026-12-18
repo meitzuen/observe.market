@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "common": {
+    "label": "共同前置過濾",
+    "params": { "min_close": 10, "min_turnover_ma20": 50000000 },
+    "meta": {
+      "min_close": { "label": "收盤價 ≥（元）", "type": "number", "step": 1 },
+      "min_turnover_ma20": { "label": "20 日均成交金額 ≥（元）", "type": "number", "step": 10000000 }
+    }
+  },
+  "limit_locked_chg": 0.095,
+  "strategies": {
+    "trend": {
+      "label": "趨勢",
+      "desc": "長期多頭排列、強於大多數股票（Trend Template）",
+      "params": { "x": 0.3, "y": 0.25, "rs_min": 70 },
+      "meta": {
+        "x": { "label": "距 52 週低點至少（x）", "type": "percent", "step": 0.05 },
+        "y": { "label": "距 52 週高點最多（y）", "type": "percent", "step": 0.05 },
+        "rs_min": { "label": "RS ≥", "type": "number", "step": 5 }
+      },
+      "sort": { "field": "rs", "desc": true },
+      "needs": ["close", "ma50", "ma150", "ma200", "ma200_prev22", "low_52w", "high_52w", "rs"]
+    },
+    "breakout": {
+      "label": "突破",
+      "desc": "帶量創新高（Breakout）",
+      "params": { "n": 55, "vol_ratio_min": 1.5, "clv_min": 0.5, "ma50_filter": true },
+      "meta": {
+        "n": { "label": "突破前 n 日高點", "type": "select", "choices": [20, 55, 250] },
+        "vol_ratio_min": { "label": "量比 ≥", "type": "number", "step": 0.1 },
+        "clv_min": { "label": "CLV ≥", "type": "number", "step": 0.1 },
+        "ma50_filter": { "label": "收盤 > MA50（趨勢濾網）", "type": "bool" }
+      },
+      "sort": { "field": "vol_ratio", "desc": true },
+      "needs": ["close", "vol_ratio", "clv"]
+    },
+    "volume_a": {
+      "label": "量能：爆量長紅",
+      "desc": "爆量長紅",
+      "params": { "vol_ratio_min": 2.0, "chg_min": 0.03 },
+      "meta": {
+        "vol_ratio_min": { "label": "量比 ≥", "type": "number", "step": 0.1 },
+        "chg_min": { "label": "漲幅 ≥", "type": "percent", "step": 0.01 }
+      },
+      "sort": { "field": "vol_ratio", "desc": true },
+      "needs": ["close", "open", "vol_ratio", "chg", "ma50"]
+    },
+    "volume_b": {
+      "label": "量能：吸籌",
+      "desc": "量先價行：OBV 先創新高，價格還沒突破",
+      "params": { "udvr_min": 1.5 },
+      "meta": {
+        "udvr_min": { "label": "UDVR(50) ≥", "type": "number", "step": 0.1 }
+      },
+      "sort": { "field": "udvr50", "desc": true },
+      "needs": ["close", "obv", "obv_hhv55_prev", "hhv55_prev", "udvr50", "ma50"]
+    },
+    "meanrev": {
+      "label": "均值回歸",
+      "desc": "多頭趨勢中的短線超跌（RSI(2)）",
+      "params": { "rsi_max": 10 },
+      "meta": {
+        "rsi_max": { "label": "RSI(2) <", "type": "number", "step": 1 }
+      },
+      "exit": { "ma": 5, "max_hold": 10 },
+      "sort": { "field": "rsi2", "desc": false },
+      "needs": ["close", "ma200", "rsi2"]
+    }
+  }
+}
