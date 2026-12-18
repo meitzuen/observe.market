@@ -54,6 +54,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # R2 上的 adj_factor.json 平常只補最近 14 天；研究要從頭還原，在這裡重抓（只存本機，不寫 R2）
+      - name: Build dividend adjustment factors
+        run: |
+          for m in twse tpex; do
+            python src/build_adj_factor.py --market "$m" --start 2020-01-01 \
+              || echo "::warning::build_adj_factor $m failed (results will be unadjusted)"
+          done
+
       - name: Run research
         env:
           TOPIC: ${{ inputs.topic }}
