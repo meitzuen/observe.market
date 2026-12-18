@@ -89,7 +89,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Pull existing data from R2
-        run: scripts/sync-data-r2.sh pull --exclude "*/indicators/*"  # 指標表很大，需要的近期檔另外拉
+        run: |
+          # 指標表很大，只拉最近幾天（每日增量要接續前一交易日的 OBV／RSI）
+          scripts/sync-data-r2.sh pull --exclude "*/indicators/*"
+          scripts/sync-data-r2.sh pull --exclude "*" $(python3 src/tool_recent_files.py indicators 10)
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -109,10 +112,16 @@ jobs:
           echo "Processing data for date: $DATE_STR"
           python src/fetch_market_data.py --date_str="$DATE_STR"
           python src/build_stock_history.py
+          # 動能策略：除權息因子（公開網站）→ 指標表。失敗不擋價格發布。
+          for m in twse tpex; do
+            python src/build_adj_factor.py --market "$m" --days 14 || echo "::warning::build_adj_factor $m failed"
+          done
+          python src/build_indicators.py --date_str="$DATE_STR" || echo "::warning::build_indicators.py failed"
           # Breadth is optional: a failure here must not block publishing prices.
           python src/build_breadth.py || echo "::warning::build_breadth.py failed"
           # All screeners share one load of stock_history (see src/strategy_common.py).
           python src/run_strategies.py --date_str="$DATE_STR"
+          python src/strategy_momentum.py --index || echo "::warning::momentum signal index failed"
           python src/build_manifest.py
           python src/fetch_stock_info.py
 

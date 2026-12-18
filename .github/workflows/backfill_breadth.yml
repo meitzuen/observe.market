@@ -44,7 +44,7 @@ jobs:
 
       - name: Pull existing data from R2
         id: pull
-        run: scripts/sync-data-r2.sh pull --exclude "*/ohlcv_archive/*"  # 歷史日 K 封存（backfill_ohlcv.yml）用不到就不拉
+        run: scripts/sync-data-r2.sh pull --exclude "*/ohlcv_archive/*" --exclude "*/indicators/*"  # 回補封存與指標表用不到就不拉
 
       - uses: actions/setup-python@v5
         with:

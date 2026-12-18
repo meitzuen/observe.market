@@ -1,0 +1,66 @@
+name: Backfill Momentum Indicators
+
+# 動能策略的全歷史重算：除權息因子（證交所／櫃買公開網站）→ 指標表 → 每日結果 → 訊號索引 → 績效。
+# 歷史日 K 回補（Backfill OHLCV History）跑完後執行一次；之後每日由 Update Stock Data 增量更新。
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "除權息資料起始日（YYYY-MM-DD）"
+        required: false
+        default: "2020-01-01"
+
+permissions:
+  contents: read
+
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull data from R2 (without old indicator files)
+        id: pull
+        run: scripts/sync-data-r2.sh pull --exclude "*/indicators/*"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ex-rights factors
+        env:
+          START: ${{ inputs.start }}
+        run: |
+          for m in twse tpex; do
+            python src/build_adj_factor.py --market "$m" --start "$START"
+          done
+
+      - name: Indicators, daily results, signal index, backtest
+        run: |
+          python src/build_indicators.py --backfill
+          python src/run_strategies.py --backfill --only momentum
+          python src/strategy_momentum.py --index
+          python src/build_manifest.py
+          python src/tool_momentum_backtest.py | tee momentum.txt
+          { echo '```'; cat momentum.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push to R2
+        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
+        run: scripts/sync-data-r2.sh push
