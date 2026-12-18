@@ -9,6 +9,7 @@
         { href: "./", label: "全部", desc: "上市櫃整合大盤" },
         { href: "twse", label: "上市", desc: "上市大盤與個股行情" },
         { href: "tpex", label: "上櫃", desc: "上櫃大盤與個股行情" },
+        { href: "heatmap", label: "市場熱力圖", desc: "熱門題材、產業與個股量價排行" },
         { href: "breadth", label: "市場寬度", desc: "上市櫃漲跌參與廣度與內部健康度" },
         { href: "econ-calendar", label: "經濟行事曆", desc: "台美股關鍵經濟數據" },
       ],

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>市場熱力圖與熱門題材 | Market Observer</title>
+    <meta name="description" content="比較台股上市、上櫃各產業的估算成交額與漲跌，追蹤熱門題材並查看成分股。" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css" />
+    <link rel="stylesheet" href="assets/heatmap.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main class="container" id="main">
+      <div class="page-header">
+        <h1 class="page-title">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="1" width="11" height="20" rx="2"/><rect x="14" y="1" width="7" height="8" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/>
+          </svg>
+          市場熱力圖
+        </h1>
+        <div class="page-actions">
+          <select id="market" aria-label="市場">
+            <option value="all">上市＋上櫃</option>
+            <option value="twse">上市</option>
+            <option value="tpex">上櫃</option>
+          </select>
+          <select id="date" aria-label="交易日"></select>
+        </div>
+      </div>
+      <div id="views" role="group" aria-label="分析角度">
+        <button data-view="sectors">產業熱力圖</button>
+        <button data-view="themes">熱門題材</button>
+        <button data-view="stocks">個股熱力圖</button>
+      </div>
+      <div id="controls">
+        <button class="btn" id="back" hidden>← 返回</button>
+        <h2 id="group-name" hidden></h2>
+        <input id="query" type="search" placeholder="搜尋產業、股票名稱或代號" aria-label="搜尋" />
+        <select id="minimum" aria-label="題材最少檔數" hidden>
+          <option value="1">全部檔數</option>
+          <option value="3">至少 3 檔</option>
+          <option value="5">至少 5 檔</option>
+          <option value="10">至少 10 檔</option>
+        </select>
+        <div class="segment" id="period" role="group" aria-label="漲跌區間">
+          <button data-days="1">當日</button>
+          <button data-days="5">5 日</button>
+          <button data-days="20">20 日</button>
+        </div>
+        <div class="segment" id="display" role="group" aria-label="顯示方式">
+          <button data-mode="map">磚圖</button>
+          <button data-mode="list">列表</button>
+        </div>
+        <select id="sort" aria-label="排序依據">
+          <option value="amount">估算成交額</option>
+          <option value="pct">漲幅優先</option>
+          <option value="loss">跌幅優先</option>
+          <option value="flow">成交額增幅</option>
+          <option value="five">5 日漲幅</option>
+          <option value="twenty">20 日漲幅</option>
+        </select>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="results" hidden>
+        <div id="filters" aria-label="題材狀態" role="group"></div>
+        <div id="summary" aria-live="polite"></div>
+        <div id="content"></div>
+      </div>
+      <details class="method">
+        <summary>資料範圍與計算方式</summary>
+        <p id="source"></p>
+        <p>採用當日有成交且有收盤價的四碼股票，排除 00 開頭的商品。合併市場僅列雙方都有行情的交易日。歷史行情套用目前的產業與題材分類。</p>
+        <p>估算成交額為當日收盤價乘成交股數。產業漲跌按當日估算成交額加權，題材卡顯示成分股漲跌幅中位數。5 日與 20 日漲跌以未還原收盤價比較，可能受除權息影響。缺報價的股票不列入該項漲跌統計。</p>
+        <p>題材可重疊，各題材的家數與金額不可相加。成交額增幅只比較前五個交易日都有資料的成分股，基準為這五日的平均估算成交額。</p>
+        <p>題材狀態依序判定。當日上漲、下跌各占至少 35% 為「分化」。5 日中位漲幅為正且成交額增幅達 20% 為「升溫」。5 日中位漲幅為負或成交額減少至少 20% 為「降溫」。其餘為「持平」，缺少比較基準則標示「資料不足」。</p>
+        <a href="industry-classification">查詢完整概念股分類 →</a>
+      </details>
+    </main>
+    <script src="assets/data.js"></script>
+    <script src="assets/fmt.js"></script>
+    <script src="assets/shell.js"></script>
+    <script src="assets/heatmap.js"></script>
+    <script src="assets/heatmap-page.js"></script>
+  </body>
+</html>

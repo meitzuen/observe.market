@@ -20,6 +20,7 @@
 | 分類 | 頁面 | 說明 |
 |---|---|---|
 | 市場 | `index`、`twse`、`tpex` | 上市＋上櫃整合大盤、單一市場大盤與個股行情；Chart.js 趨勢圖、搜尋、價格與成交量篩選 |
+| 市場 | `heatmap` | 產業與個股熱力圖、熱門題材（`heatmap?view=themes`）。可切換交易日、市場、當日／5 日／20 日，依估算成交額或漲跌排序，點選族群查看成分股。 |
 | 市場 | `econ-calendar` | 經濟行事曆：FOMC、CPI、非農、PCE、央行會議、台美股休市、期貨結算、月營收截止與重要財報（台北時間）。月曆／清單、類別與重要度篩選、下載或訂閱 .ics。資料來自 webservice.market `/api/mktobs/econ_calendar`；管理者登入後可上傳 JSON／CSV、觸發規則與 BLS 自動更新。API 連不到時改用 `docs/assets/econ-calendar-seed.json` |
 | 市場 | `stock` | 個股歷史走勢與近期成交明細（從任一股票代號進入） |
 | 策略 | `gap` | 跳空缺口：Gap Jump／Gap Drop 強弱勢個股 |
@@ -66,6 +67,7 @@
 
 - **資料與程式分離**：`docs/data/` 不進 git（在 `.gitignore`），由 R2 儲存並提供給前端。
 - **前端是純靜態多頁應用**：沒有建置步驟，共用 `docs/assets/` 裡的設計系統與工具。`volatility`、`screener` 等頁面直接讀每日快照在瀏覽器計算，不需要額外的資料管線。
+- **市場熱力圖**使用 `daily_price` 的收盤價 × 成交股數估算成交額。產業取自 `stock_info.json` 的 `industry`，舊檔缺少欄位時使用 `docs/assets/industry-seed.json`（2026-12-18 的 FinMind 分類備份）。題材讀取 `concept/stock_concepts.json`。回看歷史使用現行成分，5 日、20 日漲跌以未還原收盤價計算。
 
 ## 快速開始
 

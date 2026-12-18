@@ -164,6 +164,7 @@
           <p class="page-subtitle">上市／上櫃大盤指數、個股行情與市場摘要</p>
         </div>
         <div class="page-actions">
+          <a class="btn" id="heatmap-link" href="heatmap">市場熱力圖</a>
           <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
           <span id="last-update" class="last-update"></span>
         </div>
@@ -528,7 +529,12 @@
             option.textContent = date;
             datePicker.appendChild(option);
           });
-          datePicker.onchange = (e) => loadStockData(e.target.value);
+          const heatmapLink = document.getElementById("heatmap-link");
+          heatmapLink.href = "heatmap?date=" + datePicker.value;
+          datePicker.onchange = (e) => {
+            heatmapLink.href = "heatmap?date=" + e.target.value;
+            loadStockData(e.target.value);
+          };
 
           await loadIndexData();
           if (unionDates.length > 0) {
