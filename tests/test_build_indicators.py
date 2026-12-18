@@ -91,7 +91,7 @@ class BuildIndicatorsTest(unittest.TestCase):
         return [(e[0], e[1]) for e in self.factors.get(sid, [])]
 
     def test_backfill_writes_one_row_per_traded_day_and_keeps_raw(self):
-        bi.backfill(self.dir, "twse")
+        bi.backfill(self.dir, ["twse"])
         files = os.listdir(os.path.join(self.dir, "twse", "indicators"))
         self.assertEqual(len(files), N_DAYS)
         d100 = self.day(DATES[100])
@@ -101,7 +101,7 @@ class BuildIndicatorsTest(unittest.TestCase):
         self.assertEqual(self.raw_hash, self._hash_raw())
 
     def test_sampled_values_match_direct_computation(self):
-        bi.backfill(self.dir, "twse")
+        bi.backfill(self.dir, ["twse"])
         rnd = random.Random(11)
         for sid in rnd.sample(sorted(self.series), 3):
             full = ind.compute_all(self.series[sid], self.factor_list(sid))
@@ -117,7 +117,7 @@ class BuildIndicatorsTest(unittest.TestCase):
                         self.assertAlmostEqual(got[f], want[f], delta=1e-4 * max(1, abs(want[f])), msg=(sid, d, f))
 
     def test_rs_is_cross_sectional_rank(self):
-        bi.backfill(self.dir, "twse")
+        bi.backfill(self.dir, ["twse"])
         rows = self.day(DATES[-1])
         raws = {sid: r["rs_raw"] for sid, r in rows.items()}
         self.assertTrue(all(v is not None for v in raws.values()))
@@ -127,12 +127,12 @@ class BuildIndicatorsTest(unittest.TestCase):
         self.assertEqual(max(r["rs"] for r in rows.values()), 99)
 
     def test_incremental_matches_backfill_and_is_idempotent(self):
-        bi.backfill(self.dir, "twse")
+        bi.backfill(self.dir, ["twse"])
         last = DATES[-1]
         want = self.day(last)
         path = os.path.join(self.dir, "twse", "indicators", f"{last}.json")
         os.remove(path)
-        bi.incremental(self.dir, "twse", last)
+        bi.incremental(self.dir, last, ["twse"])
         first_bytes = open(path, "rb").read()
         got = self.day(last)
         self.assertEqual(set(got), set(want))
@@ -143,22 +143,40 @@ class BuildIndicatorsTest(unittest.TestCase):
                     self.assertIsNone(g, (sid, f))
                 else:
                     self.assertAlmostEqual(g, w, delta=1e-4 * max(1, abs(w)), msg=(sid, f))
-        bi.incremental(self.dir, "twse", last)
+        bi.incremental(self.dir, last, ["twse"])
         self.assertEqual(open(path, "rb").read(), first_bytes)
 
     def test_incremental_after_suspension_uses_stock_previous_bar(self):
-        bi.backfill(self.dir, "twse")
+        bi.backfill(self.dir, ["twse"])
         d = DATES[321]  # 2454 前一天（320）暫停交易
         want = self.day(d)["2454"]
         os.remove(os.path.join(self.dir, "twse", "indicators", f"{d}.json"))
-        bi.incremental(self.dir, "twse", d)
+        bi.incremental(self.dir, d, ["twse"])
         got = self.day(d)["2454"]
         self.assertAlmostEqual(got["obv"], want["obv"])
         self.assertAlmostEqual(got["rsi2"], want["rsi2"], places=6)
 
+    def test_rs_ranks_listed_and_otc_together(self):
+        tp = os.path.join(self.dir, "tpex", "stock_history")
+        os.makedirs(tp)
+        with open(os.path.join(tp, "6488.json"), "w") as f:
+            json.dump(make_series(5), f)
+        bi.backfill(self.dir, ["twse", "tpex"])
+        d = DATES[-1]
+        rows = {("twse", k): v for k, v in self.day(d).items()}
+        rows.update({("tpex", k): v for k, v in bi.read_day(self.dir, "tpex", d).items()})
+        want = ind.rs_rank({k: r["rs_raw"] for k, r in rows.items()})
+        for k, r in rows.items():
+            self.assertAlmostEqual(r["rs"], want[k], places=2)
+        # 每日增量也一起排名
+        for m in ("twse", "tpex"):
+            os.remove(os.path.join(self.dir, m, "indicators", f"{d}.json"))
+        bi.incremental(self.dir, d)
+        self.assertAlmostEqual(bi.read_day(self.dir, "tpex", d)["6488"]["rs"], want[("tpex", "6488")], places=2)
+
     def test_without_factors_marks_unadjusted(self):
         os.remove(os.path.join(self.dir, "twse", "adj_factor.json"))
-        bi.backfill(self.dir, "twse", since=DATES[-2])
+        bi.backfill(self.dir, ["twse"], since=DATES[-2])
         doc = json.load(open(os.path.join(self.dir, "twse", "indicators", f"{DATES[-1]}.json")))
         self.assertFalse(doc["adjusted"])
         self.assertEqual(len(os.listdir(os.path.join(self.dir, "twse", "indicators"))), 2)

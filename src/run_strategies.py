@@ -16,6 +16,7 @@ import strategy_bollinger  # noqa: E402
 import strategy_common as sc  # noqa: E402
 import strategy_gap  # noqa: E402
 import strategy_head_shoulders  # noqa: E402
+import strategy_momentum  # noqa: E402
 import strategy_signals  # noqa: E402
 import strategy_vcp  # noqa: E402
 import strategy_volume_candle  # noqa: E402
@@ -29,6 +30,8 @@ MODULES = {
     "xiaoge": strategy_xiaoge,
     "bollinger": strategy_bollinger,
     "signals": strategy_signals,
+    # 讀 build_indicators.py 的指標表；當天指標表還沒算就不寫檔
+    "momentum": strategy_momentum,
 }
 
 

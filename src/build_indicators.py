@@ -9,8 +9,8 @@ stock_history 沒有的日子）。只算普通股（四碼、非 00 開頭）�
     python src/build_indicators.py --date_str 2026-12-17      # 每日增量
 
 每日增量：每檔只讀最近 ``WINDOW`` 根 K 棒算視窗型指標；OBV 與 RSI 的平滑平均從前一個交易日
-（該股自己的前一根）的指標列接續。前一列找不到時改用該股全部 K 棒重算。RS 在全市場當天的
-rs_raw 都算完後才排名。同一天重跑結果相同（冪等）。
+（該股自己的前一根）的指標列接續。前一列找不到時改用該股全部 K 棒重算。RS 在上市＋上櫃當天的
+rs_raw 都算完後一起排名。同一天重跑結果相同（冪等）。
 
 檔案格式::
 
@@ -24,6 +24,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 import build_adj_factor  # noqa: E402
 import indicators as ind  # noqa: E402
@@ -151,22 +154,90 @@ def compute_stock(bars, factors):
     return rows
 
 
-def compute_market(data_dir, market, since=None):
-    """全部歷史一次算完。回傳 (by_date, adjusted)：by_date = {date: {id: row dict}}（含 rs）。"""
-    bars = load_bars(data_dir, market)
-    factors, fdoc = load_factors(data_dir, market)
-    first = min((b[0]["date"] for b in bars.values()), default=None)
-    by_date = {}
-    for sid, b in bars.items():
-        for r in compute_stock(b, factors.get(sid)):
-            if since and r["date"] < since:
-                continue
-            by_date.setdefault(r["date"], {})[sid] = r
-    for d, rows in by_date.items():
-        rank = ind.rs_rank({sid: r["rs_raw"] for sid, r in rows.items()})
-        for sid, v in rank.items():
-            rows[sid]["rs"] = v
-    return by_date, is_adjusted(fdoc, first)
+class MarketTable:
+    """一個市場全部歷史的指標（記憶體內）。每檔一個 numpy 陣列（K 棒數 × FIELDS），省記憶體。
+
+    - ``ids``：股票代號；``dates[sid]``：該股的交易日（升冪）；``arr[sid]``：指標陣列（NaN 為空）
+    - ``all_dates``：所有交易日（升冪）
+    - ``day(date)``：{id: row dict}（含 rs）
+    """
+
+    def __init__(self, market, adjusted):
+        self.market = market
+        self.adjusted = adjusted
+        self.ids = []
+        self.dates = {}
+        self.pos = {}
+        self.arr = {}
+        self.all_dates = []
+
+    def add(self, sid, rows):
+        a = np.full((len(rows), len(FIELDS)), np.nan)
+        for i, r in enumerate(rows):
+            for j, f in enumerate(FIELDS):
+                v = r.get(f)
+                if v is not None:
+                    a[i, j] = v
+        self.ids.append(sid)
+        self.dates[sid] = [r["date"] for r in rows]
+        self.pos[sid] = {d: i for i, d in enumerate(self.dates[sid])}
+        self.arr[sid] = a
+
+    def finish(self):
+        self.all_dates = sorted({d for ds in self.dates.values() for d in ds})
+
+    def row(self, sid, i):
+        a = self.arr[sid][i]
+        r = {f: (None if np.isnan(a[j]) else float(a[j])) for j, f in enumerate(FIELDS)}
+        r["date"] = self.dates[sid][i]
+        return r
+
+    def day(self, date):
+        out = {}
+        for sid in self.ids:
+            i = self.pos[sid].get(date)
+            if i is not None:
+                out[sid] = self.row(sid, i)
+        return out
+
+
+def rank_rs(tables):
+    """RS：同一天、所有市場 rs_raw 非空的股票一起排名（百分位 × 99），寫回各表的 rs 欄。"""
+    stocks = [(t, sid) for t in tables for sid in t.ids]
+    all_dates = sorted({d for t in tables for d in t.all_dates})
+    di = {d: i for i, d in enumerate(all_dates)}
+    mat = np.full((len(all_dates), len(stocks)), np.nan)
+    j_raw, j_rs = FI["rs_raw"], FI["rs"]
+    rows_of = []
+    for k, (t, sid) in enumerate(stocks):
+        rows = [di[d] for d in t.dates[sid]]
+        rows_of.append(rows)
+        mat[rows, k] = t.arr[sid][:, j_raw]
+    df = pd.DataFrame(mat)
+    rank = df.rank(axis=1, method="average")
+    cnt = df.notna().sum(axis=1)
+    pv = (rank.sub(1)).div((cnt - 1).where(cnt > 1), axis=0).to_numpy() * 99
+    # 當天只有一檔有 rs_raw：排名定為 99（與 indicators.rs_rank 相同）
+    single = (cnt == 1).to_numpy()
+    pv[single] = np.where(np.isnan(mat[single]), np.nan, 99.0)
+    for k, (t, sid) in enumerate(stocks):
+        t.arr[sid][:, j_rs] = pv[rows_of[k], k]
+
+
+def compute_tables(data_dir, markets=MARKETS):
+    """全部歷史一次算完，RS 跨市場排名。回傳 {market: MarketTable}。"""
+    tables = {}
+    for market in markets:
+        bars = load_bars(data_dir, market)
+        factors, fdoc = load_factors(data_dir, market)
+        first = min((b[0]["date"] for b in bars.values()), default=None)
+        tbl = MarketTable(market, is_adjusted(fdoc, first))
+        for sid, b in bars.items():
+            tbl.add(sid, compute_stock(b, factors.get(sid)))
+        tbl.finish()
+        tables[market] = tbl
+    rank_rs(list(tables.values()))
+    return tables
 
 
 def write_day(data_dir, market, date, rows, names, adjusted):
@@ -195,13 +266,17 @@ def read_day(data_dir, market, date):
     return {r[0]: dict(zip(flds, r)) for r in doc["rows"]}
 
 
-def backfill(data_dir, market, since=None):
-    by_date, adjusted = compute_market(data_dir, market, since)
-    names = load_names(data_dir, market)
-    for d in sorted(by_date):
-        write_day(data_dir, market, d, by_date[d], names, adjusted)
-    print(f"[{market}] indicators backfilled: {len(by_date)} day(s), adjusted={adjusted}")
-    return len(by_date)
+def backfill(data_dir, markets=MARKETS, since=None):
+    tables = compute_tables(data_dir, markets)
+    total = 0
+    for m, tbl in tables.items():
+        names = load_names(data_dir, m)
+        days = [d for d in tbl.all_dates if not since or d >= since]
+        for d in days:
+            write_day(data_dir, m, d, tbl.day(d), names, tbl.adjusted)
+        print(f"[{m}] indicators backfilled: {len(days)} day(s), adjusted={tbl.adjusted}")
+        total += len(days)
+    return total
 
 
 def incremental_row(bars, factors, prev_row):
@@ -235,38 +310,40 @@ def incremental_row(bars, factors, prev_row):
     return r
 
 
-def incremental(data_dir, market, date):
-    bars = load_bars(data_dir, market)
-    factors, fdoc = load_factors(data_dir, market)
-    first = min((b[0]["date"] for b in bars.values()), default=None)
-    names = load_names(data_dir, market)
-    prev_cache = {}
-    rows = {}
-    fallback = 0
-    for sid, b in bars.items():
-        idx = next((i for i in range(len(b) - 1, -1, -1) if b[i]["date"] == date), None)
-        if idx is None:
-            continue  # 當天沒成交：不建列
-        upto = b[: idx + 1]
-        prev = None
-        if idx > 0:
-            pd_ = upto[-2]["date"]
-            if pd_ not in prev_cache:
-                prev_cache[pd_] = read_day(data_dir, market, pd_)
-            prev = (prev_cache[pd_] or {}).get(sid)
-        if prev is None:
-            fallback += 1
-        rows[sid] = incremental_row(upto, factors.get(sid), prev)
-    if not rows:
-        print(f"[{market}] {date}: no bars, nothing written")
-        return None
-    rank = ind.rs_rank({sid: r["rs_raw"] for sid, r in rows.items()})
-    for sid, r in rows.items():
-        r["rs"] = rank.get(sid)
-    adjusted = is_adjusted(fdoc, first)
-    path = write_day(data_dir, market, date, rows, names, adjusted)
-    print(f"[{market}] {date}: {len(rows)} stocks ({fallback} recomputed from full history), adjusted={adjusted}")
-    return path
+def incremental(data_dir, date, markets=MARKETS):
+    """算 ``date`` 一天：各市場先算完 rs_raw，再跨市場排名後寫檔。回傳寫出的路徑。"""
+    computed = {}
+    for market in markets:
+        bars = load_bars(data_dir, market)
+        factors, fdoc = load_factors(data_dir, market)
+        first = min((b[0]["date"] for b in bars.values()), default=None)
+        prev_cache, rows, fallback = {}, {}, 0
+        for sid, b in bars.items():
+            idx = next((i for i in range(len(b) - 1, -1, -1) if b[i]["date"] == date), None)
+            if idx is None:
+                continue  # 當天沒成交：不建列
+            upto = b[: idx + 1]
+            prev = None
+            if idx > 0:
+                pd_ = upto[-2]["date"]
+                if pd_ not in prev_cache:
+                    prev_cache[pd_] = read_day(data_dir, market, pd_)
+                prev = (prev_cache[pd_] or {}).get(sid)
+            if prev is None:
+                fallback += 1
+            rows[sid] = incremental_row(upto, factors.get(sid), prev)
+        if rows:
+            computed[market] = (rows, is_adjusted(fdoc, first), fallback)
+        else:
+            print(f"[{market}] {date}: no bars, nothing written")
+    rank = ind.rs_rank({(m, sid): r["rs_raw"] for m, (rows, _, _) in computed.items() for sid, r in rows.items()})
+    paths = []
+    for m, (rows, adjusted, fallback) in computed.items():
+        for sid, r in rows.items():
+            r["rs"] = rank.get((m, sid))
+        paths.append(write_day(data_dir, m, date, rows, load_names(data_dir, m), adjusted))
+        print(f"[{m}] {date}: {len(rows)} stocks ({fallback} recomputed from full history), adjusted={adjusted}")
+    return paths
 
 
 def main(argv=None):
@@ -278,19 +355,21 @@ def main(argv=None):
     ap.add_argument("--data_dir", default=None)
     a = ap.parse_args(argv)
     data_dir = a.data_dir or default_data_dir()
-    for m in a.markets:
-        if a.backfill:
-            backfill(data_dir, m, a.since)
-            continue
-        d = a.date_str
-        if not d:
+    if a.backfill:
+        backfill(data_dir, a.markets, a.since)
+        return
+    d = a.date_str
+    if not d:
+        latest = []
+        for m in a.markets:
             price_dir = os.path.join(data_dir, m, "daily_price")
-            files = sorted(f[:-5] for f in os.listdir(price_dir) if f.endswith(".json")) if os.path.isdir(price_dir) else []
-            if not files:
-                print(f"[{m}] no daily_price, skip")
-                continue
-            d = files[-1]
-        incremental(data_dir, m, d)
+            if os.path.isdir(price_dir):
+                latest += [f[:-5] for f in os.listdir(price_dir) if f.endswith(".json")]
+        if not latest:
+            print("no daily_price, skip")
+            return
+        d = max(latest)
+    incremental(data_dir, d, a.markets)
 
 
 if __name__ == "__main__":
