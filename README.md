@@ -27,6 +27,7 @@
 | 策略 | `head-shoulders` | 頭肩底／頭肩頂型態選股 |
 | 策略 | `volume-candle` | 爆量長紅 K／長黑 K |
 | 策略 | `tech-signals` | 技術訊號：新高帶量突破、多頭中 RSI(2) 超跌、NR7 窄幅突破 |
+| 策略 | `momentum` | 動能策略：趨勢（Trend Template）、帶量突破、量能（爆量長紅／吸籌）、RSI(2) 均值回歸。參數可調（`docs/assets/momentum-config.json`）、個股 K 線標訊號日，並列出與基準比較的歷史績效 |
 | 策略 | `surge` | 飆股分析：起漲日後漲到各門檻所需交易日 |
 | 策略 | `punish` | 最新處置股票名單 |
 | 策略 | `wantgoo` | Wantgoo 基本面排行 |
@@ -94,6 +95,8 @@ python3 scripts/serve.py 8000
 D=2026-04-20
 python src/fetch_market_data.py --date_str $D        # 大盤、個股、處置股、權證
 python src/build_stock_history.py                    # daily_price → 個股歷史
+python src/build_adj_factor.py --market twse --days 14  # 除權息還原因子（證交所／櫃買公開網站）
+python src/build_indicators.py --date_str $D         # 動能策略指標表（--backfill 重算全部歷史）
 python src/run_strategies.py --date_str $D           # 所有選股策略（--backfill 依現行規則重算歷史；--only 只跑部分）
 python src/build_manifest.py                         # 更新資料索引
 python src/fetch_stock_info.py                       # 個股基本資料
@@ -193,6 +196,7 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | UI 測試 |
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |
 | `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
+| `backfill_indicators.yml` | 手動 | 動能策略全歷史重算：除權息因子 → 指標表 `{market}/indicators/` → 每日結果 → 訊號索引 → `momentum_backtest.json` |
 | `backfill_ohlcv.yml` | 手動 | 從證交所／櫃買中心公開網站回補歷史日 K 到 `{market}/ohlcv_archive/`（只補缺的日子、原始 K 棒不動；可續跑） |
 | `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（含 Playwright 快取） |
 

@@ -28,6 +28,7 @@
         { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底/頭肩頂型態選股" },
         { href: "vcp", label: "VCP型態", desc: "收縮型態(VCP)選股" },
         { href: "tech-signals", label: "技術訊號", desc: "新高突破、RSI(2) 超跌、NR7 突破" },
+        { href: "momentum", label: "動能策略", desc: "趨勢、突破、量能、均值回歸四種技術面篩選與績效" },
       ],
     },
     {

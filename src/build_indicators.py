@@ -172,12 +172,8 @@ class MarketTable:
         self.all_dates = []
 
     def add(self, sid, rows):
-        a = np.full((len(rows), len(FIELDS)), np.nan)
-        for i, r in enumerate(rows):
-            for j, f in enumerate(FIELDS):
-                v = r.get(f)
-                if v is not None:
-                    a[i, j] = v
+        # None 會轉成 NaN
+        a = np.array([[r.get(f) for f in FIELDS] for r in rows], dtype=float).reshape(len(rows), len(FIELDS))
         self.ids.append(sid)
         self.dates[sid] = [r["date"] for r in rows]
         self.pos[sid] = {d: i for i, d in enumerate(self.dates[sid])}
