@@ -20,14 +20,17 @@ aws_r2() { aws --endpoint-url "$ENDPOINT" "$@"; }
 
 case "${1:-}" in
   pull)
+    # Extra arguments go to `aws s3 sync`, e.g. --exclude "*" --include "twse/stock_history/*"
+    shift
     mkdir -p "$LOCAL"
-    aws_r2 s3 sync "$REMOTE" "$LOCAL" --only-show-errors
+    aws_r2 s3 sync "$REMOTE" "$LOCAL" --only-show-errors "$@"
     ;;
   push)
+    shift
     # Daily files are immutable once written; the small index files change every
     # run, so keep their cache short.
     aws_r2 s3 sync "$LOCAL" "$REMOTE" --only-show-errors \
-      --cache-control "public, max-age=300"
+      --cache-control "public, max-age=300" "$@"
     ;;
   *)
     echo "usage: $0 pull|push" >&2
