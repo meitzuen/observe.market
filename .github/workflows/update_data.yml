@@ -114,7 +114,7 @@ jobs:
           python src/build_stock_history.py
           # 動能策略：除權息因子（公開網站）→ 指標表。失敗不擋價格發布。
           for m in twse tpex; do
-            python src/build_adj_factor.py --market "$m" --days 14 || echo "::warning::build_adj_factor $m failed"
+            timeout 300 python src/build_adj_factor.py --market "$m" --days 14 || echo "::warning::build_adj_factor $m failed"
           done
           python src/build_indicators.py --date_str="$DATE_STR" || echo "::warning::build_indicators.py failed"
           # Breadth is optional: a failure here must not block publishing prices.
