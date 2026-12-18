@@ -1,0 +1,221 @@
+(function (root) {
+  "use strict";
+
+  // 策略研究頁：題目清單 docs/research/index.json，每個題目的結果 docs/research/{slug}.json。
+  // 結果檔是通用格式（kpis / sections[{title, note, chart, table}]），新題目不用改這支程式。
+
+  const esc = (s) =>
+    String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const bad = (v) => v == null || typeof v !== "number" || !Number.isFinite(v);
+
+  // fmt：pct（比率 → 百分比兩位）、pct0（百分比一位）、int、num、text
+  function fmtValue(v, fmt, signed) {
+    if (fmt === "text" || fmt == null) return v == null ? "—" : String(v);
+    if (bad(v)) return "—";
+    if (fmt === "int") return Math.round(v).toLocaleString("zh-TW");
+    if (fmt === "num") return v.toLocaleString("zh-TW", { maximumFractionDigits: 2 });
+    const digits = fmt === "pct0" ? 1 : 2;
+    const s = (v * 100).toFixed(digits) + "%";
+    return signed && v > 0 ? "+" + s : s;
+  }
+
+  function signClass(v, signed) {
+    if (!signed || bad(v) || v === 0) return "";
+    return v > 0 ? "price-up" : "price-down";
+  }
+
+  function renderTable(table) {
+    const cols = (table && table.columns) || [];
+    const rows = (table && table.rows) || [];
+    const head = cols
+      .map((c) => `<th class="${c.fmt === "text" ? "" : "num"}">${esc(c.label)}</th>`)
+      .join("");
+    const body = rows
+      .map(
+        (r) =>
+          "<tr>" +
+          cols
+            .map((c) => {
+              const v = r[c.key];
+              const cls = [c.fmt === "text" ? "" : "num", signClass(v, c.signed)].filter(Boolean).join(" ");
+              return `<td${cls ? ` class="${cls}"` : ""}>${esc(fmtValue(v, c.fmt, c.signed))}</td>`;
+            })
+            .join("") +
+          "</tr>",
+      )
+      .join("");
+    return `<div class="table-container"><table class="research-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  // 直條圖（可多組數列、可有負值），純 SVG。
+  function renderChart(chart) {
+    const labels = (chart && chart.labels) || [];
+    const series = (chart && chart.series) || [];
+    if (!labels.length || !series.length) return "";
+    const vals = series.flatMap((s) => (s.values || []).filter((v) => !bad(v)));
+    if (!vals.length) return "";
+    const max = Math.max(0, ...vals);
+    const min = Math.min(0, ...vals);
+    const span = max - min || 1;
+    const W = 640, H = 240, padL = 8, padR = 8, padT = 22, padB = 28;
+    const plotH = H - padT - padB;
+    const y = (v) => padT + ((max - v) / span) * plotH;
+    const groupW = (W - padL - padR) / labels.length;
+    const barW = Math.min(36, (groupW * 0.7) / series.length);
+    const colors = ["var(--accent)", "var(--series-2)", "var(--series-3)"];
+    let bars = "";
+    labels.forEach((lab, i) => {
+      const gx = padL + groupW * i + (groupW - barW * series.length) / 2;
+      series.forEach((s, si) => {
+        const v = (s.values || [])[i];
+        if (bad(v)) return;
+        const x = gx + si * barW;
+        const top = Math.min(y(v), y(0));
+        const h = Math.max(1, Math.abs(y(v) - y(0)));
+        const ty = v >= 0 ? top - 4 : top + h + 11;
+        bars +=
+          `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${colors[si % colors.length]}" rx="2"><title>${esc(s.name)} ${esc(lab)}：${esc(fmtValue(v, chart.fmt, true))}</title></rect>` +
+          `<text x="${(x + barW / 2 - 1).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" class="rc-val">${esc(fmtValue(v, chart.fmt, true))}</text>`;
+      });
+      bars += `<text x="${(padL + groupW * i + groupW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="rc-lab">${esc(lab)}</text>`;
+    });
+    const zero = `<line x1="${padL}" x2="${W - padR}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="rc-zero"/>`;
+    const legend = series
+      .map((s, si) => `<span class="rc-key"><i style="background:${colors[si % colors.length]}"></i>${esc(s.name)}</span>`)
+      .join("");
+    return `<div class="research-chart"><div class="rc-legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.name).join("、"))}">${zero}${bars}</svg></div>`;
+  }
+
+  function renderKpis(kpis) {
+    if (!kpis || !kpis.length) return "";
+    return (
+      '<div class="research-kpis">' +
+      kpis
+        .map(
+          (k) =>
+            `<div class="stat-item"><span class="stat-label">${esc(k.label)}</span><span class="stat-value ${signClass(k.value, k.signed)}">${esc(fmtValue(k.value, k.fmt, k.signed))}</span></div>`,
+        )
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function list(items) {
+    return items && items.length ? `<ul class="research-list">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+  }
+
+  // meta：index.json 裡的題目（人寫的結論）；report：腳本算出來的結果檔
+  function renderReport(meta, report) {
+    meta = meta || {};
+    report = report || {};
+    const range = report.data_range || {};
+    const asof = [
+      range.start && range.end ? `資料期間 ${range.start} ～ ${range.end}` : "",
+      range.trading_days ? `${range.trading_days} 個交易日` : "",
+      range.stocks ? `${range.stocks} 檔` : "",
+      report.generated_at ? `計算於 ${report.generated_at}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    let html = `<h2 class="research-title">${esc(meta.title || report.title || "")}</h2>`;
+    if (asof) html += `<p class="asof">${esc(asof)}</p>`;
+    if (range.adjusted === false) html += '<div class="warn-box">⚠️ 部分價格未做除權息還原，報酬可能失真。</div>';
+    if (report.question) html += `<p class="research-question">❓ ${esc(report.question)}</p>`;
+    if (meta.conclusion && meta.conclusion.length) {
+      html += `<div class="research-conclusion"><div class="rs-h">結論${meta.date ? `（${esc(meta.date)}）` : ""}</div>${list(meta.conclusion)}</div>`;
+    }
+    html += renderKpis(report.kpis);
+    (report.sections || []).forEach((s) => {
+      html += `<section class="research-section"><h3>${esc(s.title)}</h3>`;
+      if (s.note) html += `<p class="note-box">${esc(s.note)}</p>`;
+      if (s.chart) html += renderChart(s.chart);
+      if (s.table) html += renderTable(s.table);
+      html += "</section>";
+    });
+    if (report.method && report.method.length) {
+      html += `<details class="research-method" open><summary>研究方法</summary>${list(report.method)}</details>`;
+    }
+    return html;
+  }
+
+  function renderTopicList(topics, current) {
+    return (topics || [])
+      .map(
+        (t) =>
+          `<a class="topic-item${t.slug === current ? " active" : ""}" href="?topic=${encodeURIComponent(t.slug)}" data-slug="${esc(t.slug)}"${t.slug === current ? ' aria-current="page"' : ""}><b>${esc(t.title)}</b><span>${esc(t.date || "")}${t.summary ? " · " + esc(t.summary) : ""}</span></a>`,
+      )
+      .join("");
+  }
+
+  // 題目依日期新到舊；網址沒指定或指定不存在時選最新一題
+  function sortTopics(topics) {
+    return (topics || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  }
+
+  function pickTopic(topics, slug) {
+    if (!topics || !topics.length) return null;
+    return topics.find((t) => t.slug === slug) || topics[0];
+  }
+
+  const api = { fmtValue, renderTable, renderChart, renderKpis, renderReport, renderTopicList, sortTopics, pickTopic };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  root.Research = api;
+
+  const BASE = "research/";
+  const $ = (id) => document.getElementById(id);
+
+  async function getJson(url) {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status + " " + url);
+    return res.json();
+  }
+
+  async function show(topics, slug, push) {
+    const meta = pickTopic(topics, slug);
+    $("topic-list").innerHTML = renderTopicList(topics, meta && meta.slug);
+    const box = $("report");
+    if (!meta) {
+      box.innerHTML = '<p class="empty-state">目前還沒有研究題目。</p>';
+      return;
+    }
+    if (push) history.pushState({ slug: meta.slug }, "", "?topic=" + encodeURIComponent(meta.slug));
+    document.title = `${meta.title} | 策略研究 | Market Observer`;
+    box.innerHTML = '<div class="loader">載入中…</div>';
+    try {
+      const report = await getJson(BASE + encodeURIComponent(meta.slug) + ".json");
+      box.innerHTML = renderReport(meta, report);
+    } catch (e) {
+      box.innerHTML = `<p class="empty-state">結果檔讀取失敗（${esc(e.message)}）。</p>`;
+    }
+  }
+
+  async function init() {
+    let topics = [];
+    try {
+      topics = sortTopics((await getJson(BASE + "index.json")).topics);
+    } catch (e) {
+      $("report").innerHTML = `<p class="empty-state">題目清單讀取失敗（${esc(e.message)}）。</p>`;
+      return;
+    }
+    const slug = new URLSearchParams(location.search).get("topic");
+    $("topic-list").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-slug]");
+      if (!a) return;
+      e.preventDefault();
+      show(topics, a.dataset.slug, true);
+    });
+    window.addEventListener("popstate", () => show(topics, new URLSearchParams(location.search).get("topic"), false));
+    show(topics, slug, false);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})(typeof window !== "undefined" ? window : globalThis);

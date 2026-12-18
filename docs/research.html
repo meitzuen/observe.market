@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>策略研究 | Market Observer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/ui.css" />
+  <style>
+    .research-layout { display: grid; gap: var(--s4); align-items: start; }
+    @media (min-width: 1024px) { .research-layout { grid-template-columns: 280px minmax(0, 1fr); } }
+    .topic-list { display: flex; flex-direction: column; gap: var(--s2); }
+    .topic-item {
+      display: flex; flex-direction: column; gap: 2px; padding: var(--s3);
+      border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none;
+    }
+    .topic-item:hover { background: var(--hover); }
+    .topic-item.active { border-color: var(--accent); }
+    .topic-item span { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .research-title { font-size: 18px; margin: 0 0 var(--s1); }
+    .asof { font-size: 13px; color: var(--text-muted); margin: 0 0 var(--s3); }
+    .research-question { margin: var(--s3) 0; line-height: 1.6; }
+    .research-conclusion {
+      padding: var(--s3) var(--s4); border-left: 3px solid var(--accent);
+      background: var(--accent-soft); border-radius: var(--radius); margin: var(--s3) 0 var(--s4);
+    }
+    .rs-h { font-weight: 600; margin-bottom: var(--s1); }
+    .research-list { margin: 0; padding-left: 1.2em; line-height: 1.7; }
+    .research-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--s3); margin: var(--s4) 0; }
+    .research-section { margin-top: var(--s5); }
+    .research-section h3 { font-size: 15px; margin: 0 0 var(--s2); }
+    .note-box { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: var(--s2) 0; }
+    .warn-box {
+      font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: var(--s3) 0;
+      padding: var(--s3) var(--s4); background: var(--warn-soft); border-radius: var(--radius);
+    }
+    .research-table td.num, .research-table th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .research-chart { margin: var(--s2) 0 var(--s3); max-width: 720px; }
+    .research-chart svg { width: 100%; height: auto; display: block; }
+    .rc-legend { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: 12px; color: var(--text-muted); margin-bottom: var(--s1); }
+    .rc-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+    .rc-val { font-size: 11px; fill: var(--text); font-family: var(--font-num); }
+    .rc-lab { font-size: 12px; fill: var(--text-muted); }
+    .rc-zero { stroke: var(--border-strong); stroke-width: 1; }
+    .research-method { margin-top: var(--s5); font-size: 13px; color: var(--text-muted); }
+    .research-method summary { cursor: pointer; font-weight: 600; color: var(--text); margin-bottom: var(--s2); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container" id="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">策略研究</h1>
+        <p class="page-subtitle">一題一個回測：問題、方法、結果與結論，持續新增。</p>
+      </div>
+    </div>
+
+    <div class="warn-box">回測只代表過去的統計結果，僅供研究參考，非投資建議。</div>
+
+    <div class="research-layout">
+      <section class="card">
+        <div class="card-title"><span>📚 研究題目</span></div>
+        <nav class="topic-list" id="topic-list" aria-label="研究題目"></nav>
+      </section>
+      <section class="card" id="report" aria-live="polite"><div class="loader">載入中…</div></section>
+    </div>
+  </main>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/research.js"></script>
+</body>
+</html>
