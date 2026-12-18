@@ -273,7 +273,7 @@ def build_report(res, coverage):
             f"範圍：上市＋上櫃普通股（排除 ETF／ETN），訊號日收盤 ≥ {MIN_CLOSE:g} 元、成交金額 ≥ {MIN_AMOUNT / 1e8:g} 億元。",
             "進場 A（主結果）：隔日開盤買進，這是實際追得到的價格。進場 B：漲停當天收盤買進（理想情況，鎖死時多半排不到）。",
             "出場：訊號日後第 k 個交易日收盤賣出；5 天＝一週、10 天＝兩週、20 天＝一個月（都是交易日）。",
-            f"成本：手續費 0.1425% × 2 ＋ 證交稅 0.3% ＝ {COST * 100:.3f}%。價格已做除權息還原。",
+            f"成本：手續費 0.1425% × 2 ＋ 證交稅 0.3% ＝ {COST * 100:.3f}%。價格用證交所／櫃買中心公布的除權息參考價還原。",
             "超額報酬：同一天開盤買、同一天收盤賣，全市場普通股等權平均報酬當基準。",
         ],
         "kpis": [
@@ -353,13 +353,12 @@ def build_report(res, coverage):
 
 def load_panel(data_dir, markets=bi.MARKETS):
     stocks = []
-    adjusted = True
+    adjusted = {}
     for m in markets:
         bars = bi.load_bars(data_dir, m)
         factors, doc = bi.load_factors(data_dir, m)
         first_bar = min((b[0]["date"] for b in bars.values() if b), default=None)
-        if not bi.is_adjusted(doc, first_bar):
-            adjusted = False
+        adjusted[m] = bi.is_adjusted(doc, first_bar)
         for sid, b in bars.items():
             stocks.append((m, sid, b, factors.get(sid, [])))
     return Panel(stocks), adjusted

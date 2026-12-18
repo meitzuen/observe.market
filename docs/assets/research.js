@@ -63,7 +63,7 @@
     const max = Math.max(0, ...vals);
     const min = Math.min(0, ...vals);
     const span = max - min || 1;
-    const W = 640, H = 240, padL = 8, padR = 8, padT = 22, padB = 28;
+    const W = 640, H = 240, padL = 8, padR = 8, padT = 22, padB = 40;
     const plotH = H - padT - padB;
     const y = (v) => padT + ((max - v) / span) * plotH;
     const groupW = (W - padL - padR) / labels.length;
@@ -125,7 +125,15 @@
       .join(" · ");
     let html = `<h2 class="research-title">${esc(meta.title || report.title || "")}</h2>`;
     if (asof) html += `<p class="asof">${esc(asof)}</p>`;
-    if (range.adjusted === false) html += '<div class="warn-box">⚠️ 部分價格未做除權息還原，報酬可能失真。</div>';
+    const NAMES = { twse: "上市", tpex: "上櫃" };
+    const unadj =
+      range.adjusted === false
+        ? ["部分"]
+        : range.adjusted && typeof range.adjusted === "object"
+          ? Object.keys(range.adjusted).filter((m) => range.adjusted[m] === false).map((m) => NAMES[m] || m)
+          : [];
+    if (unadj.length)
+      html += `<div class="warn-box">⚠️ ${esc(unadj.join("、"))}股票的價格未做除權息還原：持有期間遇到除權息，報酬會被低估（除息當天看起來像下跌）。</div>`;
     if (report.question) html += `<p class="research-question">❓ ${esc(report.question)}</p>`;
     if (meta.conclusion && meta.conclusion.length) {
       html += `<div class="research-conclusion"><div class="rs-h">結論${meta.date ? `（${esc(meta.date)}）` : ""}</div>${list(meta.conclusion)}</div>`;

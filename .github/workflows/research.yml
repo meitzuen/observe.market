@@ -57,9 +57,10 @@ jobs:
       # R2 上的 adj_factor.json 平常只補最近 14 天；研究要從頭還原，在這裡重抓（只存本機，不寫 R2）
       - name: Build dividend adjustment factors
         run: |
+          # 櫃買中心常對 GitHub 主機不回應，每個市場最多等 8 分鐘
           for m in twse tpex; do
-            python src/build_adj_factor.py --market "$m" --start 2020-01-01 \
-              || echo "::warning::build_adj_factor $m failed (results will be unadjusted)"
+            timeout 480 python src/build_adj_factor.py --market "$m" --start 2020-01-01 \
+              || echo "::warning::build_adj_factor $m failed (that market stays unadjusted)"
           done
 
       - name: Run research

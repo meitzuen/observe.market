@@ -44,3 +44,9 @@ test("sortTopics newest first; pickTopic falls back to first", () => {
   assert.equal(R.pickTopic(t, "zzz").slug, "b");
   assert.equal(R.pickTopic([], "a"), null);
 });
+
+test("renderReport warns per market when a market is unadjusted", () => {
+  const html = R.renderReport({}, { data_range: { adjusted: { twse: true, tpex: false } } });
+  assert.ok(html.includes("上櫃股票的價格未做除權息還原"));
+  assert.ok(!R.renderReport({}, { data_range: { adjusted: { twse: true } } }).includes("未做除權息還原"));
+});
