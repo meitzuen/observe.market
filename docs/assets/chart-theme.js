@@ -16,9 +16,27 @@
     tooltipText: "#e6ecf5",
   };
 
+  // Lightweight Charts parses colors itself and cannot read CSS color-mix().
+  // Let the browser resolve the mix to an sRGB pixel, including grid opacity.
+  let pixel;
+  function resolveMix(value, fallback) {
+    if (!CSS.supports("color", value)) return fallback;
+    if (!pixel) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      pixel = canvas.getContext("2d", { willReadFrequently: true });
+    }
+    pixel.clearRect(0, 0, 1, 1);
+    pixel.fillStyle = value;
+    pixel.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+    return `rgba(${r}, ${g}, ${b}, ${a / 255})`;
+  }
+
   function cssVar(name, fallback) {
     try {
       const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      if (v.startsWith("color-mix(")) return resolveMix(v, fallback);
       return v || fallback;
     } catch (e) {
       return fallback;

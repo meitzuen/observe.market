@@ -246,7 +246,7 @@
     </div>
 
     <script src="assets/data.js"></script>
-    <script src="assets/chart-theme.js"></script>
+    <script src="assets/chart-theme.js?v=srgb1"></script>
     <script src="assets/shell.js?v=nav1line"></script>
     <script src="assets/auth.js"></script>
     <script>
@@ -953,12 +953,22 @@
       }
 
       window.addEventListener("site-theme-change", () => {
-        if (chart) renderPriceChart(historyData);
+        if (historyData.length && document.getElementById("priceChart")) renderPriceChart(historyData);
       });
 
       function renderPriceChart(data) {
         const container = document.getElementById("priceChart");
+        try {
+          drawPriceChart(container, data);
+        } catch (error) {
+          console.error("Price chart failed:", error);
+          UIData.renderState(container, "error", {
+            message: "走勢圖暫時無法顯示，仍可查詢區間漲跌幅與交易明細。",
+          });
+        }
+      }
 
+      function drawPriceChart(container, data) {
         if (chartResizeObserver) {
           chartResizeObserver.disconnect();
           chartResizeObserver = null;
@@ -968,6 +978,7 @@
           chart = null;
         }
 
+        container.replaceChildren();
         // LightweightCharts draws to <canvas>, which can't resolve CSS
         // custom properties — pull already-resolved values instead.
         const c = ChartTheme.colors();

@@ -5,6 +5,29 @@ const blue = {
   bg: "#07111f", surface: "#102139", text: "#e5f1ff", accent: "#70beff", up: "#ff8083", down: "#41dda3",
 };
 
+test("stock chart and period controls work with a published custom palette", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route(url, (r) => r.fulfill({ json: { colors: blue } }));
+  await page.goto("/stock?id=2330", { waitUntil: "networkidle" });
+  await expect(page.locator("#priceChart canvas").first()).toBeVisible();
+  const colors = await page.evaluate(() => ChartTheme.colors());
+  expect(colors.tick).toMatch(/^rgba\(176, 189, 20[56], 1\)$/);
+  expect(colors.gridH).toMatch(/^rgba\(/);
+  await page.locator('[data-period="1w"]').click();
+  await expect(page.locator('[data-period="1w"]')).toHaveClass(/active/);
+  await expect(page.locator("#period-stats")).not.toBeEmpty();
+  expect(errors).toEqual([]);
+});
+
+test("period controls still work if the chart library is unavailable", async ({ page }) => {
+  await page.route("**/lightweight-charts.standalone.production.js", (r) => r.abort());
+  await page.goto("/stock?id=2330");
+  await expect(page.locator("#priceChart")).toContainText("走勢圖暫時無法顯示");
+  await page.locator('[data-period="1w"]').click();
+  await expect(page.locator("#period-stats")).not.toBeEmpty();
+});
+
 async function signIn(page) {
   await page.addInitScript((t) => localStorage.setItem("mktobs_id_token", t), token);
   await page.route("**/api/mktobs/auth/me", (r) => r.fulfill({
