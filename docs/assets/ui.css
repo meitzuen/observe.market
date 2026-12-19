@@ -703,17 +703,17 @@ tbody tr:hover td {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-.mega-item b {
+.mega-item b,
+.mega-item span {
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mega-item b {
   font-weight: 600;
 }
 .mega-item span {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
   font-size: 12px;
   color: var(--text-muted);
 }

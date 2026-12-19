@@ -51,6 +51,7 @@ test("searchStocks: empty query or missing data returns []", () => {
 
 test("searchPages: matches label, then description", () => {
   assert.equal(Shell.searchPages("跳空", Shell.NAV)[0].href, "gap");
+  assert.equal(Shell.searchPages("縮量回踩", Shell.NAV)[0].href, "bollinger-screener");
   assert.ok(Shell.searchPages("VCP", Shell.NAV).some((p) => p.href === "vcp"));
 });
 

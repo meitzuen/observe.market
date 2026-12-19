@@ -53,7 +53,7 @@
 | 工具 | `watchlist-sync` | 自選股工具：國泰自選股匯出檔（.dsl）轉成富邦匯入檔（.ins），可合併富邦現有自選股 |
 | 工具 | `dashboard` | 管理員登入後可設定全站配色、導覽順序與隱藏頁面 |
 
-新增頁面時，請在 `<head>` 的 `assets/ui.css` 後載入 `assets/theme.js`，並在 `docs/assets/shell.js` 的 `NAV` 加入對應項目。副標 `desc` 必須能在 200px 寬的選單卡片內完整顯示，最多兩行。
+新增頁面時，請在 `<head>` 的 `assets/ui.css` 後載入 `assets/theme.js`，並在 `docs/assets/shell.js` 的 `NAV` 加入對應項目。200px 寬的選單卡片必須完整顯示標題一行、副標 `desc` 一行。額外的搜尋詞可放入 `keywords`。
 
 管理員可在 `/dashboard` 的「全站配色」預覽五套深色主題或調整六種色碼。儲存後由 webservice.market 的 `/api/mktobs/site_config/theme` 提供全站設定（公開 GET、管理員 PUT）。還原預設後按儲存可清除自訂配色。讀取失敗時沿用上次成功取得的設定或預設配色。
 

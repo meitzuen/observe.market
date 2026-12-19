@@ -1,8 +1,7 @@
 (function (global) {
   "use strict";
 
-  // Single source of truth for site navigation. Keep each desc within two
-  // lines at the narrowest menu card width (200px), without truncation.
+  // At 200px, each card must fit one title line and one full subtitle line.
   const NAV = [
     {
       label: "市場",
@@ -20,7 +19,7 @@
       label: "選股",
       items: [
         { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
-        { href: "bollinger-screener", label: "布林選股", desc: "布林收斂、帶量突破、沿上軌走、縮量回踩與下軌反彈" },
+        { href: "bollinger-screener", label: "布林選股", desc: "收斂、突破等五種布林訊號", keywords: "布林收斂、帶量突破、沿上軌走、縮量回踩與下軌反彈" },
         { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
         { href: "wantgoo", label: "玩股基本面", desc: "玩股網基本面數據排行" },
         { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },
@@ -30,7 +29,7 @@
     {
       label: "技術",
       items: [
-        { href: "tech-signals", label: "技術訊號", desc: "新高突破、RSI(2) 超跌與 NR7 突破" },
+        { href: "tech-signals", label: "技術訊號", desc: "新高突破、RSI 超跌與 NR7", keywords: "RSI(2) 超跌與 NR7 突破" },
         { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底與頭肩頂型態選股" },
         { href: "vcp", label: "VCP型態", desc: "股價波動收縮型態選股" },
         { href: "gap", label: "跳空缺口", desc: "開盤跳空強弱勢個股" },
@@ -106,7 +105,7 @@
         else if (label.startsWith(q)) score = 80;
         else if (label.includes(q)) score = 60;
         else if (file.includes(q)) score = 40;
-        else if (desc.includes(q)) score = 20;
+        else if (desc.includes(q) || normalize(it.keywords).includes(q)) score = 20;
         if (score)
           out.push({ score, href: it.href, label: it.label, desc: it.desc, group: g.label });
       }),

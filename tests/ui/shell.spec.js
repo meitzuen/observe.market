@@ -33,7 +33,7 @@ test.describe("desktop shell", () => {
     await expect(strategy).toBeFocused();
   });
 
-  test("every nav subtitle fits two lines even at minimum card width", async ({ page }) => {
+  test("each nav title and subtitle fits one full line at minimum card width", async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 800 });
     await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
     const failures = await page.evaluate(async () => {
@@ -43,13 +43,13 @@ test.describe("desktop shell", () => {
         panel.hidden = false;
         for (const card of panel.querySelectorAll(".mega-item")) {
           card.style.width = "200px";
-          const subtitle = card.querySelector("span");
-          const maxHeight = Math.ceil(2 * parseFloat(getComputedStyle(subtitle).lineHeight));
-          // Check the full copy as well as the CSS limit on future long text.
-          if (subtitle.scrollHeight > maxHeight || subtitle.scrollWidth > subtitle.clientWidth)
-            errors.push(subtitle.textContent);
-          subtitle.textContent = "測試".repeat(50);
-          if (subtitle.clientHeight > maxHeight) errors.push(card.href);
+          for (const line of card.querySelectorAll("b, span")) {
+            const maxHeight = Math.ceil(parseFloat(getComputedStyle(line).lineHeight));
+            if (line.scrollHeight > maxHeight || line.scrollWidth > line.clientWidth)
+              errors.push(line.textContent);
+            line.textContent = "測試".repeat(50);
+            if (line.clientHeight > maxHeight) errors.push(card.href);
+          }
         }
         panel.hidden = true;
       }
