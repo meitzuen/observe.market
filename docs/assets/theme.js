@@ -33,12 +33,16 @@
       if (colors) el.style.setProperty("--" + k, colors[k]);
       else el.style.removeProperty("--" + k);
     }
+    // The foreground must contrast with the actual fill, which can differ
+    // between the primary action and the long/short controls.
+    for (const k of ["accent", "up", "down"]) {
+      if (colors) el.style.setProperty("--on-" + k, luminance(colors[k]) > 0.179 ? "#000000" : "#ffffff");
+      else el.style.removeProperty("--on-" + k);
+    }
     if (colors) {
       el.dataset.palette = luminance(colors.surface) > 0.18 ? "light" : "dark";
-      el.style.setProperty("--on-accent", luminance(colors.accent) > 0.18 ? "#000000" : "#ffffff");
     } else {
       delete el.dataset.palette;
-      el.style.removeProperty("--on-accent");
     }
     if (el === root && meta) meta.content = (colors || defaults).bg;
   }

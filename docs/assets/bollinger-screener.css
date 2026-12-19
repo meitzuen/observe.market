@@ -8,10 +8,10 @@
 
 [data-mode="all"] { --color: var(--text); }
 [data-mode="squeeze"] { --color: var(--accent); }
-[data-mode="breakout"] { --color: #ff8186; }
+[data-mode="breakout"] { --color: var(--up); }
 [data-mode="ride"] { --color: var(--series-3); }
 [data-mode="pullback"] { --color: var(--down); }
-[data-mode="rebound"] { --color: #77baff; }
+[data-mode="rebound"] { --color: var(--series-2); }
 #modes {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

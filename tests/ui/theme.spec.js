@@ -5,6 +5,60 @@ const blue = {
   bg: "#07111f", surface: "#102139", text: "#e5f1ff", accent: "#70beff", up: "#ff8083", down: "#41dda3",
 };
 
+test("long and short controls choose text contrast independently of the accent", async ({ page }) => {
+  const colors = { ...blue, up: "#950022", down: "#aaffbb" };
+  await page.route(url, (r) => r.fulfill({ json: { colors } }));
+  for (const [path, prefix] of [["day-trade-calculator", "dir"], ["margin-calculator", "mode"]]) {
+    await page.goto("/" + path);
+    for (const [direction, text] of [["long", "rgb(255, 255, 255)"], ["short", "rgb(0, 0, 0)"]]) {
+      const tab = page.locator(`.${prefix}-${direction}`);
+      await tab.click();
+      await expect(tab).toHaveCSS("color", text);
+    }
+  }
+});
+
+test("heatmap follows custom up/down colors in the legend and tiles", async ({ page }) => {
+  const colors = { ...blue, up: "#00ff00", down: "#ff0000" };
+  await page.route(url, (r) => r.fulfill({ json: { colors } }));
+  await page.goto("/heatmap");
+  await expect(page.locator("#treemap .tile").first()).toBeVisible();
+  const backgrounds = (selector) => page.locator(selector).evaluateAll((els) =>
+    els.map((el) => getComputedStyle(el).backgroundColor));
+  const legend = await backgrounds(".legend i");
+  expect(new Set(legend).size).toBe(9);
+  const tiles = await backgrounds("#treemap .tile");
+  expect(tiles.some((c) => c !== legend[4] && legend.includes(c))).toBe(true);
+  await page.route(url, (r) => r.fulfill({ json: { colors: { ...colors, up: colors.down, down: colors.up } } }));
+  await page.reload();
+  await expect(page.locator("#treemap .tile").first()).toBeVisible();
+  expect(await backgrounds(".legend i")).toEqual(legend.reverse());
+});
+
+test("open momentum chart updates when site colors load late", async ({ page }) => {
+  let release;
+  const waiting = new Promise((resolve) => { release = resolve; });
+  await page.route(url, async (r) => {
+    await waiting;
+    await r.fulfill({ json: { colors: { ...blue, up: "#ff00ff", down: "#ff00ff" } } });
+  });
+  await page.goto("/momentum#s=trend&m=twse", { waitUntil: "domcontentloaded" });
+  try {
+    await page.locator('#result-list tr[data-id="2330"]').click();
+    await expect(page.locator("#chart-box canvas").first()).toBeVisible();
+  } finally {
+    release();
+  }
+  await expect.poll(() => page.locator("#chart-box canvas").evaluateAll((canvases) =>
+    canvases.some((canvas) => {
+      const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i] === 255 && pixels[i + 1] === 0 && pixels[i + 2] === 255) return true;
+      }
+      return false;
+    }))).toBe(true);
+});
+
 test("stock chart and period controls work with a published custom palette", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));

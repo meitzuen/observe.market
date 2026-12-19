@@ -77,6 +77,16 @@
 .map-caption, .theme-title, .theme-line { justify-content: space-between; }
 .map-caption { margin: 0 0 10px; min-height: 26px; }
 #size-toggle { margin-right: auto; padding: 2px 10px; }
+[data-palette] .map-panel {
+  --heat-down-10: color-mix(in srgb, var(--down) 10%, #202939);
+  --heat-down-20: color-mix(in srgb, var(--down) 20%, #192232);
+  --heat-down-30: color-mix(in srgb, var(--down) 30%, #121b2b);
+  --heat-down-40: color-mix(in srgb, var(--down) 40%, #0b1424);
+  --heat-up-10: color-mix(in srgb, var(--up) 10%, #202939);
+  --heat-up-20: color-mix(in srgb, var(--up) 20%, #192232);
+  --heat-up-30: color-mix(in srgb, var(--up) 30%, #121b2b);
+  --heat-up-40: color-mix(in srgb, var(--up) 40%, #0b1424);
+}
 .legend { font: 600 12px var(--font-num); gap: 2px; }
 .legend i { width: 18px; height: 9px; }
 .legend i:first-child { border-radius: 4px 0 0 4px; margin-left: 4px; }

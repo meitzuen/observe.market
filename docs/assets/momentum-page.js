@@ -245,6 +245,10 @@
 
   // ---- K 線圖 --------------------------------------------------------------
   let chart = null;
+  let refreshColors = null;
+  window.addEventListener("site-theme-change", () => {
+    if ($("detail").open && refreshColors) refreshColors();
+  });
   async function showChart(id, market) {
     const dlg = $("detail");
     const row = state.rows.find((r) => r.id === id && r.market === market);
@@ -260,6 +264,7 @@
       const sigDates = new Set(((idx || {})[state.strategy] || {})[id] || []);
       if (row && row.new && state.date) sigDates.add(state.date);
       const box = $("chart-box");
+      refreshColors = null;
       if (chart) chart.remove();
       const c = window.ChartTheme ? window.ChartTheme.colors() : { up: "#e5484d", down: "#30a46c", tick: "#888", gridH: "#222" };
       chart = LightweightCharts.createChart(box, {
@@ -277,11 +282,20 @@
       vol.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
       const data = bars.filter((b) => b.close > 0);
       candles.setData(data.map((b) => ({ time: b.date, open: b.open, high: b.high, low: b.low, close: b.close })));
-      vol.setData(data.map((b) => ({ time: b.date, value: b.volume, color: b.close >= b.open ? c.up + "88" : c.down + "88" })));
       const have = new Set(data.map((b) => b.date));
-      candles.setMarkers(
-        [...sigDates].filter((d) => have.has(d)).sort().map((d) => ({ time: d, position: "belowBar", color: c.seriesA || "#F5B544", shape: "arrowUp", text: d === state.date ? "今日訊號" : "訊號" })),
-      );
+      function paintSeries(colors) {
+        vol.setData(data.map((b) => ({ time: b.date, value: b.volume, color: (b.close >= b.open ? colors.up : colors.down) + "88" })));
+        candles.setMarkers(
+          [...sigDates].filter((d) => have.has(d)).sort().map((d) => ({ time: d, position: "belowBar", color: colors.seriesA || "#F5B544", shape: "arrowUp", text: d === state.date ? "今日訊號" : "訊號" })),
+        );
+      }
+      paintSeries(c);
+      refreshColors = () => {
+        const colors = ChartTheme.colors();
+        chart.applyOptions({ layout: { textColor: colors.tick }, grid: { horzLines: { color: colors.gridH } } });
+        candles.applyOptions({ upColor: colors.up, downColor: colors.down, wickUpColor: colors.up, wickDownColor: colors.down });
+        paintSeries(colors);
+      };
       chart.timeScale().fitContent();
       $("detail-note").textContent = `▲ 標記為「${state.cfg.strategies[state.strategy].label}」預設參數下的訊號日（由不符合轉為符合）；K 線為原始價格。訊號依收盤價計算，最早於下一交易日進場。`;
     } catch (e) {

@@ -188,7 +188,15 @@
       </tr>`).join("")}</tbody></table></div>`;
   }
 
-  const palette = ["#08734f", "#11614c", "#175043", "#203f3c", "#303c52", "#573040", "#803345", "#a53547", "#c83043"];
+  // Map and legend share the same scale. Darken even bright custom colors
+  // so the white labels remain legible, including on a light page.
+  const palette = ["#08734f", "#11614c", "#175043", "#203f3c", "#303c52", "#573040", "#803345", "#a53547", "#c83043"]
+    .map((fallback, i) => {
+      if (i === 4) return fallback;
+      const direction = i < 4 ? "down" : "up";
+      const weight = Math.abs(i - 4) * 10;
+      return `var(--heat-${direction}-${weight}, ${fallback})`;
+    });
   function color(pct) {
     if (pct == null) return "#202939";
     const n = Math.abs(pct);

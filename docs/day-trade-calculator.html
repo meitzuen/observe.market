@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/ui.css?v=nav1line" />
-    <script src="assets/theme.js?v=e2ead8a"></script>
+    <script src="assets/theme.js?v=palette2"></script>
     <style>
       .calc-grid {
         align-items: start;
@@ -74,13 +74,13 @@
       .tab-btn.dir-long.dir-active {
         background: var(--up);
         border-color: var(--up);
-        color: var(--on-accent);
+        color: var(--on-up, var(--on-accent));
       }
 
       .tab-btn.dir-short.dir-active {
         background: var(--down);
         border-color: var(--down);
-        color: var(--on-accent);
+        color: var(--on-down, var(--on-accent));
       }
 
       /* Price / qty inputs with suffix */
