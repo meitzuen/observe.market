@@ -47,7 +47,7 @@ for (const file of pages) {
       await expect(page.locator("#site-header .brand")).toBeVisible();
       await expect(page.locator("#site-header .site-nav")).toHaveCount(1);
       await expect(page.locator("#site-footer")).toHaveCount(1);
-      await expect(page.locator('link[href$="assets/ui.css"]')).toHaveCount(1);
+      await expect(page.locator('link[href="assets/ui.css"], link[href^="assets/ui.css?"]')).toHaveCount(1);
       await expect(
         page.locator('link[href*="nerd-grid"], script[src*="nerd-grid"]'),
       ).toHaveCount(0);
