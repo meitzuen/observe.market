@@ -46,6 +46,31 @@
   --s6: 32px;
 }
 
+/* Shared by the published theme and the dashboard's isolated preview. */
+[data-palette] {
+  color-scheme: dark;
+  --bg-glow: color-mix(in srgb, var(--bg), var(--accent) 7%);
+  --surface-2: color-mix(in srgb, var(--bg), var(--surface) 30%);
+  --border: color-mix(in srgb, var(--surface), var(--text) 14%);
+  --border-strong: color-mix(in srgb, var(--surface), var(--text) 25%);
+  --text-muted: color-mix(in srgb, var(--surface), var(--text) 75%);
+  --text-subtle: color-mix(in srgb, var(--surface), var(--text) 56%);
+  --accent-hover: color-mix(in srgb, var(--accent), var(--text) 15%);
+  --accent-soft: color-mix(in srgb, var(--surface), var(--accent) 12%);
+  --up-soft: color-mix(in srgb, var(--surface), var(--up) 10%);
+  --down-soft: color-mix(in srgb, var(--surface), var(--down) 10%);
+  --warn-soft: color-mix(in srgb, var(--surface), var(--warn) 10%);
+  --hover: color-mix(in srgb, var(--surface), var(--text) 7%);
+  --grid-h: color-mix(in srgb, var(--text) 10%, transparent);
+  --grid-v: color-mix(in srgb, var(--text) 6%, transparent);
+}
+[data-palette="light"] {
+  color-scheme: light;
+  --warn: #975507;
+  --series-2: #2563ae;
+  --series-3: #7c3baa;
+}
+
 /* ---- base ---------------------------------------------------------------- */
 *,
 *::before,
@@ -683,6 +708,12 @@ tbody tr:hover td {
   font-weight: 600;
 }
 .mega-item span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -712,7 +743,7 @@ tbody tr:hover td {
   font-size: 14px;
   line-height: 1;
 }
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .search-btn .search-text,
   .search-btn kbd {
     display: none;
@@ -766,7 +797,7 @@ tbody tr:hover td {
   justify-content: center;
   align-items: flex-start;
   padding-top: 12vh;
-  background: rgba(20, 30, 60, 0.4);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
 }
 .search-overlay[hidden] {
   display: none;
@@ -884,7 +915,7 @@ tbody tr:hover td {
 
 /* ---- 夜盤終端 accents ----------------------------------------------------- */
 #site-header {
-  background: rgba(14, 21, 36, 0.86);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }

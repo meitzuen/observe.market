@@ -280,7 +280,7 @@
       vol.setData(data.map((b) => ({ time: b.date, value: b.volume, color: b.close >= b.open ? c.up + "88" : c.down + "88" })));
       const have = new Set(data.map((b) => b.date));
       candles.setMarkers(
-        [...sigDates].filter((d) => have.has(d)).sort().map((d) => ({ time: d, position: "belowBar", color: "#F5B544", shape: "arrowUp", text: d === state.date ? "今日訊號" : "訊號" })),
+        [...sigDates].filter((d) => have.has(d)).sort().map((d) => ({ time: d, position: "belowBar", color: c.seriesA || "#F5B544", shape: "arrowUp", text: d === state.date ? "今日訊號" : "訊號" })),
       );
       chart.timeScale().fitContent();
       $("detail-note").textContent = `▲ 標記為「${state.cfg.strategies[state.strategy].label}」預設參數下的訊號日（由不符合轉為符合）；K 線為原始價格。訊號依收盤價計算，最早於下一交易日進場。`;

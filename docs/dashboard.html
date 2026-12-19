@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/ui.css" />
+    <script src="assets/theme.js"></script>
     <style>
       .auth-card {
         max-width: 480px;
@@ -55,6 +56,124 @@
 
       .nav-order {
         margin-top: var(--s4);
+      }
+
+      #theme-controls {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+
+      .theme-presets, .theme-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+        gap: var(--s2);
+        margin-top: var(--s4);
+      }
+
+      .theme-preset {
+        padding: 10px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .theme-preset[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+
+      .theme-preset[aria-pressed="true"]::after {
+        content: "✓";
+        float: right;
+        color: var(--accent);
+      }
+
+      .theme-swatch {
+        display: block;
+        height: 22px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        background: linear-gradient(to right, var(--surface) 46%, var(--accent) 46% 72%,
+          var(--text) 72% 84%, var(--up) 84% 92%, var(--down) 92%);
+      }
+
+      .theme-editor {
+        display: grid;
+        gap: var(--s4);
+        align-items: center;
+        grid-template-columns: 3fr 2fr;
+        margin-top: var(--s4);
+      }
+
+      .theme-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 0;
+        gap: var(--s3);
+      }
+
+      .theme-field {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 0 var(--s2);
+        align-items: center;
+      }
+
+      .theme-field label {
+        grid-column: 1 / -1;
+        margin-bottom: var(--s1);
+        color: var(--text-muted);
+      }
+
+      .theme-field input {
+        width: 100%;
+        min-width: 0;
+        height: 36px;
+        padding: 4px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        color: var(--text);
+        font: 14px monospace;
+      }
+
+      .theme-field input[type="color"] { cursor: pointer; }
+      .theme-field input[aria-invalid="true"] { border-color: var(--up); }
+      #theme-preview {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: var(--s3);
+        border-radius: var(--radius-lg);
+      }
+      .theme-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--s2);
+      }
+      .theme-row + .theme-row { margin-top: var(--s2); }
+      #theme-preview .card { padding: var(--s3); }
+      #theme-preview .btn { pointer-events: none; }
+      #theme-preview .theme-row > div { flex: 1 0 100%; }
+      @media (min-width: 1120px) {
+        #theme-preview .theme-row > div { flex-basis: auto; }
+      }
+      #theme-status { margin: 0; }
+      #theme-status.err { color: var(--warn); }
+      @media (max-width: 860px) {
+        .theme-editor { grid-template-columns: 1fr; }
+        .theme-presets { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+        .theme-fields { grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); }
+      }
+      @media (max-width: 417px) {
+        .theme-preset:last-child { grid-column: 1 / -1; }
       }
 
       .no-groups {
@@ -164,6 +283,34 @@
           <button class="btn btn-secondary" type="button" id="logout-btn">登出</button>
         </div>
       </div>
+      <section class="card" id="site-theme" hidden aria-labelledby="theme-title">
+        <h2 class="card-title" id="theme-title">全站配色</h2>
+        <p class="page-subtitle">選一套配色或自訂色碼。儲存前只有你能預覽，儲存後所有訪客下次載入頁面就會看到新配色。</p>
+        <fieldset id="theme-controls" disabled aria-label="調整全站配色">
+          <div class="theme-presets" id="theme-presets"></div>
+          <div class="theme-editor">
+            <div id="theme-fields" class="theme-fields"></div>
+            <div id="theme-preview" aria-label="配色預覽">
+              <div class="theme-row"><strong>配色預覽</strong><span class="badge badge-accent">示意資料</span></div>
+              <div class="card theme-row">
+                <div><strong>精選類股</strong><div class="page-subtitle">今日漲跌幅</div></div>
+                <span class="pill pill-up">▲ 2.36%</span>
+                <span class="pill pill-down">▼ 1.08%</span>
+                <span class="btn btn-primary">查看</span>
+              </div>
+            </div>
+          </div>
+          <div class="auth-actions">
+            <button class="btn btn-primary" type="button" id="theme-save" disabled>儲存全站配色</button>
+            <button class="btn" type="button" id="theme-revert" disabled>取消變更</button>
+            <button class="btn btn-secondary" type="button" id="theme-default">還原預設</button>
+          </div>
+        </fieldset>
+        <div class="auth-actions">
+          <div id="theme-status" class="no-status" role="status">載入配色中…</div>
+          <button id="theme-retry" type="button" hidden>重新載入</button>
+        </div>
+      </section>
       <div class="card nav-order" id="nav-order" hidden>
         <h2 class="card-title">選單順序與隱藏</h2>
         <p class="page-subtitle">調整頂部選單的類別與各類別內頁面順序，或把頁面從選單與搜尋中隱藏（網址仍可直接開啟；類別內頁面全部隱藏時該類別也不顯示）。儲存後所有訪客下次載入頁面即套用。</p>
@@ -180,6 +327,7 @@
     <script src="assets/data.js"></script>
     <script src="assets/shell.js"></script>
     <script src="assets/auth.js"></script>
+    <script src="assets/dashboard-theme.js"></script>
     <script>
       const $ = (id) => document.getElementById(id);
 
@@ -187,6 +335,7 @@
         $("auth-loading").hidden = which !== "loading";
         $("auth-logged-out").hidden = which !== "out";
         $("auth-logged-in").hidden = which !== "in";
+        $("site-theme").hidden = which !== "in";
         $("nav-order").hidden = which !== "in";
         if (which !== "error") $("auth-state").innerHTML = "";
       }
@@ -220,6 +369,7 @@
           showAuthError("");
           $("user-email").textContent = me.email; // text, never HTML
           show("in");
+          ThemeEditor.open();
           loadOrder();
         } else {
           show("out");

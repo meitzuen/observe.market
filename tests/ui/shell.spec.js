@@ -17,18 +17,45 @@ test.describe("desktop shell", () => {
     test.skip(testInfo.project.name !== "desktop");
   });
 
-  test("renders six groups and opens/closes a mega-menu", async ({ page }) => {
+  test("renders the new groups and opens/closes a mega-menu", async ({ page }) => {
     await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
     const buttons = page.locator("#site-header .nav-group-btn");
-    await expect(buttons).toHaveCount(6);
-    const strategy = buttons.nth(1);
+    await expect(buttons).toHaveText(["市場", "選股", "技術", "策略", "權證", "當沖", "工具"]);
+    const strategy = buttons.nth(3);
     await strategy.click();
     await expect(strategy).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#mega-1 .mega-item")).toHaveCount(14);
+    await expect(page.locator("#mega-3 .mega-item b")).toHaveText([
+      "策略回測", "布林回測", "動能策略", "處置策略", "飆股", "策略研究",
+    ]);
     await page.keyboard.press("Escape");
     await expect(strategy).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("#mega-1")).toBeHidden();
+    await expect(page.locator("#mega-3")).toBeHidden();
     await expect(strategy).toBeFocused();
+  });
+
+  test("every nav subtitle fits two lines even at minimum card width", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 800 });
+    await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
+    const failures = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const errors = [];
+      for (const panel of document.querySelectorAll("#site-header .mega")) {
+        panel.hidden = false;
+        for (const card of panel.querySelectorAll(".mega-item")) {
+          card.style.width = "200px";
+          const subtitle = card.querySelector("span");
+          const maxHeight = Math.ceil(2 * parseFloat(getComputedStyle(subtitle).lineHeight));
+          // Check the full copy as well as the CSS limit on future long text.
+          if (subtitle.scrollHeight > maxHeight || subtitle.scrollWidth > subtitle.clientWidth)
+            errors.push(subtitle.textContent);
+          subtitle.textContent = "測試".repeat(50);
+          if (subtitle.clientHeight > maxHeight) errors.push(card.href);
+        }
+        panel.hidden = true;
+      }
+      return errors;
+    });
+    expect(failures).toEqual([]);
   });
 
   test("Ctrl+K search finds a stock and Enter navigates to stock.html?id=", async ({ page }) => {
@@ -45,8 +72,10 @@ test.describe("desktop shell", () => {
     await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
     await page.locator("[data-open-search]").click();
     await page.locator("#search-input").fill("跳空");
+    await expect(page.locator(".search-item .si-tag").first()).toHaveText("技術");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/gap$/);
+    await expect(page.locator(".nav-group-btn.active")).toHaveText("技術");
   });
 
   test("lowercase letter-suffixed code is found", async ({ page }) => {
@@ -176,7 +205,7 @@ test.describe("desktop shell", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.route("**/data/manifest.json", (r) => r.fulfill({ status: 404, body: "no" }));
     await page.goto("/ui-gallery.html", { waitUntil: "networkidle" });
-    await expect(page.locator("#site-header .nav-group-btn")).toHaveCount(6);
+    await expect(page.locator("#site-header .nav-group-btn")).toHaveCount(7);
     await expect(page.locator(".footer-asof")).toHaveText("資料日期暫時無法取得");
     expect(errors).toEqual([]);
   });
@@ -230,6 +259,11 @@ test.describe("mobile shell", () => {
     await page.locator(".nav-toggle").click();
     await expect(page.locator("#site-drawer")).toBeVisible();
     await expect(page.locator("#site-drawer a").first()).toBeVisible();
+    await page.locator("#site-drawer summary", { hasText: "技術" }).click();
+    await page.locator('#site-drawer a[href="gap"]').click();
+    await page.locator(".nav-toggle").click();
+    await expect(page.locator("#site-drawer details[open] summary")).toHaveText("技術");
+    await expect(page.locator("#site-drawer a.active")).toHaveText("跳空缺口");
   });
 
   test("drawer closes when the viewport widens to desktop", async ({ page }) => {

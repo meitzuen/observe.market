@@ -643,4 +643,7 @@ function renderChart(data) {
   });
 }
 
+window.addEventListener("site-theme-change", () => {
+  if (chart) renderChart(indexData);
+});
 init();

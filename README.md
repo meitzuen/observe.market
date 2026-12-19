@@ -15,38 +15,47 @@
 
 ## 功能一覽
 
-網站導覽列依用途分成六類（頁面檔名皆在 `docs/` 下）。
+網站導覽列依用途分成七類（頁面檔名皆在 `docs/` 下）。
 
 | 分類 | 頁面 | 說明 |
 |---|---|---|
 | 市場 | `index`、`twse`、`tpex` | 上市＋上櫃整合大盤、單一市場大盤與個股行情；Chart.js 趨勢圖、搜尋、價格與成交量篩選 |
 | 市場 | `heatmap` | 產業與個股熱力圖、熱門題材（`heatmap?view=themes`）。可切換交易日、市場、當日／5 日／20 日，依估算成交額或漲跌排序，點選族群查看成分股。 |
+| 市場 | `breadth` | 市場寬度與漲跌家數 |
+| 市場 | `punish` | 最新處置股票名單 |
 | 市場 | `econ-calendar` | 經濟行事曆：FOMC、CPI、非農、PCE、央行會議、台美股休市、期貨結算、月營收截止與重要財報（台北時間）。月曆／清單、類別與重要度篩選、下載或訂閱 .ics。資料來自 webservice.market `/api/mktobs/econ_calendar`；管理者登入後可上傳 JSON／CSV、觸發規則與 BLS 自動更新。API 連不到時改用 `docs/assets/econ-calendar-seed.json` |
 | 市場 | `stock` | 個股歷史走勢與近期成交明細（從任一股票代號進入） |
-| 策略 | `gap` | 跳空缺口：Gap Jump／Gap Drop 強弱勢個股 |
-| 策略 | `vcp` | 依 Mark Minervini 的 VCP（Volatility Contraction Pattern）篩選收縮型態 |
-| 策略 | `head-shoulders` | 頭肩底／頭肩頂型態選股 |
-| 策略 | `volume-candle` | 爆量長紅 K／長黑 K |
-| 策略 | `tech-signals` | 技術訊號：新高帶量突破、多頭中 RSI(2) 超跌、NR7 窄幅突破 |
-| 策略 | `momentum` | 動能策略：趨勢（Trend Template）、帶量突破、量能（爆量長紅／吸籌）、RSI(2) 均值回歸。參數可調（`docs/assets/momentum-config.json`）、個股 K 線標訊號日，並列出與基準比較的歷史績效 |
-| 策略 | `surge` | 飆股分析：起漲日後漲到各門檻所需交易日 |
-| 策略 | `punish` | 最新處置股票名單 |
-| 策略 | `wantgoo` | Wantgoo 基本面排行 |
-| 策略 | `bollinger` | 布林通道回測：收盤在「月線～上軌」或「下軌～月線」，觀察期間內回測邊界至少 N 次） |
-| 策略 | `volatility` | 區間日／年化波動率與期間漲跌 |
-| 策略 | `backtest` | 各策略訊號的事後報酬與回撤 |
-| 權證 | `warrant-filter`、`premium-warrant` | 權證篩選器、精選權證 |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
-| 選股 | `industry-research` | 高價股研究總表 |
+| 選股 | `wantgoo` | Wantgoo 基本面排行 |
 | 選股 | `industry-classification` | 產業分類與概念股查詢 |
+| 選股 | `industry-research` | 高價股研究總表 |
+| 技術 | `tech-signals` | 技術訊號：新高帶量突破、多頭中 RSI(2) 超跌、NR7 窄幅突破 |
+| 技術 | `head-shoulders` | 頭肩底／頭肩頂型態選股 |
+| 技術 | `vcp` | 依 Mark Minervini 的 VCP（Volatility Contraction Pattern）篩選收縮型態 |
+| 技術 | `gap` | 跳空缺口：Gap Jump／Gap Drop 強弱勢個股 |
+| 技術 | `volume-candle` | 爆量長紅 K／長黑 K |
+| 技術 | `volatility` | 區間日／年化波動率與期間漲跌 |
+| 策略 | `backtest` | 各策略訊號的事後報酬與回撤 |
+| 策略 | `bollinger` | 布林通道回測：收盤在「月線～上軌」或「下軌～月線」，觀察期間內回測邊界至少 N 次） |
+| 策略 | `momentum` | 動能策略：趨勢（Trend Template）、帶量突破、量能（爆量長紅／吸籌）、RSI(2) 均值回歸。參數可調（`docs/assets/momentum-config.json`）、個股 K 線標訊號日，並列出與基準比較的歷史績效 |
+| 策略 | `disposal` | 可能處置名單、觸發價與歷史表現 |
+| 策略 | `surge` | 飆股分析：起漲日後漲到各門檻所需交易日 |
+| 策略 | `research` | 各策略的回測研究報告 |
+| 權證 | `warrant-filter`、`premium-warrant` | 權證篩選器、精選權證 |
+| 當沖 | `day-trade-calculator`、`xiaoge-strategy` | 當沖損益與成本試算、小哥策略當沖選股（多方／空方） |
 | 工具 | `bookmark`、`portfolio` | 常用連結、持股損益試算 |
-| 管理 | `dashboard` | Google 登入（白名單）後才能使用新增／編輯／刪除等管理功能 |
 | 工具 | `margin-calculator` | 融資融券維持率與追繳價試算 |
+| 工具 | `gain-calculator` | 連續漲跌後的股價試算 |
+| 工具 | `fire` | FIRE 退休試算 |
 | 工具 | `screenshot-ocr` | 從截圖辨識台股代號與名稱 |
 | 工具 | `watchlist-sync` | 自選股工具：國泰自選股匯出檔（.dsl）轉成富邦匯入檔（.ins），可合併富邦現有自選股 |
-| 當沖 | `day-trade-calculator`、`xiaoge-strategy` | 當沖損益與成本試算、小哥策略當沖選股（多方／空方） |
+| 工具 | `dashboard` | 管理員登入後可設定全站配色、導覽順序與隱藏頁面 |
+
+新增頁面時，請在 `<head>` 的 `assets/ui.css` 後載入 `assets/theme.js`，並在 `docs/assets/shell.js` 的 `NAV` 加入對應項目。副標 `desc` 必須能在 200px 寬的選單卡片內完整顯示，最多兩行。
+
+管理員可在 `/dashboard` 的「全站配色」預覽五套深色主題或調整六種色碼。儲存後由 webservice.market 的 `/api/mktobs/site_config/theme` 提供全站設定（公開 GET、管理員 PUT）。還原預設後按儲存可清除自訂配色。讀取失敗時沿用上次成功取得的設定或預設配色。
 
 另外：全站搜尋（⌘K / Ctrl+K）、「資料截至」提示、手機版版面，以及不在導覽中的元件展示頁 `ui-gallery`。
 

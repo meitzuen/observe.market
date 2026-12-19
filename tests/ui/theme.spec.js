@@ -1,0 +1,105 @@
+const { test, expect } = require("@playwright/test");
+const url = "**/data/theme.json";
+const token = "e30." + Buffer.from(JSON.stringify({ exp: 4102444800 })).toString("base64url") + ".sig";
+const blue = {
+  bg: "#07111f", surface: "#102139", text: "#e5f1ff", accent: "#70beff", up: "#ff8083", down: "#41dda3",
+};
+
+async function signIn(page) {
+  await page.addInitScript((t) => localStorage.setItem("mktobs_id_token", t), token);
+  await page.route("**/api/mktobs/auth/me", (r) => r.fulfill({
+    headers: { "access-control-allow-origin": "*" }, json: { email: "admin@example.com", admin: true },
+  }));
+  await page.goto("/dashboard");
+  await expect(page.locator("#site-theme")).toBeVisible();
+}
+
+test("admin previews, publishes to a new visitor and restores defaults", async ({ page, browser }) => {
+  let data = { colors: null };
+  await page.route(url, (r) => {
+    if (r.request().method() === "PUT") {
+      expect(r.request().headers().authorization).toBe("Bearer " + token);
+      data = r.request().postDataJSON();
+    }
+    return r.fulfill({ json: data });
+  });
+  await signIn(page);
+  await expect(page.locator(".theme-preset")).toHaveCount(5);
+  for (const button of await page.locator(".theme-preset").all()) {
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#theme-status")).not.toHaveClass(/err/);
+  }
+  await page.getByRole("button", { name: "深海冰藍" }).click();
+  await expect(page.locator("#theme-preview")).toHaveCSS("background-color", "rgb(7, 17, 31)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 13, 22)");
+  expect(data.colors).toBeNull();
+  await page.locator("#theme-save").click();
+  await expect(page.locator("#theme-status")).toHaveText("已儲存全站配色");
+  expect(data.colors).toEqual(blue);
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(7, 17, 31)");
+  const visitor = await browser.newPage();
+  try {
+    await visitor.route(url, (r) => r.fulfill({ json: data }));
+    await visitor.goto(new URL("/ui-gallery", page.url()).href);
+    await expect(visitor.locator("body")).toHaveCSS("background-color", "rgb(7, 17, 31)");
+    expect(await visitor.evaluate(() => ChartTheme.colors().seriesA)).toBe(blue.accent);
+    await page.locator("#theme-default").click();
+    await page.locator("#theme-save").click();
+    await expect(page.locator("#theme-status")).toHaveText("已儲存全站配色");
+    expect(data.colors).toBeNull();
+    await visitor.reload();
+    await expect(visitor.locator("body")).toHaveCSS("background-color", "rgb(9, 13, 22)");
+    expect(await visitor.evaluate(() => localStorage.getItem("mktobs_theme"))).toBeNull();
+  } finally {
+    await visitor.close();
+  }
+});
+
+test("admin can correct invalid input, retry reads and cancel a failed save", async ({ page }) => {
+  let fail = true;
+  await page.route(url, (r) => fail || r.request().method() === "PUT"
+    ? r.fulfill({ status: 503 }) : r.fulfill({ json: { colors: blue } }));
+  await signIn(page);
+  await expect(page.locator("#theme-retry")).toBeVisible();
+  fail = false;
+  await page.locator("#theme-retry").click();
+  const hex = page.getByLabel("主色色碼");
+  await expect(hex).toHaveValue("#70BEFF");
+  await hex.fill("#bad");
+  await expect(page.locator("#theme-save")).toBeDisabled();
+  await hex.fill("ff9900");
+  await expect(page.locator("#picker-accent")).toHaveValue("#ff9900");
+  await page.locator("#theme-save").click();
+  await expect(page.locator("#theme-status")).toContainText("儲存失敗");
+  await expect(hex).toHaveValue("#FF9900");
+  await page.locator("#theme-revert").click();
+  await expect(hex).toHaveValue("#70BEFF");
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("invalid server colors keep the cached palette and do not expose admin controls", async ({ page }) => {
+  await page.addInitScript((colors) => localStorage.setItem("mktobs_theme", JSON.stringify({ colors })), blue);
+  await page.route(url, (r) => r.fulfill({ json: { colors: { ...blue, bg: "url(x)" } } }));
+  await page.goto("/dashboard", { waitUntil: "networkidle" });
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(7, 17, 31)");
+  await expect(page.locator("#site-theme")).toBeHidden();
+});
+
+test("a late response repaints an already rendered market chart", async ({ page }) => {
+  let release;
+  const waiting = new Promise((resolve) => { release = resolve; });
+  await page.route(url, async (r) => {
+    await waiting;
+    await r.fulfill({ json: { colors: blue } });
+  });
+  await page.goto("/twse", { waitUntil: "domcontentloaded" });
+  const line = () => page.evaluate(() => window.Chart?.getChart("indexChart")?.data.datasets[0].borderColor);
+  try {
+    await expect.poll(line).toBe("#f5b544");
+  } finally {
+    release();
+  }
+  await expect.poll(line).toBe(blue.accent);
+});

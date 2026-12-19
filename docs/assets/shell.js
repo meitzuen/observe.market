@@ -1,7 +1,8 @@
 (function (global) {
   "use strict";
 
-  // Single source of truth for site navigation. Adding a page = one entry.
+  // Single source of truth for site navigation. Keep each desc within two
+  // lines at the narrowest menu card width (200px), without truncation.
   const NAV = [
     {
       label: "市場",
@@ -10,27 +11,42 @@
         { href: "twse", label: "上市", desc: "上市大盤與個股行情" },
         { href: "tpex", label: "上櫃", desc: "上櫃大盤與個股行情" },
         { href: "heatmap", label: "市場熱力圖", desc: "熱門題材、產業與個股量價排行" },
-        { href: "breadth", label: "市場寬度", desc: "上市櫃漲跌參與廣度與內部健康度" },
+        { href: "breadth", label: "市場寬度", desc: "上市櫃漲跌家數與市場健康度" },
+        { href: "punish", label: "處置股", desc: "最新處置股票名單" },
         { href: "econ-calendar", label: "經濟行事曆", desc: "台美股關鍵經濟數據" },
+      ],
+    },
+    {
+      label: "選股",
+      items: [
+        { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
+        { href: "bollinger-screener", label: "布林選股", desc: "布林收斂、帶量突破、沿上軌走、縮量回踩與下軌反彈" },
+        { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
+        { href: "wantgoo", label: "玩股基本面", desc: "玩股網基本面數據排行" },
+        { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },
+        { href: "industry-research", label: "高價股研究", desc: "高價股的業務、產品與競爭對手" },
+      ],
+    },
+    {
+      label: "技術",
+      items: [
+        { href: "tech-signals", label: "技術訊號", desc: "新高突破、RSI(2) 超跌與 NR7 突破" },
+        { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底與頭肩頂型態選股" },
+        { href: "vcp", label: "VCP型態", desc: "股價波動收縮型態選股" },
+        { href: "gap", label: "跳空缺口", desc: "開盤跳空強弱勢個股" },
+        { href: "volume-candle", label: "爆量紅黑K", desc: "爆量長紅與長黑 K 線個股" },
+        { href: "volatility", label: "區間波動率", desc: "日波動率、年化波動率與漲跌幅" },
       ],
     },
     {
       label: "策略",
       items: [
-        { href: "punish", label: "處置股", desc: "最新處置股票名單" },
-        { href: "disposal", label: "處置策略", desc: "可能處置與歷史表現" },
-        { href: "surge", label: "飆股", desc: "起漲日後漲到各門檻所需的交易日" },
-        { href: "volume-candle", label: "爆量紅黑K", desc: "爆量長紅/長黑K線個股" },
         { href: "backtest", label: "策略回測", desc: "策略訊號的事後報酬與回撤" },
-        { href: "gap", label: "跳空缺口", desc: "開盤跳空強弱勢個股" },
-        { href: "wantgoo", label: "玩股基本面", desc: "玩股網基本面數據排行" },
-        { href: "bollinger", label: "布林回測", desc: "布林軌道技術面分析指標" },
-        { href: "volatility", label: "區間波動率", desc: "區間日/年化波動率與漲跌" },
-        { href: "head-shoulders", label: "頭肩型態", desc: "頭肩底/頭肩頂型態選股" },
-        { href: "vcp", label: "VCP型態", desc: "收縮型態(VCP)選股" },
-        { href: "tech-signals", label: "技術訊號", desc: "新高突破、RSI(2) 超跌、NR7 突破" },
-        { href: "momentum", label: "動能策略", desc: "趨勢、突破、量能、均值回歸四種技術面篩選與績效" },
-        { href: "research", label: "策略研究", desc: "追漲停等策略題目的回測研究報告" },
+        { href: "bollinger", label: "布林回測", desc: "布林通道區間、開口與月線回踩" },
+        { href: "momentum", label: "動能策略", desc: "趨勢、突破、量能與均值回歸" },
+        { href: "disposal", label: "處置策略", desc: "處置預警、觸發價與歷史表現" },
+        { href: "surge", label: "飆股", desc: "起漲後達到各漲幅所需的交易日" },
+        { href: "research", label: "策略研究", desc: "追漲停等策略的回測研究報告" },
       ],
     },
     {
@@ -41,13 +57,10 @@
       ],
     },
     {
-      label: "選股",
+      label: "當沖",
       items: [
-        { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
-        { href: "bollinger-screener", label: "布林選股", desc: "布林收斂、帶量突破、沿上軌走、縮量回踩與下軌反彈" },
-        { href: "watchlist", label: "精選類股", desc: "我的自選股清單與即時價格" },
-        { href: "industry-research", label: "高價股研究", desc: "高價股的業務、產品與競爭對手" },
-        { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },
+        { href: "day-trade-calculator", label: "當沖計算機", desc: "當沖損益與成本試算" },
+        { href: "xiaoge-strategy", label: "小哥策略", desc: "小哥當沖策略選股" },
       ],
     },
     {
@@ -59,15 +72,8 @@
         { href: "gain-calculator", label: "漲跌幅計算機", desc: "連續n天漲跌後股價試算" },
         { href: "fire", label: "FIRE 退休試算", desc: "財富自由退休數字" },
         { href: "screenshot-ocr", label: "辨識工具", desc: "從截圖辨識台股代號與名稱" },
-        { href: "watchlist-sync", label: "自選股工具", desc: "國泰自選股匯出檔轉成富邦匯入檔" },
+        { href: "watchlist-sync", label: "自選股工具", desc: "國泰自選股轉成富邦匯入檔" },
         { href: "dashboard", label: "管理後台", desc: "Google 登入後使用管理功能" },
-      ],
-    },
-    {
-      label: "當沖",
-      items: [
-        { href: "day-trade-calculator", label: "當沖計算機", desc: "當沖損益與成本試算" },
-        { href: "xiaoge-strategy", label: "小哥策略", desc: "小哥當沖策略選股" },
       ],
     },
   ];
@@ -172,7 +178,11 @@
     const byLabel = new Map(groups.filter((g) => g && typeof g.label === "string").map((g) => [g.label, g]));
     const sortStable = (arr, r) =>
       arr.map((x, i) => [x, i]).sort((a, b) => r(a[0]) - r(b[0]) || a[1] - b[1]).map((p) => p[0]);
-    const groupRank = rank(groups.map((g) => g && g.label), (g) => g.label);
+    // Older dashboard saves included the full default group order. Upgrade
+    // that sequence only, preserving custom orders, item ranks and visibility.
+    const labels = groups.map((g) => g && g.label);
+    const oldDefault = labels.join("|") === "市場|策略|權證|選股|工具|當沖";
+    const groupRank = rank(oldDefault ? [] : labels, (g) => g.label);
     return sortStable(nav, groupRank).map((g) => {
       const o = byLabel.get(g.label);
       if (!o || !Array.isArray(o.items)) return markHidden(g);
