@@ -238,6 +238,73 @@
         color: var(--up);
       }
 
+      .rmd-settings {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s3) var(--s5);
+        margin-top: var(--s3);
+        padding: var(--s3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        font-size: 14px;
+      }
+      .rmd-settings label { display: inline-flex; align-items: center; gap: var(--s2); }
+      .rmd-settings input[type="checkbox"], .rmd-switch input { accent-color: var(--accent); width: 16px; height: 16px; }
+      #rmd-body.is-off .rmd-list { opacity: 0.55; }
+      .rmd-list { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); }
+      .rmd-item {
+        display: grid;
+        grid-template-columns: 28px 1fr auto auto;
+        align-items: start;
+        gap: var(--s2) var(--s3);
+        padding: var(--s2) var(--s3);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+      }
+      .rmd-item.is-off { border-left-color: var(--border-strong); }
+      .rmd-item.is-off .rmd-input { color: var(--text-muted); text-decoration: line-through; }
+      .rmd-num {
+        font-family: var(--font-num);
+        font-weight: 600;
+        color: var(--accent);
+        line-height: 36px;
+        text-align: center;
+      }
+      .rmd-item.is-off .rmd-num { color: var(--text-subtle); }
+      .rmd-input, .rmd-bulk {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 36px;
+        padding: 7px 10px;
+        resize: vertical;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        color: var(--text);
+        font: inherit;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .rmd-input:focus, .rmd-bulk:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .rmd-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); line-height: 36px; }
+      .rmd-ops { display: flex; gap: 4px; padding-top: 5px; }
+      .rmd-del:hover { color: var(--up); }
+      .rmd-empty { margin: 0; padding: var(--s4); text-align: center; color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+      .rmd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s3); }
+      .rmd-tools details { flex: 1 1 100%; }
+      .rmd-tools summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+      .rmd-bulk { min-height: 96px; margin-top: var(--s2); }
+      #rmd-count { color: var(--text-muted); font-size: 13px; margin-left: auto; }
+      @media (max-width: 560px) {
+        .rmd-item { grid-template-columns: 24px 1fr; }
+        .rmd-switch, .rmd-ops { grid-column: 2; }
+        .rmd-switch { line-height: 1.4; }
+        .rmd-ops { padding-top: 0; }
+      }
+
       .auth-error {
         margin-top: var(--s3);
         color: var(--up);
@@ -311,6 +378,42 @@
           <button id="theme-retry" type="button" hidden>重新載入</button>
         </div>
       </section>
+      <section class="card" id="reminders" hidden aria-labelledby="rmd-title">
+        <h2 class="card-title" id="rmd-title">交易提醒</h2>
+        <p class="page-subtitle">寫下給自己的交易紀律。逛網站時會隨機跳出一則在右下角，20 秒後自動收起（滑鼠移上去會暫停）。</p>
+        <div class="rmd-settings">
+          <label><input type="checkbox" id="rmd-enabled" /> 啟用隨機提醒</label>
+          <label>跳出頻率
+            <select id="rmd-interval">
+              <option value="0">每次開頁面</option>
+              <option value="10">最多每 10 分鐘一次</option>
+              <option value="30">最多每 30 分鐘一次</option>
+              <option value="60">最多每小時一次</option>
+              <option value="240">最多每 4 小時一次</option>
+              <option value="1440">每天一次</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="rmd-admin-only" /> 只在我登入時顯示（訪客看不到）</label>
+        </div>
+        <div id="rmd-body">
+          <ol class="rmd-list" id="rmd-list"></ol>
+          <div class="rmd-tools">
+            <button class="btn btn-secondary" type="button" id="rmd-add">＋ 新增一則</button>
+            <span id="rmd-count"></span>
+            <details id="rmd-bulk-box">
+              <summary>一次貼上多則</summary>
+              <textarea class="rmd-bulk" id="rmd-bulk" aria-label="一次貼上多則提醒" placeholder="一行一則，或用 1) 2) 3) 編號，例如：&#10;1) 月線以下不要做多，多是反彈居多。 2) 融資不要開太大，金額不要超過 100 萬。 3) 比特幣是領先指標"></textarea>
+              <div class="auth-actions"><button class="btn" type="button" id="rmd-bulk-add">拆成多則加入</button></div>
+            </details>
+          </div>
+        </div>
+        <div class="auth-actions">
+          <button class="btn btn-primary" type="button" id="rmd-save" disabled>儲存提醒</button>
+          <button class="btn btn-secondary" type="button" id="rmd-revert" disabled>取消變更</button>
+          <button class="btn" type="button" id="rmd-preview" disabled>預覽跳出效果</button>
+        </div>
+        <div class="no-status" id="rmd-status" role="status"></div>
+      </section>
       <div class="card nav-order" id="nav-order" hidden>
         <h2 class="card-title">選單順序與隱藏</h2>
         <p class="page-subtitle">調整頂部選單的類別與各類別內頁面順序，或把頁面從選單與搜尋中隱藏（網址仍可直接開啟；類別內頁面全部隱藏時該類別也不顯示）。儲存後所有訪客下次載入頁面即套用。</p>
@@ -325,9 +428,11 @@
     </main>
 
     <script src="assets/data.js"></script>
-    <script src="assets/shell.js?v=nav1line"></script>
+    <script src="assets/shell.js?v=rmd1"></script>
     <script src="assets/auth.js"></script>
     <script src="assets/dashboard-theme.js?v=e2ead8a"></script>
+    <script src="assets/reminders.js?v=rmd1"></script>
+    <script src="assets/dashboard-reminders.js?v=rmd1"></script>
     <script>
       const $ = (id) => document.getElementById(id);
 
@@ -337,6 +442,7 @@
         $("auth-logged-in").hidden = which !== "in";
         $("site-theme").hidden = which !== "in";
         $("nav-order").hidden = which !== "in";
+        $("reminders").hidden = which !== "in";
         if (which !== "error") $("auth-state").innerHTML = "";
       }
 
@@ -370,6 +476,7 @@
           $("user-email").textContent = me.email; // text, never HTML
           show("in");
           ThemeEditor.open();
+          ReminderEditor.open();
           loadOrder();
         } else {
           show("out");

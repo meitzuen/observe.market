@@ -524,6 +524,7 @@
         if (main && !main.id) main.id = "main";
         bindShortcuts();
         refreshNavOrder();
+        loadReminders();
       }
       mountFooter();
       loadManifestInfo();
@@ -566,6 +567,21 @@
         .then((r) => (r.ok ? r.json() : null))
         .then((order) => { if (order) setNavOrder(order); })
         .catch(() => { /* offline or API down: keep the current order */ });
+    }
+
+    // Trading reminders (admin-edited) pop up at random. The dashboard loads
+    // reminders.js itself for its preview, so nothing pops up while editing.
+    const REMINDERS_SRC = new URL(
+      "reminders.js?v=rmd1",
+      (document.currentScript && document.currentScript.src) || new URL("assets/", location.href),
+    ).href;
+    function loadReminders() {
+      if (currentPage() === "dashboard" || global.Reminders) return;
+      const s = document.createElement("script");
+      s.src = REMINDERS_SRC;
+      s.async = true;
+      s.onload = () => global.Reminders && global.Reminders.start();
+      document.head.appendChild(s);
     }
 
     api.mount = mount;

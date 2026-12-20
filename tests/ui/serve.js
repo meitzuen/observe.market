@@ -51,6 +51,15 @@ http
             .replace(/const NAV_ORDER_URL = "[^"]*";/, 'const NAV_ORDER_URL = "data/nav_order.json";'),
         );
       }
+      // Reminders also come from the live API; the fixture has none, so no pop-up
+      // covers other tests' screenshots. reminders.spec.js routes its own.
+      if (file === path.join(root, "assets", "reminders.js")) {
+        buf = Buffer.from(
+          buf
+            .toString()
+            .replace(/const REMINDERS_URL = "[^"]*";/, 'const REMINDERS_URL = "data/reminders.json";'),
+        );
+      }
       res
         .writeHead(200, {
           "content-type": types[path.extname(file)] || "application/octet-stream",
