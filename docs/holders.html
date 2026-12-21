@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大戶籌碼 | 當沖選股觀測站</title>
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css?v=nav1line" />
+    <script src="assets/theme.js?v=palette2"></script>
+    <style>
+      .hd-filters {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+      }
+      .hd-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+        align-items: center;
+      }
+      .hd-row .tabs {
+        margin-bottom: 0;
+      }
+      .hd-row-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        min-width: 3em;
+      }
+      .hd-search {
+        flex: 1 1 180px;
+        max-width: 260px;
+      }
+      .hd-note {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin: var(--s3) 0 0;
+        padding-left: 1.2em;
+      }
+      .hd-warn {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-top: var(--s3);
+        padding: var(--s3) var(--s4);
+        background: var(--warn-soft);
+        border-radius: var(--radius);
+      }
+      .hd-hint {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+      #hd-list tr {
+        cursor: pointer;
+      }
+      #hd-list tr.hd-sel td {
+        background: var(--accent-soft);
+      }
+      .hd-detail-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--s2);
+        align-items: baseline;
+      }
+      .hd-detail-meta {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: var(--s2) 0;
+      }
+      .hd-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s3);
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .hd-legend i {
+        display: inline-block;
+        width: 14px;
+        height: 3px;
+        margin-right: 4px;
+        vertical-align: middle;
+        border-radius: 2px;
+      }
+      .hd-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .hd-grid {
+        stroke: var(--border);
+        stroke-width: 1;
+      }
+      .hd-axis {
+        fill: var(--text-muted);
+        font-size: 11px;
+      }
+      .hd-b1000 {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.5;
+      }
+      .hd-dot {
+        fill: var(--accent);
+      }
+      .hd-b400 {
+        fill: none;
+        stroke: var(--series-2);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 3;
+      }
+      .hd-price {
+        fill: none;
+        stroke: var(--text-muted);
+        stroke-width: 1.5;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">大戶籌碼</h1>
+          <p class="page-subtitle">集保千張大戶持股比例與股東人數的每週變化</p>
+        </div>
+      </div>
+
+      <div id="hd-state"></div>
+
+      <div id="hd-body" hidden>
+        <section class="card">
+          <div class="card-title"><span>篩選</span><span class="badge">資料週 <span id="hd-date">—</span>・共 <span id="hd-weeks">0</span> 週</span></div>
+          <div class="hd-filters">
+            <div class="hd-row">
+              <span class="hd-row-label">市場</span>
+              <div class="tabs" role="tablist" aria-label="市場">
+                <button class="tab active" role="tab" aria-selected="true" data-market="all">全部</button>
+                <button class="tab" role="tab" aria-selected="false" data-market="twse">上市</button>
+                <button class="tab" role="tab" aria-selected="false" data-market="tpex">上櫃</button>
+              </div>
+              <input type="search" id="hd-search" class="hd-search" placeholder="代號或名稱" aria-label="搜尋代號或名稱" />
+            </div>
+            <div class="hd-row" role="group" aria-label="比較期間">
+              <span class="hd-row-label">比較</span>
+              <button class="chip active" data-window="1">1 週</button>
+              <button class="chip" data-window="4">4 週</button>
+              <button class="chip" data-window="12">12 週</button>
+            </div>
+            <div class="hd-row" role="group" aria-label="條件">
+              <span class="hd-row-label">條件</span>
+              <button class="chip active" data-preset="all" aria-pressed="true">全部</button>
+              <button class="chip" data-preset="accumulate" aria-pressed="false">千張大戶連 3 週增加</button>
+              <button class="chip" data-preset="concentrate" aria-pressed="false">大戶增、股東人數減</button>
+              <button class="chip" data-preset="quiet" aria-pressed="false">大戶增、股價沒漲</button>
+              <button class="chip" data-preset="distribute" aria-pressed="false">千張大戶連 3 週減少</button>
+            </div>
+          </div>
+          <p class="hd-warn" id="hd-short" hidden>目前只有一週資料，週變化要等下週資料進來，或手動回補過去幾週後才會出現。</p>
+        </section>
+
+        <section class="card" id="hd-detail" hidden>
+          <div class="hd-detail-head">
+            <h2 class="card-title" id="hd-detail-title"></h2>
+            <div class="hd-row">
+              <a class="btn btn-secondary" id="hd-stock-link" href="stock">查看個股 →</a>
+              <button class="btn btn-secondary" id="hd-close" type="button">關閉</button>
+            </div>
+          </div>
+          <p class="hd-detail-meta" id="hd-detail-meta"></p>
+          <div class="hd-legend" aria-hidden="true">
+            <span><i style="background: var(--accent)"></i>千張大戶 %（左軸）</span>
+            <span><i style="background: var(--series-2)"></i>400 張大戶 %（左軸）</span>
+            <span><i style="background: var(--text-muted)"></i>收盤價（右軸）</span>
+          </div>
+          <div id="hd-chart"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span>個股列表 <span class="badge badge-accent" id="hd-count">0</span></span><span class="hd-hint">點一列看走勢</span></div>
+          <div class="table-container sticky">
+            <table>
+              <thead><tr id="hd-head"></tr></thead>
+              <tbody id="hd-list"></tbody>
+            </table>
+          </div>
+          <p class="hd-note" id="hd-empty" hidden>沒有符合條件的股票。</p>
+          <div class="pagination">
+            <button id="hd-prev" class="btn btn-secondary">上一頁</button>
+            <span id="hd-page-info">第 1 / 1 頁</span>
+            <button id="hd-next" class="btn btn-secondary">下一頁</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">怎麼看</h2>
+          <ul class="hd-note">
+            <li><strong>資料：</strong>集保結算所「集保戶股權分散表」，每週五的持股狀態，週末更新。只列普通股。</li>
+            <li><strong>千張大戶：</strong>單一集保帳戶持有超過 1,000 張（1,000,001 股以上）的股數，占集保庫存的比例。<strong>400 張大戶</strong>是 400,001 股以上。</li>
+            <li><strong>週變化：</strong>和 1／4／12 週前比，比例相差幾個百分點（pp）。連續週數是千張大戶比例連續增加或減少的週數。</li>
+            <li><strong>股東人數：</strong>集保總人數。大戶比例上升、人數下降，代表籌碼往少數人集中；反過來是籌碼分散。</li>
+            <li><strong>限制：</strong>大戶包含公司派、法人、ETF 與信託帳戶，不一定是主力；現金增資、轉換公司債轉換、庫藏股註銷也會讓比例變動。只能看到週資料，看不到是哪個券商分點在買。</li>
+            <li>本頁只做資訊整理，不構成投資建議。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js?v=rmd1"></script>
+    <script src="assets/holders.js"></script>
+  </body>
+</html>

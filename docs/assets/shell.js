@@ -21,6 +21,7 @@
         { href: "screener", label: "股票篩選", desc: "區間漲跌幅與成交量排行" },
         { href: "bollinger-screener", label: "布林選股", desc: "收斂、突破等五種布林訊號", keywords: "布林收斂、帶量突破、沿上軌走、縮量回踩與下軌反彈" },
         { href: "watchlist", label: "精選類股", desc: "自選股清單與即時價格" },
+        { href: "holders", label: "大戶籌碼", desc: "集保千張大戶持股比例週變化", keywords: "集保 股權分散 大戶 散戶 籌碼 股東人數" },
         { href: "wantgoo", label: "玩股基本面", desc: "玩股網基本面數據排行" },
         { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },
         { href: "industry-research", label: "高價股研究", desc: "高價股的業務、產品與競爭對手" },
