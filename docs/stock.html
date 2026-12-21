@@ -228,6 +228,74 @@
         font-weight: 400;
         font-family: var(--font);
       }
+      #company-profile .card-title { align-items: baseline; }
+      .profile-asof {
+        font-size: 0.7rem;
+        font-weight: 400;
+        color: var(--text-muted);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .profile-business,
+      .profile-text {
+        font-size: 0.9rem;
+        line-height: 1.75;
+        color: var(--text);
+        margin: 0 0 0.9rem;
+      }
+      .profile-sub {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin: 0.2rem 0 0.45rem;
+      }
+      .profile-sub-note {
+        font-weight: 400;
+        margin-left: 0.5rem;
+      }
+      .profile-segs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+        gap: 0.4rem;
+        margin-bottom: 0.9rem;
+      }
+      .profile-seg {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.82rem;
+      }
+      .profile-seg-share {
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+      }
+      @media (max-width: 640px) {
+        .profile-grid { grid-template-columns: 1fr; }
+      }
+      .profile-list {
+        margin: 0;
+        padding-left: 1.1rem;
+        font-size: 0.85rem;
+        line-height: 1.7;
+      }
+      .profile-list li + li { margin-top: 0.25rem; }
+      .profile-empty { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+      .profile-source {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin: 0.9rem 0 0;
+        line-height: 1.6;
+      }
+      .profile-source a { color: var(--text-muted); }
+      .profile-source + .profile-source { margin-top: 0.3rem; }
     </style>
   </head>
   <body>
@@ -376,13 +444,14 @@
 
         // Concept tags, 處置 status, and the market index are all "nice to
         // have" context — never let one failing block the core page render.
-        const [concepts, punishRecords] = await Promise.all([
+        const [concepts, punishRecords, profile] = await Promise.all([
           loadConceptTags(id),
           loadPunishRecords(id, market),
+          loadCompanyProfile(id),
         ]);
         await loadIndexHistory(market);
 
-        renderStock(id, stockInfo, market, history, concepts, punishRecords);
+        renderStock(id, stockInfo, market, history, concepts, punishRecords, profile);
         initPeriodFilter(history);
         initWatchlistPicker(id);
       }
@@ -399,6 +468,74 @@
           console.error("Error loading stock_concepts.json:", e);
           return [];
         }
+      }
+
+      // Business overview & outlook are hand-curated in a static asset (not R2),
+      // and only exist for some stocks; a missing entry simply hides the card.
+      async function loadCompanyProfile(id) {
+        try {
+          const res = await fetch("assets/company-profile.json");
+          if (!res.ok) return null;
+          const all = await res.json();
+          const stocks = all && all.stocks;
+          if (!stocks || !Object.prototype.hasOwnProperty.call(stocks, id)) return null;
+          return { ...stocks[id], asOf: all.asOf, note: all.note };
+        } catch (e) {
+          console.error("Error loading company-profile.json:", e);
+          return null;
+        }
+      }
+
+      function safeUrl(u) {
+        return /^https:\/\//.test(String(u || "")) ? u : null;
+      }
+
+      function companyProfileHtml(p) {
+        if (!p) return "";
+        const list = (items) =>
+          (items || []).length
+            ? `<ul class="profile-list">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+            : '<p class="profile-empty">查無</p>';
+        const segs = (p.segments || [])
+          .map(
+            (s) => `<div class="profile-seg"><span>${esc(s.name)}</span>${
+              s.share ? `<span class="profile-seg-share">${esc(s.share)}</span>` : ""
+            }</div>`,
+          )
+          .join("");
+        const sources = (p.sources || [])
+          .map((s) => {
+            const url = safeUrl(s.url);
+            const label = `${esc(s.title)}（${esc(s.date)}）`;
+            return url
+              ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+              : label;
+          })
+          .join("、");
+        return `
+          <div class="card" id="company-profile">
+            <div class="card-title">
+              <span>公司業務與展望</span>
+              <span class="profile-asof">整理日期 ${esc(p.asOf || "")}</span>
+            </div>
+            <p class="profile-business">${esc(p.business || "")}</p>
+            ${segs ? `<div class="profile-sub">業務組成${p.segmentsNote ? `<span class="profile-sub-note">${esc(p.segmentsNote)}</span>` : ""}</div>
+            <div class="profile-segs">${segs}</div>` : ""}
+            ${p.recent ? `<div class="profile-sub">近期營運</div><p class="profile-text">${esc(p.recent)}</p>` : ""}
+            <div class="profile-grid">
+              <div>
+                <div class="profile-sub">未來展望</div>
+                ${list(p.outlook)}
+              </div>
+              <div>
+                <div class="profile-sub">風險因素</div>
+                ${list(p.risks)}
+              </div>
+            </div>
+            ${sources ? `<p class="profile-source">資料來源：${sources}</p>` : ""}
+            ${p.note ? `<p class="profile-source">${esc(p.note)}</p>` : ""}
+          </div>
+        `;
       }
 
       async function loadPunishRecords(id, market) {
@@ -434,7 +571,7 @@
         }
       }
 
-      function renderStock(id, stockInfo, market, history, concepts, punishRecords) {
+      function renderStock(id, stockInfo, market, history, concepts, punishRecords, profile) {
         const marketTag = market === "tpex" ? "上櫃" : "上市";
         const latest = history[history.length - 1];
         const prev = history.length > 1 ? history[history.length - 2] : null;
@@ -561,6 +698,8 @@
               >
             </div>
           </div>
+
+          ${companyProfileHtml(profile)}
 
           <div class="card">
             <div class="card-title">
