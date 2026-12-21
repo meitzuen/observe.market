@@ -8,6 +8,14 @@
     return [...new Set(dates)].sort().reverse();
   }
 
+  // The exchange's trade value when present and plausible (same rule as
+  // src/build_rotation.py), else close x volume.
+  function turnover(row) {
+    const estimate = row.volume * row.close;
+    const real = row.trade_value;
+    return real > 0 && real / estimate >= 0.3 && real / estimate <= 3 ? real : estimate;
+  }
+
   function snapshot(rows, info) {
     const stocks = new Map();
     for (const row of rows) {
@@ -16,7 +24,7 @@
       stocks.set(id, {
         id, name: row.name || info[id]?.name || id,
         sector: info[id]?.industry || "未分類",
-        close: row.close, amount: row.volume * row.close,
+        close: row.close, amount: turnover(row),
         day: Number.isFinite(row.change_percent) ? row.change_percent : null,
       });
     }
