@@ -25,12 +25,6 @@
         color: var(--down);
       }
 
-      .note-box {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: var(--s4);
-        line-height: 1.6;
-      }
 
       .filter-pill input {
         flex: 1;
@@ -101,9 +95,16 @@
             <input type="number" id="gratio-max" class="filter-input" placeholder="最大" aria-label="跳空幅度 (%) 最大" />
           </div>
         </div>
-        <div class="note-box">
-          篩選邏輯：向上跳空＝今日最低價 &gt; 昨日最高價；向下跳空＝今日最高價 &lt; 昨日最低價（缺口到收盤都沒有回補）。
-          跳空點數／幅度＝缺口大小（今低 − 昨高，或今高 − 昨低）。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        <div class="rule-box">
+          <div class="rule-head">篩選邏輯<span>依分頁列出向上或向下跳空</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">向上跳空</b><span class="rule-val">今日最低 &gt; 昨日最高</span><span class="rule-why">缺口到收盤都沒有回補</span></li>
+            <li class="rule"><b class="rule-name">向下跳空</b><span class="rule-val">今日最高 &lt; 昨日最低</span><span class="rule-why">缺口到收盤都沒有回補</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>跳空幅度</b>缺口大小＝今低 − 昨高（向上），或今高 − 昨低（向下）。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
         <div class="actions-row">
           <button class="btn btn-secondary" id="btn-clear">清除條件</button>

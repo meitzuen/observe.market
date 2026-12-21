@@ -15,12 +15,6 @@
         margin-bottom: 0;
       }
 
-      .note-box {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: var(--s4);
-        line-height: 1.6;
-      }
 
       .warn-box {
         font-size: 13px;
@@ -61,20 +55,42 @@
           </div>
         </div>
 
-        <div class="note-box" data-note="new_high_breakout">
-          篩選邏輯：收盤突破過去最多 250 個交易日（至少 120 日）的最高價，且這個高點出現在 20
-          個交易日以前（之後一直在高點下整理，今天才突破）；當日量 ≥ 前 20 日均量 1.5 倍、收紅 K。
-          依據 George &amp; Hwang（2004）的 52 週高點動能研究；資料從 2026-01-02 起，滿 250 日前以可得的最高價近似 52 週高。
+        <div class="rule-box" data-note="new_high_breakout">
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">創新高</b><span class="rule-val">收盤 &gt; 過去 250 日最高價</span><span class="rule-why">不足 250 日時用至少 120 日的最高價</span></li>
+            <li class="rule"><b class="rule-name">整理夠久</b><span class="rule-val">前高出現在 20 個交易日以前</span><span class="rule-why">之後一直在高點下整理，今天才突破</span></li>
+            <li class="rule"><b class="rule-name">帶量</b><span class="rule-val">成交量 ≥ 前 20 日均量 × 1.5</span></li>
+            <li class="rule"><b class="rule-name">收紅K</b><span class="rule-val">收盤 &gt; 開盤</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>出處</b>George &amp; Hwang（2004）52 週高點動能研究；資料從 2026-01-02 起，滿 250 日前以可得的最高價近似 52 週高。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
-        <div class="note-box" data-note="rsi2_oversold" hidden>
-          篩選邏輯：收盤在 100 日均線之上（長期多頭），且 RSI(2) &lt; 10（連續急跌、短線超賣）。
-          出自 Larry Connors 的短線均值回歸策略，常見做法是收盤站回 5 日線就出場；原版用 200 日線，資料只有約一年，暫用 100 日線。
+        <div class="rule-box" data-note="rsi2_oversold" hidden>
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">長期多頭</b><span class="rule-val">收盤 &gt; MA100</span><span class="rule-why">原版用 200 日線，資料只有約一年，暫用 100 日線</span></li>
+            <li class="rule"><b class="rule-name">短線超賣</b><span class="rule-val">RSI(2) &lt; 10</span><span class="rule-why">連續急跌</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>出處</b>Larry Connors 短線均值回歸策略，常見做法是收盤站回 5 日線就出場。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
-        <div class="note-box" data-note="nr7_breakout" hidden>
-          篩選邏輯：昨天的振幅（最高 − 最低）是近 7 日最小（NR7，波動收斂），今天收盤突破昨天最高價，且收盤在 20 日均線之上。
-          出自 Toby Crabel 的窄幅突破研究。
+        <div class="rule-box" data-note="nr7_breakout" hidden>
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">波動收斂</b><span class="rule-val">昨日振幅為近 7 日最小</span><span class="rule-why">NR7：振幅＝最高 − 最低</span></li>
+            <li class="rule"><b class="rule-name">突破</b><span class="rule-val">今日收盤 &gt; 昨日最高</span></li>
+            <li class="rule"><b class="rule-name">趨勢向上</b><span class="rule-val">收盤 &gt; MA20</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>出處</b>Toby Crabel 窄幅突破研究。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
-        <div class="note-box">只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。每日收盤後更新。</div>
         <div class="warn-box">⚠️ 依規則在盤後日 K 上自動篩選，僅供技術面參考，不含籌碼與基本面，也不是買賣建議。</div>
       </div>
 

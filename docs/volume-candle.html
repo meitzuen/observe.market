@@ -25,12 +25,6 @@
         color: var(--down);
       }
 
-      .note-box {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: var(--s4);
-        line-height: 1.6;
-      }
 
       .filter-pill input {
         flex: 1;
@@ -75,10 +69,17 @@
           </div>
         </div>
 
-        <div class="note-box">
-          篩選邏輯：當日成交量 ≥ 前5個交易日均量的 2 倍（爆量），且
-          |漲跌幅| ≥ 4%、實體（收盤-開盤）占當日振幅 ≥ 60%（長紅／長黑K，排除長影線假訊號），並過濾成交量低於
-          500 張的個股。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        <div class="rule-box">
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">爆量</b><span class="rule-val">成交量 ≥ 前 5 日均量 × 2</span><span class="rule-why">今天的量是平常的兩倍以上</span></li>
+            <li class="rule"><b class="rule-name">長K</b><span class="rule-val">|漲跌幅| ≥ 4%</span><span class="rule-why">當天有明確表態，不是小波動</span></li>
+            <li class="rule"><b class="rule-name">實體飽滿</b><span class="rule-val">實體 ≥ 當日振幅 60%</span><span class="rule-why">實體＝|收盤 − 開盤|，排除長上下影線的假訊號</span></li>
+            <li class="rule"><b class="rule-name">流動性</b><span class="rule-val">成交量 ≥ 500 張</span><span class="rule-why">過濾太冷門的個股</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
 
         <div class="toolbar">

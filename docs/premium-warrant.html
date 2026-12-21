@@ -31,7 +31,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">精選權證</h1>
-          <p class="page-subtitle">認購、認售分開篩選：價差比 ≤1.5%、實質槓桿 3–8、剩餘 ≥90 天、成交 ≥100 張、流通在外 1–60%、價內 ≤10%／價外 ≤15%，有雙邊報價且不是賣多買少；同標的同方向只留隱波最低 3 檔</p>
+          <p class="page-subtitle">依流動性、槓桿與天期，挑出條件較好的權證</p>
         </div>
         <div class="page-actions">
           <select id="date-picker" class="date-select" aria-label="選擇日期"></select>
@@ -44,6 +44,21 @@
             >權證行情
             <span id="warrant-count" class="badge badge-primary"></span
           ></span>
+        </div>
+        <div class="rule-box">
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">價差比</b><span class="rule-val">≤ 1.5%</span><span class="rule-why">買賣價差小，進出成本低</span></li>
+            <li class="rule"><b class="rule-name">實質槓桿</b><span class="rule-val">3 – 8 倍</span></li>
+            <li class="rule"><b class="rule-name">剩餘天數</b><span class="rule-val">≥ 90 天</span><span class="rule-why">時間價值流失較慢</span></li>
+            <li class="rule"><b class="rule-name">成交量</b><span class="rule-val">≥ 100 張</span></li>
+            <li class="rule"><b class="rule-name">流通在外</b><span class="rule-val">1% – 60%</span></li>
+            <li class="rule"><b class="rule-name">價內外</b><span class="rule-val">價內 ≤ 10%／價外 ≤ 15%</span></li>
+            <li class="rule"><b class="rule-name">報價</b><span class="rule-val">有雙邊報價</span><span class="rule-why">且不是賣多買少</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>保留規則</b>認購、認售分開篩選；同標的同方向只留隱含波動率最低的 3 檔。</p>
+          </div>
         </div>
         <div class="search-box">
           <input
