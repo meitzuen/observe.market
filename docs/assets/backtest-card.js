@@ -24,6 +24,8 @@
     new_high_breakout: "新高帶量突破",
     rsi2_oversold: "多頭中 RSI(2) 超跌",
     nr7_breakout: "NR7 窄幅突破",
+    vol_candle_red_7x: "爆量長紅（量比≥7）",
+    vol_candle_black_7x: "爆量長黑（量比≥7，放空）",
   };
 
   function pct(v, d) {

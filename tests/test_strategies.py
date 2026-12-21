@@ -270,6 +270,13 @@ class BacktestCostTest(unittest.TestCase):
         self.assertFalse(bt.keep_signal("hs_bottom_vol", {"status": "breakout", "days_since_cross": 0, "vol_confirmed": False}))
         self.assertEqual(set(bt.LABELS), set(bt.STRATEGIES))
 
+    def test_vol_candle_7x_variant(self):
+        self.assertEqual(bt.SOURCES["vol_candle_red_7x"], "vol_candle_red")
+        self.assertEqual(bt.STRATEGIES["vol_candle_black_7x"], -1)
+        self.assertTrue(bt.keep_signal("vol_candle_red_7x", {"vol_ratio": 7.0}))
+        self.assertFalse(bt.keep_signal("vol_candle_red_7x", {"vol_ratio": 6.99}))
+        self.assertTrue(bt.keep_signal("vol_candle_red", {"vol_ratio": 2.1}))
+
     def test_disposal_snapshot_rows(self):
         self.assertEqual(bt._rows({"date": "x", "items": [{"id": "1"}]}), [{"id": "1"}])
         self.assertEqual(bt._rows([{"id": "1"}]), [{"id": "1"}])
