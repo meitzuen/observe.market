@@ -45,7 +45,7 @@
         { href: "bollinger", label: "布林回測", desc: "布林通道區間、開口與月線回踩" },
         { href: "momentum", label: "動能策略", desc: "趨勢、突破、量能與均值回歸" },
         { href: "disposal", label: "處置策略", desc: "處置預警、觸發價與歷史表現" },
-        { href: "surge", label: "飆股", desc: "起漲後達到各漲幅所需的交易日" },
+        { href: "surge", label: "飆股", desc: "連板、月漲 50%、爆量創高" },
         { href: "research", label: "策略研究", desc: "追漲停等策略的回測研究報告" },
       ],
     },

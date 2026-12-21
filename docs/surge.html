@@ -4,60 +4,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surge Observer | 飆股分析</title>
+  <title>Surge Observer | 飆股篩選</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/ui.css?v=nav1line" />
+  <link rel="stylesheet" href="assets/ui.css?v=rulebox1" />
   <script src="assets/theme.js?v=palette2"></script>
   <style>
-    .toolbar {
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--s3);
+      gap: var(--s2) var(--s4);
       margin-bottom: var(--s3);
     }
 
-    .toolbar .tabs {
-      margin-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .toolbar .tab {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px var(--s4);
-    }
-
-    .toolbar .tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .legend {
+    .filter-row .label {
       font-size: 12px;
       color: var(--text-muted);
+      min-width: 56px;
+    }
+
+    .chip-group {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: var(--s2);
     }
 
-    .legend-bar {
-      width: 72px;
-      height: 8px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));
+    /* 條件卡＝開關：點一下加入／移出篩選 */
+    .rule.cond {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+
+    .rule.cond:hover {
+      border-color: var(--border-strong);
+    }
+
+    .rule.cond[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .rule.cond[aria-pressed="false"] {
+      opacity: 0.5;
+    }
+
+    .rule.cond[aria-pressed="false"] .rule-name::before {
+      background: var(--hover);
+      color: var(--text-subtle);
+    }
+
+    .cond-count {
+      position: absolute;
+      top: var(--s2);
+      right: var(--s3);
+      font: 600 13px var(--font-num);
+      color: var(--text-muted);
+    }
+
+    .cond-count small {
+      font: 400 11px var(--font);
+    }
+
+    .mine {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-subtle);
+    }
+
+    .asof {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     td.num,
     th.num {
-      text-align: center;
+      text-align: right;
       white-space: nowrap;
+      font-family: var(--font-num);
     }
 
     .sort-btn {
@@ -67,6 +97,7 @@
       font: inherit;
       color: inherit;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     [aria-sort="ascending"] .sort-btn::after {
@@ -79,66 +110,56 @@
       color: var(--accent);
     }
 
-    .miss {
-      color: var(--text-subtle);
-    }
-
-    .tier {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .suspect {
-      opacity: 0.55;
-      text-decoration: underline dotted;
-      text-underline-offset: 3px;
-    }
-
-    .mark {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      margin-left: 4px;
-      border-radius: 50%;
-      background: var(--hover);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 16px;
-      text-align: center;
-      vertical-align: 1px;
-      cursor: help;
-    }
-
-    .mark-warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-
-    .name-cell {
-      font-weight: 600;
+    .name-cell b {
       white-space: nowrap;
     }
 
-    .name-cell .code {
-      font-weight: 400;
+    .name-cell .sub {
+      display: block;
+      font-size: 11px;
       color: var(--text-subtle);
     }
 
-    .group-row td {
-      background: var(--hover);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
+    .dots {
+      display: inline-flex;
+      gap: 4px;
     }
 
-    .group-title {
-      grid-column: 1 / -1;
-      margin-top: var(--s2);
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font: 600 12px/22px var(--font-num);
+      text-align: center;
+      background: var(--hover);
+      color: var(--text-subtle);
+      cursor: default;
+    }
+
+    .dot.on {
+      background: var(--up-soft);
+      color: var(--up);
+      box-shadow: inset 0 0 0 1px var(--up);
+    }
+
+    .hit-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .hit {
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--up-soft);
+      color: var(--up);
+      white-space: nowrap;
+    }
+
+    .hit .when {
       color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
+      margin-left: 4px;
     }
 
     .surge-cards {
@@ -149,27 +170,29 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: var(--s3);
-    }
-
-    .surge-card-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 2px 0 var(--s2);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
       gap: var(--s2);
     }
 
-    .chip {
-      min-width: 64px;
-      padding: 4px var(--s2);
-      border-radius: 6px;
-      background: var(--hover);
-      text-align: center;
-      font-size: 13px;
+    .surge-card .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s2);
+    }
+
+    .surge-card .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s2);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .surge-card .stats b {
+      display: block;
+      font: 600 14px var(--font-num);
+      color: var(--text);
     }
 
     @media (max-width: 767px) {
@@ -181,52 +204,26 @@
         display: grid;
         gap: var(--s3);
       }
+
+      .col-hits {
+        display: none;
+      }
     }
 
-    .admin-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--s2);
-      margin-bottom: var(--s3);
-    }
-
-    .admin-form[hidden] {
-      display: none;
-    }
-
-    .admin-actions {
-      display: inline-flex;
-      gap: var(--s2);
-      margin-left: var(--s2);
-    }
-
-    .admin-actions button {
-      background: none;
-      border: 0;
-      padding: 0;
-      font: inherit;
-      font-size: 12px;
-      color: var(--accent);
-      cursor: pointer;
-    }
-
-    .admin-actions button[data-act="delete"] {
-      color: var(--warn);
-    }
-
-    .hint {
+    .warn-box {
       font-size: 13px;
       color: var(--text-muted);
-      margin-top: var(--s4);
-      line-height: 1.7;
+      line-height: 1.6;
+      margin-top: var(--s3);
+      padding: var(--s3) var(--s4);
+      background: var(--warn-soft);
+      border-radius: var(--radius);
     }
 
-    .hint summary {
-      cursor: pointer;
-    }
-
-    .hint-body>div {
-      margin-top: var(--s2);
+    .more {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--s3);
     }
   </style>
 </head>
@@ -237,31 +234,84 @@
   <div class="container" id="main">
     <div class="page-header">
       <div>
-        <h1 class="page-title">飆股分析</h1>
-        <p class="page-subtitle">起漲日之後，漲到各個門檻各花了幾個交易日</p>
+        <h1 class="page-title">飆股篩選</h1>
+        <p class="page-subtitle">近期或今年出現過連板、短期大漲、爆量長紅、創高多頭的股票</p>
+      </div>
+      <div class="page-actions"><span class="asof" id="asof"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>篩選條件</span></div>
+
+      <div class="filter-row">
+        <span class="label">期間</span>
+        <div class="chip-group" id="period-chips" role="group" aria-label="期間"></div>
+      </div>
+      <div class="filter-row">
+        <span class="label">組合</span>
+        <div class="chip-group" id="mode-chips" role="group" aria-label="條件組合">
+          <button class="chip active" data-mode="any" aria-pressed="true">符合任一勾選條件</button>
+          <button class="chip" data-mode="all" aria-pressed="false">勾選條件全部符合</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="label">市場</span>
+        <div class="chip-group" id="market-chips" role="group" aria-label="市場">
+          <button class="chip active" data-market="all" aria-pressed="true">全部</button>
+          <button class="chip" data-market="twse" aria-pressed="false">上市</button>
+          <button class="chip" data-market="tpex" aria-pressed="false">上櫃</button>
+        </div>
+        <label class="chip-group" style="align-items:center;font-size:12px;color:var(--text-muted)">
+          <input type="checkbox" id="liquid" checked /> 排除冷門股（近 20 日均成交金額 &lt; 2,000 萬）
+        </label>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-head">五個飆股條件<span>點卡片可加入／移出篩選，右上角是期間內符合的檔數</span></div>
+        <ol class="rule-grid" id="cond-grid">
+          <li class="rule cond" data-cond="c1" role="button" tabindex="0" aria-pressed="true">
+            <span class="cond-count" data-count="c1"></span>
+            <b class="rule-name">連續三根漲停</b>
+            <span class="rule-val">連續 ≥ 3 個交易日收漲停</span>
+            <span class="rule-why">漲停＝漲幅 ≥ 9.4% 且收在最高價</span>
+          </li>
+          <li class="rule cond" data-cond="c2" role="button" tabindex="0" aria-pressed="true">
+            <span class="cond-count" data-count="c2"></span>
+            <b class="rule-name">一個月漲幅 &gt; 50%</b>
+            <span class="rule-val">收盤 ÷ 前 20 日最低收盤 &gt; 1.5</span>
+            <span class="rule-why">20 個交易日約一個月</span>
+          </li>
+          <li class="rule cond" data-cond="c3" role="button" tabindex="0" aria-pressed="true">
+            <span class="cond-count" data-count="c3"></span>
+            <b class="rule-name">三個月翻倍 <span class="mine">建議</span></b>
+            <span class="rule-val">收盤 ÷ 前 60 日最低收盤 ≥ 2</span>
+            <span class="rule-why">抓波段主升段，不只是短線急拉</span>
+          </li>
+          <li class="rule cond" data-cond="c4" role="button" tabindex="0" aria-pressed="true">
+            <span class="cond-count" data-count="c4"></span>
+            <b class="rule-name">爆量長紅 <span class="mine">建議</span></b>
+            <span class="rule-val">量 ≥ 前 20 日均量 × 5、漲幅 ≥ 7%</span>
+            <span class="rule-why">當天成交金額 ≥ 5,000 萬，常是起漲第一天</span>
+          </li>
+          <li class="rule cond" data-cond="c5" role="button" tabindex="0" aria-pressed="true">
+            <span class="cond-count" data-count="c5"></span>
+            <b class="rule-name">創高多頭 <span class="mine">建議</span></b>
+            <span class="rule-val">收盤創 250 日新高，MA5 &gt; MA10 &gt; MA20 &gt; MA60</span>
+            <span class="rule-why">還在走、沒有轉弱的強勢股</span>
+          </li>
+        </ol>
+        <div class="rule-foot">
+          <p><b>期間</b>條件只要在期間內任何一天成立就算；「最近觸發」是期間內最後一次成立的日期。</p>
+          <p><b>價格</b>日 K 沒有還原權息，漲幅用交易所的漲跌幅（對參考價）連乘，除權息日不會被當成大跌；缺資料的日子改用收盤價相除。</p>
+          <p><b>範圍</b>上市＋上櫃普通股（排除 ETF、權證），資料自 2026-01-02 起，每個交易日收盤後更新。</p>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>起漲到各門檻的交易日
-          <span id="result-count" class="badge badge-primary">0</span></span>
+        <span>篩選結果 <span id="result-count" class="badge badge-primary">0</span></span>
       </div>
-      <div class="toolbar">
-        <div class="tabs" role="tablist" id="view-tabs">
-          <button class="tab" role="tab" aria-selected="false" data-view="band">股價</button>
-          <button class="tab active" role="tab" aria-selected="true" data-view="percent">報酬率</button>
-          <button class="tab" role="tab" aria-selected="false" data-view="points">漲點</button>
-        </div>
-        <div class="legend" aria-hidden="true">
-          <span>快</span><span class="legend-bar"></span><span>慢</span>
-        </div>
-      </div>
-      <form class="admin-form" id="add-form" hidden>
-        <input type="text" id="add-symbol" placeholder="股票代號" required />
-        <input type="date" id="add-start" required />
-        <button class="btn btn-primary" type="submit">新增</button>
-      </form>
       <div id="result-state"></div>
       <div class="table-container">
         <table>
@@ -270,447 +320,260 @@
         </table>
       </div>
       <div class="surge-cards" id="result-cards"></div>
-      <details class="hint">
-        <summary>說明：怎麼算、標記代表什麼</summary>
-        <div class="hint-body">
-          <div>
-            <strong>起漲日：</strong>以清單中的起漲日收盤價為準（清單來自 API）；沒有起漲日的股票，自動取資料期間內收盤價最高那天之前、收盤價最低的一天。天數 =
-            從起漲日算起的交易日數，以收盤價判斷是否到達，滑鼠移到天數上可看到達標日、收盤價與跟前一個門檻相差的交易日數（第一個門檻則是距起漲日的天數）。
-          </div>
-          <div>
-            <strong>股價：</strong>依起漲價分組，每組有自己的目標股價（格子上方小字／分組標題列）：50 元以下 50／75／100／125／150，50–100 元 100／125／150／175／200，100–1000 元每 100 元一組，目標從該組上限開始每次加 100（例如 100–200 元為 200／300／400／500／600），1000 元以上每 500 元一組，目標從該組上限開始每次加 250（3000 元以上為 3500／4000／4500／5000／5500）。天數 = 起漲日到收盤價第一次達到該股價的交易日數。
-          </div>
-          <div>
-            <strong>漲點門檻：</strong>起漲價 1000 元以上看漲 250／500／750／1000／1250 元，100 元以上看漲 100／200／300／400／500 元，低於 100 元看漲 25／50／75／100／125 元，格子上方小字是該格的門檻。
-          </div>
-          <div>
-            <strong>黃色 !（疑似除權息）：</strong>價格未還原權息，起漲日之後單日變動超過 ±10.5% 就標記；兩筆資料之間缺了幾天時，門檻改用那幾天漲跌停的累積幅度（例如隔 2 天為 +21.5%／-19.5%），滑鼠移上去看日期與價格；落在異常日之後的天數會變淡並加底線，表示可能失真。
-          </div>
-          <div>
-            <strong>灰色「缺」：</strong>這檔股票的歷史資料少了某些交易日（交易日曆取自所有股票的日期聯集），天數已照交易日曆補算，滑鼠移上去看缺哪幾天。
-            <strong>灰色 !（資料起點）：</strong>起漲日落在資料第一天，實際起漲可能更早，天數會偏短。<strong>未達：</strong>沒有漲到該門檻。
-          </div>
-        </div>
-      </details>
+      <div class="more"><button class="btn btn-secondary" id="more-btn" hidden>顯示更多</button></div>
+      <div class="warn-box">⚠️ 依規則在盤後日 K 上自動篩選，只整理過去的走勢，不是買賣建議。飆股波動大，連板後常見急跌。</div>
     </div>
   </div>
 
   <script src="assets/data.js"></script>
-  <script src="assets/shell.js?v=rmd1"></script>
-  <script src="assets/surge.js"></script>
-  <script src="assets/auth.js"></script>
+  <script src="assets/shell.js?v=surge1"></script>
+  <script src="assets/surge.js?v=surge1"></script>
   <script>
-    const API_BASE = "https://market.smallplum.xyz";
-    const SURGE_API = `${API_BASE}/api/mktobs/surge`;
-    // Create / update / delete are only offered to a logged-in admin (resolved before first load).
-    let isAdmin = false;
-
     const esc = (s) =>
-      String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const signed = (v, d = 1) => (v == null ? "-" : (v > 0 ? "+" : "") + Number(v).toFixed(d) + "%");
+    const tone = (v) => (v > 0 ? "price-up" : v < 0 ? "price-down" : "");
+    const NUMS = ["①", "②", "③", "④", "⑤"];
+    const PAGE = 100;
 
-    const HEADS = {
-      percent: ["+50%", "+100%", "+200%", "+300%", "+400%"],
-      points: ["門檻一", "門檻二", "門檻三", "門檻四", "門檻五"],
-      band: ["價位一", "價位二", "價位三", "價位四", "價位五"],
+    const state = {
+      data: null,
+      info: {},
+      period: "20",
+      conds: new Set(Surge.KEYS),
+      mode: "any",
+      market: "all",
+      liquid: true,
+      sort: null, // { key, dir }
+      shown: PAGE,
     };
-    const state = { view: "percent", key: null, dir: 1, items: [] };
 
-    // Hover text: when it was reached; suspect = after a suspected
-    // ex-rights/split, which raw prices do not reflect.
-    function hitTitle(m) {
-      if (m.days == null) {
-        return m.suspect ? "未達，但期間有疑似除權息／分割，無法確定" : "";
-      }
-      const warn = m.suspect ? "（起漲後有疑似除權息／分割，可能失真）" : "";
-      return `- 日期 : ${m.date}\n- 收盤價 : ${m.close}\n- 相差天數 : ${m.gap}天${warn}`;
+    const opts = () => ({
+      period: state.period,
+      conds: [...state.conds],
+      mode: state.mode,
+      market: state.market,
+      minAmount: state.liquid ? 2e7 : 0,
+    });
+
+    const COLS = [
+      { key: "id", label: "代號" },
+      { key: "name", label: "名稱" },
+      { key: "close", label: "收盤", num: true },
+      { key: "pct", label: "漲跌", num: true },
+      { key: "ret20", label: "近 20 日", num: true },
+      { key: "ytd", label: "今年漲幅", num: true },
+      { key: "off_high", label: "距高點", num: true },
+      { key: "score", label: "符合條件", num: false },
+      { key: "hits", label: "期間內觸發", cls: "col-hits", nosort: true },
+      { key: "last", label: "最近觸發", num: true },
+    ];
+
+    function hitTitle(r, k) {
+      const h = r.hits[k];
+      if (!h) return "";
+      const d = state.data.dates;
+      return `${Surge.CONDS[k].short}：期間內 ${h.count} 天成立\n第一次 ${d[h.first]}\n最近 ${d[h.last]}\n最佳 ${Surge.CONDS[k].fmt(h.best)}`;
     }
 
-    // Faster = darker. Scaled to the slowest hit currently on screen.
-    function heatStyle(m, cap) {
-      if (!m || m.days == null) return "";
-      const alpha = 0.08 + 0.32 * (1 - Math.min(m.days, cap) / cap);
-      return ` style="background:color-mix(in srgb, var(--accent) ${(alpha * 100).toFixed(1)}%, transparent)"`;
-    }
-
-    function daysBody(m) {
-      if (m.days == null) return '<span class="miss">未達</span>';
-      return `<span${m.suspect ? ' class="suspect"' : ""}>${m.days}天</span>`;
-    }
-
-    // Milestones for the active view; points are padded to 5 slots.
-    function milestones(a) {
-      const list = a[state.view === "band" ? "prices" : state.view];
-      return state.view === "points" ? [0, 1, 2, 3, 4].map((i) => list[i] || null) : list;
-    }
-
-    function anomalyTip(a) {
+    function dotsHtml(r) {
       return (
-        "疑似除權息／分割，資料未還原：\n" +
-        a.anomalies
+        '<span class="dots">' +
+        Surge.KEYS.map((k, i) =>
+          `<span class="dot${r.hits[k] ? " on" : ""}" title="${esc(r.hits[k] ? hitTitle(r, k) : Surge.CONDS[k].short + "：期間內沒有成立")}">${i + 1}</span>`,
+        ).join("") +
+        "</span>"
+      );
+    }
+
+    function hitsHtml(r) {
+      const d = state.data.dates;
+      return (
+        '<span class="hit-list">' +
+        Surge.KEYS.filter((k) => r.hits[k])
           .map(
-            (x) =>
-              `${x.date} ${x.prevClose} → ${x.close}（${(x.change * 100).toFixed(1)}%${x.sessions > 1 ? `，跨 ${x.sessions} 個交易日` : ""}）`,
+            (k) =>
+              `<span class="hit" title="${esc(hitTitle(r, k))}">${NUMS[Surge.KEYS.indexOf(k)]} ${esc(Surge.CONDS[k].fmt(r.hits[k].best))}<span class="when">${esc(d[r.hits[k].last].slice(5))}</span></span>`,
           )
-          .join("\n")
+          .join("") +
+        "</span>"
       );
     }
 
-    // Single-line "!" marks keep every row the same height; details on hover.
-    function tagsHtml(stock, a) {
-      const t = [];
-      if (a && a.anomalies.length) {
-        t.push(`<span class="mark mark-warn" title="${esc(anomalyTip(a))}">!</span>`);
-      }
-      if (a && a.missingDays && a.missingDays.length) {
-        const list = a.missingDays.slice(0, 12).join("、") + (a.missingDays.length > 12 ? "…" : "");
-        t.push(
-          `<span class="mark" title="${esc(`資料缺 ${a.missingDays.length} 個交易日（已照交易日曆補算天數）：\n${list}`)}">缺</span>`,
-        );
-      }
-      if (a && a.startAtDataEdge) {
-        t.push('<span class="mark" title="資料起點：起漲日落在資料第一天，實際起漲可能更早">!</span>');
-      }
-      return t.join("");
-    }
+    const link = (r, text) => `<a href="stock?id=${encodeURIComponent(r.id)}" class="stock-link">${esc(text)}</a>`;
+    const subline = (r) => {
+      const ind = (state.info[r.id] || {}).industry;
+      return `${r.market === "twse" ? "上市" : "上櫃"}${ind ? " · " + esc(ind) : ""}`;
+    };
 
-    const stockLink = (stock, text) =>
-      `<a href="stock?id=${esc(stock.symbol)}" class="stock-link">${esc(text)}</a>`;
-
-    // Table: code and name in separate cells. Cards: one combined line.
-    function adminHtml(stock) {
-      if (!isAdmin) return "";
-      const sym = esc(stock.symbol);
+    function rowHtml(r) {
       return (
-        `<span class="admin-actions">` +
-        `<button data-act="edit" data-symbol="${sym}" data-start="${esc(stock.start || "")}">改起漲日</button>` +
-        `<button data-act="delete" data-symbol="${sym}">刪除</button></span>`
-      );
-    }
-
-    function nameHtml(stock, a) {
-      return stockLink(stock, stock.name) + tagsHtml(stock, a) + adminHtml(stock);
-    }
-
-    function msCell(m, cap) {
-      if (!m) return '<td class="num"><span class="miss">—</span></td>';
-      return `<td class="num"${heatStyle(m, cap)} title="${esc(hitTitle(m))}">${daysBody(m)}</td>`;
-    }
-
-    function rowHtml(item, cap) {
-      const { stock, result } = item;
-      const a = result.analysis;
-      const head =
-        `<td>${stockLink(stock, stock.symbol)}</td>` +
-        `<td class="name-cell">${nameHtml(stock, a)}</td>`;
-      if (!a) {
-        const cols = HEADS[state.view].length + 2; // start date, start close
-        const msg = result.error || "資料期間內沒有上漲";
-        return `<tr>${head}<td colspan="${cols}" class="miss">${esc(msg)}</td></tr>`;
-      }
-      return (
-        `<tr>${head}` +
-        `<td class="num">${esc(a.startDate)}</td>` +
-        `<td class="num">${a.startClose.toFixed(2)}</td>` +
-        milestones(a).map((m) => msCell(m, cap)).join("") +
+        "<tr>" +
+        `<td>${link(r, r.id)}</td>` +
+        `<td class="name-cell"><b>${link(r, r.name)}</b><span class="sub">${subline(r)}</span></td>` +
+        `<td class="num">${esc(r.close)}</td>` +
+        `<td class="num ${tone(r.pct)}">${signed(r.pct, 2)}</td>` +
+        `<td class="num ${tone(r.ret20)}">${signed(r.ret20)}</td>` +
+        `<td class="num ${tone(r.ytd)}">${signed(r.ytd)}</td>` +
+        `<td class="num">${signed(r.off_high)}</td>` +
+        `<td>${dotsHtml(r)}</td>` +
+        `<td class="col-hits">${hitsHtml(r)}</td>` +
+        `<td class="num">${esc(r.lastDate)}</td>` +
         "</tr>"
       );
     }
 
-    function cardHtml(item, cap) {
-      const { stock, result } = item;
-      const a = result.analysis;
-      const head = `<div class="name-cell">${nameHtml(stock, a)} <span class="code">${esc(stock.symbol)}</span></div>`;
-      if (!a) {
-        return `<div class="surge-card">${head}<div class="miss">${esc(result.error || "資料期間內沒有上漲")}</div></div>`;
-      }
-      const chips = milestones(a)
-        .filter(Boolean)
-        .map(
-          (m) =>
-            `<div class="chip"${heatStyle(m, cap)} title="${esc(hitTitle(m))}"><span class="tier">${esc(m.label)}</span>${daysBody(m)}</div>`,
-        )
-        .join("");
+    function cardHtml(r) {
       return (
-        `<div class="surge-card">${head}` +
-        `<div class="surge-card-sub">起漲 ${esc(a.startDate)} · ${a.startClose.toFixed(2)}</div>` +
-        `<div class="chips">${chips}</div></div>`
+        '<div class="surge-card">' +
+        `<div class="top"><span class="name-cell"><b>${link(r, r.name)}</b> <span class="sub" style="display:inline">${esc(r.id)} · ${subline(r)}</span></span>` +
+        `<span class="${tone(r.pct)}" style="font-family:var(--font-num)">${esc(r.close)} ${signed(r.pct, 2)}</span></div>` +
+        `<div class="stats"><span>近 20 日<b class="${tone(r.ret20)}">${signed(r.ret20)}</b></span>` +
+        `<span>今年<b class="${tone(r.ytd)}">${signed(r.ytd)}</b></span>` +
+        `<span>距高點<b>${signed(r.off_high)}</b></span></div>` +
+        hitsHtml(r) +
+        "</div>"
       );
     }
 
-    function sortValue(item, key) {
-      const a = item.result.analysis;
-      if (!a) return null;
-      if (key === "start") return a.startDate;
-      if (key === "close") return a.startClose;
-      const m = milestones(a)[Number(key.slice(1))];
-      return m && m.days != null ? m.days : null;
+    function sortValue(r, key) {
+      if (key === "name") return r.name;
+      return r[key];
     }
 
-    function sortedItems() {
-      const items = state.items.slice();
-      if (!state.key) return items;
-      const key = state.key;
-      // Missing values (no rise / not reached) always sink to the bottom.
-      return items.sort((x, y) => {
-        const vx = sortValue(x, key);
-        const vy = sortValue(y, key);
-        if (vx == null && vy == null) return 0;
-        if (vx == null) return 1;
-        if (vy == null) return -1;
-        return (vx < vy ? -1 : vx > vy ? 1 : 0) * state.dir;
+    function sorted(rows) {
+      if (!state.sort) return rows.sort(Surge.defaultSort);
+      const { key, dir } = state.sort;
+      return rows.sort((a, b) => {
+        const x = sortValue(a, key);
+        const y = sortValue(b, key);
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        return (x < y ? -1 : x > y ? 1 : 0) * dir || Surge.defaultSort(a, b);
       });
     }
 
     function headHtml() {
-      const th = (key, label, cls) => {
-        const sort = state.key === key ? (state.dir > 0 ? "ascending" : "descending") : "none";
-        return `<th class="${cls}" aria-sort="${sort}"><button class="sort-btn" data-key="${key}">${label}</button></th>`;
-      };
       return (
-        "<tr><th>代號</th><th>名稱</th>" +
-        th("start", "起漲日", "num") +
-        th("close", "起漲價", "num") +
-        (state.view !== "percent"
-          ? `<th class="num" colspan="5">${state.view === "band" ? "目標股價" : "漲點門檻"}（見各分組標題）</th>`
-          : HEADS[state.view].map((h, i) => th("m" + i, h, "num")).join("")) +
+        "<tr>" +
+        COLS.map((c) => {
+          const cls = [c.num ? "num" : "", c.cls || ""].join(" ").trim();
+          if (c.nosort) return `<th class="${cls}">${c.label}</th>`;
+          const s = state.sort && state.sort.key === c.key ? (state.sort.dir > 0 ? "ascending" : "descending") : "none";
+          return `<th class="${cls}" aria-sort="${s}"><button class="sort-btn" data-key="${c.key}">${c.label}</button></th>`;
+        }).join("") +
         "</tr>"
       );
     }
 
-    // Grouped by start close; rows without an analysis go last.
-    const BANDS = [
-      { label: "50 元以下", test: (c) => c < 50 },
-      { label: "50 – 100 元", test: (c) => c >= 50 && c < 100 },
-      { label: "100 – 300 元", test: (c) => c >= 100 && c < 300 },
-      { label: "300 – 500 元", test: (c) => c >= 300 && c < 500 },
-      { label: "500 – 1000 元", test: (c) => c >= 500 && c < 1000 },
-      { label: "1000 元以上", test: (c) => c >= 1000 },
-      { label: "無資料", test: () => true },
-    ];
-
-    function groupItems(items, priceOf = (a) => a.startClose) {
-      const bands =
-        state.view === "band"
-          ? [
-              ...Surge.PRICE_BANDS.map((b) => ({ label: b.label, test: (c) => c >= b.min && c < b.max })),
-              BANDS[BANDS.length - 1],
-            ]
-          : BANDS;
-      const groups = bands.map((b) => ({ label: b.label, items: [] }));
-      items.forEach((it) => {
-        const a = it.result.analysis;
-        const i = a ? bands.findIndex((b) => b.test(priceOf(a))) : bands.length - 1;
-        groups[i].items.push(it);
-      });
-      return groups.filter((g) => g.items.length);
-    }
-
-    // Group header row. In the points view the thresholds are the same within a
-    // group, so they replace the column headings here and act as sort handles.
-    function groupRowHtml(g, title, cols) {
-      const first = g.items.find((it) => it.result.analysis);
-      if (state.view === "percent" || !first) {
-        return `<tr class="group-row"><td colspan="${cols}">${esc(title)}</td></tr>`;
-      }
-      const isBand = state.view === "band";
-      const tiers = isBand
-        ? Surge.priceTargets(first.result.analysis.startClose)
-        : Surge.pointTiers(first.result.analysis.startClose);
-      const cells = [0, 1, 2, 3, 4]
-        .map((i) => {
-          if (i >= tiers.length) return '<td class="num"></td>';
-          const sort = state.key === "m" + i ? (state.dir > 0 ? "ascending" : "descending") : "none";
-          return `<td class="num" aria-sort="${sort}"><button class="sort-btn" data-key="m${i}">${isBand ? "" : "+"}${tiers[i]}元</button></td>`;
-        })
-        .join("");
-      return `<tr class="group-row"><td colspan="4">${esc(title)}</td>${cells}</tr>`;
-    }
-
     function render() {
-      const items = sortedItems();
-      const groups = groupItems(items);
-      const cols = HEADS[state.view].length + 4;
-      let cap = 1;
-      items.forEach((it) => {
-        const a = it.result.analysis;
-        if (!a) return;
-        milestones(a).forEach((m) => {
-          if (m && m.days != null) cap = Math.max(cap, m.days);
-        });
+      const data = state.data;
+      if (!data) return;
+      const o = opts();
+      const counts = Surge.countByCond(data, o);
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        el.innerHTML = `${counts[el.dataset.count]}<small> 檔</small>`;
       });
+      document.querySelectorAll(".rule.cond").forEach((el) => {
+        el.setAttribute("aria-pressed", String(state.conds.has(el.dataset.cond)));
+      });
+      const rows = sorted(Surge.filterStocks(data, o));
+      const view = rows.slice(0, state.shown);
+      document.getElementById("result-count").textContent = rows.length;
       document.getElementById("result-head").innerHTML = headHtml();
-      const title = (g) => `${g.label}（${g.items.length}）`;
-      document.getElementById("result-list").innerHTML = groups
-        .map((g) => groupRowHtml(g, title(g), cols) + g.items.map((it) => rowHtml(it, cap)).join(""))
-        .join("");
-      document.getElementById("result-cards").innerHTML = groups
-        .map(
-          (g) =>
-            `<div class="group-title">${esc(title(g))}</div>` +
-            g.items.map((it) => cardHtml(it, cap)).join(""),
-        )
-        .join("");
-      document.getElementById("result-count").textContent = items.length;
-    }
-
-    document.getElementById("view-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-view]");
-      if (!btn || btn.dataset.view === state.view) return;
-      state.view = btn.dataset.view;
-      state.key = null; // column meaning changes with the view
-      document.querySelectorAll("#view-tabs .tab").forEach((t) => {
-        const on = t === btn;
-        t.classList.toggle("active", on);
-        t.setAttribute("aria-selected", String(on));
-      });
-      render();
-    });
-
-    function onSortClick(e) {
-      const btn = e.target.closest("[data-key]");
-      if (!btn) return;
-      state.dir = state.key === btn.dataset.key ? -state.dir : 1;
-      state.key = btn.dataset.key;
-      render();
-    }
-    document.getElementById("result-head").addEventListener("click", onSortClick);
-    document.getElementById("result-list").addEventListener("click", onSortClick);
-
-    async function callApi(url, options) {
-      // Writes carry the session cookie + CSRF header; reads stay anonymous.
-      const send = options && options.method && options.method !== "GET" ? UIAuth.apiFetch : fetch;
-      const res = await send(url, {
-        headers: { "Content-Type": "application/json" },
-        ...options,
-      });
-      if (!res.ok) {
-        let detail = "";
-        try {
-          detail = JSON.stringify((await res.json()).detail || "");
-        } catch (e) {}
-        throw new Error(`${res.status} ${detail}`.trim());
-      }
-      return res.json();
-    }
-
-    const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-    async function adminAction(fn) {
-      try {
-        await fn();
-      } catch (e) {
-        alert("操作失敗：" + e.message);
-        return;
-      }
-      load();
-    }
-
-    function setupAdmin() {
-      const form = document.getElementById("add-form");
-      form.hidden = false;
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const symbol = document.getElementById("add-symbol").value.trim();
-        const start = document.getElementById("add-start").value;
-        adminAction(async () => {
-          await callApi(SURGE_API, { method: "POST", body: JSON.stringify({ symbol, start }) });
-          form.reset();
+      document.getElementById("result-list").innerHTML = view.map(rowHtml).join("");
+      document.getElementById("result-cards").innerHTML = view.map(cardHtml).join("");
+      document.getElementById("more-btn").hidden = rows.length <= state.shown;
+      const st = document.getElementById("result-state");
+      if (!rows.length) {
+        UIData.renderState(st, "empty", {
+          title: state.conds.size ? "這段期間沒有符合條件的股票" : "請至少勾選一個條件",
         });
-      });
+      } else st.innerHTML = "";
+    }
 
-      const onAdminClick = (e) => {
-        const btn = e.target.closest("[data-act]");
+    function wireChips(id, attr, apply) {
+      const box = document.getElementById(id);
+      box.addEventListener("click", (e) => {
+        const btn = e.target.closest(`[data-${attr}]`);
         if (!btn) return;
-        const { act, symbol, start } = btn.dataset;
-        const url = `${SURGE_API}/${encodeURIComponent(symbol)}`;
-        if (act === "delete") {
-          if (!confirm(`確定刪除 ${symbol}？`)) return;
-          adminAction(() => callApi(url, { method: "DELETE" }));
-        } else if (act === "edit") {
-          const next = prompt(`${symbol} 的新起漲日 (YYYY-MM-DD)`, start);
-          if (next == null || next === start) return;
-          if (!DATE_RE.test(next)) {
-            alert("日期格式需為 YYYY-MM-DD");
-            return;
-          }
-          adminAction(() => callApi(url, { method: "PUT", body: JSON.stringify({ start: next }) }));
-        }
+        box.querySelectorAll(`[data-${attr}]`).forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        apply(btn.dataset[attr]);
+        state.shown = PAGE;
+        render();
+      });
+    }
+
+    function setup() {
+      document.getElementById("period-chips").innerHTML = Surge.PERIODS.map(
+        (p) =>
+          `<button class="chip${p.key === state.period ? " active" : ""}" data-period="${p.key}" aria-pressed="${p.key === state.period}">${p.label}</button>`,
+      ).join("");
+      wireChips("period-chips", "period", (v) => (state.period = v));
+      wireChips("mode-chips", "mode", (v) => (state.mode = v));
+      wireChips("market-chips", "market", (v) => (state.market = v));
+      document.getElementById("liquid").addEventListener("change", (e) => {
+        state.liquid = e.target.checked;
+        render();
+      });
+      const toggle = (el) => {
+        const k = el.dataset.cond;
+        if (state.conds.has(k)) state.conds.delete(k);
+        else state.conds.add(k);
+        state.shown = PAGE;
+        render();
       };
-      document.getElementById("result-list").addEventListener("click", onAdminClick);
-      document.getElementById("result-cards").addEventListener("click", onAdminClick);
+      const grid = document.getElementById("cond-grid");
+      grid.addEventListener("click", (e) => {
+        const el = e.target.closest(".rule.cond");
+        if (el) toggle(el);
+      });
+      grid.addEventListener("keydown", (e) => {
+        const el = e.target.closest(".rule.cond");
+        if (el && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          toggle(el);
+        }
+      });
+      document.getElementById("result-head").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-key]");
+        if (!btn) return;
+        const key = btn.dataset.key;
+        const first = ["id", "name", "off_high"].includes(key) ? 1 : -1;
+        state.sort = state.sort && state.sort.key === key ? { key, dir: -state.sort.dir } : { key, dir: first };
+        render();
+      });
+      document.getElementById("more-btn").addEventListener("click", () => {
+        state.shown += PAGE;
+        render();
+      });
     }
 
     async function load() {
-      const stateEl = document.getElementById("result-state");
-      UIData.renderState(stateEl, "loading", { rows: 4 });
-      document.getElementById("result-list").innerHTML = "";
-
-      let info, STOCKS;
+      const st = document.getElementById("result-state");
+      UIData.renderState(st, "loading", { rows: 5 });
       try {
-        [info, STOCKS] = await Promise.all([
-          UIData.loadJSON(UIData.dataUrl("stock_info.json")),
-          callApi(`${SURGE_API}?sort_by=start&order=asc`),
+        const [data, info] = await Promise.all([
+          UIData.loadJSON(UIData.dataUrl("surge/screen.json")),
+          UIData.loadJSON(UIData.dataUrl("stock_info.json")).catch(() => ({})),
         ]);
+        state.data = data;
+        state.info = info || {};
       } catch (e) {
-        UIData.renderState(stateEl, "error", {
-          message: "資料載入失敗",
-          onRetry: load,
-        });
+        UIData.renderState(st, "error", { message: "資料載入失敗", onRetry: load });
         return;
       }
-
-      // Load every history first: the union of their dates is the trading
-      // calendar, so days missing from one stock's history still count.
-      const loaded = await Promise.all(
-        STOCKS.map(async (stock) => {
-          const meta = info[stock.symbol];
-          if (!meta) return { error: "找不到這檔股票的資料" };
-          // Only listed (twse) and OTC (tpex) stocks have a history file.
-          if (meta.type !== "twse" && meta.type !== "tpex") {
-            return { error: "興櫃股票，沒有歷史資料" };
-          }
-          try {
-            const rows = await UIData.loadJSON(
-              UIData.dataUrl(`${meta.type}/stock_history/${stock.symbol}.json`),
-            );
-            return { rows };
-          } catch (e) {
-            return { error: "資料載入失敗" };
-          }
-        }),
-      );
-      const calendar = [
-        ...new Set(loaded.flatMap((r) => (r.rows || []).map((x) => x.date))),
-      ].sort();
-
-      const results = loaded.map((r, i) => {
-        if (!r.rows) return r;
-        const stock = STOCKS[i];
-        const analysis = Surge.analyzeSurge(r.rows, { startDate: stock.start, calendar });
-        // A pinned start that is missing from the data (e.g. a weekend).
-        if (!analysis && stock.start) {
-          return { error: `起漲日 ${stock.start} 沒有資料，可能不是交易日` };
-        }
-        return { analysis };
-      });
-
-      stateEl.innerHTML = "";
-      state.items = STOCKS.map((stock, i) => ({
-        stock: { ...stock, name: (info[stock.symbol] || {}).name || stock.symbol },
-        result: results[i],
-      }));
+      document.getElementById("asof").textContent = `資料日期 ${state.data.asof}`;
       render();
     }
 
-    (async function init() {
-      isAdmin = await UIAuth.isAdmin();
-      if (isAdmin) setupAdmin();
-      load();
-    })();
+    setup();
+    load();
   </script>
 </body>
 

@@ -137,7 +137,33 @@
     return result;
   }
 
-  const api = { datesFor, snapshot, measure, summarize, sectors, themes, rank, tiles };
+  // Width of a string in em: CJK glyphs are square, digits and Latin ~0.62em.
+  const ems = (text) => Array.from(String(text)).reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 1 : 0.62), 0);
+
+  // Pick what a w×h tile can show, from richest to barest, so small tiles
+  // still carry a name instead of going blank. Returns null when even an
+  // 8px label will not fit; the tooltip still names the tile.
+  function label(row, w, h, pct) {
+    const MIN = 8, roomW = w - 6, roomH = h - 4;
+    const two = Math.min(24, Math.floor(roomW / Math.max(4.5, ems(row.name))),
+      Math.floor(roomW / (ems(pct) * 1.14)), Math.floor(h / 3.8));
+    if (two >= 9) return { mode: w >= 120 && h >= 93 ? "full" : "two", size: two };
+    const short = [row.name, row.id, pct].filter(Boolean);
+    for (const text of short) {
+      const size = Math.min(12, Math.floor(roomH / 1.3), Math.floor(roomW / ems(text)));
+      if (size >= MIN) return { mode: "line", size, text };
+    }
+    // Tall, narrow slivers: stack the name top to bottom.
+    if (h > w * 1.5) {
+      for (const text of [row.name, row.id].filter(Boolean)) {
+        const size = Math.min(12, Math.floor((w - 4) / 1.1), Math.floor(roomH / ems(text)));
+        if (size >= MIN) return { mode: "vertical", size, text };
+      }
+    }
+    return null;
+  }
+
+  const api = { datesFor, snapshot, measure, summarize, sectors, themes, rank, tiles, label };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Heatmap = api;
 })(globalThis);

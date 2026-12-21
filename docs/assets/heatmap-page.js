@@ -272,13 +272,12 @@
     const tiles = H.tiles(H.rank(top, "amount"), el.clientWidth, el.clientHeight);
     el.innerHTML = tiles.map(({ row: r, x, y, w, h }) => {
       if (w < 4 || h < 4) return "";
-      const size = Math.min(24, Math.floor((w - 6) / Math.max(4.5, r.name.length)), Math.floor(h / 3.8));
-      const sub = w >= 120 && h >= 93;
-      const text = size >= 11 ? `<strong>${esc(r.name)}</strong><b>${fmtPct(r.pct)}</b>
-        ${sub ? `<small>${r.id ? r.id : r.members.length + " 檔"} · ${amount(r.amount)}</small>` : ""}` :
-        w >= 48 && h >= 20 ? `<b>${fmtPct(r.pct)}</b>` : "";
+      const fit = H.label(r, w, h, fmtPct(r.pct));
+      const text = !fit ? "" : fit.mode === "full" || fit.mode === "two" ? `<strong>${esc(r.name)}</strong><b>${fmtPct(r.pct)}</b>
+        ${fit.mode === "full" ? `<small>${r.id ? r.id : r.members.length + " 檔"} · ${amount(r.amount)}</small>` : ""}` :
+        `<span class="${fit.mode}">${esc(fit.text)}</span>`;
       return target(r, rows.indexOf(r), text, "tile",
-        `style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${color(r.pct)};font-size:${Math.max(11, size)}px"`);
+        `style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${color(r.pct)};font-size:${fit ? fit.size : 11}px"`);
     }).join("");
   }
   const observer = new ResizeObserver(drawMap);
