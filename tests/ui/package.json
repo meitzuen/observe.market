@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
-    "test:unit": "node --test \"unit/*.test.js\""
+    "test:unit": "node --test \"unit/*.test.js\"",
+    "asset-versions": "node asset-versions.js --update"
   },
   "devDependencies": {
     "@playwright/test": "1.48.2"
