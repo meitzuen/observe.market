@@ -1,0 +1,70 @@
+name: Weekly TDCC Holders
+
+# 集保戶股權分散表（大戶籌碼頁 holders.html 的資料）。集保每週五的資料在週末前後公布：
+# 週六、週日各跑一次，已經有的那週不會重抓。手動執行可另外回補最近 N 週（每檔每週一個
+# 請求，2,000 檔 × 12 週約 2–4 小時；跑不完會先存檔，再執行一次就接續）。
+on:
+  schedule:
+    - cron: "0 4 * * 6" # Saturday 12:00 Asia/Taipei
+    - cron: "0 4 * * 0" # Sunday 12:00 Asia/Taipei (fallback)
+  workflow_dispatch:
+    inputs:
+      backfill_weeks:
+        description: "回補最近幾週（0 = 只抓最新一週，最多 51）"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  R2_BUCKET: ${{ secrets.R2_BUCKET }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+# Same group as the other bucket writers.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  tdcc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull existing data from R2
+        run: |
+          # 週檔、stock_info（回補的代號清單）與每日收盤價（summary 的股價欄）
+          scripts/sync-data-r2.sh pull --exclude "*" --include "tdcc/*" \
+            --include "stock_info.json" --include "twse/daily_price/*" --include "tpex/daily_price/*"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch TDCC distribution
+        env:
+          BACKFILL: ${{ github.event.inputs.backfill_weeks || '0' }}
+        run: |
+          if ! [[ "$BACKFILL" =~ ^[0-9]+$ ]] || [ "$BACKFILL" -gt 51 ]; then
+            echo "::error::backfill_weeks must be 0-51, got '$BACKFILL'"
+            exit 1
+          fi
+          python src/fetch_tdcc.py --backfill "$BACKFILL" --max-minutes 300 | tee tdcc.txt
+          tail -n 5 tdcc.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push data to R2
+        if: always()
+        run: |
+          if [ -d docs/data/tdcc ]; then
+            scripts/sync-data-r2.sh push --exclude "*" --include "tdcc/*"
+          fi
