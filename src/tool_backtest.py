@@ -46,10 +46,19 @@ STRATEGIES = {
     "new_high_breakout": 1,
     "rsi2_oversold": 1,
     "nr7_breakout": 1,
+    "vol_candle_red_7x": 1,
+    "vol_candle_black_7x": -1,
 }
 
 # 策略名稱 -> 訊號資料夾（預設同名）
-SOURCES = {"hs_bottom_vol": "hs_bottom"}
+SOURCES = {
+    "hs_bottom_vol": "hs_bottom",
+    "vol_candle_red_7x": "vol_candle_red",
+    "vol_candle_black_7x": "vol_candle_black",
+}
+
+# 爆量長紅／長黑頁預設的量比門檻（訊號檔仍以 2 倍產生，頁面可自行調低）
+VOL_CANDLE_PAGE_RATIO = 7
 
 # 中文名稱（docs/backtest.html 與各策略頁共用 backtest.json 的 strategy 欄位）
 LABELS = {
@@ -69,6 +78,8 @@ LABELS = {
     "new_high_breakout": "新高帶量突破",
     "rsi2_oversold": "多頭中 RSI(2) 超跌",
     "nr7_breakout": "NR7 窄幅突破",
+    "vol_candle_red_7x": "爆量長紅（量比≥7）",
+    "vol_candle_black_7x": "爆量長黑（量比≥7，放空）",
 }
 
 # 頭肩底／頂：只回測突破（跌破）頸線「當天」的訊號，同一型態只算一次
@@ -78,6 +89,8 @@ SIGNAL_FILTERS = {
     and r.get("days_since_cross") == 0
     and r.get("vol_confirmed") is True,
     "hs_top": lambda r: r.get("status") == "breakout" and r.get("days_since_cross") == 0,
+    "vol_candle_red_7x": lambda r: (r.get("vol_ratio") or 0) >= VOL_CANDLE_PAGE_RATIO,
+    "vol_candle_black_7x": lambda r: (r.get("vol_ratio") or 0) >= VOL_CANDLE_PAGE_RATIO,
 }
 
 LIMIT_PCT = 0.095
