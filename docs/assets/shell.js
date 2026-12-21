@@ -72,6 +72,7 @@
         { href: "fire", label: "FIRE 退休試算", desc: "財富自由退休數字" },
         { href: "screenshot-ocr", label: "辨識工具", desc: "從截圖辨識台股代號與名稱" },
         { href: "watchlist-sync", label: "自選股工具", desc: "國泰自選股轉成富邦匯入檔" },
+        { href: "feedback", label: "功能許願", desc: "告訴我們你想要的新功能", keywords: "意見回饋、建議、許願、feedback" },
         { href: "dashboard", label: "管理後台", desc: "Google 登入後使用管理功能" },
       ],
     },
@@ -475,7 +476,7 @@
           <div><span class="footer-title">Market Observer 市場觀測站</span></div>
           <div class="footer-asof">資料日期載入中…</div>
           <div class="footer-disclaimer">本站資訊僅供參考，不構成任何投資建議，投資一定有風險，請謹慎評估並自行承擔投資決策之風險。<br>資料來源：臺灣證券交易所（TWSE）、證券櫃買中心（TPEx）公開資訊。</div>
-          <div>© ${new Date().getFullYear()} Market Observer · <a href="https://github.com/meitzuen/observe.market">GitHub</a></div>
+          <div>© ${new Date().getFullYear()} Market Observer · <a href="feedback">功能許願</a> · <a href="https://github.com/meitzuen/observe.market">GitHub</a></div>
         </div>`;
     }
 

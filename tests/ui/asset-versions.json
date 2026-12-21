@@ -7,6 +7,10 @@
     "v": "srgb1",
     "hash": "edac392fa426df57"
   },
+  "assets/dashboard-feedback.js": {
+    "v": "fb1",
+    "hash": "482fa8bc833e8f25"
+  },
   "assets/dashboard-reminders.js": {
     "v": "rmd1",
     "hash": "5ee396e37b687db3"
@@ -14,6 +18,10 @@
   "assets/dashboard-theme.js": {
     "v": "e2ead8a",
     "hash": "8c2e199f184b0504"
+  },
+  "assets/feedback.js": {
+    "v": "fb1",
+    "hash": "f9b1398d21fe2372"
   },
   "assets/heatmap-page.js": {
     "v": "label1",
@@ -40,8 +48,8 @@
     "hash": "d533d080b46b694d"
   },
   "assets/shell.js": {
-    "v": "surge1",
-    "hash": "1c089324d3a8e77d"
+    "v": "fb1",
+    "hash": "7dc6852d5420e24a"
   },
   "assets/surge.js": {
     "v": "surge1",
