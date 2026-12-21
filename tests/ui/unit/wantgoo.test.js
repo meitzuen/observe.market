@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { toCamel, normalizeRows } = require("../../../docs/assets/wantgoo.js");
+const { toCamel, normalizeRows } = require("../../../docs/assets/WantGoo.js");
 
 test("toCamel converts snake_case keys, digits included", () => {
   assert.strictEqual(toCamel("stock_no"), "stockNo");

@@ -236,7 +236,7 @@
           </div>
           <label class="filter-pill check" for="full-coverage">
             <input type="checkbox" id="full-coverage" checked />
-            只計算區間內每個交易日都有成交的股票（避免中途下市／停牌股票因資料不全而失真）
+            排除資料不全個股
           </label>
           <button class="btn btn-primary" id="btn-calc">套用區間</button>
         </div>
@@ -306,7 +306,7 @@
           <h3>2. 決定要抓哪些日期</h3>
           <p>
             先讀取 <code>data/manifest.json</code>
-            取得每個市場實際有資料的日期清單，再用你選的起訖日期過濾。預設會帶入最近
+            取得每個市場實際有資料的日期清單，再用你選的起始日期過濾。預設會帶入最近
             10 個交易日，你也可以自行調整成任意區間。
           </p>
 
@@ -426,7 +426,7 @@
         toEl.value = defaultSpan[defaultSpan.length - 1] || maxDate;
 
         document.getElementById("range-hint").textContent =
-          `資料範圍：${minDate} ～ ${maxDate}（超出範圍的日期會自動忽略，預設帶入最近 10 個交易日）`;
+          `資料範圍：${minDate} ～ ${maxDate}`;
 
         document.querySelectorAll(".market-tab[data-market]").forEach((btn) => {
           btn.addEventListener("click", () => {
