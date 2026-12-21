@@ -1,0 +1,50 @@
+{
+  "assets/bollinger-screener.css": {
+    "v": "palette2",
+    "hash": "394024de9f49024d"
+  },
+  "assets/chart-theme.js": {
+    "v": "srgb1",
+    "hash": "edac392fa426df57"
+  },
+  "assets/dashboard-reminders.js": {
+    "v": "rmd1",
+    "hash": "5ee396e37b687db3"
+  },
+  "assets/dashboard-theme.js": {
+    "v": "e2ead8a",
+    "hash": "8c2e199f184b0504"
+  },
+  "assets/heatmap-page.js": {
+    "v": "palette2",
+    "hash": "96e941e80395c060"
+  },
+  "assets/heatmap.css": {
+    "v": "palette2",
+    "hash": "656515e380bbeaa0"
+  },
+  "assets/market-page.js": {
+    "v": "e2ead8a",
+    "hash": "8089de5f2f29d656"
+  },
+  "assets/momentum-page.js": {
+    "v": "rulebox1",
+    "hash": "9abd6a5a024b2f6c"
+  },
+  "assets/reminders.js": {
+    "v": "rmd1",
+    "hash": "d533d080b46b694d"
+  },
+  "assets/shell.js": {
+    "v": "rmd1",
+    "hash": "cb1bca9246159b94"
+  },
+  "assets/theme.js": {
+    "v": "palette2",
+    "hash": "0d90084fb9a47fb3"
+  },
+  "assets/ui.css": {
+    "v": "rulebox1",
+    "hash": "9cc2faf647a976f5"
+  }
+}
