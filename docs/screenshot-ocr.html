@@ -136,6 +136,12 @@
         margin-bottom: var(--s3);
       }
 
+      .copy-codes-controls {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+      }
+
       .result-head {
         display: flex;
         flex-wrap: wrap;
@@ -362,11 +368,14 @@
       let queue = Promise.resolve();
       const perShot = []; // [{ text, rows }]
       const VIEW_KEY = "screenshot_ocr_view";
+      const SEPARATOR_KEY = "screenshot_ocr_separator";
       let view = "table";
+      let codeSeparator = "comma";
       try {
         if (localStorage.getItem(VIEW_KEY) === "list") view = "list";
+        if (localStorage.getItem(SEPARATOR_KEY) === "space") codeSeparator = "space";
       } catch {
-        /* storage blocked: default to table */
+        /* storage blocked: keep the defaults */
       }
       const unchecked = new Set(); // codes the user toggled off
       const checkedOverride = new Set(); // low-confidence codes the user toggled on
@@ -541,7 +550,13 @@
             <div class="view-toggle" role="group" aria-label="顯示方式">${viewToggle}</div>
           </div>
           <div class="result-toolbar">
-            <button class="btn btn-primary" id="copy-codes-btn" type="button">複製代號</button>
+            <div class="copy-codes-controls">
+              <button class="btn btn-primary" id="copy-codes-btn" type="button">複製代號</button>
+              <select id="code-separator" aria-label="複製代號分隔方式">
+                <option value="comma" ${codeSeparator === "comma" ? "selected" : ""}>逗號分隔</option>
+                <option value="space" ${codeSeparator === "space" ? "selected" : ""}>空白分隔</option>
+              </select>
+            </div>
             <button class="btn" id="copy-both-btn" type="button">複製代號＋名稱</button>
             <button class="btn btn-secondary" id="clear-btn" type="button">清除</button>
             <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
@@ -568,6 +583,15 @@
           }),
         );
         $("copy-codes-btn").addEventListener("click", () => copy(rows, false));
+        $("code-separator").addEventListener("change", (e) => {
+          codeSeparator = e.target.value === "space" ? "space" : "comma";
+          $("copy-msg").textContent = "";
+          try {
+            localStorage.setItem(SEPARATOR_KEY, codeSeparator);
+          } catch {
+            /* storage blocked: keep it for this visit only */
+          }
+        });
         $("copy-both-btn").addEventListener("click", () => copy(rows, true));
         $("clear-btn").addEventListener("click", clearAll);
         if (view === "list") {
@@ -607,7 +631,8 @@
 
       async function copy(rows, withName) {
         const picked = rows.filter(isChecked);
-        const text = picked.map((r) => (withName ? `${r.code} ${r.name}` : r.code)).join("\n");
+        const separator = withName ? "\n" : codeSeparator === "space" ? " " : ",";
+        const text = picked.map((r) => (withName ? `${r.code} ${r.name}` : r.code)).join(separator);
         let ok = true;
         try {
           await navigator.clipboard.writeText(text);

@@ -481,16 +481,30 @@ test.describe("tool pages behaviour", () => {
     await expect(page.locator(".shot.done")).toHaveText("找到 4 檔");
 
     await page.click("#copy-codes-btn");
-    expect(await readClipboard(page)).toBe("2330\n6488");
+    expect(await readClipboard(page)).toBe("2330,6488");
+
+    await page.getByLabel("複製代號分隔方式").selectOption("space");
+    await page.click("#copy-codes-btn");
+    expect(await readClipboard(page)).toBe("2330 6488");
 
     // Opt in to the code-only match.
     await rows.nth(3).locator("input").check();
     await expect(page.locator("#result-summary")).toHaveText("共找到 4 檔，已選 3 檔");
+    await expect(page.locator("#code-separator")).toHaveValue("space");
+    await page.click('[data-view="list"]');
+    await page.click("#copy-codes-btn");
+    expect(await readClipboard(page)).toBe("2330 6488 2317");
     await page.click("#copy-both-btn");
     expect(await readClipboard(page)).toBe("2330 台積電\n6488 環球晶\n2317 鴻海");
 
     await page.click("#clear-btn");
     await expect(page.locator("#results")).toContainText("尚未辨識任何截圖");
+    await page.reload();
+    await page.setInputFiles("#file-input", { name: "shot.png", mimeType: "image/png", buffer: PNG_1PX });
+    await expect(page.locator("#code-separator")).toHaveValue("space");
+    await page.getByLabel("複製代號分隔方式").selectOption("comma");
+    await page.click("#copy-codes-btn");
+    expect(await readClipboard(page)).toBe("2330,6488");
     expect(errors).toEqual([]);
   });
 
