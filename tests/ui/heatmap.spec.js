@@ -61,3 +61,42 @@ test("daily file retry and live industry metadata override the seed", async ({ p
   await page.locator("#notice button").click();
   await expect(page.locator("#treemap")).toContainText("測試分類");
 });
+
+test("rotation view: RRG, flows, sortable table, drilldown and return", async ({ page }) => {
+  await page.goto("/heatmap?view=rotation&market=twse");
+  await expect(page.locator("#rrg .series").first()).toBeVisible();
+  await expect(page.locator(".flow.into li").first()).toBeVisible();
+  await expect(page.locator("#date")).toBeHidden();
+  await page.getByRole("button", { name: /^成交比重/ }).click();
+  const shares = await page.locator(".rotation-table tbody tr td:nth-child(3)").allTextContents();
+  const values = shares.slice(0, 5).map(parseFloat);
+  expect(values).toEqual([...values].sort((a, b) => b - a));
+  await page.getByRole("button", { name: "產業", exact: true }).click();
+  await expect(page).toHaveURL(/layer=industry/);
+  const name = await page.locator(".rotation-table tbody tr:first-child .item-link").textContent();
+  await page.locator(".rotation-table tbody tr:first-child .item-link").click();
+  await expect(page.locator("#group-name")).toHaveText(name);
+  await expect(page.locator("#treemap .tile").first()).toBeVisible();
+  await page.locator("#back").click();
+  await expect(page.locator(".rotation-table")).toBeVisible();
+  await expect(page.locator("#layer [aria-pressed=true]")).toHaveText("產業");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});
+
+test("theme cards and sector list show rotation columns for the latest date", async ({ page }) => {
+  await page.goto("/heatmap?view=themes&market=twse");
+  // Index membership lists are not themes, so only some cards carry rotation data.
+  await expect(page.locator(".theme-card", { hasText: "比重較 20 日" }).first()).toBeVisible();
+  await page.goto("/heatmap?market=twse&mode=list");
+  await expect(page.locator("table th", { hasText: "RRG" })).toBeVisible();
+});
+
+test("rotation view explains a missing file and retries", async ({ page }) => {
+  const url = "**/data/rotation/twse.json";
+  await page.route(url, (r) => r.fulfill({ status: 404, body: "" }));
+  await page.goto("/heatmap?view=rotation&market=twse");
+  await expect(page.locator("#notice")).toContainText("資金輪動資料");
+  await page.unroute(url);
+  await page.locator("#notice button").click();
+  await expect(page.locator(".rotation-table")).toBeVisible();
+});

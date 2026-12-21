@@ -36,6 +36,7 @@
         <button data-view="sectors">產業熱力圖</button>
         <button data-view="themes">熱門題材</button>
         <button data-view="stocks">個股熱力圖</button>
+        <button data-view="rotation">資金輪動</button>
       </div>
       <div id="controls">
         <button class="btn" id="back" hidden>← 返回</button>
@@ -47,6 +48,10 @@
           <option value="5">至少 5 檔</option>
           <option value="10">至少 10 檔</option>
         </select>
+        <div class="segment" id="layer" role="group" aria-label="分組" hidden>
+          <button data-layer="concept">概念</button>
+          <button data-layer="industry">產業</button>
+        </div>
         <div class="segment" id="period" role="group" aria-label="漲跌區間">
           <button data-days="1">當日</button>
           <button data-days="5">5 日</button>
@@ -75,9 +80,12 @@
         <summary>資料範圍與計算方式</summary>
         <p id="source"></p>
         <p>採用當日有成交且有收盤價的四碼股票，排除 00 開頭的商品。合併市場僅列雙方都有行情的交易日。歷史行情套用目前的產業與題材分類。</p>
-        <p>估算成交額為當日收盤價乘成交股數。產業漲跌按當日估算成交額加權，題材卡顯示成分股漲跌幅中位數。5 日與 20 日漲跌以未還原收盤價比較，可能受除權息影響。缺報價的股票不列入該項漲跌統計。</p>
+        <p>估算成交額優先採交易所成交金額，沒有時以當日收盤價乘成交股數估算。產業漲跌按當日估算成交額加權，題材卡顯示成分股漲跌幅中位數。5 日與 20 日漲跌以未還原收盤價比較，可能受除權息影響。缺報價的股票不列入該項漲跌統計。</p>
         <p>題材可重疊，各題材的家數與金額不可相加。成交額增幅只比較前五個交易日都有資料的成分股，基準為這五日的平均估算成交額。</p>
         <p>題材狀態依序判定。當日上漲、下跌各占至少 35% 為「分化」。5 日中位漲幅為正且成交額增幅達 20% 為「升溫」。5 日中位漲幅為負或成交額減少至少 20% 為「降溫」。其餘為「持平」，缺少比較基準則標示「資料不足」。</p>
+        <p>資金輪動：成交比重為族群成交額占全市場成交額的百分比；「比 20 日」是今日比重減前 20 個交易日平均（百分點）；「5 日比重變化」是近 5 日平均比重減再前 20 日平均，用來排資金去向與來源。成交額優先採交易所成交金額，舊資料以收盤價乘成交股數估算。</p>
+        <p>族群指數為成分股每日漲跌幅（對交易所參考價，除權息不算下跌）的等權平均，基準是全市場等權平均，避免被單一權值股主導。RRG 每 5 個交易日取一點：RS = 族群 ÷ 基準，RS-Ratio = 100 × RS ÷ RS 的 10 點均值，RS-Momentum = 100 × RS-Ratio ÷ 其 4 點均值；正式 JdK 公式未公開，這是常見的近似算法。軌跡為最近 6 點。</p>
+        <p>訊號：比重上升、5 日上漲且至少一半成分股站上 20 日均線為「真流入」，站上不到一半為「個股行情」；比重上升但 5 日未漲為「換手/出貨」；比重下降且 5 日下跌為「資金流出」。台指期結算日與富時指數調整生效日會標示，當天量能可能含被動資金。指數成分股清單類的概念不列入資金輪動。</p>
         <a href="industry-classification">查詢完整概念股分類 →</a>
       </details>
     </main>
@@ -85,6 +93,7 @@
     <script src="assets/fmt.js"></script>
     <script src="assets/shell.js?v=rmd1"></script>
     <script src="assets/heatmap.js"></script>
+    <script src="assets/rotation.js"></script>
     <script src="assets/heatmap-page.js?v=palette2"></script>
   </body>
 </html>

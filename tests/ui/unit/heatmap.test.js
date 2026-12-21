@@ -59,3 +59,12 @@ test("map partitions exactly cover the viewport with largest by amount first", (
     }
   }
 });
+
+test("turnover prefers a plausible exchange trade value", () => {
+  const s = H.snapshot([
+    { id: "2330", close: 100, volume: 10, change_percent: 1, trade_value: 1200 },
+    { id: "2303", close: 100, volume: 10, change_percent: 1, trade_value: 9e9 },
+  ], {});
+  assert.equal(s.get("2330").amount, 1200);
+  assert.equal(s.get("2303").amount, 1000);
+});

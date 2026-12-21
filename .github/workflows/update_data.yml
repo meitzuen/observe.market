@@ -124,6 +124,8 @@ jobs:
           python src/strategy_momentum.py --index || echo "::warning::momentum signal index failed"
           python src/build_manifest.py
           python src/fetch_stock_info.py
+          # Heatmap 資金輪動 view; optional like breadth (needs stock_info.json above).
+          python src/build_rotation.py || echo "::warning::build_rotation.py failed"
 
       - name: Sanity check before publishing
         run: |

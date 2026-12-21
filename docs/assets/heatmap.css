@@ -191,3 +191,61 @@
   .theme-grid { gap: 12px; }
   .theme-card { padding: 14px; }
 }
+/* 資金輪動 */
+#layer { margin-left: auto; }
+.improving { background: color-mix(in srgb, #3b82f6 18%, transparent); color: #60a5fa; }
+.weakening { background: color-mix(in srgb, #f59e0b 18%, transparent); color: #f5b74a; }
+.rotation-top {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 24vw, 330px);
+  margin-bottom: 18px;
+}
+.rrg-panel, .flow { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 14px; }
+#rrg { width: 100%; height: auto; display: block; }
+#rrg .zone { opacity: .09; }
+#rrg .zone.lead, #rrg .series.lead { fill: var(--up); color: var(--up); }
+#rrg .zone.lag, #rrg .series.lag { fill: var(--down); color: var(--down); }
+#rrg .zone.improve, #rrg .series.improve { fill: #3b82f6; color: #60a5fa; }
+#rrg .zone.weak, #rrg .series.weak { fill: #f59e0b; color: #f5b74a; }
+#rrg .zone-label { fill: var(--text-subtle); font-size: 13px; font-weight: 600; }
+#rrg .axis { stroke: var(--border-strong); stroke-dasharray: 4 4; }
+#rrg .axis-label { fill: var(--text-muted); font-size: 11px; }
+#rrg .series { cursor: pointer; }
+#rrg .series polyline { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .7; }
+#rrg .series .dot { fill: currentColor; opacity: .55; }
+#rrg .series .head { fill: currentColor; stroke: var(--bg); stroke-width: 1.5; }
+#rrg .series text { fill: var(--text); font-size: 12px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+#rrg .series:hover polyline, #rrg .series:focus-visible polyline { stroke-width: 3; opacity: 1; }
+#rrg .series:focus-visible { outline: none; }
+#rrg .series:focus-visible .head { stroke: var(--text); }
+.rrg-empty { color: var(--text-muted); font-size: 13px; padding: 24px 4px; }
+.flows { display: grid; gap: 14px; align-content: start; }
+.flow h3 { font-size: 15px; margin: 0 0 8px; }
+.flow.into h3 { color: var(--up); }
+.flow.out h3 { color: var(--down); }
+.flow ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 13px; }
+.flow li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
+.flow li small { grid-column: 1 / -1; color: var(--text-muted); }
+.flow p { color: var(--text-muted); font-size: 13px; margin: 0; }
+.sort-head { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.sort-head:hover { color: var(--accent-hover); }
+.spark { width: 90px; height: 22px; display: block; margin-left: auto; }
+.spark path { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.rotation-table .pill { white-space: nowrap; }
+.rotation > .btn { display: block; margin: 14px auto 0; }
+@media (max-width: 900px) {
+  .rotation-top { grid-template-columns: minmax(0, 1fr); }
+  .flows { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .flows { grid-template-columns: minmax(0, 1fr); }
+  #layer { margin-left: 0; }
+}
+.flow .item-link { text-align: left; }
+@media (max-width: 700px) {
+  #rrg .series text { font-size: 20px; stroke-width: 5px; }
+  #rrg .zone-label { font-size: 20px; }
+  #rrg .axis-label { font-size: 18px; }
+  #rrg .series .head { r: 8; }
+}
