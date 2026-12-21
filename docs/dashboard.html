@@ -305,6 +305,31 @@
         .rmd-ops { padding-top: 0; }
       }
 
+      .fbk-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); justify-content: space-between; }
+      .fbk-head .card-title { margin: 0; }
+      #fbk-new-badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--up-soft); color: var(--up); font-weight: 600; }
+      .fbk-filters { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+      .fbk-list { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); }
+      .fbk-item { padding: var(--s3); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); }
+      .fbk-item.is-planned { border-left-color: var(--warn, #e0a030); }
+      .fbk-item.is-done { border-left-color: var(--down); }
+      .fbk-item.is-declined { border-left-color: var(--border-strong); }
+      .fbk-item.is-declined .fbk-content { color: var(--text-muted); }
+      .fbk-item.is-busy { opacity: 0.6; pointer-events: none; }
+      .fbk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s3); font-size: 12px; color: var(--text-muted); }
+      .fbk-who { font-weight: 600; color: var(--text); }
+      .fbk-contact { overflow-wrap: anywhere; }
+      .fbk-time { font-family: var(--font-num); }
+      .fbk-page { color: var(--accent); overflow-wrap: anywhere; }
+      .fbk-pill { padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+      .fbk-pill-done { background: var(--down-soft, var(--accent-soft)); color: var(--down); }
+      .fbk-pill-declined { background: var(--surface-2); color: var(--text-muted); }
+      .fbk-content { margin: var(--s2) 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
+      .fbk-ops { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+      .fbk-select, .fbk-note { padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; }
+      .fbk-note { flex: 1 1 180px; min-width: 0; }
+      .fbk-del:hover { color: var(--up); }
+
       .auth-error {
         margin-top: var(--s3);
         color: var(--up);
@@ -378,6 +403,16 @@
           <button id="theme-retry" type="button" hidden>重新載入</button>
         </div>
       </section>
+      <section class="card" id="feedback" hidden aria-labelledby="fbk-title">
+        <div class="fbk-head">
+          <h2 class="card-title" id="fbk-title">用戶許願 <span id="fbk-new-badge" hidden></span></h2>
+          <button class="btn btn-secondary" type="button" id="fbk-refresh">重新整理</button>
+        </div>
+        <p class="page-subtitle">訪客在 <a href="feedback">功能許願</a> 頁留下的建議，新的在最上面。改狀態後會移到對應分類。</p>
+        <div class="fbk-filters" id="fbk-filters" role="group" aria-label="依狀態篩選"></div>
+        <ul class="fbk-list" id="fbk-list"></ul>
+        <div class="no-status" id="fbk-status" role="status"></div>
+      </section>
       <section class="card" id="reminders" hidden aria-labelledby="rmd-title">
         <h2 class="card-title" id="rmd-title">交易提醒</h2>
         <p class="page-subtitle">寫下給自己的交易紀律。逛網站時會隨機跳出一則在右下角，20 秒後自動收起（滑鼠移上去會暫停）。</p>
@@ -428,11 +463,13 @@
     </main>
 
     <script src="assets/data.js"></script>
-    <script src="assets/shell.js?v=holders1"></script>
+    <script src="assets/shell.js?v=holders2"></script>
     <script src="assets/auth.js"></script>
     <script src="assets/dashboard-theme.js?v=e2ead8a"></script>
     <script src="assets/reminders.js?v=rmd1"></script>
     <script src="assets/dashboard-reminders.js?v=rmd1"></script>
+    <script src="assets/feedback.js?v=fb1"></script>
+    <script src="assets/dashboard-feedback.js?v=fb1"></script>
     <script>
       const $ = (id) => document.getElementById(id);
 
@@ -443,6 +480,7 @@
         $("site-theme").hidden = which !== "in";
         $("nav-order").hidden = which !== "in";
         $("reminders").hidden = which !== "in";
+        $("feedback").hidden = which !== "in";
         if (which !== "error") $("auth-state").innerHTML = "";
       }
 
@@ -477,6 +515,7 @@
           show("in");
           ThemeEditor.open();
           ReminderEditor.open();
+          FeedbackAdmin.open();
           loadOrder();
         } else {
           show("out");

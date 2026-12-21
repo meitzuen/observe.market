@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>功能許願 | Market Observer</title>
+    <meta name="description" content="想在市場觀測站看到什麼功能？留言告訴我們。" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/ui.css?v=rulebox1" />
+    <script src="assets/theme.js?v=palette2"></script>
+    <style>
+      .fb-wrap {
+        max-width: 720px;
+      }
+      .fb-field {
+        margin-bottom: var(--s4);
+      }
+      .fb-label {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--s2);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: var(--s1);
+      }
+      .fb-label .opt {
+        font-weight: 400;
+        color: var(--text-subtle);
+      }
+      .fb-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0 var(--s3);
+      }
+      @media (min-width: 640px) {
+        .fb-two {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+      .fb-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        color: var(--text);
+        font: inherit;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .fb-input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      textarea.fb-input {
+        min-height: 160px;
+        resize: vertical;
+      }
+      .fb-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: var(--s1);
+        line-height: 1.5;
+      }
+      #fb-count {
+        font-family: var(--font-num);
+        font-weight: 400;
+      }
+      /* Honeypot: off-screen for people, still in the form for bots. */
+      .fb-hp {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .fb-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s3);
+      }
+      #fb-status {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      #fb-status.err {
+        color: var(--up);
+      }
+      .fb-done {
+        text-align: center;
+        padding: var(--s5) var(--s3);
+      }
+      .fb-done:focus {
+        outline: none;
+      }
+      .fb-done-icon {
+        font-size: 40px;
+        line-height: 1;
+      }
+      .fb-done h2 {
+        margin: var(--s3) 0 var(--s2);
+        font-size: 18px;
+      }
+      .fb-done p {
+        margin: 0 0 var(--s4);
+        color: var(--text-muted);
+      }
+      .fb-ideas {
+        margin: 0;
+        padding-left: 1.2em;
+        color: var(--text-muted);
+        line-height: 1.8;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"></header>
+
+    <main class="container fb-wrap" id="main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">功能許願</h1>
+          <p class="page-subtitle">想在這裡看到什麼功能、指標或改善？寫下來，我們都會看到。</p>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="fb-title">
+        <h2 class="card-title" id="fb-title">我想要…</h2>
+        <form id="fb-form" novalidate>
+          <div class="fb-field">
+            <label class="fb-label" for="fb-content">
+              <span>希望新增的功能或建議</span>
+              <span id="fb-count">0 / 1000</span>
+            </label>
+            <textarea class="fb-input" id="fb-content" name="content" maxlength="1000" required placeholder="例如：希望熱力圖可以切換美股；股票篩選能存自己的條件；處置股頁加上出關日期提醒…"></textarea>
+            <div class="fb-hint">越具體越好：想解決什麼問題、在哪一頁、希望怎麼呈現。</div>
+          </div>
+          <div class="fb-two">
+            <div class="fb-field">
+              <label class="fb-label" for="fb-nickname"><span>暱稱 <span class="opt">（選填）</span></span></label>
+              <input class="fb-input" id="fb-nickname" name="nickname" maxlength="40" autocomplete="nickname" />
+            </div>
+            <div class="fb-field">
+              <label class="fb-label" for="fb-contact"><span>聯絡方式 <span class="opt">（選填）</span></span></label>
+              <input class="fb-input" id="fb-contact" name="contact" maxlength="100" autocomplete="email" placeholder="Email 或 LINE ID" />
+              <div class="fb-hint">只有管理者看得到，做好時方便通知你。</div>
+            </div>
+          </div>
+          <div class="fb-hp" aria-hidden="true">
+            <label for="fb-website">網站（請留空）</label>
+            <input id="fb-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="fb-actions">
+            <button class="btn btn-primary" id="fb-send" type="submit" disabled>送出許願</button>
+            <span id="fb-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+          <div class="fb-done-icon" aria-hidden="true">✨</div>
+          <h2>收到你的許願了，謝謝！</h2>
+          <p>我們會定期整理大家的建議，排進之後的更新。</p>
+          <button class="btn btn-secondary" id="fb-again" type="button">再許一個願</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="fb-ideas-title">
+        <h2 class="card-title" id="fb-ideas-title">可以許願的方向</h2>
+        <ul class="fb-ideas">
+          <li>新的選股條件、技術指標或策略回測</li>
+          <li>想看的資料，例如美股、ETF、籌碼或財報</li>
+          <li>現有頁面用起來不順的地方</li>
+          <li>手機版的顯示問題</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/shell.js?v=holders2"></script>
+    <script src="assets/feedback.js?v=fb1"></script>
+  </body>
+</html>

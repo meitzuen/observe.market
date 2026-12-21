@@ -60,6 +60,15 @@ http
             .replace(/const REMINDERS_URL = "[^"]*";/, 'const REMINDERS_URL = "data/reminders.json";'),
         );
       }
+      // Feature wishes also live behind the API; the fixture is an empty list.
+      // feedback.spec.js routes its own answers.
+      if (file === path.join(root, "assets", "feedback.js")) {
+        buf = Buffer.from(
+          buf
+            .toString()
+            .replace(/const FEEDBACK_URL = "[^"]*";/, 'const FEEDBACK_URL = "data/feedback.json";'),
+        );
+      }
       res
         .writeHead(200, {
           "content-type": types[path.extname(file)] || "application/octet-stream",
