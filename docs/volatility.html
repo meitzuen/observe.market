@@ -235,11 +235,11 @@
         <div class="toolbar">
           <label class="filter-pill check" for="full-coverage">
             <input type="checkbox" id="full-coverage" checked />
-            只計算區間內每個交易日都有成交的股票（避免中途下市／停牌股票因資料不全而失真）
+            排除資料不全個股
           </label>
           <label class="filter-pill check" for="common-only">
             <input type="checkbox" id="common-only" checked />
-            只看普通股（排除 ETF、權證、特別股）
+            只選普通股
           </label>
           <div class="filter-pill">
             <span>日均成交金額 ≥</span>
@@ -344,7 +344,7 @@
             先讀取
             <code>data/manifest.json</code>
             取得每個市場實際有資料的日期清單，再用你在 calendar
-            選的起訖日期去過濾這份清單。
+            選的起始日期去過濾這份清單。
             所以就算選到假日或非交易日，也只是自然被濾掉，不需要額外校正。
           </p>
 
@@ -444,7 +444,7 @@
         applyRange(DEFAULT_RANGE);
 
         document.getElementById("range-hint").textContent =
-          `資料範圍：${minDate} ～ ${maxDate}（超出範圍的日期會自動忽略）`;
+          `資料範圍：${minDate} ～ ${maxDate}`;
 
         document.querySelectorAll(".market-tab").forEach((btn) => {
           btn.addEventListener("click", () => {

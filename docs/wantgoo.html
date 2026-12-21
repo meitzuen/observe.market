@@ -87,7 +87,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">基本面</h1>
-          <p class="page-subtitle">Wantgoo 基本面數據排行</p>
+          <p class="page-subtitle">WantGoo 基本面數據排行</p>
         </div>
       </div>
       <div id="names-notice"></div>
@@ -366,7 +366,7 @@
     </div>
 
     <script src="assets/data.js"></script>
-    <script src="assets/wantgoo.js"></script>
+    <script src="assets/WantGoo.js"></script>
     <script src="assets/shell.js?v=rmd1"></script>
     <script>
       const API_BASE = "https://market.smallplum.xyz";
@@ -535,7 +535,7 @@
         const url = `${API_BASE}${path}${qs ? "?" + qs : ""}`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return Wantgoo.normalizeRows(await res.json());
+        return WantGoo.normalizeRows(await res.json());
       }
 
       // ==============================
@@ -545,7 +545,7 @@
         showLoader("mom");
         try {
           const data = await apiFetch(
-            "/api/wantgoo/stock/ranking/mom-revenue-growth",
+            "/api/WantGoo/stock/ranking/mom-revenue-growth",
             {
               top_n: document.getElementById("mom-top-n").value || 200,
               pre_month_floor: document.getElementById("mom-month-floor").value,
@@ -620,7 +620,7 @@
       async function fetchRoeRoa() {
         showLoader("roeroa");
         try {
-          const data = await apiFetch("/api/wantgoo/stock/ranking/roe-roa", {
+          const data = await apiFetch("/api/WantGoo/stock/ranking/roe-roa", {
             top_n: document.getElementById("roeroa-top-n").value || 200,
             sort_by: document.getElementById("roeroa-sort-by").value,
             roe_floor: document.getElementById("roeroa-roe-floor").value,
@@ -695,7 +695,7 @@
             params.only_profit = true;
 
           const data = await apiFetch(
-            "/api/wantgoo/stock/ranking/profit-margin",
+            "/api/WantGoo/stock/ranking/profit-margin",
             params,
           );
           tableData.pm = data;
@@ -762,7 +762,7 @@
         showLoader("eps");
         try {
           const data = await apiFetch(
-            "/api/wantgoo/stock/ranking/qoq-eps-growth",
+            "/api/WantGoo/stock/ranking/qoq-eps-growth",
             {
               top_n: document.getElementById("eps-top-n").value || 200,
               sort_by: document.getElementById("eps-sort-by").value,

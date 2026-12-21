@@ -24,5 +24,5 @@
 
   const api = { toCamel, camelRow, normalizeRows };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  if (typeof window !== "undefined") window.Wantgoo = api;
+  if (typeof window !== "undefined") window.WantGoo = api;
 })(typeof window !== "undefined" ? window : globalThis);

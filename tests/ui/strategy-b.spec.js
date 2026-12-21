@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-// Behaviour spec for strategy batch B: vcp, volatility, screener, wantgoo.
+// Behaviour spec for strategy batch B: vcp, volatility, screener, WantGoo.
 // Desktop only; asserts behaviours, not specific stock values.
 
 test.describe("strategy batch B behaviour", () => {
@@ -216,11 +216,11 @@ test.describe("strategy batch B behaviour", () => {
     });
   }
 
-  // ------------------------------------------------------------ wantgoo
+  // ------------------------------------------------------------ WantGoo
   // The production API sends no CORS headers for localhost, so every
   // endpoint is served from a fixture (snake_case, like the real API).
   // A floor >= 9999 matches nothing.
-  const API = "**/api/wantgoo/stock/ranking/**";
+  const API = "**/api/WantGoo/stock/ranking/**";
   const FIXTURES = {
     "mom-revenue-growth": [
       { stock_no: "2330", date: "2026-09-10T00:00:00", pre_month_revenue_diff: 12.5, pre_year_month_revenue_diff: 30.1, pre_total_revenue_diff: 25.2 },
@@ -240,7 +240,7 @@ test.describe("strategy batch B behaviour", () => {
     ],
   };
 
-  async function mockWantgoo(page, requests) {
+  async function mockWantGoo(page, requests) {
     await page.route(API, (route) => {
       const u = new URL(route.request().url());
       if (requests) requests.push(u);
@@ -264,13 +264,13 @@ test.describe("strategy batch B behaviour", () => {
     { tab: "eps-growth", p: "eps", btn: "fetchEpsGrowth", floor: "eps-growth-floor", n: 2 },
   ];
 
-  test("wantgoo.html: every tab queries its endpoint and renders rows; no-match shows empty state", async ({
+  test("WantGoo.html: every tab queries its endpoint and renders rows; no-match shows empty state", async ({
     page,
   }) => {
     const errors = collectErrors(page);
     const requests = [];
-    await mockWantgoo(page, requests);
-    await page.goto("/wantgoo.html", { waitUntil: "networkidle" });
+    await mockWantGoo(page, requests);
+    await page.goto("/WantGoo.html", { waitUntil: "networkidle" });
 
     // before any query, the placeholder shows and no table is visible
     await expect(page.locator("#mom-empty .empty-state")).toBeVisible();
@@ -309,16 +309,16 @@ test.describe("strategy batch B behaviour", () => {
     expect(errors).toEqual([]);
   });
 
-  test("wantgoo.html: failed request shows error banner and Retry recovers", async ({ page }) => {
+  test("WantGoo.html: failed request shows error banner and Retry recovers", async ({ page }) => {
     const errors = collectErrors(page);
     await page.route(API, (route) => route.abort());
-    await page.goto("/wantgoo.html", { waitUntil: "networkidle" });
+    await page.goto("/WantGoo.html", { waitUntil: "networkidle" });
     await page.locator("#mom-revenue button.btn-primary").click();
     await expect(page.locator("#mom-empty .banner-error")).toContainText("資料載入失敗");
     expect(await page.locator("#mom-empty .empty-state").count()).toBe(0);
 
     await page.unroute(API);
-    await mockWantgoo(page);
+    await mockWantGoo(page);
     await page.click('#mom-empty .banner-error [data-action="retry"]');
     await expect(page.locator("#mom-tbody tr")).toHaveCount(2);
     await expect(page.locator("#mom-table-wrap")).toBeVisible();
