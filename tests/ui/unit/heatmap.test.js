@@ -68,3 +68,14 @@ test("turnover prefers a plausible exchange trade value", () => {
   assert.equal(s.get("2330").amount, 1200);
   assert.equal(s.get("2303").amount, 1000);
 });
+
+test("small tiles fall back to a one-line or vertical label instead of going blank", () => {
+  const stock = { id: "2330", name: "台積電" };
+  assert.equal(H.label(stock, 200, 120, "+1.00%").mode, "full");
+  assert.equal(H.label(stock, 60, 50, "+1.00%").mode, "two");
+  assert.deepEqual(H.label(stock, 40, 20, "+1.00%"), { mode: "line", size: 11, text: "台積電" });
+  assert.equal(H.label(stock, 26, 18, "+1.00%").text, "2330");
+  assert.deepEqual(H.label(stock, 14, 40, "+1.00%"), { mode: "vertical", size: 9, text: "台積電" });
+  assert.equal(H.label(stock, 8, 8, "+1.00%"), null);
+  assert.equal(H.label({ name: "記憶體" }, 30, 16, "-2.00%").text, "記憶體");
+});
