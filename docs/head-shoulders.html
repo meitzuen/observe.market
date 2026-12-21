@@ -25,12 +25,6 @@
         color: var(--down);
       }
 
-      .note-box {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: var(--s4);
-        line-height: 1.6;
-      }
 
       .warn-box {
         font-size: 13px;
@@ -87,16 +81,37 @@
           </select>
         </div>
 
-        <div id="note-bottom" class="note-box">
-          篩選邏輯：近 120 日日 K 中，三個轉折低點依序為左肩、頭、右肩，頭明顯最低（至少低於肩部
-          3%）、兩肩相差 10% 以內、頭到頸線至少 6%，且左肩之前已有 8% 以上跌勢。頸線為兩個反彈高點連線。
-          「已突破」＝最近 3 日內收盤站上頸線；「右肩成形中」＝尚未突破，收盤距頸線 10% 內。目標價＝頸線＋頭到頸線的高度。
-          「突破量比」＝突破當天成交量 ÷ 前 20 日均量，≥ 1.5 視為帶量突破。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        <div class="rule-box" id="note-bottom">
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">型態</b><span class="rule-val">近 120 日三個轉折低點</span><span class="rule-why">依序為左肩、頭、右肩；頸線為兩個反彈高點連線</span></li>
+            <li class="rule"><b class="rule-name">頭夠低</b><span class="rule-val">頭比兩肩低 ≥ 3%</span></li>
+            <li class="rule"><b class="rule-name">兩肩對稱</b><span class="rule-val">兩肩相差 ≤ 10%</span></li>
+            <li class="rule"><b class="rule-name">型態夠大</b><span class="rule-val">頭到頸線 ≥ 6%</span></li>
+            <li class="rule"><b class="rule-name">先有跌勢</b><span class="rule-val">左肩之前跌幅 ≥ 8%</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>已突破</b>最近 3 日內收盤站上頸線；「右肩成形中」＝尚未突破、收盤距頸線 10% 內。</p>
+            <p><b>目標價</b>頸線＋頭到頸線的高度。</p>
+            <p><b>突破量比</b>突破當天成交量 ÷ 前 20 日均量，≥ 1.5 視為帶量突破。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
-        <div id="note-top" class="note-box" style="display: none">
-          篩選邏輯：與頭肩底相同規則的鏡像。三個轉折高點依序為左肩、頭、右肩，頭明顯最高，頸線為兩個回檔低點連線，右肩之前需有
-          8% 以上漲勢。「已跌破」＝最近 3 日內收盤跌破頸線；「右肩成形中」＝尚未跌破，收盤距頸線 10%
-          內。目標價＝頸線－頭到頸線的高度。「突破量比」為跌破當天的量比。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        <div class="rule-box" id="note-top" hidden>
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">型態</b><span class="rule-val">近 120 日三個轉折高點</span><span class="rule-why">依序為左肩、頭、右肩；頸線為兩個回檔低點連線（頭肩底的鏡像）</span></li>
+            <li class="rule"><b class="rule-name">頭夠高</b><span class="rule-val">頭比兩肩高 ≥ 3%</span></li>
+            <li class="rule"><b class="rule-name">兩肩對稱</b><span class="rule-val">兩肩相差 ≤ 10%</span></li>
+            <li class="rule"><b class="rule-name">型態夠大</b><span class="rule-val">頭到頸線 ≥ 6%</span></li>
+            <li class="rule"><b class="rule-name">先有漲勢</b><span class="rule-val">左肩之前漲幅 ≥ 8%</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>已跌破</b>最近 3 日內收盤跌破頸線；「右肩成形中」＝尚未跌破、收盤距頸線 10% 內。</p>
+            <p><b>目標價</b>頸線－頭到頸線的高度。</p>
+            <p><b>突破量比</b>跌破當天成交量 ÷ 前 20 日均量。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
 
         <div class="warn-box">
@@ -290,8 +305,8 @@
           "tab type-tab" + (isBottom ? " active" : "");
         document.getElementById("tab-top").className =
           "tab type-tab" + (!isBottom ? " active" : "");
-        document.getElementById("note-bottom").style.display = isBottom ? "" : "none";
-        document.getElementById("note-top").style.display = isBottom ? "none" : "";
+        document.getElementById("note-bottom").hidden = !isBottom;
+        document.getElementById("note-top").hidden = isBottom;
 
         const badge = isBottom ? "badge-up" : "badge-down";
         document.getElementById("result-title").innerHTML =

@@ -49,16 +49,56 @@
     ],
   };
 
+  // Each strategy: rules [名稱, 門檻, 白話理由?] plus a sort line, shown as a rule-box.
   const RULES = {
-    trend: (p) => `收盤 &gt; MA50 &gt; MA150 &gt; MA200；MA200 高於 22 個交易日前（200 日線上彎）；收盤 ≥ 52 週低點 × (1 + ${pctAbs(p.x)})；收盤 ≥ 52 週高點 × (1 − ${pctAbs(p.y)})；RS ≥ ${p.rs_min}（上市＋上櫃一起排名，0～99）。依 RS 由高到低排序。`,
-    breakout: (p) => `收盤突破前 ${p.n} 個交易日（不含當天）的最高價；量比（當日量 ÷ 前 20 日均量）≥ ${p.vol_ratio_min}；CLV ≥ ${p.clv_min}（收在當日區間上半部）${p.ma50_filter ? "；收盤 &gt; MA50" : ""}。依量比由高到低排序。`,
-    volume_a: (p) => `量比 ≥ ${p.vol_ratio_min}；收紅（收盤 &gt; 開盤）；漲幅 ≥ ${pctAbs(p.chg_min, 1)}；收盤 &gt; MA50。依量比由高到低排序。`,
-    volume_b: (p) => `量先價行：OBV 創前 55 日新高，但收盤還沒超過前 55 日最高價；UDVR(50)（近 50 日上漲日量 ÷ 下跌日量）≥ ${p.udvr_min}；收盤 &gt; MA50。依 UDVR 由高到低排序。`,
-    meanrev: (p) => `收盤 &gt; MA200（長期多頭）且 RSI(2) &lt; ${p.rsi_max}（短線超跌）。出場規則（回測使用）：收盤 &gt; MA5 當天以收盤價出場，最多持有 10 個交易日，到期以收盤價出場。依 RSI(2) 由低到高排序。`,
+    trend: (p) => ({
+      rules: [
+        ["均線多頭", "收盤 &gt; MA50 &gt; MA150 &gt; MA200"],
+        ["長線上彎", "MA200 高於 22 個交易日前", "200 日線往上走"],
+        ["遠離低點", `收盤 ≥ 52 週低點 × (1 + ${pctAbs(p.x)})`],
+        ["接近高點", `收盤 ≥ 52 週高點 × (1 − ${pctAbs(p.y)})`],
+        ["相對強度", `RS ≥ ${p.rs_min}`, "上市＋上櫃一起排名，0～99"],
+      ],
+      sort: "依 RS 由高到低。",
+    }),
+    breakout: (p) => ({
+      rules: [
+        ["突破前高", `收盤 &gt; 前 ${p.n} 日最高價`, "不含當天"],
+        ["帶量", `量比 ≥ ${p.vol_ratio_min}`, "量比＝當日量 ÷ 前 20 日均量"],
+        ["收得強", `CLV ≥ ${p.clv_min}`, "收在當日區間上半部"],
+        ...(p.ma50_filter ? [["趨勢向上", "收盤 &gt; MA50"]] : []),
+      ],
+      sort: "依量比由高到低。",
+    }),
+    volume_a: (p) => ({
+      rules: [
+        ["帶量", `量比 ≥ ${p.vol_ratio_min}`],
+        ["收紅K", "收盤 &gt; 開盤"],
+        ["漲幅", `≥ ${pctAbs(p.chg_min, 1)}`],
+        ["趨勢向上", "收盤 &gt; MA50"],
+      ],
+      sort: "依量比由高到低。",
+    }),
+    volume_b: (p) => ({
+      rules: [
+        ["量先價行", "OBV 創前 55 日新高", "但收盤還沒超過前 55 日最高價"],
+        ["多方量能", `UDVR(50) ≥ ${p.udvr_min}`, "近 50 日上漲日量 ÷ 下跌日量"],
+        ["趨勢向上", "收盤 &gt; MA50"],
+      ],
+      sort: "依 UDVR 由高到低。",
+    }),
+    meanrev: (p) => ({
+      rules: [
+        ["長期多頭", "收盤 &gt; MA200"],
+        ["短線超跌", `RSI(2) &lt; ${p.rsi_max}`],
+      ],
+      sort: "依 RSI(2) 由低到高。",
+      exit: "收盤 &gt; MA5 當天以收盤價出場，最多持有 10 個交易日，到期以收盤價出場（回測使用）。",
+    }),
   };
+  const COMMON_RULE = (p) =>
+    `收盤價 ≥ ${p.min_close} 元、20 日平均成交金額 ≥ ${num(p.min_turnover_ma20 / 1e8, 2)} 億元、當天有成交；只看普通股（排除 ETF）。`;
   const pctAbs = (v, d = 0) => (v == null ? "—" : (v * 100).toFixed(d) + "%");
-  const COMMON_RULE = (p) => `共同前置過濾：收盤價 ≥ ${p.min_close} 元、20 日平均成交金額 ≥ ${num(p.min_turnover_ma20 / 1e8, 2)} 億元、當天有成交；只看普通股（排除 ETF）。`;
-
   const state = {
     cfg: null,
     strategy: "trend",
@@ -95,7 +135,16 @@
 
   function renderRule() {
     const p = params();
-    $("rule").innerHTML = RULES[state.strategy](p) + "<br />" + COMMON_RULE(p);
+    const r = RULES[state.strategy](p);
+    const foot = [["排序", r.sort], r.exit && ["出場", r.exit], ["共同前置", COMMON_RULE(p)]].filter(Boolean);
+    $("rule").innerHTML =
+      '<div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div><ol class="rule-grid">' +
+      r.rules
+        .map(([n, v, why]) => `<li class="rule"><b class="rule-name">${n}</b><span class="rule-val">${v}</span>${why ? `<span class="rule-why">${why}</span>` : ""}</li>`)
+        .join("") +
+      '</ol><div class="rule-foot">' +
+      foot.map(([k, t]) => `<p><b>${k}</b>${t}</p>`).join("") +
+      "</div>";
   }
 
   function fieldHtml(key, meta, value) {

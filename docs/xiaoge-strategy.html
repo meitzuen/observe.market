@@ -25,12 +25,6 @@
         color: var(--down);
       }
 
-      .note-box {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: var(--s4);
-        line-height: 1.6;
-      }
 
       .warn-box {
         font-size: 13px;
@@ -90,15 +84,29 @@
           </div>
         </div>
 
-        <div id="note-long" class="note-box">
-          篩選邏輯：今日量 ≥ 20日均量 5 倍（爆量）且當天收長紅（漲幅 ≥ 6%）並創
-          20 日新高（吃掉前幾天盤整區）。前一天型態會標記「小紅小黑」（解套壓力小，較佳）或「大長紅／大黑K」（分別提示隔日沖倒貨與剛套牢賣壓風險），並統計同概念股當日一起走強（漲幅 ≥
-          3%）的檔數作為族群共振參考。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        <div class="rule-box" id="note-long">
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">爆量</b><span class="rule-val">今日量 ≥ 20 日均量 × 5</span></li>
+            <li class="rule"><b class="rule-name">長紅</b><span class="rule-val">漲幅 ≥ 6%</span></li>
+            <li class="rule"><b class="rule-name">創新高</b><span class="rule-val">收盤創 20 日新高</span><span class="rule-why">吃掉前幾天的盤整區</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>前日型態</b>標記「小紅小黑」（解套壓力小，較佳）或「大長紅／大黑K」（分別提示隔日沖倒貨與剛套牢賣壓）。</p>
+            <p><b>族群共振</b>統計同概念股當日漲幅 ≥ 3% 的檔數。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
-        <div id="note-short" class="note-box" style="display: none">
-          篩選邏輯：前一天大漲／接近鎖漲停（漲幅 ≥ 8%），且今天開盤未強勢開高
-          8% 以上（避免再次鎖漲停）。額外標記今日開盤是否明顯轉弱（&lt; 3%）、股價是否接近近
-          60 日高點且月線走平（近似「做頭」型態），以及同概念股當日平均漲跌幅（族群是否偏弱）供判斷。只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元。
+        <div class="rule-box" id="note-short" hidden>
+          <div class="rule-head">篩選邏輯<span>以下條件須同時成立</span></div>
+          <ol class="rule-grid">
+            <li class="rule"><b class="rule-name">前日大漲</b><span class="rule-val">前一日漲幅 ≥ 8%</span><span class="rule-why">大漲或接近鎖漲停</span></li>
+            <li class="rule"><b class="rule-name">今日未強開</b><span class="rule-val">開盤漲幅 &lt; 8%</span><span class="rule-why">避免再次鎖漲停</span></li>
+          </ol>
+          <div class="rule-foot">
+            <p><b>額外標記</b>今日開盤明顯轉弱（&lt; 3%）、接近 60 日高點且月線走平（近似「做頭」）、同概念股當日平均漲跌幅（族群是否偏弱）。</p>
+            <p><b>通用門檻</b>只看普通股（排除 ETF）且當日成交金額 ≥ 5,000 萬元，每日收盤後更新。</p>
+          </div>
         </div>
 
         <div class="warn-box">
@@ -299,8 +307,8 @@
         document.getElementById("tab-short").className =
           "tab type-tab" + (!isLong ? " active" : "");
 
-        document.getElementById("note-long").style.display = isLong ? "" : "none";
-        document.getElementById("note-short").style.display = isLong ? "none" : "";
+        document.getElementById("note-long").hidden = !isLong;
+        document.getElementById("note-short").hidden = isLong;
         document.getElementById("table-head-long").style.display = isLong ? "" : "none";
         document.getElementById("table-head-short").style.display = isLong ? "none" : "";
 
