@@ -601,6 +601,50 @@
         }
       ]
     },
+    "2345": {
+      "name": "智邦",
+      "industry": "通信網路",
+      "chain": "中游・資料中心交換器",
+      "capital": 56.11,
+      "oneLine": "資料中心與 AI 網路交換器大廠，替雲端業者代工白牌交換器，並發展液冷與光學互連。",
+      "segments": [
+        {
+          "name": "網路應用設備",
+          "pct": 50
+        },
+        {
+          "name": "網路交換器",
+          "pct": 48
+        },
+        {
+          "name": "都會接取交換器",
+          "pct": 1
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "800G 邁向 1.6T",
+          "text": "已出貨全液冷 1.6T 系統，網路交換器前三季營收年增 127%。"
+        },
+        {
+          "title": "海外新廠投產",
+          "text": "新加坡與美國達拉斯新廠 2027 年啟用，2026～2027 年資本支出逾 10 億美元，約 68% 在海外。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2345"
+        },
+        {
+          "title": "鉅亨網：智邦法說",
+          "date": "2026-11-27",
+          "url": "https://news.cnyes.com/news/id/6673829"
+        }
+      ]
+    },
     "2359": {
       "name": "所羅門",
       "industry": "其他電子",
@@ -982,6 +1026,37 @@
         }
       ]
     },
+    "3081": {
+      "name": "聯亞",
+      "industry": "通信網路",
+      "chain": "上游・光通訊雷射／檢光磊晶片",
+      "capital": 10.19,
+      "oneLine": "磷化銦雷射與檢光器磊晶片廠，CW Laser 供應矽光子與 800G／1.6T 光模組。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "產能兩年擴增近 6 倍",
+          "text": "2027 年產能提升到目前的 2.5 倍，2028 年再擴 2.5 倍；在手訂單已超過 2026 全年營收。"
+        },
+        {
+          "title": "CW Laser 高毛利量產",
+          "text": "CW Laser 已量產 800G、1.6T 規格，利潤比短波長雷射高近 50%；2026 Q3 EPS 6.12 元創新高。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3081"
+        },
+        {
+          "title": "優分析：聯亞法說",
+          "date": "2026-10-28",
+          "url": "https://uanalyze.com.tw/articles/4407557898"
+        }
+      ]
+    },
     "3105": {
       "name": "穩懋",
       "industry": "半導體",
@@ -1080,6 +1155,112 @@
         }
       ]
     },
+    "3163": {
+      "name": "波若威",
+      "industry": "通信網路",
+      "chain": "中游・光通訊被動元件（WDM／光纖配線）",
+      "capital": 9.46,
+      "oneLine": "光通訊元件廠，產品涵蓋波分多工器、分光元件、光纖配線盒與光放大器。",
+      "segments": [
+        {
+          "name": "OIN（光纖配線）",
+          "pct": 33
+        },
+        {
+          "name": "Branch",
+          "pct": 28
+        },
+        {
+          "name": "WDM",
+          "pct": 27
+        }
+      ],
+      "segmentsPeriod": "2025 全年",
+      "highlights": [
+        {
+          "title": "CPO 光纖配線盒",
+          "text": "CPO 光纖配線盒 2026 Q3 小量試產，Q4 月產能達千級，2027 Q1 達萬級。"
+        },
+        {
+          "title": "1.6T 元件需求",
+          "text": "WDM 與 Branch 產品受惠 1.6T 光通訊升級，為輔助成長動能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3163"
+        },
+        {
+          "title": "富果研究：波若威法說會",
+          "date": "2026-03-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-3163-2026-03-10"
+        }
+      ]
+    },
+    "3234": {
+      "name": "光環",
+      "industry": "通信網路",
+      "chain": "上游・光電元件／化合物半導體",
+      "capital": 12.73,
+      "oneLine": "VCSEL、DFB 雷射與檢光元件廠，從磊晶到封裝一條龍，並提供化合物半導體晶圓代工。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "400mW 高功率 CW 雷射",
+          "text": "已進入客戶委託開發階段，預計 2027 年量產。"
+        },
+        {
+          "title": "1060nm VCSEL 與代工成長",
+          "text": "1060nm VCSEL 預計 2027 Q1 出樣品，管理層預期 2027 年代工規模與占比成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-04",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3234"
+        },
+        {
+          "title": "WiStock：光環 2026 Q3 法說會",
+          "date": "2026-12-18",
+          "url": "https://blog.wistock.ai/investor-conference/3234-investor-conference-2026-q3/"
+        }
+      ]
+    },
+    "3363": {
+      "name": "上詮",
+      "industry": "通信網路",
+      "chain": "中游・光纖被動元件／FAU",
+      "capital": 11.36,
+      "oneLine": "光纖被動元件與光纖陣列（FAU）廠，以光纖跳線為主幹，布局矽光子 CPO。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "CPO FAU 擴產",
+          "text": "2026 年資本支出約 15.8 億元，其中逾 10 億元購置 CPO FAU 自動化生產與測試機台。"
+        },
+        {
+          "title": "1.6T～6.4T 矽光產品",
+          "text": "三項矽光產品對應 1.6T 到 6.4T 應用，部分已進試產線，獲利轉折預期在 2026 下半年至 2027 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3363"
+        },
+        {
+          "title": "優分析：上詮 CPO",
+          "date": "2026-04-07",
+          "url": "https://uanalyze.com.tw/articles/9030549200"
+        }
+      ]
+    },
     "3380": {
       "name": "明泰",
       "industry": "通信網路",
@@ -1121,6 +1302,87 @@
           "title": "富果研究：明泰法說會",
           "date": "2026-11-26",
           "url": "https://blog.fugle.tw/post/earnings-call-3380-2026-11-26"
+        }
+      ]
+    },
+    "3443": {
+      "name": "創意",
+      "industry": "半導體",
+      "chain": "上游・ASIC 客製化晶片設計服務",
+      "capital": 13.4,
+      "oneLine": "客製化晶片（ASIC）設計服務商，提供委託設計（NRE）與量產統包（Turnkey），主攻台積電先進製程。",
+      "segments": [
+        {
+          "name": "量產（Turnkey）",
+          "pct": 90
+        }
+      ],
+      "segmentsPeriod": "2026 Q3，約略值",
+      "highlights": [
+        {
+          "title": "美系 CSP 客戶 CPU 量產",
+          "text": "美系雲端客戶 CPU 進入量產，2026 Q3 量產營收季增 44%，占整體營收提高到約九成。"
+        },
+        {
+          "title": "2027 年雲端 CPU 出貨擴大（法人預估）",
+          "text": "法人預估 2027 年 Google Axion 出貨上修至 400 萬顆、Microsoft Cobalt 200 約 130 萬顆，車用專案 2027 年底開始量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3443"
+        },
+        {
+          "title": "旺得富：創意量產營收",
+          "date": "2026-11-02",
+          "url": "https://wantrich.chinatimes.com/news/20261102900280-420101"
+        },
+        {
+          "title": "經濟日報：創意成長動能",
+          "date": "2026-10-30",
+          "url": "https://money.udn.com/money/story/5607/9846972"
+        }
+      ]
+    },
+    "3450": {
+      "name": "聯鈞",
+      "industry": "半導體",
+      "chain": "中游・雷射封裝（CoS／COSA）＋功率元件",
+      "capital": 14.57,
+      "oneLine": "光通訊雷射封裝與功率半導體封測廠，子公司源傑做光模組。",
+      "segments": [
+        {
+          "name": "功率元件",
+          "pct": 50
+        },
+        {
+          "name": "AI 光學產品及模組",
+          "pct": 45.5
+        }
+      ],
+      "segmentsPeriod": "2026 年 7 月",
+      "highlights": [
+        {
+          "title": "COSA 產能翻倍",
+          "text": "2027 年 COSA 產能比 2026 年再翻一倍，AI 光學產品占比由 32.7% 升至 45.5%。"
+        },
+        {
+          "title": "800G 光模組",
+          "text": "子公司源傑由 400G 往 800G 推進，仍待客戶驗證；CPO 貢獻可能要到 2028 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3450"
+        },
+        {
+          "title": "旺得富：聯鈞",
+          "date": "2026-08-19",
+          "url": "https://wantrich.chinatimes.com/news/20260819900366-420101"
         }
       ]
     },
@@ -1201,6 +1463,50 @@
           "title": "富果研究：陽程法說會",
           "date": "2026-12-18",
           "url": "https://blog.fugle.tw/post/earnings-call-3498-2026-12-18"
+        }
+      ]
+    },
+    "3711": {
+      "name": "日月光投控",
+      "industry": "半導體",
+      "chain": "下游・半導體封裝測試＋電子代工",
+      "capital": 448.81,
+      "oneLine": "全球最大半導體封測集團，以封裝測試為主、電子代工（EMS）為輔，主攻 AI 先進封裝。",
+      "segments": [
+        {
+          "name": "封裝",
+          "pct": 50.1
+        },
+        {
+          "name": "電子代工（EMS）",
+          "pct": 38.1
+        },
+        {
+          "name": "測試",
+          "pct": 10.7
+        }
+      ],
+      "segmentsPeriod": "2026 Q3，封裝與測試依封測內部比重換算",
+      "highlights": [
+        {
+          "title": "先進封裝 LEAP 營收倍增",
+          "text": "2026 年先進封裝營收上修至逾 40 億美元，公司預期 2027 年再倍增。"
+        },
+        {
+          "title": "資本支出持續加碼",
+          "text": "2026 年資本支出上修至 115 億美元，六成投入先進封裝，2027 年預計再高於 2026 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3711"
+        },
+        {
+          "title": "StockFeel：日月光投控 2026Q3 法說會",
+          "date": "2026-10-30",
+          "url": "https://www.stockfeel.com.tw/日月光投控-3711-2026q3-法說會/"
         }
       ]
     },
@@ -1448,6 +1754,184 @@
         }
       ]
     },
+    "4903": {
+      "name": "聯光通",
+      "industry": "通信網路",
+      "chain": "中游・光纖光纜＋儲能工程",
+      "capital": 10.53,
+      "oneLine": "台鋼集團旗下光纖光纜廠，轉型為儲能系統、光纖產品與工程標案的基礎建設服務商。",
+      "segments": [
+        {
+          "name": "光纜（預估）",
+          "pct": 25
+        }
+      ],
+      "segmentsPeriod": "2026 年預估 20～30%",
+      "highlights": [
+        {
+          "title": "台鋼集團儲能案場",
+          "text": "2026 年計畫在台鋼集團鋼鐵廠新建至少 5 座儲能案場。"
+        },
+        {
+          "title": "智慧電網儲能",
+          "text": "2026 年儲能建置計畫上看 50MW，儲能已成營收主角。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4903"
+        },
+        {
+          "title": "富果研究：聯光通法說會",
+          "date": "2025-12-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-4903-2025-12-10"
+        }
+      ]
+    },
+    "4908": {
+      "name": "前鼎",
+      "industry": "通信網路",
+      "chain": "中游・雷射／受光二極體封裝與光模組",
+      "capital": 7.82,
+      "oneLine": "雷射二極體、受光二極體封裝與光傳接模組廠，以電信與工控客戶為主。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "電信與工控需求回溫",
+          "text": "2026 Q1 營收 2.65 億元，季增 45%、年增 22%，日本市場大幅回升。"
+        },
+        {
+          "title": "CPO 外置光源 ELSP",
+          "text": "23dBm UHP ELSP 2026 年送樣並完成客戶驗證，若導入順利 2027 年逐步放量。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4908"
+        },
+        {
+          "title": "富果研究：前鼎法說會",
+          "date": "2026-04-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-4908-2026-04-17"
+        }
+      ]
+    },
+    "4971": {
+      "name": "IET-KY",
+      "industry": "半導體",
+      "chain": "上游・化合物半導體磊晶片（MBE）",
+      "capital": 4.73,
+      "oneLine": "以分子束磊晶（MBE）生產磷化銦、砷化鎵與銻化鎵磊晶片，供應光通訊與紅外線感測。",
+      "segments": [
+        {
+          "name": "磷化銦（InP）",
+          "pct": 48.7
+        },
+        {
+          "name": "銻化鎵及勞務",
+          "pct": 27.0
+        },
+        {
+          "name": "砷化鎵（GaAs）",
+          "pct": 24.0
+        }
+      ],
+      "segmentsPeriod": "2026 Q2",
+      "highlights": [
+        {
+          "title": "AI 光通訊磷化銦磊晶",
+          "text": "AI 資料中心與光通訊約占營收 40%，若 400G 以上 EAM、Driver 產品放量，占比可望超過 50%。"
+        },
+        {
+          "title": "基板供應改善＋新廠二期",
+          "text": "磷化銦基板短缺預期 2027 年中好轉，新廠二期預計 2027 Q1 營運。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4971"
+        },
+        {
+          "title": "富果研究：IET 法說會",
+          "date": "2026-08-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-4971-2026-08-27"
+        }
+      ]
+    },
+    "4977": {
+      "name": "眾達-KY",
+      "industry": "通信網路",
+      "chain": "中游・光收發模組／光學次模組",
+      "capital": 9.1,
+      "oneLine": "高速光收發模組與 TOSA／ROSA 光學次模組廠，主要客戶為 Broadcom。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "Broadcom CPO 交換器",
+          "text": "配合 Broadcom 51.2T CPO 交換器，管理層預期 2026～2027 年進入大規模量產。"
+        },
+        {
+          "title": "儲存網光纖通道",
+          "text": "64G 光纖通道產品已量產，128G 開發中。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4977"
+        },
+        {
+          "title": "富果研究：眾達法說會",
+          "date": "2025-12-09",
+          "url": "https://blog.fugle.tw/post/earnings-call-4977-2025-12-09"
+        }
+      ]
+    },
+    "4979": {
+      "name": "華星光",
+      "industry": "通信網路",
+      "chain": "中游・光收發模組／雷射元件後段",
+      "capital": 14.29,
+      "oneLine": "光收發模組與雷射元件封裝廠，主攻資料中心互連（DCI）與 AI 伺服器高速光通訊。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "CW Laser 產能倍增",
+          "text": "CW Laser 月產能 2026 Q4 由 150 萬顆增至 300～400 萬顆，2027 年目標 600 萬顆以上。"
+        },
+        {
+          "title": "800G ZR、EML 與 1.6T NPO",
+          "text": "800G ZR 2026 Q3 量產、EML 後段 2027 年明顯放量，1.6T NPO 規劃 2027 下半年量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4979"
+        },
+        {
+          "title": "優分析：華星光",
+          "date": "2026-10-13",
+          "url": "https://uanalyze.com.tw/articles/9075056989"
+        },
+        {
+          "title": "經濟日報：華星光法說",
+          "date": "2026-08-28",
+          "url": "https://udn.com/news/story/7252/9720193"
+        }
+      ]
+    },
     "5222": {
       "name": "全訊",
       "industry": "半導體",
@@ -1656,6 +2140,50 @@
         }
       ]
     },
+    "6223": {
+      "name": "旺矽",
+      "industry": "半導體",
+      "chain": "中游・探針卡／測試設備",
+      "capital": 9.8,
+      "oneLine": "探針卡與半導體測試設備廠，主攻 AI／HPC 晶片測試，並開發 CPO 光電測試設備。",
+      "segments": [
+        {
+          "name": "AI 及 HPC",
+          "pct": 60
+        },
+        {
+          "name": "網通",
+          "pct": 20
+        },
+        {
+          "name": "消費性電子",
+          "pct": 10
+        }
+      ],
+      "segmentsPeriod": "2026 年，探針卡應用別",
+      "highlights": [
+        {
+          "title": "2027 年營收至少成長五成",
+          "text": "受惠 AI／HPC 與雲端業者提高供應比重，2027 年營收至少成長 50%，毛利率可望逾 60%。"
+        },
+        {
+          "title": "CPO 測試設備",
+          "text": "CPO Insertion 2 設備預計 2027 上半年拿到量產機訂單，2028 年 CPO 設備營收占比可達雙位數。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6223"
+        },
+        {
+          "title": "自由財經：旺矽法說",
+          "date": "2026-11-16",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5642826"
+        }
+      ]
+    },
     "6271": {
       "name": "同欣電",
       "industry": "半導體",
@@ -1744,6 +2272,81 @@
         }
       ]
     },
+    "6442": {
+      "name": "光聖",
+      "industry": "通信網路",
+      "chain": "中游・光被動元件／光纖連接器",
+      "capital": 8.19,
+      "oneLine": "光纖連接器與光通訊被動元件廠，供應 AI 資料中心與寬頻網路，另有射頻連接器。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "AI 資料中心光被動元件",
+          "text": "2026 前三季營收 113.07 億元，年增約 50%，EPS 34.90 元；管理層預期 AI 需求再成長 2～3 年。"
+        },
+        {
+          "title": "CPO 矽光子開發",
+          "text": "正開發 CPO 矽光子相關產品，預計未來推出。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6442"
+        },
+        {
+          "title": "富果研究：光聖法說會",
+          "date": "2026-11-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-6442-2026-11-26"
+        }
+      ]
+    },
+    "6451": {
+      "name": "訊芯-KY",
+      "industry": "半導體",
+      "chain": "中游・光引擎／光模組封測",
+      "capital": 11.79,
+      "oneLine": "鴻海集團封測廠，從 SiP 轉型高速光纖收發模組、光引擎與 CPO。",
+      "segments": [
+        {
+          "name": "高速光纖收發模組",
+          "pct": 59
+        },
+        {
+          "name": "SiP 與感測器",
+          "pct": 35
+        },
+        {
+          "name": "電源管理模組",
+          "pct": 6
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "NPO／CPO 放量",
+          "text": "管理層預期 NPO 與 CPO 自 2027 下半年起放量，2027～2028 年為大量出貨期；51.2T 產品已小量出貨。"
+        },
+        {
+          "title": "800G、1.6T 光模組",
+          "text": "高速光纖收發模組已占營收 59%，受惠 800G 與 1.6T 世代升級。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6451"
+        },
+        {
+          "title": "StockFeel：訊芯 2026 Q3 法說會",
+          "date": "2026-12-15",
+          "url": "https://www.stockfeel.com.tw/%E8%A8%8A%E8%8A%AF-ky-6451-2026q3-%E6%B3%95%E8%AA%AA%E6%9C%83/"
+        }
+      ]
+    },
     "6672": {
       "name": "騰輝電子-KY",
       "industry": "電子零組件",
@@ -1777,6 +2380,77 @@
           "title": "富果研究：騰輝法說會",
           "date": "2026-08-07",
           "url": "https://blog.fugle.tw/post/earnings-call-6672-2026-08-07"
+        }
+      ]
+    },
+    "6789": {
+      "name": "采鈺",
+      "industry": "半導體",
+      "chain": "中游・晶圓級彩色濾光膜／微光學元件",
+      "capital": 31.84,
+      "oneLine": "晶圓級彩色濾光膜與微透鏡代工廠，以影像感測器為主，延伸到微光學與矽光子光通訊製程。",
+      "segments": [
+        {
+          "name": "影像感測器（CIS）",
+          "pct": 75
+        },
+        {
+          "name": "微型光學元件（MOE）",
+          "pct": 24
+        }
+      ],
+      "segmentsPeriod": "2026 Q2",
+      "highlights": [
+        {
+          "title": "1.6T 光通訊導入量產",
+          "text": "為 1.6T 光通訊 PIC 提供薄膜沉積製程，2026 年底逐步導入量產。"
+        },
+        {
+          "title": "微光學轉往 AI 光通訊",
+          "text": "微型光學元件已占營收約 24%，持續拓展 AI 光通訊與矽光子相關微光學方案。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6789"
+        },
+        {
+          "title": "優分析：采鈺法說",
+          "date": "2026-08-06",
+          "url": "https://uanalyze.com.tw/articles/3929552935"
+        }
+      ]
+    },
+    "6830": {
+      "name": "汎銓",
+      "industry": "其他電子",
+      "chain": "中游・半導體材料／故障分析服務",
+      "capital": 6.08,
+      "oneLine": "半導體材料分析與故障分析實驗室，並自研矽光子 CPO 除錯設備。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "海外實驗室收割",
+          "text": "海外營收占比預估 2026 年底升至 38～40%，2026 年 1～5 月海外業績年增一倍。"
+        },
+        {
+          "title": "自研 CPO 除錯設備",
+          "text": "矽光子除錯設備 2026 年 9 月試運轉，鎖定 CPO 良率問題，切入設備商角色。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6830"
+        },
+        {
+          "title": "優分析：汎銓法說會",
+          "date": "2026-06-15",
+          "url": "https://uanalyze.com.tw/articles/9892851784"
         }
       ]
     },
@@ -1860,6 +2534,46 @@
         }
       ]
     },
+    "7728": {
+      "name": "光焱科技",
+      "industry": "其他電子",
+      "chain": "中游・光電檢測設備",
+      "capital": 1.4,
+      "oneLine": "光學檢測與量測設備廠，從太陽能科研量測延伸到矽光子與車用 CIS 晶圓級檢測。",
+      "segments": [
+        {
+          "name": "科研量測",
+          "pct": 60.5
+        },
+        {
+          "name": "半導體檢測（含矽光子 17.2%）",
+          "pct": 36.8
+        }
+      ],
+      "segmentsPeriod": "2026 年前 8 月",
+      "highlights": [
+        {
+          "title": "矽光子檢測占比四倍成長",
+          "text": "矽光子占營收由 4.2% 升至 17.2%，NightJar-H 量產驗證 2026 年底有階段成果，CPO 量產約在 2027～2028 年。"
+        },
+        {
+          "title": "車用 CIS 檢測重複訂單",
+          "text": "車用 CIS 檢測占比由 1.9% 升至 12.6%，設備已進客戶量產線。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=7728"
+        },
+        {
+          "title": "富果研究：光焱法說會",
+          "date": "2026-09-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-7728-2026-09-17"
+        }
+      ]
+    },
     "7750": {
       "name": "新代",
       "industry": "電機機械",
@@ -1901,6 +2615,37 @@
           "title": "富果研究：新代法說會",
           "date": "2026-11-13",
           "url": "https://blog.fugle.tw/post/earnings-call-7750-2026-11-13"
+        }
+      ]
+    },
+    "8111": {
+      "name": "立碁",
+      "industry": "光電業",
+      "chain": "中游・光電元件封裝",
+      "capital": 10.91,
+      "oneLine": "LED 指示燈與光電元件封裝廠，正從傳統 LED 延伸到光通訊模組與矽光子封裝。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "1.6T 光模組送樣",
+          "text": "1.6T 光模組已送樣驗證，設備 2026 年底至 2027 Q1 到位，順利的話 2027 下半年開始貢獻營收。"
+        },
+        {
+          "title": "台灣新廠投資",
+          "text": "預計 2027 年在台灣啟動建廠，總投資約 20 億元，擴充光通訊產能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=8111"
+        },
+        {
+          "title": "優分析：立碁 1.6T 光模組進度",
+          "date": "2026-09-02",
+          "url": "https://uanalyze.com.tw/articles/6052854483"
         }
       ]
     },
