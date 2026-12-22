@@ -294,7 +294,8 @@
 
     <script src="assets/data.js"></script>
     <script src="assets/chart-theme.js?v=srgb1"></script>
-    <script src="assets/shell.js?v=holders2"></script>
+    <script src="assets/capital.js?v=capital1"></script>
+    <script src="assets/shell.js?v=capital1"></script>
     <script src="assets/auth.js"></script>
     <script>
       // Admin mode comes from the login session (resolved in init), not the URL.
@@ -469,19 +470,11 @@
         return /^https:\/\//.test(String(u || "")) ? u : null;
       }
 
-      // 股本（億元）分級：<10 小型、10～100 中型、>100 大型。
-      function capitalSize(yi) {
-        if (typeof yi !== "number" || !isFinite(yi)) return null;
-        if (yi < 10) return "小型股";
-        if (yi <= 100) return "中型股";
-        return "大型股";
-      }
-
       const PC_COLORS = ["var(--accent)", "#7aa2f7", "#8b93a7"];
 
       function companyProfileHtml(p) {
         if (!p) return "";
-        const size = capitalSize(p.capital);
+        const size = Capital.sizeLabel(p.capital);
         const chips = [
           p.industry ? `<span class="pc-chip">${esc(p.industry)}</span>` : "",
           p.chain ? `<span class="pc-chip">${esc(p.chain)}</span>` : "",

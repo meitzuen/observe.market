@@ -29,6 +29,7 @@
 | 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
 | 選股 | `WantGoo` | WantGoo 基本面排行 |
+| 選股 | `capital` | 股本分類：小於 10 億小型、10～100 億中型、大於 100 億大型，可再依產業與市場篩選 |
 | 選股 | `industry-classification` | 產業分類與概念股查詢 |
 | 選股 | `industry-research` | 高價股研究總表 |
 | 技術 | `tech-signals` | 技術訊號：新高帶量突破、多頭中 RSI(2) 超跌、NR7 窄幅突破 |
