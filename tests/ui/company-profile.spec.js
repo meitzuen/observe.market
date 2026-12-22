@@ -47,6 +47,20 @@ test.describe("stock.html company profile card", () => {
     await expect(page.locator("#company-profile .pc-chip-accent")).toContainText("中型股・股本 34.1 億");
   });
 
+  test("basic profile (no briefing) shows industry, capital and revenue mix only", async ({ page }) => {
+    const basic = { ...profiles.stocks["1101"], chain: "", oneLine: "", highlights: [] };
+    await page.route("**/assets/company-profile.json", (r) =>
+      r.fulfill({ json: { ...profiles, stocks: { 1101: basic } } }),
+    );
+    await page.goto("/stock.html?id=1101", { waitUntil: "networkidle" });
+    const card = page.locator("#company-profile");
+    await expect(card.locator(".pc-chip")).toHaveText(["水泥工業", /大型股・股本/]);
+    await expect(card.locator(".pc-one")).toHaveCount(0);
+    await expect(card.locator(".pc-stack > div")).toHaveCount(3);
+    await expect(card.locator(".pc-tile")).toHaveCount(0);
+    await expect(card).toContainText("沒有找到 2026 年的法說會摘要");
+  });
+
   test("stock without a profile has no card", async ({ page }) => {
     // Drop 2330's profile here so the test holds whichever stocks have cards.
     const stocks = { ...profiles.stocks };
@@ -69,12 +83,14 @@ test("company-profile.json entries are complete and sourced", () => {
   expect(profiles.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   for (const [code, p] of Object.entries(profiles.stocks)) {
     expect(code, code).toMatch(/^\d{4}$/);
-    expect(p.name && p.industry && p.chain && p.oneLine, code).toBeTruthy();
+    expect(p.name && p.industry, code).toBeTruthy();
+    // Basic cards (no 2026 briefing) leave chain, oneLine and highlights empty together.
+    const written = [p.chain, p.oneLine, p.highlights.length].filter(Boolean).length;
+    expect([0, 3], code).toContain(written);
     expect(typeof p.capital, code).toBe("number");
     expect(p.segments.length, code).toBeLessThanOrEqual(3);
     const total = p.segments.reduce((t, s) => t + s.pct, 0);
     expect(total, code).toBeLessThanOrEqual(100.5);
-    expect(p.highlights.length, code).toBeGreaterThanOrEqual(1);
     expect(p.highlights.length, code).toBeLessThanOrEqual(2);
     expect(p.sources.length, code).toBeGreaterThan(0);
     for (const s of p.sources) {
