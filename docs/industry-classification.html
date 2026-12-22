@@ -13,7 +13,7 @@
     />
     <link rel="stylesheet" href="assets/ui.css?v=rulebox1" />
     <script src="assets/theme.js?v=palette2"></script>
-    <link rel="stylesheet" href="assets/industry-list.css" />
+    <link rel="stylesheet" href="assets/industry-list.css?v=leaders1" />
   </head>
   <body>
     <header id="site-header"></header>
@@ -40,27 +40,30 @@
             <button class="btn btn-secondary" id="ir-next">下一頁</button>
           </div>
         </div>
+        <p class="ir-rule" id="ir-rule" hidden></p>
         <div id="ir-results"></div>
       </section>
     </main>
     <script src="assets/data.js"></script>
     <script src="assets/shell.js?v=holders2"></script>
     <script src="assets/industry-list.js"></script>
+    <script src="assets/leaders.js?v=leaders1"></script>
     <script>
       (async function () {
         const $ = (id) => document.getElementById(id);
         const norm = (s) => s.toLowerCase().replace(/\s+/g, "").replaceAll("臺", "台");
         try {
-          const [concepts, info] = await Promise.all([
+          const [concepts, info, market] = await Promise.all([
             UIData.loadJSON(UIData.dataUrl("concept/stock_concepts.json")),
             UIData.loadJSON(UIData.dataUrl("stock_info.json")).catch(() => null),
+            UIData.loadJSON(UIData.dataUrl("market_cap.json")).catch(() => null),
           ]);
           const groups = concepts.map(({ name, items }) => ({
             name,
             industry: name.includes("｜") ? name.split("｜")[0] : "其他概念",
-            members: [...new Set(items.map((i) => String(i.stock_id)))].map((id) => ({
+            members: Leaders.rank([...new Set(items.map((i) => String(i.stock_id)))].map((id) => ({
               id, label: [id, info?.[id]?.name].filter(Boolean).join(" "),
-            })),
+            })), market?.caps),
           })).sort((a, b) => b.members.length - a.members.length);
           const industries = [...new Set(groups.map((g) => g.industry))];
           for (const industry of industries.sort((a, b) => a.localeCompare(b, "zh-Hant"))) {
@@ -68,6 +71,12 @@
           }
           const ids = new Set(groups.flatMap((g) => g.members.map((m) => m.id)));
           $("ir-meta").textContent = "全表共 " + ids.size.toLocaleString() + " 檔股票";
+          if (market) {
+            $("ir-rule").textContent =
+              "龍頭＝同一分類中市值最大的公司，並標出第 2、3 名；市值第一不一定是市占第一。市值為 " +
+              market.asOf + " 收盤價 × 集保股數（" + market.sharesDate + "）。";
+            $("ir-rule").hidden = false;
+          }
           let q;
           setupIndustryList({
             items: groups,
@@ -88,20 +97,39 @@
                 const count = document.createElement("span");
                 count.textContent = g.members.length + " 檔";
                 title.append(count, g.name);
+                const leader = g.members.find((m) => m.rank === 1);
+                if (leader) {
+                  const tag = document.createElement("em");
+                  tag.className = "ir-leader";
+                  tag.textContent = "龍頭 " + leader.label;
+                  title.append(tag);
+                }
                 const members = document.createElement("div");
                 members.className = "ir-members";
+                const matches = [];
                 for (const m of g.members) {
                   const link = document.createElement("a");
                   link.href = "stock?id=" + encodeURIComponent(m.id);
                   link.textContent = m.label;
                   link.className = "stock-link";
+                  if (m.cap !== null) link.title = "市值約 " + Leaders.capText(m.cap);
+                  if (m.rank) {
+                    const badge = document.createElement("b");
+                    badge.textContent = m.rank === 1 ? "龍頭" : "第 " + m.rank;
+                    const cap = document.createElement("small");
+                    cap.textContent = Leaders.capText(m.cap);
+                    link.classList.add("ranked", "rank-" + m.rank);
+                    link.prepend(badge);
+                    link.append(cap);
+                  }
                   if (q && norm(m.label).includes(q)) {
                     link.classList.add("match");
                     group.open = true;
                   }
-                  if (link.classList.contains("match")) members.prepend(link);
+                  if (link.classList.contains("match")) matches.push(link);
                   else members.append(link);
                 }
+                members.prepend(...matches);
                 group.append(title, members);
                 list.append(group);
               }
