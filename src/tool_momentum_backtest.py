@@ -4,7 +4,7 @@
 
 - 訊號：股票由「不符合」轉為「符合」的那一天（與該股前一根 K 棒比；預設參數）。同一檔持有期間內
   （進場到出場那天之前）的新訊號不計。
-- 進場：T+1 開盤。T+1 開盤就漲停（開 = 高，且相對 T 日收盤漲幅 ≥ 9.5%，原始價）視為無法成交，
+- 進場：T+1 開盤。T+1 開盤就漲停（開 = 高，且還原開盤相對 T 日還原收盤漲幅 ≥ 9.5%）視為無法成交，
   不列入統計、另外計數。
 - 出場：趨勢、突破、量能各算持有到 T+5、T+20、T+60 收盤；均值回歸：收盤 > MA5 當天收盤出場，
   最多持有 10 個交易日（進場日算第 1 天）。
@@ -120,7 +120,7 @@ def trade_paths(a, delisted, exit_rule, max_hold=10, exit_ma="ma5"):
             nxt[k] = k if above[k] else nxt[k + 1]
     for i in range(n - 1):
         e = i + 1
-        if o_raw[e] == h_raw[e] and o_raw[e] / c_raw[i] - 1 >= LIMIT:
+        if o_raw[e] == h_raw[e] and po[e] / pc[i] - 1 >= LIMIT:
             status[i] = 1
             continue
         if exit_rule == "meanrev":
@@ -227,6 +227,16 @@ def run(tables, cfg=None, cost=COST):
         "cost": cost,
         "markets": list(tables),
         "adjusted": all(t.adjusted for t in tables.values()) if tables else False,
+        "return_basis": "adjusted_price",
+        "factor_revisions": {
+            m: bi.build_adj_factor.revision(getattr(t, "factor_doc", None), t.all_dates[-1])
+            for m, t in tables.items() if t.all_dates
+        },
+        "adjustment": {
+            m: bi.build_adj_factor.coverage(getattr(t, "factor_doc", None), getattr(t, "first", None),
+                                           t.all_dates[-1] if t.all_dates else None)
+            for m, t in tables.items()
+        },
         "delisted_count": sum(delisted.values()),
         "includes_delisted": any(delisted.values()),
         "strategies": out,
@@ -247,9 +257,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data_dir", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--require-adjusted", action="store_true")
     a = ap.parse_args(argv)
     data_dir = a.data_dir or bi.default_data_dir()
-    tables = bi.compute_tables(data_dir)
+    tables = bi.compute_tables(data_dir, require_adjusted=a.require_adjusted)
     report = _clean(run(tables))
     path = a.out or os.path.join(data_dir, "momentum_backtest.json")
     with open(path, "w", encoding="utf-8") as f:

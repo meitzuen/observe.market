@@ -73,7 +73,8 @@ class BuildIndicatorsTest(unittest.TestCase):
             json.dump(make_series(9), f)
         self.factors = {"2330": [[DATES[150], 0.97, 100, 97], [DATES[300], 0.95, 100, 95]]}
         with open(os.path.join(m, "adj_factor.json"), "w") as f:
-            json.dump({"events": self.factors, "first": "2022-12-01", "covered": []}, f)
+            json.dump({"events": self.factors, "schema_version": 2,
+                       "coverage": {k: [f"2022-12-01~{DATES[-1]}"] for k in bi.build_adj_factor.KINDS}}, f)
         self.raw_hash = self._hash_raw()
 
     def _hash_raw(self):
@@ -180,6 +181,31 @@ class BuildIndicatorsTest(unittest.TestCase):
         doc = json.load(open(os.path.join(self.dir, "twse", "indicators", f"{DATES[-1]}.json")))
         self.assertFalse(doc["adjusted"])
         self.assertEqual(len(os.listdir(os.path.join(self.dir, "twse", "indicators"))), 2)
+
+    def test_strict_rebuild_rejects_coverage_gap_before_writing(self):
+        path = os.path.join(self.dir, "twse", "adj_factor.json")
+        doc = bi._load(path)
+        doc["coverage"]["split"] = [f"2022-12-01~{DATES[-2]}"]
+        with open(path, "w") as f:
+            json.dump(doc, f)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            bi.backfill(self.dir, ["twse"], require_adjusted=True)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "twse", "indicators")))
+
+    def test_incremental_does_not_resume_state_after_factor_correction(self):
+        bi.backfill(self.dir, ["twse"])
+        self.assertFalse(bi.history_needs_rebuild(self.dir, ["twse"]))
+        path = os.path.join(self.dir, "twse", "adj_factor.json")
+        doc = bi._load(path)
+        doc["events"]["2330"][0][1] = 0.5
+        with open(path, "w") as f:
+            json.dump(doc, f)
+        self.assertTrue(bi.history_needs_rebuild(self.dir, ["twse"]))
+        bi.incremental(self.dir, DATES[-1], ["twse"])
+        got = self.day(DATES[-1])["2330"]
+        want = bi.compute_stock(self.series["2330"], [(e[0], e[1]) for e in doc["events"]["2330"]])[-1]
+        for field in ["rsi2", "obv", "ma200", "cf"]:
+            self.assertAlmostEqual(got[field], want[field], delta=1e-4 * max(1, abs(want[field])))
 
 
 if __name__ == "__main__":

@@ -33,6 +33,12 @@ def row(sid, **kw):
 
 
 class ScreenTest(unittest.TestCase):
+    def test_price_change_and_limit_use_adjusted_return(self):
+        today = {"2330": row("2330", open=200, high=200, low=200, close=200, chg_raw=1, chg=0)}
+        out = sm.screen("meanrev", today)
+        self.assertEqual(out[0]["chg"], 0)
+        self.assertFalse(out[0]["limit_locked"])
+
     def test_sort_new_flag_and_limit_locked(self):
         today = {
             "1101": row("1101", rsi2=8),

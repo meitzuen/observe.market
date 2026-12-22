@@ -62,7 +62,8 @@ jobs:
 
       - name: Momentum backtest
         run: |
-          python src/tool_momentum_backtest.py | tee momentum.txt
+          python src/validate_adjustments.py
+          python src/tool_momentum_backtest.py --require-adjusted | tee momentum.txt
           {
             echo '### 動能策略'
             echo '```'

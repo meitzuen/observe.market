@@ -29,6 +29,7 @@
 | 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
 | 選股 | `WantGoo` | WantGoo 基本面排行 |
+| 選股 | `capital` | 股本分類：小於 10 億小型、10～100 億中型、大於 100 億大型，可再依產業與市場篩選 |
 | 選股 | `industry-classification` | 產業分類與概念股查詢，依市值標出龍頭與第 2、3 名 |
 | 選股 | `industry-research` | 高價股研究總表 |
 | 技術 | `tech-signals` | 技術訊號：新高帶量突破、多頭中 RSI(2) 超跌、NR7 窄幅突破 |
@@ -112,6 +113,18 @@ python src/run_strategies.py --date_str $D           # 所有選股策略（--ba
 python src/build_manifest.py                         # 更新資料索引
 python src/fetch_stock_info.py                       # 個股基本資料
 ```
+
+動能策略的價格還原涵蓋普通股除權息、減資及變更股票面額，使用官方參考價／事件前價格的比率校正 OHLC。
+`adj_factor.json` 的 `schema_version: 2` 分別記錄三類來源的連續覆蓋區間；中間缺段、落後於價格日期、
+不明欄位、截斷回應或無效價格都不能當作完整資料。每日流程若補抓或驗證失敗，會停止發布並保留前次正式結果。
+指標檔的 `factor_revision` 記錄當日以前的事件版本，補回或更正歷史因子後，不沿用舊版 RSI／OBV 狀態。
+
+首次補齊或更正歷史時，執行 **Backfill Momentum Indicators**：先回補兩市場三類事件，再由
+`src/rebuild_momentum.py` 一次重算全部指標、五種動能訊號、訊號索引及回測，最後驗證 `adjustment_quality.json`。
+發布前在 R2 `backups/adjustments-<run_id>/` 備份既有結果；只有全部步驟成功才發布動能資料，manifest 最後更新。
+可選的 `factor_seed` 只能指定 `staging/adjustments-*` 下已取得的官方因子快照，仍須通過完整性檢查。
+回測顯示的是還原價報酬，非逐筆股息、配股與現金流入帳後的實際帳戶損益；成交量與成交金額保留實際交易單位。
+其他直接使用原始價的頁面（例如熱力圖、一般策略回測）仍維持各自標示的計算口徑。
 
 其他命令列工具：`src/tool_backtest.py`（`--json` 輸出 `backtest.json`、`--by` 做敏感度分析）、`src/tool_gain_timing.py`（起漲後漲幅與所需時間）、`src/tool_strategy_scan.py`（候選策略的樣本內／外勝率）、`src/tool_moneydj_concept.py`、`src/tool_add_concepts_to_watchlist.py`（概念股分類寫入 watchlist API）。
 

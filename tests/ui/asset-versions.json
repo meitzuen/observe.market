@@ -3,6 +3,10 @@
     "v": "palette2",
     "hash": "394024de9f49024d"
   },
+  "assets/capital.js": {
+    "v": "capital1",
+    "hash": "4b352ba93c88019f"
+  },
   "assets/chart-theme.js": {
     "v": "srgb1",
     "hash": "edac392fa426df57"
@@ -48,16 +52,20 @@
     "hash": "8089de5f2f29d656"
   },
   "assets/momentum-page.js": {
-    "v": "rulebox1",
-    "hash": "9abd6a5a024b2f6c"
+    "v": "adjustment2",
+    "hash": "14377ef5ecc09026"
+  },
+  "assets/momentum.js": {
+    "v": "adjustment2",
+    "hash": "e62d3b4a586e592c"
   },
   "assets/reminders.js": {
     "v": "rmd1",
     "hash": "d533d080b46b694d"
   },
   "assets/shell.js": {
-    "v": "holders2",
-    "hash": "b7bf8ad42ae97bde"
+    "v": "capital1",
+    "hash": "dba334adb7602e46"
   },
   "assets/surge.js": {
     "v": "surge1",

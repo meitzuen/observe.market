@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>股本分類 | Market Observer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/ui.css?v=rulebox1" />
+  <script src="assets/theme.js?v=palette2"></script>
+  <style>
+    .asof { font-size: 12px; color: var(--text-muted); }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s3);
+      margin-bottom: var(--s4);
+    }
+
+    .size-card {
+      display: grid;
+      gap: var(--s1);
+      padding: var(--s4);
+      text-align: left;
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .size-card:hover { border-color: var(--border-strong); }
+
+    .size-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .size-card .name { font-size: 16px; font-weight: 700; }
+    .size-card .range { font-size: 12px; color: var(--text-muted); }
+    .size-card .count { font: 600 28px var(--font-num); }
+    .size-card .count small { font: 400 13px var(--font); color: var(--text-muted); }
+    .size-card .move { font-size: 12px; color: var(--text-muted); }
+    .size-card .move b { font-family: var(--font-num); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s2) var(--s4);
+      margin-bottom: var(--s3);
+    }
+
+    .filter-row input { flex: 1 1 220px; max-width: 360px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    #industry-chips .chip { white-space: nowrap; }
+    #industry-chips .n { font-family: var(--font-num); color: var(--text-muted); margin: 0 4px; }
+    #industry-chips .pct { font: 500 12px var(--font-num); }
+
+    td.num, th.num { text-align: right; white-space: nowrap; font-family: var(--font-num); }
+
+    .sort-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    [aria-sort="ascending"] .sort-btn::after { content: " ↑"; color: var(--accent); }
+    [aria-sort="descending"] .sort-btn::after { content: " ↓"; color: var(--accent); }
+
+    .name-cell b { white-space: nowrap; }
+    .sub { display: block; font-size: 11px; color: var(--text-subtle); }
+    .table-container td.biz { white-space: normal; min-width: 260px; color: var(--text-muted); font-size: 13px; }
+
+    .cap-cards { display: none; }
+
+    .cap-card {
+      display: grid;
+      gap: var(--s1);
+      padding: var(--s3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+    }
+
+    .cap-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+    .cap-card .top > :last-child { font-family: var(--font-num); white-space: nowrap; }
+    .cap-card .biz { color: var(--text-muted); }
+
+    .more { display: flex; justify-content: center; margin-top: var(--s3); }
+    /* .btn 的 display 會蓋掉 hidden */
+    .more [hidden] { display: none; }
+    .foot-note { margin-top: var(--s3); font-size: 12px; line-height: 1.7; color: var(--text-muted); }
+
+    @media (max-width: 767px) {
+      .size-grid { gap: var(--s2); }
+      .size-card { padding: var(--s3); }
+      .size-card .range { font-size: 11px; }
+      .size-card .count { font-size: 22px; }
+      #industry-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s2); }
+      #industry-chips .chip { flex: none; }
+      .table-container { display: none; }
+      .cap-cards { display: grid; gap: var(--s2); }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="site-header"></header>
+
+  <div class="container" id="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">股本分類</h1>
+        <p class="page-subtitle">依股本大小把個股分成大型、中型、小型股，再看各產業表現</p>
+      </div>
+      <div class="page-actions"><span class="asof" id="asof"></span></div>
+    </div>
+
+    <div class="size-grid" id="size-grid" role="group" aria-label="股本大小"></div>
+
+    <div class="card">
+      <div class="card-title"><span>產業類股</span></div>
+      <div class="chip-group" id="industry-chips" role="group" aria-label="產業"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span><span id="result-title"></span> <span id="result-count" class="badge badge-primary">0</span></span>
+      </div>
+      <div class="filter-row">
+        <div class="chip-group" id="market-chips" role="group" aria-label="市場"></div>
+        <input id="query" type="search" placeholder="搜尋代號、名稱或業務" aria-label="搜尋個股" />
+      </div>
+      <div id="price-note"></div>
+      <div id="result-state"></div>
+      <div class="table-container" id="result-table" hidden>
+        <table>
+          <thead id="result-head"></thead>
+          <tbody id="result-list"></tbody>
+        </table>
+      </div>
+      <div class="cap-cards" id="result-cards"></div>
+      <div class="more"><button class="btn btn-secondary" id="more-btn" hidden>顯示更多</button></div>
+      <p class="foot-note">
+        平均漲跌是各檔漲跌幅直接平均，不依市值加權。沒有當日收盤價的股票（例如興櫃）不列入平均。<br />
+        股本來自個股名片，數字以公開資訊觀測站公告為準；僅供資訊整理，非投資建議。
+      </p>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/fmt.js"></script>
+  <script src="assets/ui-table.js"></script>
+  <script src="assets/shell.js?v=capital1"></script>
+  <script src="assets/capital.js?v=capital1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const { fmtPct, fmtPrice, plClass } = UIFmt;
+      const esc = (s) => UIFmt.escAttr(UIFmt.escHtml(s ?? ""));
+      const PAGE = 100;
+      const params = new URLSearchParams(location.search);
+      const pick = (key, allowed, fallback) => (allowed.includes(params.get(key)) ? params.get(key) : fallback);
+
+      const state = {
+        rows: [],
+        size: pick("size", Capital.SIZES.map((s) => s.key), "large"),
+        market: pick("market", Object.keys(Capital.MARKETS), "all"),
+        industry: params.get("industry") || "",
+        query: "",
+        sort: { key: "capital", dir: "desc" },
+        shown: PAGE,
+      };
+
+      const COLS = [
+        { key: "id", label: "代號" },
+        { key: "name", label: "名稱" },
+        { key: "industry", label: "產業" },
+        { key: "capital", label: "股本（億）", num: true },
+        { key: "close", label: "收盤", num: true },
+        { key: "pct", label: "漲跌", num: true },
+        { key: "oneLine", label: "業務", nosort: true },
+      ];
+
+      const capital = (v) => v.toLocaleString("zh-TW", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const signed = (v) => `<span class="${plClass(v)}">${fmtPct(v)}</span>`;
+      const link = (r, text) => `<a class="stock-link" href="stock?id=${encodeURIComponent(r.id)}">${esc(text)}</a>`;
+      const subline = (r) => esc([Capital.MARKETS[r.market], r.chain].filter(Boolean).join(" · "));
+
+      function syncUrl() {
+        const q = new URLSearchParams({ size: state.size });
+        if (state.industry) q.set("industry", state.industry);
+        if (state.market !== "all") q.set("market", state.market);
+        history.replaceState(null, "", "?" + q);
+      }
+
+      function sizeCard(s) {
+        const m = Capital.summarize(Capital.filterRows(state.rows, { size: s.key, market: state.market }));
+        return (
+          `<button type="button" class="size-card" data-size="${s.key}" aria-pressed="${s.key === state.size}">` +
+          `<span class="name">${s.label}</span><span class="range">${s.rule}</span>` +
+          `<span class="count">${m.count.toLocaleString()}<small> 檔</small></span>` +
+          `<span class="move">平均 <b>${signed(m.avg)}</b></span>` +
+          `<span class="move">漲 <b class="price-up">${m.up}</b>・跌 <b class="price-down">${m.down}</b></span></button>`
+        );
+      }
+
+      function industryChip(name, label, m) {
+        const on = name === state.industry;
+        return (
+          `<button type="button" class="chip${on ? " active" : ""}" data-industry="${esc(name)}" aria-pressed="${on}">` +
+          `${esc(label)}<span class="n">${m.count}</span>${m.avg == null ? "" : `<span class="pct ${plClass(m.avg)}">${fmtPct(m.avg)}</span>`}</button>`
+        );
+      }
+
+      function headHtml() {
+        return (
+          "<tr>" +
+          COLS.map((c) => {
+            const cls = c.num ? ' class="num"' : "";
+            if (c.nosort) return `<th${cls}>${c.label}</th>`;
+            const s = state.sort.key !== c.key ? "none" : state.sort.dir === "asc" ? "ascending" : "descending";
+            return `<th${cls} aria-sort="${s}"><button type="button" class="sort-btn" data-key="${c.key}">${c.label}</button></th>`;
+          }).join("") +
+          "</tr>"
+        );
+      }
+
+      const rowHtml = (r) =>
+        `<tr><td>${link(r, r.id)}</td>` +
+        `<td class="name-cell"><b>${link(r, r.name)}</b><span class="sub">${subline(r)}</span></td>` +
+        `<td>${esc(r.industry)}</td><td class="num">${capital(r.capital)}</td>` +
+        `<td class="num">${fmtPrice(r.close)}</td><td class="num">${signed(r.pct)}</td>` +
+        `<td class="biz">${esc(r.oneLine) || "—"}</td></tr>`;
+
+      const cardHtml = (r) =>
+        `<div class="cap-card"><div class="top"><span><b>${link(r, r.name)}</b> ${esc(r.id)}</span>` +
+        `<span>${fmtPrice(r.close)} ${signed(r.pct)}</span></div>` +
+        `<div>${esc(r.industry)}・股本 ${capital(r.capital)} 億</div>` +
+        `<span class="sub">${subline(r)}</span>` +
+        (r.oneLine ? `<div class="biz">${esc(r.oneLine)}</div>` : "") +
+        "</div>";
+
+      function render() {
+        const inSize = Capital.filterRows(state.rows, { size: state.size, market: state.market });
+        const groups = Capital.byIndustry(inSize);
+        // 切換大小或市場後，原本選的產業可能沒有股票
+        if (state.industry && !groups.some((g) => g.name === state.industry)) state.industry = "";
+        $("size-grid").innerHTML = Capital.SIZES.map(sizeCard).join("");
+        $("industry-chips").innerHTML =
+          industryChip("", "全部產業", Capital.summarize(inSize)) + groups.map((g) => industryChip(g.name, g.name, g)).join("");
+        $("market-chips").innerHTML = Object.entries({ all: "全部", ...Capital.MARKETS })
+          .map(([key, label]) => {
+            const on = key === state.market;
+            return `<button type="button" class="chip${on ? " active" : ""}" data-market="${key}" aria-pressed="${on}">${label}</button>`;
+          })
+          .join("");
+        renderList(inSize);
+        syncUrl();
+      }
+
+      function renderList(inSize) {
+        const found = Capital.filterRows(inSize, { industry: state.industry, query: state.query });
+        const rows = UITable.sortRows(found, state.sort.key, state.sort.dir);
+        const view = rows.slice(0, state.shown);
+        const size = Capital.SIZES.find((s) => s.key === state.size);
+        $("result-title").textContent = size.label + (state.industry ? "・" + state.industry : "");
+        $("result-count").textContent = rows.length.toLocaleString() + " 檔";
+        $("result-table").hidden = !rows.length;
+        $("result-head").innerHTML = headHtml();
+        $("result-list").innerHTML = view.map(rowHtml).join("");
+        $("result-cards").innerHTML = view.map(cardHtml).join("");
+        $("more-btn").hidden = rows.length <= state.shown;
+        if (rows.length) $("result-state").replaceChildren();
+        else UIData.renderState($("result-state"), "empty", { title: "沒有符合的個股" });
+      }
+
+      function onPick(boxId, attr, apply) {
+        $(boxId).addEventListener("click", (e) => {
+          const btn = e.target.closest(`[data-${attr}]`);
+          if (!btn) return;
+          const value = btn.dataset[attr];
+          const scroll = $(boxId).scrollLeft;
+          apply(value);
+          state.shown = PAGE;
+          render();
+          // 重畫後把焦點與捲動位置還給剛按的按鈕
+          $(boxId).scrollLeft = scroll;
+          const same = [...$(boxId).querySelectorAll(`[data-${attr}]`)].find((b) => b.dataset[attr] === value);
+          if (same) same.focus({ preventScroll: true });
+        });
+      }
+
+      async function loadPrices() {
+        const manifest = await UIData.loadJSON(UIData.dataUrl("manifest.json"));
+        const prices = {};
+        const dates = [];
+        await Promise.all(
+          ["twse", "tpex"].map(async (m) => {
+            const date = manifest[m].daily_price[0];
+            const list = await UIData.loadJSON(UIData.dataUrl(`${m}/daily_price/${date}.json`));
+            dates.push(date);
+            for (const s of list) prices[s.id] = { close: s.close, pct: s.change_percent, market: m };
+          }),
+        );
+        return { prices, date: dates.sort()[0] };
+      }
+
+      async function load() {
+        UIData.renderState($("result-state"), "loading", { rows: 6 });
+        let profiles, info, quote;
+        try {
+          [profiles, info, quote] = await Promise.all([
+            UIData.loadJSON("assets/company-profile.json"),
+            UIData.loadJSON(UIData.dataUrl("stock_info.json")),
+            loadPrices().catch(() => null),
+          ]);
+        } catch {
+          UIData.renderState($("result-state"), "error", { message: "股本資料載入失敗", onRetry: load });
+          return;
+        }
+        state.rows = Capital.buildRows(profiles.stocks, info, quote && quote.prices);
+        $("asof").textContent = (quote ? `股價 ${quote.date}・` : "") + `股本 ${profiles.asOf}`;
+        $("price-note").replaceChildren();
+        if (!quote) {
+          UIData.renderState($("price-note"), "error", { message: "股價載入失敗，目前只顯示股本", onRetry: load });
+        }
+        render();
+      }
+
+      onPick("size-grid", "size", (v) => (state.size = v));
+      onPick("industry-chips", "industry", (v) => (state.industry = v));
+      onPick("market-chips", "market", (v) => (state.market = v));
+      $("query").addEventListener("input", (e) => {
+        state.query = e.target.value;
+        state.shown = PAGE;
+        render();
+      });
+      $("result-head").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-key]");
+        if (!btn) return;
+        const key = btn.dataset.key;
+        const first = ["id", "name", "industry"].includes(key) ? "asc" : "desc";
+        const flip = state.sort.dir === "asc" ? "desc" : "asc";
+        state.sort = { key, dir: state.sort.key === key ? flip : first };
+        render();
+        $("result-head").querySelector(`[data-key="${key}"]`).focus({ preventScroll: true });
+      });
+      $("more-btn").addEventListener("click", () => {
+        state.shown += PAGE;
+        render();
+      });
+      load();
+    })();
+  </script>
+</body>
+
+</html>

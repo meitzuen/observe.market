@@ -112,11 +112,12 @@ jobs:
           echo "Processing data for date: $DATE_STR"
           python src/fetch_market_data.py --date_str="$DATE_STR"
           python src/build_stock_history.py
-          # 動能策略：除權息因子（公開網站）→ 指標表。失敗不擋價格發布。
+          # 完整公司事件資料是發布前提；來源失敗時保留上一份正式資料，等待重試。
           for m in twse tpex; do
-            timeout 300 python src/build_adj_factor.py --market "$m" --days 14 || echo "::warning::build_adj_factor $m failed"
+            timeout 300 python src/build_adj_factor.py --market "$m" --days 14 --end "$DATE_STR"
           done
-          python src/build_indicators.py --date_str="$DATE_STR" || echo "::warning::build_indicators.py failed"
+          python src/validate_adjustments.py
+          python src/build_indicators.py --date_str="$DATE_STR" --require-adjusted --rebuild-on-factor-change
           # Breadth is optional: a failure here must not block publishing prices.
           python src/build_breadth.py || echo "::warning::build_breadth.py failed"
           # All screeners share one load of stock_history (see src/strategy_common.py).

@@ -23,6 +23,7 @@
         { href: "watchlist", label: "精選類股", desc: "自選股清單與即時價格" },
         { href: "holders", label: "大戶籌碼", desc: "集保千張大戶持股比例週變化", keywords: "集保 股權分散 大戶 散戶 籌碼 股東人數" },
         { href: "wantgoo", label: "玩股基本面", desc: "玩股網基本面數據排行" },
+        { href: "capital", label: "股本分類", desc: "大型、中型與小型股一覽", keywords: "股本 大型股 中型股 小型股 類股" },
         { href: "industry-classification", label: "產業分類", desc: "依產業或概念查詢成分股" },
         { href: "industry-research", label: "高價股研究", desc: "高價股的業務、產品與競爭對手" },
       ],
