@@ -81,21 +81,24 @@ test.describe("stock.html company profile card", () => {
 
 test("company-profile.json entries are complete and sourced", () => {
   expect(profiles.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  // Collect problems in plain JS: one expect() per field is too slow for thousands of stocks.
+  const problems = [];
+  const check = (ok, code, rule) => { if (!ok) problems.push(`${code}: ${rule}`); };
   for (const [code, p] of Object.entries(profiles.stocks)) {
-    expect(code, code).toMatch(/^\d{4}$/);
-    expect(p.name && p.industry, code).toBeTruthy();
+    check(/^\d{4}$/.test(code), code, "four-digit code");
+    check(p.name && p.industry, code, "name and industry");
     // Basic cards (no 2026 briefing) leave chain, oneLine and highlights empty together.
     const written = [p.chain, p.oneLine, p.highlights.length].filter(Boolean).length;
-    expect([0, 3], code).toContain(written);
-    expect(typeof p.capital, code).toBe("number");
-    expect(p.segments.length, code).toBeLessThanOrEqual(3);
-    const total = p.segments.reduce((t, s) => t + s.pct, 0);
-    expect(total, code).toBeLessThanOrEqual(100.5);
-    expect(p.highlights.length, code).toBeLessThanOrEqual(2);
-    expect(p.sources.length, code).toBeGreaterThan(0);
+    check(written === 0 || written === 3, code, "chain, oneLine and highlights all present or all empty");
+    check(typeof p.capital === "number", code, "numeric capital");
+    check(p.segments.length <= 3, code, "at most 3 segments");
+    check(p.segments.reduce((t, s) => t + s.pct, 0) <= 100.5, code, "segments total at most 100.5");
+    check(p.highlights.length <= 2, code, "at most 2 highlights");
+    check(p.sources.length > 0, code, "at least one source");
     for (const s of p.sources) {
-      expect(s.url, code).toMatch(/^https:\/\//);
-      expect(s.date, code).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      check(/^https:\/\//.test(s.url), code, "https source url");
+      check(/^\d{4}-\d{2}-\d{2}$/.test(s.date), code, "ISO source date");
     }
   }
+  expect(problems).toEqual([]);
 });
