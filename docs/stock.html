@@ -235,10 +235,6 @@
         background: linear-gradient(135deg, var(--bg-glow), var(--surface));
         border-bottom: 1px solid var(--border);
       }
-      .pc-name { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
-      .pc-name h2 { margin: 0; font-size: 1.5rem; }
-      .pc-name .pc-code { font-family: var(--font-num); color: var(--text-muted); }
-      .pc-name .pc-asof { margin-left: auto; font-size: 0.7rem; color: var(--text-subtle); }
       .pc-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
       .pc-chip {
         display: inline-flex; align-items: center; gap: 0.3rem;
@@ -483,7 +479,7 @@
 
       const PC_COLORS = ["var(--accent)", "#7aa2f7", "#8b93a7"];
 
-      function companyProfileHtml(id, p) {
+      function companyProfileHtml(p) {
         if (!p) return "";
         const size = capitalSize(p.capital);
         const chips = [
@@ -546,11 +542,6 @@
         return `
           <div class="card" id="company-profile">
             <div class="pc-head">
-              <div class="pc-name">
-                <h2>${esc(p.name || "")}</h2>
-                <span class="pc-code">${esc(id)}</span>
-                <span class="pc-asof">整理日期 ${esc(p.asOf || "")}</span>
-              </div>
               <div class="pc-chips">${chips}</div>
               ${p.oneLine ? `<p class="pc-one">${esc(p.oneLine)}</p>` : ""}
             </div>
@@ -558,6 +549,7 @@
               ${segHtml}
               <div class="pc-label">亮點・未來一年成長動能</div>
               ${hlHtml}
+              ${p.asOf ? `<p class="pc-source">整理日期：${esc(p.asOf)}</p>` : ""}
               ${sources ? `<p class="pc-source">資料來源：${sources}</p>` : ""}
               ${p.note ? `<p class="pc-source">${esc(p.note)}</p>` : ""}
             </div>
@@ -648,6 +640,7 @@
 
         document.getElementById("content-area").innerHTML = `
           <a class="back-link" href="${backHref(market)}">&larr; 返回</a>
+          ${companyProfileHtml(profile)}
           <div class="card">
             <div class="stock-header">
               <span class="badge ${market === "tpex" ? "badge-accent" : "badge-primary"}">${marketTag}</span>
@@ -742,8 +735,6 @@
             </div>
             <div id="priceChart" style="height: 360px; position: relative"></div>
           </div>
-
-          ${companyProfileHtml(id, profile)}
         `;
 
         renderPriceChart(history);

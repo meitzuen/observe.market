@@ -33,11 +33,13 @@ test.describe("stock.html company profile card", () => {
     expect(errors).toEqual([]);
   });
 
-  test("card replaces the recent-trades table, right after the chart", async ({ page }) => {
+  test("card is the first card on the page and does not repeat name or code", async ({ page }) => {
     await page.goto("/stock.html?id=1101", { waitUntil: "networkidle" });
     await expect(page.locator("#content-area")).not.toContainText("近期交易明細");
-    const prev = page.locator("#company-profile").locator("xpath=preceding-sibling::div[1]");
-    await expect(prev.locator("#priceChart")).toHaveCount(1);
+    await expect(page.locator("#content-area .card").first()).toHaveAttribute("id", "company-profile");
+    await expect(page.locator(".page-title")).toContainText("1101");
+    await expect(page.locator("#company-profile h2, #company-profile .pc-code")).toHaveCount(0);
+    await expect(page.locator("#company-profile")).toContainText("整理日期");
   });
 
   test("capital size: 34.12 億 is 中型股", async ({ page }) => {
