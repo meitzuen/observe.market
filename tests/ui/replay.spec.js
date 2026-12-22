@@ -69,6 +69,8 @@ test("blind mode hides the name and dates until the end", async ({ page }) => {
   expect(text).not.toContain("1234");
   expect(text).not.toContain("測試股");
   expect(text).not.toContain("2026-");
+  // 游標停在圖上時 OHLC 會顯示指到的那一根，先移開才會是最新一根
+  await page.mouse.move(0, 0);
   await expect(page.locator("#ohlc")).toContainText("收 100.00");
   await page.locator("#speed").selectOption("300");
   await page.locator("#play-btn").click();
