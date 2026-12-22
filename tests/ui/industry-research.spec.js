@@ -57,3 +57,37 @@ test("產業分類支援查詢跨分類股票與個股連結", async ({ page }, 
   await page.locator("#ir-q").fill("1101");
   await expect(page.locator("#ir-results")).toContainText("沒有符合的分類");
 });
+
+test("產業分類標出市值前 3 名，第 1 名為龍頭", async ({ page }, info) => {
+  const items = ["5347", "2330", "6770", "2303", "9999"].map((stock_id) => ({ stock_id }));
+  const names = { 2330: "台積電", 2303: "聯電", 5347: "世界", 6770: "力積電", 9999: "無市值" };
+  await page.route("**/concept/stock_concepts.json", (r) => r.fulfill({ json: [
+    { name: "半導體｜晶圓代工", items },
+    { name: "只有一檔", items: [{ stock_id: "2330" }] },
+  ] }));
+  await page.route("**/stock_info.json", (r) => r.fulfill({
+    json: Object.fromEntries(Object.entries(names).map(([k, name]) => [k, { name }])),
+  }));
+  await page.route("**/market_cap.json", (r) => r.fulfill({ json: {
+    asOf: "2026-12-22", sharesDate: "2026-12-18", caps: { 2330: 556249, 2303: 6000, 5347: 2000, 6770: 1500 },
+  } }));
+  await page.goto("/industry-classification.html");
+  const group = page.locator("#ir-results details").first();
+  await expect(group.locator(".ir-leader")).toHaveText("龍頭 2330 台積電");
+  await expect(page.locator(".ir-leader")).toHaveCount(1);
+  await expect(page.locator("#ir-rule")).toContainText("2026-12-22");
+  await group.locator("summary").click();
+  await expect(group.locator(".ir-members a")).toHaveText([
+    "龍頭2330 台積電55.62 兆", "第 22303 聯電6,000 億", "第 35347 世界2,000 億", "6770 力積電", "9999 無市值",
+  ]);
+  await page.screenshot({ path: `test-results/shots/leaders-${info.project.name}.png` });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("產業分類沒有市值資料時照常顯示、不標龍頭", async ({ page }) => {
+  await page.route("**/market_cap.json", (r) => r.fulfill({ status: 404 }));
+  await page.goto("/industry-classification.html");
+  await expect(page.locator("#ir-results details").first()).toBeVisible();
+  await expect(page.locator(".ir-leader")).toHaveCount(0);
+  await expect(page.locator("#ir-rule")).toBeHidden();
+});

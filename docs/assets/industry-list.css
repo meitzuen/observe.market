@@ -22,6 +22,22 @@
 .ir-group summary span { float: right; color: var(--text-muted); font-size: 13px; }
 .ir-members { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0 6px 14px; }
 .ir-members a { background: var(--surface-2); padding: 6px 10px; border-radius: 6px; }
+.ir-rule { margin: 0 0 var(--s2); color: var(--text-muted); font-size: 13px; }
+.ir-leader {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-style: normal;
+}
+.ir-members a.ranked { border: 1px solid var(--border); }
+.ir-members a.rank-1 { border-color: var(--accent); background: var(--accent-soft); }
+.ir-members b { margin-right: 6px; color: var(--text-muted); font-size: 12px; }
+.ir-members .rank-1 b { color: var(--accent); }
+.ir-members small { margin-left: 6px; color: var(--text-muted); }
 .ir-members a.match { outline: 1px solid var(--accent); }
 @media (max-width: 767px) {
   #ir-industry, .ir-pager { width: 100%; }

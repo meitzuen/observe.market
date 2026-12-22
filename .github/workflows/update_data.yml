@@ -127,6 +127,8 @@ jobs:
           python src/fetch_stock_info.py
           # Heatmap 資金輪動 view; optional like breadth (needs stock_info.json above).
           python src/build_rotation.py || echo "::warning::build_rotation.py failed"
+          # 產業分類頁的龍頭標記（市值＝集保股數 × 收盤價）；失敗不擋價格發布
+          python src/build_market_cap.py || echo "::warning::build_market_cap.py failed"
           # 飆股篩選頁（surge.html）；失敗不擋價格發布
           python src/build_surge.py || echo "::warning::build_surge.py failed"
 
