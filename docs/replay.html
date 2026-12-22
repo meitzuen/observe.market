@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K 棒回放 | Market Observer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/ui.css?v=rulebox1" />
+  <script src="assets/theme.js?v=palette2"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .rp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .rp-field > span { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .rp-field input, .rp-field select { width: 100%; min-width: 0; }
+    .setup-grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: var(--s4); }
+    .seg { display: flex; gap: var(--s2); margin-bottom: var(--s4); }
+    .seg button {
+      flex: 1; padding: var(--s2); border-radius: var(--radius); border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .seg button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+    .seg button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .seg button[data-dir="1"][aria-pressed="true"] { background: var(--up-soft); border-color: var(--up); color: var(--up); }
+    .seg button[data-dir="-1"][aria-pressed="true"] { background: var(--down-soft); border-color: var(--down); color: var(--down); }
+    .seg button:disabled { cursor: not-allowed; opacity: .5; }
+    #mode-seg { max-width: 360px; }
+    .hint { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+    .play-grid { display: grid; gap: var(--s4); align-items: start; }
+    .play-grid > * { min-width: 0; }
+    @media (min-width: 1024px) { .play-grid { grid-template-columns: minmax(0, 1fr) 320px; } .play-grid.solo { grid-template-columns: minmax(0, 1fr); } }
+    #setup, #play, #report { scroll-margin-top: 72px; }
+    @media (hover: none), (max-width: 767px) { #key-hint { display: none; } }
+    .chart-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s4); margin-bottom: var(--s2); }
+    .chart-top h2 { font-size: 16px; display: flex; gap: var(--s2); align-items: center; }
+    .ohlc { font-size: 12px; color: var(--text-muted); min-height: 38px; }
+    .ohlc b { color: var(--text); font-weight: 600; }
+    #chart { height: 460px; }
+    @media (max-width: 767px) { #chart { height: 320px; } }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s3); }
+    .controls .btn { min-height: 40px; }
+    .controls #end-btn { margin-left: auto; }
+    .progress { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; margin-top: var(--s3); }
+    .progress > div { height: 100%; background: var(--accent); width: 0; }
+    .acct { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s3); margin-bottom: var(--s4); }
+    .acct div span { display: block; font-size: 12px; color: var(--text-muted); }
+    .acct div b { font-size: 15px; }
+    .position { padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: var(--s4); font-size: 13px; }
+        .chips { display: flex; flex-wrap: wrap; gap: var(--s1); }
+    .order .rp-field { margin-bottom: var(--s3); }
+    .order .chips { margin: -6px 0 var(--s3); }
+    .order .position .chips { margin: var(--s2) 0 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+    .order .btn-primary { width: 100%; justify-content: center; }
+    .msg { min-height: 20px; margin-top: var(--s2); font-size: 13px; }
+    .msg.bad { color: var(--warn); }
+    .pending { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); background: var(--warn-soft); color: var(--warn); border-radius: var(--radius); font-size: 13px; margin-bottom: var(--s3); }
+    .log { margin: var(--s4) 0 0; padding: var(--s3) 0 0; list-style: none; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); max-height: 180px; overflow-y: auto; }
+    .log:empty { display: none; }
+
+    .report-stats { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: var(--s4); }
+    #curve { display: block; width: 100%; height: 220px; }
+    .legend { display: flex; gap: var(--s4); font-size: 12px; color: var(--text-muted); margin-bottom: var(--s2); }
+    .legend i { display: inline-block; width: 18px; border-top: 2px solid var(--accent); vertical-align: middle; margin-right: 6px; }
+    .legend i.bm { border-top: 2px dashed var(--text-muted); }
+    .review { margin: 0 0 var(--s4); padding-left: 1.2em; line-height: 1.8; }
+    .num { text-align: right; }
+    .hist-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
+    .hist-head .card-title { margin: 0; }
+  </style>
+</head>
+
+<body>
+  <header id="site-header"></header>
+  <main class="container" id="main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">K 棒回放</h1>
+        <p class="page-subtitle">用台股真實歷史日 K 逐根回放，練習進出場、停損與部位管理，結束後看績效報告。</p>
+      </div>
+    </div>
+
+    <section class="card" id="setup">
+      <h2 class="card-title">開始一局</h2>
+      <div class="seg" id="mode-seg">
+        <button type="button" data-mode="blind" aria-pressed="true">隨機盲測</button>
+        <button type="button" data-mode="pick" aria-pressed="false">指定個股</button>
+      </div>
+      <form id="setup-form">
+        <div class="setup-grid">
+          <label class="rp-field" data-only="blind"><span>抽題範圍</span>
+            <select id="f-market"><option value="all">上市＋上櫃</option><option value="twse">上市</option><option value="tpex">上櫃</option></select></label>
+          <label class="rp-field" data-only="pick" hidden><span>股票代號或名稱</span>
+            <input type="text" id="f-stock" list="stock-datalist" autocomplete="off" placeholder="例：2330" /></label>
+          <datalist id="stock-datalist"></datalist>
+          <label class="rp-field" data-only="pick" hidden><span>起始日（空白為隨機）</span>
+            <input type="date" id="f-date" /></label>
+          <label class="rp-field"><span>回放長度</span>
+            <select id="f-length"><option value="30">30 根</option><option value="60">60 根</option><option value="90">90 根</option><option value="120">120 根</option></select></label>
+          <label class="rp-field"><span>起始資金（元）</span>
+            <input type="text" id="f-cash" inputmode="numeric" value="1,000,000" /></label>
+          <label class="rp-field"><span>成交方式</span>
+            <select id="f-fill"><option value="open">隔日開盤價</option><option value="close">當日收盤價</option></select></label>
+          <label class="rp-field"><span>手續費折數（10 為不打折）</span>
+            <input type="number" id="f-discount" min="0.1" max="10" step="0.1" value="10" /></label>
+        </div>
+        <button class="btn btn-primary" type="submit" id="start-btn">開始回放</button>
+        <div class="msg bad" id="setup-msg" role="status"></div>
+      </form>
+      <p class="hint" id="mode-hint"></p>
+    </section>
+
+    <section id="play" hidden>
+      <div class="play-grid" id="play-grid">
+        <div class="card">
+          <div class="chart-top">
+            <h2><span id="symbol"></span><span class="badge badge-accent" id="blind-tag" hidden>盲測</span></h2>
+            <span class="hint" id="progress-text"></span>
+          </div>
+          <div class="ohlc" id="ohlc"></div>
+          <div id="chart"></div>
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div class="controls" id="controls">
+            <button class="btn btn-primary" type="button" id="next-btn">下一根</button>
+            <button class="btn" type="button" id="play-btn">自動播放</button>
+            <select id="speed" aria-label="播放速度"><option value="1500">慢</option><option value="800" selected>中</option><option value="300">快</option></select>
+            <button class="btn btn-secondary" type="button" id="end-btn">結束看報告</button>
+          </div>
+          <p class="hint" id="key-hint">鍵盤：→ 下一根，P 播放或暫停。停損停利觸發時會自動暫停。</p>
+        </div>
+
+        <aside class="card order" id="panel">
+          <div class="acct">
+            <div><span>總資產</span><b id="a-equity"></b></div>
+            <div><span>報酬率</span><b id="a-ret"></b></div>
+            <div><span>可用現金</span><b id="a-cash"></b></div>
+            <div><span>未實現損益</span><b id="a-unreal"></b></div>
+          </div>
+          <div class="position" id="position" hidden>
+            <div id="pos-text"></div>
+            <div class="chips">
+              <button class="chip" type="button" data-exit="0.25">平 25%</button>
+              <button class="chip" type="button" data-exit="0.5">平 50%</button>
+              <button class="chip" type="button" data-exit="1">全部平倉</button>
+            </div>
+          </div>
+          <div class="pending" id="pending" hidden><span id="pending-text"></span><button class="chip" type="button" id="cancel-btn">取消</button></div>
+          <div class="seg" id="dir-seg">
+            <button type="button" data-dir="1" aria-pressed="true">做多</button>
+            <button type="button" data-dir="-1" aria-pressed="false">放空</button>
+          </div>
+          <div class="two">
+            <label class="rp-field"><span>停損價</span><input type="number" id="o-stop" step="any" min="0" inputmode="decimal" placeholder="選填" /></label>
+            <label class="rp-field"><span>停利價</span><input type="number" id="o-target" step="any" min="0" inputmode="decimal" placeholder="選填" /></label>
+          </div>
+          <div class="chips" id="stop-chips" aria-label="快速設定停損">
+            <button class="chip" type="button" data-stop="0.03">停損 3%</button>
+            <button class="chip" type="button" data-stop="0.05">5%</button>
+            <button class="chip" type="button" data-stop="0.08">8%</button>
+          </div>
+          <button class="btn" type="button" id="levels-btn" hidden style="width:100%;justify-content:center;margin-bottom:var(--s3)">更新停損停利</button>
+          <label class="rp-field"><span>股數</span><input type="number" id="o-qty" min="1" step="1" inputmode="numeric" /></label>
+          <div class="chips" id="qty-chips">
+            <button class="chip" type="button" data-size="0.25">資金 25%</button>
+            <button class="chip" type="button" data-size="0.5">50%</button>
+            <button class="chip" type="button" data-size="1">100%</button>
+            <button class="chip" type="button" data-risk="0.01">風險 1%</button>
+            <button class="chip" type="button" data-risk="0.02">風險 2%</button>
+          </div>
+          <button class="btn btn-primary" type="button" id="order-btn"></button>
+          <div class="msg" id="order-msg" role="status"></div>
+          <ul class="log" id="log"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card" id="report" hidden style="margin-top:var(--s4)">
+      <div class="hist-head">
+        <h2 class="card-title">績效報告</h2>
+        <div class="chips">
+          <button class="btn btn-primary" type="button" id="again-btn">再來一局</button>
+          <button class="btn" type="button" id="settings-btn">改設定</button>
+        </div>
+      </div>
+      <p id="reveal"></p>
+      <div class="stats report-stats" id="report-stats"></div>
+      <ul class="review" id="review"></ul>
+      <div class="legend"><span><i></i>我的資產</span><span><i class="bm"></i>同期買進持有</span></div>
+      <svg id="curve" role="img" aria-label="資產曲線與同期買進持有比較" preserveAspectRatio="none"></svg>
+      <h3 style="margin:var(--s5) 0 var(--s2)">逐筆交易</h3>
+      <div class="table-container" id="trades"></div>
+    </section>
+
+    <section class="card" id="history" hidden style="margin-top:var(--s4)">
+      <div class="hist-head">
+        <h2 class="card-title">練習紀錄</h2>
+        <button class="btn btn-secondary" type="button" id="clear-btn">清除紀錄</button>
+      </div>
+      <p class="hint" id="history-summary"></p>
+      <div class="table-container" id="history-table"></div>
+    </section>
+
+    <p class="hint" style="margin-top:var(--s4)">
+      計算方式：手續費 0.1425%（最低 20 元），賣出另計證交稅（股票 0.3%、ETF 0.1%）；可買零股，不能融資。
+      放空未計借券費與保證金。停損停利以日 K 高低價判斷，跳空越過時用開盤價成交，同一根同時碰到時以停損優先。
+      一價鎖漲停買不到、鎖跌停賣不掉。價格已還原除權息與分割。紀錄只存在這台裝置的瀏覽器，僅供練習，並非投資建議。
+    </p>
+  </main>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/shell.js?v=replay1"></script>
+  <script src="assets/chart-theme.js?v=srgb1"></script>
+  <script src="assets/replay.js?v=1"></script>
+  <script src="assets/replay-page.js?v=1"></script>
+</body>
+
+</html>

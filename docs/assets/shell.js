@@ -71,6 +71,7 @@
         { href: "portfolio", label: "持股試算", desc: "持股損益試算" },
         { href: "margin-calculator", label: "融資計算機", desc: "融資融券維持率與追繳價試算" },
         { href: "gain-calculator", label: "漲跌幅計算機", desc: "連續n天漲跌後股價試算" },
+        { href: "replay", label: "K 棒回放", desc: "歷史 K 棒逐根練習進出場", keywords: "K線回放 模擬交易 盲測 停損 練習 replay sim" },
         { href: "fire", label: "FIRE 退休試算", desc: "財富自由退休數字" },
         { href: "screenshot-ocr", label: "辨識工具", desc: "從截圖辨識台股代號與名稱" },
         { href: "watchlist-sync", label: "自選股工具", desc: "國泰自選股轉成富邦匯入檔" },
