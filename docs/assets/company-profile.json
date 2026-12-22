@@ -1,0 +1,2697 @@
+{
+  "asOf": "2026-12-22",
+  "note": "整理自公司法說會、股東會與新聞報導，數字以公開資訊觀測站公告為準；僅供資訊整理，非投資建議。",
+  "stocks": {
+    "1101": {
+      "name": "台泥",
+      "industry": "水泥工業",
+      "chain": "上游・營建原物料",
+      "capital": 772.32,
+      "oneLine": "全球布局的水泥集團，並以儲能與電力為第二成長引擎。",
+      "segments": [
+        {
+          "name": "海外水泥（土耳其、歐非）",
+          "pct": 44
+        },
+        {
+          "name": "電力及能源",
+          "pct": 20
+        },
+        {
+          "name": "中國水泥",
+          "pct": 18
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "歐洲擴張：Cimpor 上市＋烏克蘭併購",
+          "text": "整合 OYAK 與 Cimpor 籌備歐洲掛牌；以不超過 7.5 億歐元收購烏克蘭 IFCEM，預計 2027 Q1 交割（待主管機關核准）。"
+        },
+        {
+          "title": "NHOA 儲能放量",
+          "text": "布局 28 國、大型案場逾 5.2GWh；電力及能源已貢獻 25% 毛利。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-01-13",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1101"
+        },
+        {
+          "title": "數位時代：台泥 2026 Q3 法說會",
+          "date": "2026-11-25",
+          "url": "https://www.bnext.com.tw/article/93209/2026-tcc-investor-conference"
+        }
+      ]
+    },
+    "1102": {
+      "name": "亞泥",
+      "industry": "水泥工業",
+      "chain": "上游・營建原物料",
+      "capital": 354.66,
+      "oneLine": "遠東集團旗下兩岸水泥廠，搭配電力事業與多元投資收益。",
+      "segments": [
+        {
+          "name": "水泥及熟料",
+          "pct": 94
+        },
+        {
+          "name": "爐石粉",
+          "pct": 6
+        }
+      ],
+      "segmentsPeriod": "產品別，期間未標示",
+      "highlights": [
+        {
+          "title": "電力事業：嘉惠二期增購、亞裕儲能",
+          "text": "Q3 法說表示嘉惠電力二期明年可透過增購計畫強化獲利；亞裕電力規劃儲能案場，預計 2028 年投產。"
+        },
+        {
+          "title": "產業鏈整合帶動預拌",
+          "text": "串聯亞東預拌、亞利預鑄與遠揚營造，亞東預拌高性能混凝土 2025 年銷量年增 30%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1102"
+        },
+        {
+          "title": "StockFeel 營收比重",
+          "date": "2026-12-22",
+          "url": "https://www.stockfeel.com.tw/financial/?stock=1102"
+        },
+        {
+          "title": "WiStock：亞泥 2026 Q3 法說會",
+          "date": "2026-12-07",
+          "url": "https://blog.wistock.ai/investor-conference/asia-cement-2026-q3-investor-conference-highlights/"
+        },
+        {
+          "title": "經濟日報：亞泥股東會",
+          "date": "2026-05-28",
+          "url": "https://udn.com/news/story/7252/9530628"
+        }
+      ]
+    },
+    "1103": {
+      "name": "嘉泥",
+      "industry": "水泥工業",
+      "chain": "上游・營建原物料＋旅宿",
+      "capital": 83.29,
+      "oneLine": "水泥起家，轉型為水泥、沖繩旅宿、倉儲與資產管理的多角化公司。",
+      "segments": [
+        {
+          "name": "水泥",
+          "pct": 41
+        },
+        {
+          "name": "旅宿（沖繩飯店）",
+          "pct": 30
+        },
+        {
+          "name": "裝卸倉儲＋資產管理",
+          "pct": 29
+        }
+      ],
+      "segmentsPeriod": "2025 全年",
+      "highlights": [
+        {
+          "title": "沖繩旅宿擴張",
+          "text": "那霸飯店住房率逾 80%、年營收約 35.3 億日圓；審慎推進豐崎溫泉開發，形成城市＋度假雙據點。"
+        },
+        {
+          "title": "低碳水泥倉儲",
+          "text": "基隆、台中港儲運據點擴充低碳水泥倉儲設備。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-05-26",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1103"
+        },
+        {
+          "title": "旺得富：嘉泥股東會",
+          "date": "2026-05-22",
+          "url": "https://wantrich.chinatimes.com/news/20260522900511-420101"
+        }
+      ]
+    },
+    "1104": {
+      "name": "環泥",
+      "industry": "水泥工業",
+      "chain": "上中游・水泥／預拌混凝土／建材",
+      "capital": 68.67,
+      "oneLine": "以預拌混凝土為主的南部建材廠，也是台灣唯一石膏板生產商。",
+      "segments": [
+        {
+          "name": "混凝土",
+          "pct": 63
+        },
+        {
+          "name": "水泥",
+          "pct": 17
+        },
+        {
+          "name": "建材（石膏板）",
+          "pct": 12
+        }
+      ],
+      "segmentsPeriod": "2026 Q1",
+      "highlights": [
+        {
+          "title": "預拌新產能＋科技廠需求",
+          "text": "麻豆廠、嘉義廠 2026 年中投產，承接公共工程與台積電等廠辦案；3 月底待提量約 200 萬立方米。"
+        },
+        {
+          "title": "電子事業 Tekscan 整合",
+          "text": "透過利永環球與 Tekscan 發展高精度壓力感測，切入醫療、機器人應用。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2024-07-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1104"
+        },
+        {
+          "title": "富果研究：環泥 2026 Q1 法說會",
+          "date": "2026-05-22",
+          "url": "https://blog.fugle.tw/post/earnings-call-1104-2026-05-22"
+        }
+      ]
+    },
+    "1108": {
+      "name": "幸福",
+      "industry": "水泥工業",
+      "chain": "上游・營建原物料",
+      "capital": 40.47,
+      "oneLine": "宜蘭東澳的東部水泥廠，延伸預拌、砂石與水泥窯處理廢棄物。",
+      "segments": [
+        {
+          "name": "水泥",
+          "pct": 51
+        },
+        {
+          "name": "水泥製品",
+          "pct": 30
+        },
+        {
+          "name": "其他（含循環經濟）",
+          "pct": 12
+        }
+      ],
+      "segmentsPeriod": "2025 前三季",
+      "highlights": [
+        {
+          "title": "北部兩座新預拌廠",
+          "text": "海湖廠（2026 Q2）供應桃園航空城與公共工程，樹林廠（2026 Q3）供應新莊、板橋、林口。"
+        },
+        {
+          "title": "循環經濟",
+          "text": "以水泥窯協同處理廢棄物，約占營收一成。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1108"
+        },
+        {
+          "title": "富果研究：幸福法說會",
+          "date": "2025-12-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-1108-2025-12-26"
+        }
+      ]
+    },
+    "1109": {
+      "name": "信大",
+      "industry": "水泥工業",
+      "chain": "上游・營建原物料",
+      "capital": 34.12,
+      "oneLine": "台灣蘇澳與大陸南京兩地的水泥廠，九成以上營收來自水泥熟料。",
+      "segments": [
+        {
+          "name": "水泥及熟料",
+          "pct": 96
+        },
+        {
+          "name": "再利用處理",
+          "pct": 3
+        },
+        {
+          "name": "租賃",
+          "pct": 1
+        }
+      ],
+      "segmentsPeriod": "2025 前三季",
+      "highlights": [
+        {
+          "title": "低碳 IL 型水泥",
+          "text": "蘇澳廠量產並取得碳足跡標籤，2026 年預計產銷約 3,000 噸；申請自主減量，目標碳費由每噸 300 元降至 100 元。"
+        },
+        {
+          "title": "台北衡陽路合建案",
+          "text": "已取得開工許可，關西土地評估多角化或出售。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2022-08-31",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1109"
+        },
+        {
+          "title": "富果研究：信大法說會",
+          "date": "2025-12-29",
+          "url": "https://blog.fugle.tw/post/earnings-call-1109-2025-12-29"
+        }
+      ]
+    },
+    "1110": {
+      "name": "東泥",
+      "industry": "水泥工業",
+      "chain": "上中游・水泥通路／預拌混凝土",
+      "capital": 57.2,
+      "oneLine": "南部水泥通路商，兼營預拌混凝土、爐石粉與高雄土地開發。",
+      "segments": [
+        {
+          "name": "水泥",
+          "pct": 47.3
+        },
+        {
+          "name": "預拌混凝土",
+          "pct": 24.1
+        },
+        {
+          "name": "房地產",
+          "pct": 16
+        }
+      ],
+      "segmentsPeriod": "期間未標示",
+      "highlights": [
+        {
+          "title": "高雄營建需求",
+          "text": "看好高雄北城計畫、台積電楠梓廠、橋頭科學園區與仁武園區帶動預拌出貨。"
+        },
+        {
+          "title": "亞灣 Costco 案＋大發廠",
+          "text": "Costco 案 2026 年起貢獻營運；大發廠再生粒料全面營運後可望成為新動能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1110"
+        },
+        {
+          "title": "StockFeel 營收比重",
+          "date": "2026-12-22",
+          "url": "https://www.stockfeel.com.tw/financial/?stock=1110"
+        },
+        {
+          "title": "富果研究：東泥法說會",
+          "date": "2025-12-22",
+          "url": "https://blog.fugle.tw/post/earnings-call-1110-2025-12-22"
+        }
+      ]
+    },
+    "1536": {
+      "name": "和大",
+      "industry": "汽車",
+      "chain": "上游・精密傳動齒輪／減速器",
+      "capital": 27.9,
+      "oneLine": "汽車傳動齒輪大廠，延伸到電輔車、機器人減速器與半導體設備。",
+      "segments": [
+        {
+          "name": "汽車傳動零組件",
+          "pct": 85
+        }
+      ],
+      "segmentsPeriod": "期間未標示",
+      "highlights": [
+        {
+          "title": "機器人減速器開始供貨",
+          "text": "機器人減速器已開始供貨數家客戶（客戶名稱保密），切入 AI 機器人供應鏈。"
+        },
+        {
+          "title": "半導體 FT Handler 新事業",
+          "text": "跨入半導體封測分選機，2026 年 9 月 SEMICON 首展；全年營收目標成長 5～10%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1536"
+        },
+        {
+          "title": "富果研究：和大法說會",
+          "date": "2026-07-22",
+          "url": "https://blog.fugle.tw/post/earnings-call-1536-2026-07-22"
+        }
+      ]
+    },
+    "1582": {
+      "name": "信錦",
+      "industry": "電子零組件",
+      "chain": "上游・樞紐／衛星機構件",
+      "capital": 14.43,
+      "oneLine": "監視器樞紐大廠，近年切入低軌衛星地面接收端與發射端的強固機構件。",
+      "segments": [
+        {
+          "name": "監視器樞紐",
+          "pct": 65
+        },
+        {
+          "name": "低軌衛星",
+          "pct": 7
+        }
+      ],
+      "segmentsPeriod": "2026 上半年（樞紐為概估）",
+      "highlights": [
+        {
+          "title": "低軌衛星占比提升",
+          "text": "低軌衛星占營收由 2025 上半年 5% 升至 2026 上半年 7%，接收端支架、外觀件新專案 2027 年起明顯貢獻。"
+        },
+        {
+          "title": "發射端強固機構件＋泰國新廠",
+          "text": "發射端產品陸續貢獻營收，泰國新廠預計 2027 年加入營運。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-11-23",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1582"
+        },
+        {
+          "title": "優分析：信錦法說",
+          "date": "2026-09-16",
+          "url": "https://uanalyze.com.tw/articles/9982655452"
+        }
+      ]
+    },
+    "1590": {
+      "name": "亞德客-KY",
+      "industry": "電機機械",
+      "chain": "上游・氣動元件／自動化零組件",
+      "capital": 20.0,
+      "oneLine": "中國市佔約三成的氣動元件龍頭，並拓展線性滑軌與電控系統。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "半導體應用放量",
+          "text": "半導體相關月營收由 2025 年約 500 萬人民幣增至 2026 年 1,300～1,700 萬人民幣，新規格產品 2026 年 12 月送樣。"
+        },
+        {
+          "title": "線性滑軌提升產能利用率",
+          "text": "2026 年線滑營收約成長 27%，產能利用率約 50%，目標拉到 70～80%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1590"
+        },
+        {
+          "title": "富果研究：亞德客法說會",
+          "date": "2026-11-20",
+          "url": "https://blog.fugle.tw/post/earnings-call-1590-2026-11-20"
+        }
+      ]
+    },
+    "1597": {
+      "name": "直得",
+      "industry": "電機機械",
+      "chain": "上游・線性滑軌／精密運動平台",
+      "capital": 8.93,
+      "oneLine": "微型線性滑軌與精密運動平台廠，應用於半導體、光電、醫療與自動化設備。",
+      "segments": [
+        {
+          "name": "微型線性滑軌",
+          "pct": 33
+        },
+        {
+          "name": "大型線性滑軌",
+          "pct": 12
+        },
+        {
+          "name": "線性馬達相關",
+          "pct": 9
+        }
+      ],
+      "segmentsPeriod": "2026 前三季（依金額換算）",
+      "highlights": [
+        {
+          "title": "AI、矽光子與 CPO 測試",
+          "text": "精密平台與線性馬達導入 CPO 四大測試階段；前三季營收年增 47%，Q3 年增 51.9%。"
+        },
+        {
+          "title": "微型精密平台＋無塵室人形機器人",
+          "text": "微型精密平台開始放量；半導體無塵室人形機器人目標 2026 年底推出原型機。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=1597"
+        },
+        {
+          "title": "富果研究：直得法說會",
+          "date": "2026-11-05",
+          "url": "https://blog.fugle.tw/post/earnings-call-1597-2026-11-05"
+        }
+      ]
+    },
+    "2049": {
+      "name": "上銀",
+      "industry": "電機機械",
+      "chain": "上游・傳動元件／機器人關鍵零組件",
+      "capital": 35.38,
+      "oneLine": "全球線性滑軌、滾珠螺桿大廠，並自製工業與醫療機器人。",
+      "segments": [
+        {
+          "name": "線性滑軌",
+          "pct": 61
+        },
+        {
+          "name": "滾珠螺桿",
+          "pct": 20
+        },
+        {
+          "name": "機器人",
+          "pct": 12
+        }
+      ],
+      "segmentsPeriod": "2026 Q3",
+      "highlights": [
+        {
+          "title": "人形機器人滑軌訂單",
+          "text": "取得美系人形機器人大廠小型線性滑軌訂單，預計 2027 年初分批出貨；行星式滾柱螺桿擴產並將量產。"
+        },
+        {
+          "title": "半導體設備需求延續",
+          "text": "半導體設備訂單能見度延續至 2027 年中，公司期望 2027 年營運維持雙位數成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-11-25",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2049"
+        },
+        {
+          "title": "旺得富：上銀法說會",
+          "date": "2026-11-11",
+          "url": "https://wantrich.chinatimes.com/news/20261111900074-420101"
+        },
+        {
+          "title": "優分析：上銀法說",
+          "date": "2026-11-10",
+          "url": "https://uanalyze.com.tw/articles/6801158871"
+        }
+      ]
+    },
+    "2313": {
+      "name": "華通",
+      "industry": "電子零組件",
+      "chain": "上游・HDI／衛星用 PCB",
+      "capital": 123.38,
+      "oneLine": "高階 HDI 印刷電路板大廠，提供硬板、軟板、軟硬結合板與 SMT，是低軌衛星 PCB 主要供應商。",
+      "segments": [
+        {
+          "name": "航太（低軌衛星）",
+          "pct": 22
+        },
+        {
+          "name": "手機",
+          "pct": 18
+        },
+        {
+          "name": "資料中心",
+          "pct": 10
+        }
+      ],
+      "segmentsPeriod": "2026 Q3",
+      "highlights": [
+        {
+          "title": "低軌衛星逐季成長",
+          "text": "2026 Q3 航太營收年增 44%，公司預期 2027 年逐季成長，低軌衛星營收約 250 億元。"
+        },
+        {
+          "title": "AI 光通模組",
+          "text": "Q3 資料中心營收年增 129%，管理層估 2027 年光通模組約 250 億元，與衛星合計超過一半營收。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-15",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2313"
+        },
+        {
+          "title": "富果研究：華通法說會",
+          "date": "2026-11-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-2313-2026-11-27"
+        }
+      ]
+    },
+    "2314": {
+      "name": "台揚",
+      "industry": "通信網路",
+      "chain": "中游・衛星地面終端／基站射頻",
+      "capital": 10.86,
+      "oneLine": "老牌衛星通訊廠，做 GEO／LEO 衛星地面終端、射頻模組與 Open RAN 基站射頻單元。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "高軌衛星終端商轉",
+          "text": "客戶 2025 年 11 月發射、容量 1 Tbps 的高軌衛星預計 2026 年初商轉，台揚供應用戶終端設備。"
+        },
+        {
+          "title": "Open RAN 美國補助",
+          "text": "獲美國 NTIA 補助 3,500 萬美元，與營運商開發五款宏基站射頻單元，已在美德公網部署。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2314"
+        },
+        {
+          "title": "富果研究：台揚法說會",
+          "date": "2025-12-11",
+          "url": "https://blog.fugle.tw/post/earnings-call-2314-2025-12-11"
+        },
+        {
+          "title": "經濟日報：台揚",
+          "date": "2026-11-10",
+          "url": "https://money.udn.com/money/story/5612/9869657"
+        }
+      ]
+    },
+    "2345": {
+      "name": "智邦",
+      "industry": "通信網路",
+      "chain": "中游・資料中心交換器",
+      "capital": 56.11,
+      "oneLine": "資料中心與 AI 網路交換器大廠，替雲端業者代工白牌交換器，並發展液冷與光學互連。",
+      "segments": [
+        {
+          "name": "網路應用設備",
+          "pct": 50
+        },
+        {
+          "name": "網路交換器",
+          "pct": 48
+        },
+        {
+          "name": "都會接取交換器",
+          "pct": 1
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "800G 邁向 1.6T",
+          "text": "已出貨全液冷 1.6T 系統，網路交換器前三季營收年增 127%。"
+        },
+        {
+          "title": "海外新廠投產",
+          "text": "新加坡與美國達拉斯新廠 2027 年啟用，2026～2027 年資本支出逾 10 億美元，約 68% 在海外。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2345"
+        },
+        {
+          "title": "鉅亨網：智邦法說",
+          "date": "2026-11-27",
+          "url": "https://news.cnyes.com/news/id/6673829"
+        }
+      ]
+    },
+    "2359": {
+      "name": "所羅門",
+      "industry": "其他電子",
+      "chain": "中游・AI 視覺／機器人系統整合＋代理",
+      "capital": 17.15,
+      "oneLine": "AI 3D 視覺與機器人系統商，同時代理發電機組、工控與光電製造設備。",
+      "segments": [
+        {
+          "name": "機電能源",
+          "pct": 40
+        },
+        {
+          "name": "智動化產品",
+          "pct": 29
+        },
+        {
+          "name": "光電製造",
+          "pct": 21
+        }
+      ],
+      "segmentsPeriod": "2025 全年",
+      "highlights": [
+        {
+          "title": "發電機組受惠 AI 資料中心",
+          "text": "2026 Q1 發電機組訂單約 20～25 億元，高於過去兩年平均 15 億元，原廠交期拉長到 10～15 個月。"
+        },
+        {
+          "title": "人形機器人 AI 視覺",
+          "text": "以 AI 視覺軟體整合光學開發模組化系統，研發遠距主動視覺，降低機器人學習所需資料量。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2359"
+        },
+        {
+          "title": "科技新報：所羅門",
+          "date": "2026-04-08",
+          "url": "https://cdnfinance.technews.tw/2026/04/08/solomon-2/"
+        },
+        {
+          "title": "經濟日報：所羅門",
+          "date": "2026-08-17",
+          "url": "https://money.udn.com/money/story/5607/9696705"
+        }
+      ]
+    },
+    "2367": {
+      "name": "燿華",
+      "industry": "電子零組件",
+      "chain": "上游・HDI／軟硬結合板（衛星用 PCB）",
+      "capital": 70.63,
+      "oneLine": "HDI 與軟硬結合板 PCB 廠，應用於汽車、IT 與低軌衛星。",
+      "segments": [
+        {
+          "name": "汽車",
+          "pct": 35
+        },
+        {
+          "name": "IT",
+          "pct": 31
+        },
+        {
+          "name": "低軌衛星",
+          "pct": 20
+        }
+      ],
+      "segmentsPeriod": "2026 上半年，應用別",
+      "highlights": [
+        {
+          "title": "低軌衛星占比衝 30%",
+          "text": "低軌衛星 2026 下半年占比目標 30% 以上，泰國新廠量產後客戶訂單回溫，明年衛星＋AI 占比可望過半。"
+        },
+        {
+          "title": "光模組 PCB",
+          "text": "南通廠 B 棟 2027 年光模組營收占比目標 5%、有機會到 10%，2027 Q2 月營收約 1 億人民幣。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-07",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2367"
+        },
+        {
+          "title": "富果研究：燿華法說會",
+          "date": "2026-06-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-2367-2026-06-26"
+        }
+      ]
+    },
+    "2395": {
+      "name": "研華",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦／邊緣 AI 平台",
+      "capital": 87.21,
+      "oneLine": "全球工業電腦龍頭，提供邊緣運算、嵌入式板卡與 AI 物聯網解決方案。",
+      "segments": [
+        {
+          "name": "智能系統",
+          "pct": 42
+        },
+        {
+          "name": "嵌入式",
+          "pct": 32
+        },
+        {
+          "name": "AS+／其他",
+          "pct": 15
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "2027 年高雙位數成長",
+          "text": "在手訂單約 25 億美元，管理層預期 2027 年營收與獲利有機會高雙位數成長；AI 相關產品占營收 24.5%。"
+        },
+        {
+          "title": "機器人邊緣算力",
+          "text": "機器人事業單位今年預期成長 200～300%，人形機器人需要的邊緣高算力是 AI 邊緣運算成長方向。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-20",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2395"
+        },
+        {
+          "title": "富果研究：研華法說會",
+          "date": "2026-11-04",
+          "url": "https://blog.fugle.tw/post/earnings-call-2395-2026-11-04"
+        },
+        {
+          "title": "StockFeel：研華 2026 Q3 法說會",
+          "date": "2026-11-04",
+          "url": "https://www.stockfeel.com.tw/%E7%A0%94%E8%8F%AF-2395-2026q3-%E6%B3%95%E8%AA%AA%E6%9C%83/"
+        }
+      ]
+    },
+    "2412": {
+      "name": "中華電",
+      "industry": "通信網路",
+      "chain": "下游・電信營運商／衛星通訊服務",
+      "capital": 775.74,
+      "oneLine": "台灣最大電信營運商，並代理 OneWeb、SES 等衛星服務、布局自有衛星。",
+      "segments": [
+        {
+          "name": "個人家庭",
+          "pct": 58.07
+        },
+        {
+          "name": "企業客戶",
+          "pct": 33.32
+        },
+        {
+          "name": "國際電信",
+          "pct": 4.42
+        }
+      ],
+      "segmentsPeriod": "2026 年 11 月",
+      "highlights": [
+        {
+          "title": "衛星業務朝十億級成長",
+          "text": "OneWeb、SES、Astranis 衛星陸續啟用，低軌衛星服務已上架政府共同供應契約；自有 Astranis 衛星 2026 下半年營運。"
+        },
+        {
+          "title": "Pre-6G 新服務",
+          "text": "AIoT、衛星與大數據等 Pre-6G 服務營收預期超過百億元規模。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本、業務比重）",
+          "date": "2026-11-30",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2412"
+        },
+        {
+          "title": "經濟日報：中華電衛星業務",
+          "date": "2026-02-04",
+          "url": "https://udn.com/news/story/7241/9306894"
+        }
+      ]
+    },
+    "2419": {
+      "name": "仲琦",
+      "industry": "通信網路",
+      "chain": "中游・寬頻終端（Cable Modem）",
+      "capital": 32.13,
+      "oneLine": "佳世達集團網通廠，以纜線數據機為核心，延伸光纖、Wi-Fi 與 5G 產品，做衛星地面接收後端連網。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "光纖產品與 DOCSIS 4.0",
+          "text": "光纖需求持續放大，列為重要成長策略；DOCSIS 4.0 與 Wi-Fi 7 出貨走揚。"
+        },
+        {
+          "title": "併購 Perle、事業部重整",
+          "text": "2026 年完成收購加拿大 Perle Systems，前三季營收 75.78 億元，年增 19%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2419"
+        },
+        {
+          "title": "富果研究：仲琦法說會",
+          "date": "2026-11-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-2419-2026-11-12"
+        }
+      ]
+    },
+    "2455": {
+      "name": "全新",
+      "industry": "半導體",
+      "chain": "上游・三五族磊晶片",
+      "capital": 18.7,
+      "oneLine": "三五族磊晶片廠，供應手機 PA 用微電子磊晶與光通訊、衛星用光電子磊晶。",
+      "segments": [
+        {
+          "name": "微電子（推算）",
+          "pct": 70.7
+        },
+        {
+          "name": "光電子",
+          "pct": 29.3
+        }
+      ],
+      "segmentsPeriod": "2025 Q4",
+      "highlights": [
+        {
+          "title": "AI 光通訊磊晶",
+          "text": "800G 接收端出貨預估年增三位數 %，CW Laser 發射端需求成長三位數 %，1.6T 產品已量產。"
+        },
+        {
+          "title": "低軌衛星量產",
+          "text": "低軌衛星為光電子新興應用，已邁入量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-09",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2455"
+        },
+        {
+          "title": "優分析：全新法說",
+          "date": "2026-03-23",
+          "url": "https://uanalyze.com.tw/articles/7980549478"
+        }
+      ]
+    },
+    "2464": {
+      "name": "盟立",
+      "industry": "其他電子",
+      "chain": "中游・半導體／全廠自動化設備",
+      "capital": 22.93,
+      "oneLine": "全廠自動化方案商，以半導體搬運設備為主力，並布局人形機器人與諧波減速機。",
+      "segments": [
+        {
+          "name": "半導體設備",
+          "pct": 70
+        }
+      ],
+      "segmentsPeriod": "期間未標示",
+      "highlights": [
+        {
+          "title": "半導體設備在手訂單逾 200 億",
+          "text": "2026 年 11 月底在手訂單逾 200 億元、BB 值 2.5 以上，受惠 AI、先進封裝與 HBM 擴產。"
+        },
+        {
+          "title": "人形機器人與諧波減速機",
+          "text": "子公司盟英已量產供貨；2027 年整機機器人與機器狗進入客戶智慧工廠，並擴大 OHT 與諧波減速機產能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2464"
+        },
+        {
+          "title": "WiStock：盟立 2026 Q3 法說會",
+          "date": "2026-12-13",
+          "url": "https://blog.wistock.ai/investor-conference/2464-investor-conference-2026-q3/"
+        }
+      ]
+    },
+    "2485": {
+      "name": "兆赫",
+      "industry": "通信網路",
+      "chain": "中游・有線寬頻／衛星傳輸設備",
+      "capital": 31.77,
+      "oneLine": "數位有線寬頻傳輸、衛星傳輸系統與機上盒廠，主攻北美 MSO 1.8GHz 局端設備。",
+      "segments": [
+        {
+          "name": "數位視訊轉換器",
+          "pct": 46
+        },
+        {
+          "name": "數位有線寬頻傳輸系統",
+          "pct": 36
+        },
+        {
+          "name": "其他",
+          "pct": 13
+        }
+      ],
+      "segmentsPeriod": "2025 前三季",
+      "highlights": [
+        {
+          "title": "北美 1.8GHz 網路升級",
+          "text": "北美 MSO 升級預計持續到 2028 年，1.8GHz 智慧型放大器單價約 200～500 多美元。"
+        },
+        {
+          "title": "Remote OLT 新產品",
+          "text": "分散式光纖線路終端單價可達數千美元，仍在開發中，視為未來重要成長來源。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2485"
+        },
+        {
+          "title": "富果研究：兆赫法說會",
+          "date": "2025-12-19",
+          "url": "https://blog.fugle.tw/post/earnings-call-2485-2025-12-19"
+        }
+      ]
+    },
+    "2634": {
+      "name": "漢翔",
+      "industry": "航太",
+      "chain": "中游・航太結構件／國防軍機",
+      "capital": 94.19,
+      "oneLine": "國防軍機研製與維修、民航機身與發動機零組件廠，也做衛星結構件與儲能微電網。",
+      "segments": [
+        {
+          "name": "民用",
+          "pct": 53
+        },
+        {
+          "name": "國防",
+          "pct": 45
+        },
+        {
+          "name": "科技服務",
+          "pct": 2
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "民航機產量拉升",
+          "text": "空巴 A320 月產量 2027 年由 48 架增至 75 架，發動機懸塊需求年增 50%，公司估民用營收年增 5～10%。"
+        },
+        {
+          "title": "國防與無人機預算擴大",
+          "text": "2027 年國防支出編列 6,836 億元（2026 年 5,488 億元），推動黑翼 X 無人機與反制系統標案。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=2634"
+        },
+        {
+          "title": "富果研究：漢翔法說會",
+          "date": "2026-12-09",
+          "url": "https://blog.fugle.tw/post/earnings-call-2634-2026-12-09"
+        }
+      ]
+    },
+    "3081": {
+      "name": "聯亞",
+      "industry": "通信網路",
+      "chain": "上游・光通訊雷射／檢光磊晶片",
+      "capital": 10.19,
+      "oneLine": "磷化銦雷射與檢光器磊晶片廠，CW Laser 供應矽光子與 800G／1.6T 光模組。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "產能兩年擴增近 6 倍",
+          "text": "2027 年產能提升到目前的 2.5 倍，2028 年再擴 2.5 倍；在手訂單已超過 2026 全年營收。"
+        },
+        {
+          "title": "CW Laser 高毛利量產",
+          "text": "CW Laser 已量產 800G、1.6T 規格，利潤比短波長雷射高近 50%；2026 Q3 EPS 6.12 元創新高。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3081"
+        },
+        {
+          "title": "優分析：聯亞法說",
+          "date": "2026-10-28",
+          "url": "https://uanalyze.com.tw/articles/4407557898"
+        }
+      ]
+    },
+    "3105": {
+      "name": "穩懋",
+      "industry": "半導體",
+      "chain": "中游・砷化鎵晶圓代工",
+      "capital": 42.39,
+      "oneLine": "全球最大砷化鎵晶圓代工廠，生產射頻功率放大器，並布局光電與光通訊元件。",
+      "segments": [
+        {
+          "name": "光學與基礎建設（過半）",
+          "pct": 50
+        }
+      ],
+      "segmentsPeriod": "2026 Q3",
+      "highlights": [
+        {
+          "title": "低軌衛星 V3 規格導入",
+          "text": "第三代衛星規格開始導入，衛星、航太與點對點傳輸等基建營收已逾 40%，公司對 2027 年需求樂觀。"
+        },
+        {
+          "title": "光通訊 PD 放量",
+          "text": "光通訊 PD 產品量產爬坡，預期 2027 年出貨明顯增加，2028 年大規模放量。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3105"
+        },
+        {
+          "title": "優分析：穩懋法說",
+          "date": "2026-10-28",
+          "url": "https://uanalyze.com.tw/articles/7078757906"
+        }
+      ]
+    },
+    "3138": {
+      "name": "耀登",
+      "industry": "通信網路",
+      "chain": "中游・天線／衛星地面終端",
+      "capital": 5.64,
+      "oneLine": "天線系統設計製造廠，產品含筆電天線與低軌衛星地面終端主動陣列天線，另代理量測設備。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "射頻天線打進筆電前兩大品牌",
+          "text": "切入全球前兩大筆電品牌供應鏈，管理層預期是 2026 年營收成長最大的業務。"
+        },
+        {
+          "title": "國家太空中心 Ka-band 地面站",
+          "text": "2026 年 3 月接獲 Ka-band 地面站專案，預計年內交付，衛星營收占比估約 3～5%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3138"
+        },
+        {
+          "title": "富果研究：耀登法說會",
+          "date": "2026-03-19",
+          "url": "https://blog.fugle.tw/post/earnings-call-3138-2026-03-19"
+        }
+      ]
+    },
+    "3152": {
+      "name": "璟德",
+      "industry": "通信網路",
+      "chain": "上游・RF 陶瓷元件",
+      "capital": 3.9,
+      "oneLine": "高頻陶瓷射頻元件與模組廠，應用於無線通訊、車用與物聯網。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "車用電子感測與數位鑰匙",
+          "text": "車用感測器需求隨安全標準提升而增加，數位鑰匙普及帶來新機會；2026 Q3 營收年增 36.3%。"
+        },
+        {
+          "title": "工業與智慧城市 IoT",
+          "text": "工業物聯網追蹤應用持續擴大，公司對 2027 年審慎樂觀。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本，減資後）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3152"
+        },
+        {
+          "title": "富果研究：璟德法說會",
+          "date": "2026-11-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-3152-2026-11-17"
+        }
+      ]
+    },
+    "3163": {
+      "name": "波若威",
+      "industry": "通信網路",
+      "chain": "中游・光通訊被動元件（WDM／光纖配線）",
+      "capital": 9.46,
+      "oneLine": "光通訊元件廠，產品涵蓋波分多工器、分光元件、光纖配線盒與光放大器。",
+      "segments": [
+        {
+          "name": "OIN（光纖配線）",
+          "pct": 33
+        },
+        {
+          "name": "Branch",
+          "pct": 28
+        },
+        {
+          "name": "WDM",
+          "pct": 27
+        }
+      ],
+      "segmentsPeriod": "2025 全年",
+      "highlights": [
+        {
+          "title": "CPO 光纖配線盒",
+          "text": "CPO 光纖配線盒 2026 Q3 小量試產，Q4 月產能達千級，2027 Q1 達萬級。"
+        },
+        {
+          "title": "1.6T 元件需求",
+          "text": "WDM 與 Branch 產品受惠 1.6T 光通訊升級，為輔助成長動能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3163"
+        },
+        {
+          "title": "富果研究：波若威法說會",
+          "date": "2026-03-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-3163-2026-03-10"
+        }
+      ]
+    },
+    "3234": {
+      "name": "光環",
+      "industry": "通信網路",
+      "chain": "上游・光電元件／化合物半導體",
+      "capital": 12.73,
+      "oneLine": "VCSEL、DFB 雷射與檢光元件廠，從磊晶到封裝一條龍，並提供化合物半導體晶圓代工。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "400mW 高功率 CW 雷射",
+          "text": "已進入客戶委託開發階段，預計 2027 年量產。"
+        },
+        {
+          "title": "1060nm VCSEL 與代工成長",
+          "text": "1060nm VCSEL 預計 2027 Q1 出樣品，管理層預期 2027 年代工規模與占比成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-04",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3234"
+        },
+        {
+          "title": "WiStock：光環 2026 Q3 法說會",
+          "date": "2026-12-18",
+          "url": "https://blog.wistock.ai/investor-conference/3234-investor-conference-2026-q3/"
+        }
+      ]
+    },
+    "3363": {
+      "name": "上詮",
+      "industry": "通信網路",
+      "chain": "中游・光纖被動元件／FAU",
+      "capital": 11.36,
+      "oneLine": "光纖被動元件與光纖陣列（FAU）廠，以光纖跳線為主幹，布局矽光子 CPO。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "CPO FAU 擴產",
+          "text": "2026 年資本支出約 15.8 億元，其中逾 10 億元購置 CPO FAU 自動化生產與測試機台。"
+        },
+        {
+          "title": "1.6T～6.4T 矽光產品",
+          "text": "三項矽光產品對應 1.6T 到 6.4T 應用，部分已進試產線，獲利轉折預期在 2026 下半年至 2027 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3363"
+        },
+        {
+          "title": "優分析：上詮 CPO",
+          "date": "2026-04-07",
+          "url": "https://uanalyze.com.tw/articles/9030549200"
+        }
+      ]
+    },
+    "3380": {
+      "name": "明泰",
+      "industry": "通信網路",
+      "chain": "中游・網通設備 ODM",
+      "capital": 54.17,
+      "oneLine": "佳世達集團網通 ODM 廠，產品以無線寬頻與交換器為主，並供應衛星地面設備。",
+      "segments": [
+        {
+          "name": "無線寬頻網路",
+          "pct": 40
+        },
+        {
+          "name": "區域都會網路（交換器）",
+          "pct": 36
+        },
+        {
+          "name": "其他",
+          "pct": 18
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "1.6T 交換器出貨",
+          "text": "1.6T 交換器 2026 年 12 月小量出貨，公司期望 2027 年有較大營收貢獻。"
+        },
+        {
+          "title": "併購 Perle 與標案驗收",
+          "text": "2026 年 7 月併購加拿大 Perle System 開始併入營收；前三季營收 176.23 億元，年增 9.8%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "winvest：明泰公司資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://winvest.tw/News/Detail/93095"
+        },
+        {
+          "title": "富果研究：明泰法說會",
+          "date": "2026-11-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-3380-2026-11-26"
+        }
+      ]
+    },
+    "3443": {
+      "name": "創意",
+      "industry": "半導體",
+      "chain": "上游・ASIC 客製化晶片設計服務",
+      "capital": 13.4,
+      "oneLine": "客製化晶片（ASIC）設計服務商，提供委託設計（NRE）與量產統包（Turnkey），主攻台積電先進製程。",
+      "segments": [
+        {
+          "name": "量產（Turnkey）",
+          "pct": 90
+        }
+      ],
+      "segmentsPeriod": "2026 Q3，約略值",
+      "highlights": [
+        {
+          "title": "美系 CSP 客戶 CPU 量產",
+          "text": "美系雲端客戶 CPU 進入量產，2026 Q3 量產營收季增 44%，占整體營收提高到約九成。"
+        },
+        {
+          "title": "2027 年雲端 CPU 出貨擴大（法人預估）",
+          "text": "法人預估 2027 年 Google Axion 出貨上修至 400 萬顆、Microsoft Cobalt 200 約 130 萬顆，車用專案 2027 年底開始量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3443"
+        },
+        {
+          "title": "旺得富：創意量產營收",
+          "date": "2026-11-02",
+          "url": "https://wantrich.chinatimes.com/news/20261102900280-420101"
+        },
+        {
+          "title": "經濟日報：創意成長動能",
+          "date": "2026-10-30",
+          "url": "https://money.udn.com/money/story/5607/9846972"
+        }
+      ]
+    },
+    "3450": {
+      "name": "聯鈞",
+      "industry": "半導體",
+      "chain": "中游・雷射封裝（CoS／COSA）＋功率元件",
+      "capital": 14.57,
+      "oneLine": "光通訊雷射封裝與功率半導體封測廠，子公司源傑做光模組。",
+      "segments": [
+        {
+          "name": "功率元件",
+          "pct": 50
+        },
+        {
+          "name": "AI 光學產品及模組",
+          "pct": 45.5
+        }
+      ],
+      "segmentsPeriod": "2026 年 7 月",
+      "highlights": [
+        {
+          "title": "COSA 產能翻倍",
+          "text": "2027 年 COSA 產能比 2026 年再翻一倍，AI 光學產品占比由 32.7% 升至 45.5%。"
+        },
+        {
+          "title": "800G 光模組",
+          "text": "子公司源傑由 400G 往 800G 推進，仍待客戶驗證；CPO 貢獻可能要到 2028 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3450"
+        },
+        {
+          "title": "旺得富：聯鈞",
+          "date": "2026-08-19",
+          "url": "https://wantrich.chinatimes.com/news/20260819900366-420101"
+        }
+      ]
+    },
+    "3491": {
+      "name": "昇達科",
+      "industry": "通信網路",
+      "chain": "上游・衛星微波／毫米波元件",
+      "capital": 6.89,
+      "oneLine": "微波、毫米波元件與天線廠，低軌衛星元件占營收近八成。",
+      "segments": [
+        {
+          "name": "低軌衛星",
+          "pct": 77
+        }
+      ],
+      "segmentsPeriod": "2026 上半年",
+      "highlights": [
+        {
+          "title": "衛星發射量放大",
+          "text": "衛星內部鏈結與饋入鏈結需要波導與微波元件，受惠低軌衛星與太空骨幹網路建置。"
+        },
+        {
+          "title": "越南擴產",
+          "text": "越南三廠預計 2026 年底投入營運，越南新廠預計 2027 Q3～Q4 完工。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-07",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3491"
+        },
+        {
+          "title": "富果研究：昇達科法說會",
+          "date": "2026-12-03",
+          "url": "https://blog.fugle.tw/post/earnings-call-3491-2026-12-03"
+        }
+      ]
+    },
+    "3498": {
+      "name": "陽程",
+      "industry": "其他電子",
+      "chain": "中游・PCB／面板／光通訊自動化設備",
+      "capital": 6.13,
+      "oneLine": "整廠自動化設備商，以 PCB／CCL 生產線設備為核心，延伸光通訊與顯示貼合設備。",
+      "segments": [
+        {
+          "name": "PCB/CCL 自動化設備",
+          "pct": 62
+        },
+        {
+          "name": "高階顯示與光學貼合",
+          "pct": 12
+        },
+        {
+          "name": "光通訊模組設備",
+          "pct": 10
+        }
+      ],
+      "segmentsPeriod": "2026 年（區間取中值）",
+      "highlights": [
+        {
+          "title": "訂單排到 2028 年",
+          "text": "2026 前三季營收 22.18 億元（年增 162%），合約負債 19.9 億元（年增 325%），2027 年產能已被在手訂單填滿。"
+        },
+        {
+          "title": "GPU 直冷散熱與生醫晶片設備",
+          "text": "兩項新業務預計 2027 年擴線，合計營收占比有望接近 10%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3498"
+        },
+        {
+          "title": "富果研究：陽程法說會",
+          "date": "2026-12-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-3498-2026-12-18"
+        }
+      ]
+    },
+    "3711": {
+      "name": "日月光投控",
+      "industry": "半導體",
+      "chain": "下游・半導體封裝測試＋電子代工",
+      "capital": 448.81,
+      "oneLine": "全球最大半導體封測集團，以封裝測試為主、電子代工（EMS）為輔，主攻 AI 先進封裝。",
+      "segments": [
+        {
+          "name": "封裝",
+          "pct": 50.1
+        },
+        {
+          "name": "電子代工（EMS）",
+          "pct": 38.1
+        },
+        {
+          "name": "測試",
+          "pct": 10.7
+        }
+      ],
+      "segmentsPeriod": "2026 Q3，封裝與測試依封測內部比重換算",
+      "highlights": [
+        {
+          "title": "先進封裝 LEAP 營收倍增",
+          "text": "2026 年先進封裝營收上修至逾 40 億美元，公司預期 2027 年再倍增。"
+        },
+        {
+          "title": "資本支出持續加碼",
+          "text": "2026 年資本支出上修至 115 億美元，六成投入先進封裝，2027 年預計再高於 2026 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3711"
+        },
+        {
+          "title": "StockFeel：日月光投控 2026Q3 法說會",
+          "date": "2026-10-30",
+          "url": "https://www.stockfeel.com.tw/日月光投控-3711-2026q3-法說會/"
+        }
+      ]
+    },
+    "4540": {
+      "name": "全球傳動",
+      "industry": "電機機械",
+      "chain": "上游・傳動元件（滾珠螺桿／線性滑軌）",
+      "capital": 11.52,
+      "oneLine": "滾珠螺桿與線性滑軌製造商，並開發機器人與 CPO 設備用微型螺桿。",
+      "segments": [
+        {
+          "name": "滾珠螺桿",
+          "pct": 49
+        },
+        {
+          "name": "線性滑軌",
+          "pct": 46
+        },
+        {
+          "name": "機器人與 CPO 相關",
+          "pct": 5
+        }
+      ],
+      "segmentsPeriod": "2026 Q2",
+      "highlights": [
+        {
+          "title": "訂單復甦、稼動率滿載",
+          "text": "2026 前三季營收 25.64 億元（年增 43%），稼動率回升至 95% 以上，滾珠螺桿訂單看到 2027 Q2。"
+        },
+        {
+          "title": "CPO 設備微型螺桿",
+          "text": "微小型研磨滾柱螺桿打入兩家台系 CPO 設備模組客戶並出貨，預期 2027 年逐步放量。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4540"
+        },
+        {
+          "title": "優分析：全球傳動",
+          "date": "2026-10-30",
+          "url": "https://uanalyze.com.tw/articles/4539058005"
+        }
+      ]
+    },
+    "4555": {
+      "name": "氣立",
+      "industry": "電機機械",
+      "chain": "上游・氣動元件／精密金屬加工",
+      "capital": 7.0,
+      "oneLine": "氣動元件廠，轉型為氣動元件與精密金屬製造雙事業群。",
+      "segments": [
+        {
+          "name": "氣動元件",
+          "pct": 62
+        },
+        {
+          "name": "精密金屬製造",
+          "pct": 38
+        }
+      ],
+      "segmentsPeriod": "期間未標示",
+      "highlights": [
+        {
+          "title": "液體流量控制模組",
+          "text": "若通過客戶認證，液體流量控制模組將是 2027 年重要成長動能。"
+        },
+        {
+          "title": "平湖廠精密製造滿載",
+          "text": "平湖廠維持雙位數成長、產能滿載，毛利率由 16% 提升到 23～25%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4555"
+        },
+        {
+          "title": "富果研究：氣立法說會",
+          "date": "2026-08-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-4555-2026-08-12"
+        }
+      ]
+    },
+    "4571": {
+      "name": "鈞興-KY",
+      "industry": "電機機械",
+      "chain": "上游・齒輪／減速器",
+      "capital": 5.3,
+      "oneLine": "齒輪、齒輪箱與減速器製造商，主力電動工具，延伸至機器人智能傳動。",
+      "segments": [
+        {
+          "name": "齒輪箱",
+          "pct": 26.81
+        },
+        {
+          "name": "精密五金件",
+          "pct": 25.69
+        },
+        {
+          "name": "全鋼傘齒",
+          "pct": 16.16
+        }
+      ],
+      "segmentsPeriod": "2026 Q3",
+      "highlights": [
+        {
+          "title": "智能傳動／人形機器人",
+          "text": "智能傳動 2026 Q3 占營收 10.33%，人形機器人零件預計 2027 年小量生產、2028 年大幅成長。"
+        },
+        {
+          "title": "越南廠二期投產",
+          "text": "越南廠二期預計 2026 年底完工、2027 年投產，因應客戶需求成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-11-26",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4571"
+        },
+        {
+          "title": "富果研究：鈞興法說會",
+          "date": "2026-11-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-4571-2026-11-17"
+        }
+      ]
+    },
+    "4576": {
+      "name": "大銀微系統",
+      "industry": "電機機械",
+      "chain": "上游・精密運動控制／定位平台",
+      "capital": 11.98,
+      "oneLine": "上銀集團旗下精密運動控制元件與高階定位平台廠，主攻半導體設備。",
+      "segments": [
+        {
+          "name": "高階平台",
+          "pct": 58
+        },
+        {
+          "name": "精密運動元件",
+          "pct": 41
+        }
+      ],
+      "segmentsPeriod": "2026 Q3",
+      "highlights": [
+        {
+          "title": "半導體與 CPO 檢測平台",
+          "text": "2026 Q3 高階平台營收年增 101%，CPO 相關訂單能見度已到 2027 年中。"
+        },
+        {
+          "title": "元件市場擴張",
+          "text": "Q3 元件營收年增 49%，目標將元件占比拉到 45～50%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4576"
+        },
+        {
+          "title": "富果研究：大銀微系統法說會",
+          "date": "2026-11-11",
+          "url": "https://blog.fugle.tw/post/earnings-call-4576-2026-11-11"
+        }
+      ]
+    },
+    "4583": {
+      "name": "台灣精銳",
+      "industry": "電機機械",
+      "chain": "上游・減速機／機器人關鍵零組件",
+      "capital": 8.02,
+      "oneLine": "行星式減速機專業廠，用於自動化設備、機械手臂與工具機，另經營日月千禧酒店。",
+      "segments": [
+        {
+          "name": "減速機本業",
+          "pct": 83.87
+        },
+        {
+          "name": "酒店（日月千禧）",
+          "pct": 16.13
+        }
+      ],
+      "segmentsPeriod": "2026 上半年",
+      "highlights": [
+        {
+          "title": "協作／物流／人形機器人應用",
+          "text": "切入協作機器人、AGV/AMR 與人形機器人等新應用；人形機器人仍在研發測試、尚未量產。"
+        },
+        {
+          "title": "客製化產品策略",
+          "text": "以客製化減速機綁定長期客戶，避開標準品價格競爭。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4583"
+        },
+        {
+          "title": "富果研究：台灣精銳法說會",
+          "date": "2026-08-20",
+          "url": "https://blog.fugle.tw/post/earnings-call-4583-2026-08-20"
+        }
+      ]
+    },
+    "4585": {
+      "name": "達明",
+      "industry": "其他電子",
+      "chain": "中游・協作型機器手臂",
+      "capital": 10.58,
+      "oneLine": "廣達集團旗下協作型機器手臂廠，手臂內建視覺辨識，並布局輪式人形機器人。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "廣達／雲達北美擴廠",
+          "text": "雲達在美新增三座生產基地、廣達推進北美智慧製造，2026 Q2 營收年增 29.6%、EPS 1.18 元創新高。"
+        },
+        {
+          "title": "Physical AI 與輪式人形機器人",
+          "text": "AI 協作機器人導入廣達德國車用電子廠，輪式人形機器人試用於車用與半導體產線。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-21",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4585"
+        },
+        {
+          "title": "工商時報：達明",
+          "date": "2026-07-30",
+          "url": "https://www.ctee.com.tw/news/20260730700269-430502"
+        },
+        {
+          "title": "優分析：達明法說",
+          "date": "2026-03-23",
+          "url": "https://uanalyze.com.tw/articles/4826949472"
+        }
+      ]
+    },
+    "4903": {
+      "name": "聯光通",
+      "industry": "通信網路",
+      "chain": "中游・光纖光纜＋儲能工程",
+      "capital": 10.53,
+      "oneLine": "台鋼集團旗下光纖光纜廠，轉型為儲能系統、光纖產品與工程標案的基礎建設服務商。",
+      "segments": [
+        {
+          "name": "光纜（預估）",
+          "pct": 25
+        }
+      ],
+      "segmentsPeriod": "2026 年預估 20～30%",
+      "highlights": [
+        {
+          "title": "台鋼集團儲能案場",
+          "text": "2026 年計畫在台鋼集團鋼鐵廠新建至少 5 座儲能案場。"
+        },
+        {
+          "title": "智慧電網儲能",
+          "text": "2026 年儲能建置計畫上看 50MW，儲能已成營收主角。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4903"
+        },
+        {
+          "title": "富果研究：聯光通法說會",
+          "date": "2025-12-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-4903-2025-12-10"
+        }
+      ]
+    },
+    "4908": {
+      "name": "前鼎",
+      "industry": "通信網路",
+      "chain": "中游・雷射／受光二極體封裝與光模組",
+      "capital": 7.82,
+      "oneLine": "雷射二極體、受光二極體封裝與光傳接模組廠，以電信與工控客戶為主。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "電信與工控需求回溫",
+          "text": "2026 Q1 營收 2.65 億元，季增 45%、年增 22%，日本市場大幅回升。"
+        },
+        {
+          "title": "CPO 外置光源 ELSP",
+          "text": "23dBm UHP ELSP 2026 年送樣並完成客戶驗證，若導入順利 2027 年逐步放量。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4908"
+        },
+        {
+          "title": "富果研究：前鼎法說會",
+          "date": "2026-04-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-4908-2026-04-17"
+        }
+      ]
+    },
+    "4971": {
+      "name": "IET-KY",
+      "industry": "半導體",
+      "chain": "上游・化合物半導體磊晶片（MBE）",
+      "capital": 4.73,
+      "oneLine": "以分子束磊晶（MBE）生產磷化銦、砷化鎵與銻化鎵磊晶片，供應光通訊與紅外線感測。",
+      "segments": [
+        {
+          "name": "磷化銦（InP）",
+          "pct": 48.7
+        },
+        {
+          "name": "銻化鎵及勞務",
+          "pct": 27.0
+        },
+        {
+          "name": "砷化鎵（GaAs）",
+          "pct": 24.0
+        }
+      ],
+      "segmentsPeriod": "2026 Q2",
+      "highlights": [
+        {
+          "title": "AI 光通訊磷化銦磊晶",
+          "text": "AI 資料中心與光通訊約占營收 40%，若 400G 以上 EAM、Driver 產品放量，占比可望超過 50%。"
+        },
+        {
+          "title": "基板供應改善＋新廠二期",
+          "text": "磷化銦基板短缺預期 2027 年中好轉，新廠二期預計 2027 Q1 營運。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4971"
+        },
+        {
+          "title": "富果研究：IET 法說會",
+          "date": "2026-08-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-4971-2026-08-27"
+        }
+      ]
+    },
+    "4977": {
+      "name": "眾達-KY",
+      "industry": "通信網路",
+      "chain": "中游・光收發模組／光學次模組",
+      "capital": 9.1,
+      "oneLine": "高速光收發模組與 TOSA／ROSA 光學次模組廠，主要客戶為 Broadcom。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "Broadcom CPO 交換器",
+          "text": "配合 Broadcom 51.2T CPO 交換器，管理層預期 2026～2027 年進入大規模量產。"
+        },
+        {
+          "title": "儲存網光纖通道",
+          "text": "64G 光纖通道產品已量產，128G 開發中。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4977"
+        },
+        {
+          "title": "富果研究：眾達法說會",
+          "date": "2025-12-09",
+          "url": "https://blog.fugle.tw/post/earnings-call-4977-2025-12-09"
+        }
+      ]
+    },
+    "4979": {
+      "name": "華星光",
+      "industry": "通信網路",
+      "chain": "中游・光收發模組／雷射元件後段",
+      "capital": 14.29,
+      "oneLine": "光收發模組與雷射元件封裝廠，主攻資料中心互連（DCI）與 AI 伺服器高速光通訊。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "CW Laser 產能倍增",
+          "text": "CW Laser 月產能 2026 Q4 由 150 萬顆增至 300～400 萬顆，2027 年目標 600 萬顆以上。"
+        },
+        {
+          "title": "800G ZR、EML 與 1.6T NPO",
+          "text": "800G ZR 2026 Q3 量產、EML 後段 2027 年明顯放量，1.6T NPO 規劃 2027 下半年量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=4979"
+        },
+        {
+          "title": "優分析：華星光",
+          "date": "2026-10-13",
+          "url": "https://uanalyze.com.tw/articles/9075056989"
+        },
+        {
+          "title": "經濟日報：華星光法說",
+          "date": "2026-08-28",
+          "url": "https://udn.com/news/story/7252/9720193"
+        }
+      ]
+    },
+    "5222": {
+      "name": "全訊",
+      "industry": "半導體",
+      "chain": "上游・微波元件／功率放大器（軍用為主）",
+      "capital": 10.01,
+      "oneLine": "微波元件與功率放大器 IDM 廠，產品逾 95% 為軍用，並有低軌衛星用 28GHz 功率放大器。",
+      "segments": [
+        {
+          "name": "軍用產品",
+          "pct": 95
+        }
+      ],
+      "segmentsPeriod": "期間未標示（逾 95%）",
+      "highlights": [
+        {
+          "title": "天弓飛彈量產",
+          "text": "天弓三型 2026 年 6 月恢復量產，天弓四型 2026 年開始量產；並切入以色列、印度軍工市場。"
+        },
+        {
+          "title": "低軌衛星 28GHz PA",
+          "text": "28GHz 功率放大器可應用於低軌衛星通訊。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=5222"
+        },
+        {
+          "title": "富果研究：全訊法說會",
+          "date": "2025-12-24",
+          "url": "https://blog.fugle.tw/post/earnings-call-5222-2025-12-24"
+        }
+      ]
+    },
+    "5388": {
+      "name": "中磊",
+      "industry": "通信網路",
+      "chain": "中游・寬頻／網通終端設備",
+      "capital": 30.43,
+      "oneLine": "寬頻終端與網通設備廠，產品含 CPE、小型基站與企業網通，約八成營收來自北美。",
+      "segments": [
+        {
+          "name": "寬頻終端設備（CPE）",
+          "pct": 59
+        },
+        {
+          "name": "基礎建設與物聯網",
+          "pct": 21
+        },
+        {
+          "name": "企業級產品",
+          "pct": 20
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "北美寬頻升級",
+          "text": "Cable 設備更新與 DOCSIS 4.0 推進，加上 5G FWA、Wi-Fi 路由器與邊緣 AI 帶動成長。"
+        },
+        {
+          "title": "後量子密碼（PQC）換機潮",
+          "text": "PQC 需在設計初期改用硬體，企業級產品優先，管理層認為會帶動換機需求與售價提升。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=5388"
+        },
+        {
+          "title": "WiStock：中磊 2026 Q3 法說會",
+          "date": "2026-12-19",
+          "url": "https://blog.wistock.ai/investor-conference/5388-investor-conference-2026-q3/"
+        }
+      ]
+    },
+    "5484": {
+      "name": "慧友",
+      "industry": "光電",
+      "chain": "中游・機器視覺／AI 影像",
+      "capital": 6.68,
+      "oneLine": "從安防監控轉型的 AI 視覺方案商，定位為機器人的「眼睛與大腦」。",
+      "segments": [
+        {
+          "name": "智慧製造影像辨識",
+          "pct": 40
+        },
+        {
+          "name": "特殊車輛影像",
+          "pct": 30
+        },
+        {
+          "name": "機器人視覺",
+          "pct": 25
+        }
+      ],
+      "segmentsPeriod": "管理層概估，期間未標示",
+      "highlights": [
+        {
+          "title": "機器人視覺占比攀升",
+          "text": "2026 年已出貨逾百台配送機器人視覺，機器人視覺占比預期持續提高。"
+        },
+        {
+          "title": "半導體客戶新世代訂單",
+          "text": "半導體客戶新一代產品預計 2027 Q4 開始出貨，接續 DDR4 世代訂單。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=5484"
+        },
+        {
+          "title": "富果研究：慧友法說會",
+          "date": "2026-11-05",
+          "url": "https://blog.fugle.tw/post/earnings-call-5484-2026-11-05"
+        }
+      ]
+    },
+    "6166": {
+      "name": "凌華",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・邊緣運算／工業電腦",
+      "capital": 21.78,
+      "oneLine": "邊緣運算與工業電腦廠，提供模組化電腦、強固電腦與機器人控制平台。",
+      "segments": [
+        {
+          "name": "美國",
+          "pct": 34
+        },
+        {
+          "name": "亞太",
+          "pct": 30
+        },
+        {
+          "name": "歐洲",
+          "pct": 21
+        }
+      ],
+      "segmentsPeriod": "2026 上半年，地區別",
+      "highlights": [
+        {
+          "title": "顯示運算部門高成長",
+          "text": "顯示運算 2026 上半年營收 5,900 萬美元，年增 71%，公司預期下半年營收年增 10% 以上。"
+        },
+        {
+          "title": "機器人專案布局",
+          "text": "約 10 個新型態機器人專案，攜手達明等夥伴，預計 2028 年起明顯貢獻、目標占比 10%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-10",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6166"
+        },
+        {
+          "title": "富果研究：凌華法說會",
+          "date": "2026-08-04",
+          "url": "https://blog.fugle.tw/post/earnings-call-6166-2026-08-04"
+        }
+      ]
+    },
+    "6215": {
+      "name": "和椿",
+      "industry": "其他電子",
+      "chain": "中游・自動化設備／模組",
+      "capital": 8.34,
+      "oneLine": "代理歐美日自動化零組件起家，現以自動化設備與模組為主，發展 AI＋機器人方案。",
+      "segments": [
+        {
+          "name": "設備及模組",
+          "pct": 51
+        },
+        {
+          "name": "機器人及其他",
+          "pct": 11
+        }
+      ],
+      "segmentsPeriod": "2025 全年",
+      "highlights": [
+        {
+          "title": "AI 基礎建設設備",
+          "text": "2026 Q1 營收 7.7 億元，訂單能見度約 4～5 個月，需求強度延續。"
+        },
+        {
+          "title": "AI＋機器人第二曲線",
+          "text": "以實體 AI 與機器人解決方案為第二成長曲線，機器人占比由 2023 年 6% 升至 2025 年 11%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6215"
+        },
+        {
+          "title": "富果研究：和椿法說會",
+          "date": "2026-04-15",
+          "url": "https://blog.fugle.tw/post/earnings-call-6215-2026-04-15"
+        }
+      ]
+    },
+    "6223": {
+      "name": "旺矽",
+      "industry": "半導體",
+      "chain": "中游・探針卡／測試設備",
+      "capital": 9.8,
+      "oneLine": "探針卡與半導體測試設備廠，主攻 AI／HPC 晶片測試，並開發 CPO 光電測試設備。",
+      "segments": [
+        {
+          "name": "AI 及 HPC",
+          "pct": 60
+        },
+        {
+          "name": "網通",
+          "pct": 20
+        },
+        {
+          "name": "消費性電子",
+          "pct": 10
+        }
+      ],
+      "segmentsPeriod": "2026 年，探針卡應用別",
+      "highlights": [
+        {
+          "title": "2027 年營收至少成長五成",
+          "text": "受惠 AI／HPC 與雲端業者提高供應比重，2027 年營收至少成長 50%，毛利率可望逾 60%。"
+        },
+        {
+          "title": "CPO 測試設備",
+          "text": "CPO Insertion 2 設備預計 2027 上半年拿到量產機訂單，2028 年 CPO 設備營收占比可達雙位數。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6223"
+        },
+        {
+          "title": "自由財經：旺矽法說",
+          "date": "2026-11-16",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5642826"
+        }
+      ]
+    },
+    "6271": {
+      "name": "同欣電",
+      "industry": "半導體",
+      "chain": "中游・影像感測／RF 模組封裝",
+      "capital": 20.91,
+      "oneLine": "車用影像感測器封裝、陶瓷電路板與高頻無線通訊模組廠。",
+      "segments": [
+        {
+          "name": "影像產品",
+          "pct": 53.66
+        },
+        {
+          "name": "混合積體電路模組",
+          "pct": 17.33
+        },
+        {
+          "name": "陶瓷電路板",
+          "pct": 16.4
+        }
+      ],
+      "segmentsPeriod": "2026 年 11 月",
+      "highlights": [
+        {
+          "title": "光通訊與 RF 模組",
+          "text": "管理層預期 2027 年光通訊營收成長仍非常大，FAU 成長最快；3Q26 高頻無線通訊模組營收 4.16 億元，年增 54%。"
+        },
+        {
+          "title": "車用影像持續成長",
+          "text": "3Q26 影像產品營收 18.68 億元，年增 25%，自動駕駛普及帶動 2027 年續成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本、業務比重）",
+          "date": "2026-11-30",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6271"
+        },
+        {
+          "title": "StockFeel：同欣電 2026 Q3 法說會",
+          "date": "2026-10-30",
+          "url": "https://www.stockfeel.com.tw/%E5%90%8C%E6%AC%A3%E9%9B%BB-6271-2026q3-%E6%B3%95%E8%AA%AA%E6%9C%83/"
+        }
+      ]
+    },
+    "6285": {
+      "name": "啟碁",
+      "industry": "通信網路",
+      "chain": "中游・網通／衛星終端／車用通訊",
+      "capital": 49.33,
+      "oneLine": "緯創集團旗下網通設備廠，產品涵蓋營運商終端、企業交換器、衛星通訊與車用電子。",
+      "segments": [
+        {
+          "name": "營運商",
+          "pct": 45
+        },
+        {
+          "name": "企業",
+          "pct": 31
+        },
+        {
+          "name": "車用",
+          "pct": 24
+        }
+      ],
+      "segmentsPeriod": "2026 前三季，客戶別",
+      "highlights": [
+        {
+          "title": "企業交換器高成長",
+          "text": "交換器業務未來兩、三年有約 70% 到近 90% 的成長機會。"
+        },
+        {
+          "title": "1.6T 與光路交換器（OCS）",
+          "text": "1.6T 交換器與 OCS 預計 2027 年送樣，目標 2028 年貢獻營收。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6285"
+        },
+        {
+          "title": "優分析：啟碁法說",
+          "date": "2026-11-06",
+          "url": "https://uanalyze.com.tw/articles/4893158611"
+        }
+      ]
+    },
+    "6442": {
+      "name": "光聖",
+      "industry": "通信網路",
+      "chain": "中游・光被動元件／光纖連接器",
+      "capital": 8.19,
+      "oneLine": "光纖連接器與光通訊被動元件廠，供應 AI 資料中心與寬頻網路，另有射頻連接器。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "AI 資料中心光被動元件",
+          "text": "2026 前三季營收 113.07 億元，年增約 50%，EPS 34.90 元；管理層預期 AI 需求再成長 2～3 年。"
+        },
+        {
+          "title": "CPO 矽光子開發",
+          "text": "正開發 CPO 矽光子相關產品，預計未來推出。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6442"
+        },
+        {
+          "title": "富果研究：光聖法說會",
+          "date": "2026-11-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-6442-2026-11-26"
+        }
+      ]
+    },
+    "6451": {
+      "name": "訊芯-KY",
+      "industry": "半導體",
+      "chain": "中游・光引擎／光模組封測",
+      "capital": 11.79,
+      "oneLine": "鴻海集團封測廠，從 SiP 轉型高速光纖收發模組、光引擎與 CPO。",
+      "segments": [
+        {
+          "name": "高速光纖收發模組",
+          "pct": 59
+        },
+        {
+          "name": "SiP 與感測器",
+          "pct": 35
+        },
+        {
+          "name": "電源管理模組",
+          "pct": 6
+        }
+      ],
+      "segmentsPeriod": "2026 前三季",
+      "highlights": [
+        {
+          "title": "NPO／CPO 放量",
+          "text": "管理層預期 NPO 與 CPO 自 2027 下半年起放量，2027～2028 年為大量出貨期；51.2T 產品已小量出貨。"
+        },
+        {
+          "title": "800G、1.6T 光模組",
+          "text": "高速光纖收發模組已占營收 59%，受惠 800G 與 1.6T 世代升級。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6451"
+        },
+        {
+          "title": "StockFeel：訊芯 2026 Q3 法說會",
+          "date": "2026-12-15",
+          "url": "https://www.stockfeel.com.tw/%E8%A8%8A%E8%8A%AF-ky-6451-2026q3-%E6%B3%95%E8%AA%AA%E6%9C%83/"
+        }
+      ]
+    },
+    "6672": {
+      "name": "騰輝電子-KY",
+      "industry": "電子零組件",
+      "chain": "上游・特殊銅箔基板材料",
+      "capital": 8.23,
+      "oneLine": "以自有樹脂配方為核心的特殊材料廠，供應軍工航太、散熱與高速傳輸用基板材料。",
+      "segments": [
+        {
+          "name": "一般材料",
+          "pct": 47
+        }
+      ],
+      "segmentsPeriod": "2026 Q2",
+      "highlights": [
+        {
+          "title": "軍工航太材料",
+          "text": "公司預估軍工航太材料年複合成長率約 40%，2027 年仍維持高雙位數成長。"
+        },
+        {
+          "title": "高速材料量產",
+          "text": "M7、M8 級 AI PC 材料與 M9 級資料中心材料預計 2027 年開始量產貢獻。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6672"
+        },
+        {
+          "title": "富果研究：騰輝法說會",
+          "date": "2026-08-07",
+          "url": "https://blog.fugle.tw/post/earnings-call-6672-2026-08-07"
+        }
+      ]
+    },
+    "6789": {
+      "name": "采鈺",
+      "industry": "半導體",
+      "chain": "中游・晶圓級彩色濾光膜／微光學元件",
+      "capital": 31.84,
+      "oneLine": "晶圓級彩色濾光膜與微透鏡代工廠，以影像感測器為主，延伸到微光學與矽光子光通訊製程。",
+      "segments": [
+        {
+          "name": "影像感測器（CIS）",
+          "pct": 75
+        },
+        {
+          "name": "微型光學元件（MOE）",
+          "pct": 24
+        }
+      ],
+      "segmentsPeriod": "2026 Q2",
+      "highlights": [
+        {
+          "title": "1.6T 光通訊導入量產",
+          "text": "為 1.6T 光通訊 PIC 提供薄膜沉積製程，2026 年底逐步導入量產。"
+        },
+        {
+          "title": "微光學轉往 AI 光通訊",
+          "text": "微型光學元件已占營收約 24%，持續拓展 AI 光通訊與矽光子相關微光學方案。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6789"
+        },
+        {
+          "title": "優分析：采鈺法說",
+          "date": "2026-08-06",
+          "url": "https://uanalyze.com.tw/articles/3929552935"
+        }
+      ]
+    },
+    "6830": {
+      "name": "汎銓",
+      "industry": "其他電子",
+      "chain": "中游・半導體材料／故障分析服務",
+      "capital": 6.08,
+      "oneLine": "半導體材料分析與故障分析實驗室，並自研矽光子 CPO 除錯設備。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "海外實驗室收割",
+          "text": "海外營收占比預估 2026 年底升至 38～40%，2026 年 1～5 月海外業績年增一倍。"
+        },
+        {
+          "title": "自研 CPO 除錯設備",
+          "text": "矽光子除錯設備 2026 年 9 月試運轉，鎖定 CPO 良率問題，切入設備商角色。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6830"
+        },
+        {
+          "title": "優分析：汎銓法說會",
+          "date": "2026-06-15",
+          "url": "https://uanalyze.com.tw/articles/9892851784"
+        }
+      ]
+    },
+    "6922": {
+      "name": "宸曜",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・邊緣 AI 工業電腦",
+      "capital": 2.72,
+      "oneLine": "無風扇寬溫邊緣 AI 工業電腦廠，用於機器人、自駕與軍工無人載具。",
+      "segments": [
+        {
+          "name": "AI 邊緣運算電腦",
+          "pct": 42
+        },
+        {
+          "name": "強固型無風扇工業電腦",
+          "pct": 35
+        },
+        {
+          "name": "垂直市場應用電腦",
+          "pct": 16
+        }
+      ],
+      "segmentsPeriod": "2026 Q1",
+      "highlights": [
+        {
+          "title": "軍工國防與無人化",
+          "text": "軍工國防去年占營收近 10%，今年比重續增，美國市場動能最強。"
+        },
+        {
+          "title": "邊緣 AI 訂單",
+          "text": "2026 Q1 Book-to-Bill 逾 1.3，全年預期維持 1 以上，Agentic AI 帶動整合平台需求。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6922"
+        },
+        {
+          "title": "富果研究：宸曜法說會",
+          "date": "2026-06-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-6922-2026-06-17"
+        }
+      ]
+    },
+    "6928": {
+      "name": "攸泰科技",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・強固型工業電腦／衛星通訊終端",
+      "capital": 8.6,
+      "oneLine": "強固型工業電腦與邊緣運算廠，應用於海事、智慧移動與衛星通訊。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "衛星應用專案貢獻",
+          "text": "衛星應用 2026 年前 11 月營收年增 29%，占營收比重提升至約一成。"
+        },
+        {
+          "title": "無人載具與北美市場",
+          "text": "2027 年聚焦無人載具與衛星通訊商業化，美洲 11 月營收年增 188%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=6928"
+        },
+        {
+          "title": "自由財經：攸泰",
+          "date": "2026-12-18",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5677201"
+        },
+        {
+          "title": "優分析：攸泰衛星應用",
+          "date": "2026-12-22",
+          "url": "https://uanalyze.com.tw/articles/6037455187"
+        }
+      ]
+    },
+    "7728": {
+      "name": "光焱科技",
+      "industry": "其他電子",
+      "chain": "中游・光電檢測設備",
+      "capital": 1.4,
+      "oneLine": "光學檢測與量測設備廠，從太陽能科研量測延伸到矽光子與車用 CIS 晶圓級檢測。",
+      "segments": [
+        {
+          "name": "科研量測",
+          "pct": 60.5
+        },
+        {
+          "name": "半導體檢測（含矽光子 17.2%）",
+          "pct": 36.8
+        }
+      ],
+      "segmentsPeriod": "2026 年前 8 月",
+      "highlights": [
+        {
+          "title": "矽光子檢測占比四倍成長",
+          "text": "矽光子占營收由 4.2% 升至 17.2%，NightJar-H 量產驗證 2026 年底有階段成果，CPO 量產約在 2027～2028 年。"
+        },
+        {
+          "title": "車用 CIS 檢測重複訂單",
+          "text": "車用 CIS 檢測占比由 1.9% 升至 12.6%，設備已進客戶量產線。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=7728"
+        },
+        {
+          "title": "富果研究：光焱法說會",
+          "date": "2026-09-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-7728-2026-09-17"
+        }
+      ]
+    },
+    "7750": {
+      "name": "新代",
+      "industry": "電機機械",
+      "chain": "上游・CNC 控制器／伺服系統",
+      "capital": 7.18,
+      "oneLine": "自有品牌 CNC 控制器與伺服系統廠，供應工具機廠並提供智慧製造方案。",
+      "segments": [
+        {
+          "name": "通用零件",
+          "pct": 25
+        },
+        {
+          "name": "機械製造",
+          "pct": 24
+        },
+        {
+          "name": "汽車製造",
+          "pct": 21
+        }
+      ],
+      "segmentsPeriod": "終端應用別，期間未標示",
+      "highlights": [
+        {
+          "title": "轉單效益帶動高成長",
+          "text": "2026 年前 10 月累計營收年增 106.8%，9、10 月年增率仍逾 100%。"
+        },
+        {
+          "title": "人形機器人與 AI 液冷加工需求",
+          "text": "人形機器人與 AI 液冷零件的高精密加工需求，成為高階控制器新成長引擎。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=7750"
+        },
+        {
+          "title": "富果研究：新代法說會",
+          "date": "2026-11-13",
+          "url": "https://blog.fugle.tw/post/earnings-call-7750-2026-11-13"
+        }
+      ]
+    },
+    "8111": {
+      "name": "立碁",
+      "industry": "光電業",
+      "chain": "中游・光電元件封裝",
+      "capital": 10.91,
+      "oneLine": "LED 指示燈與光電元件封裝廠，正從傳統 LED 延伸到光通訊模組與矽光子封裝。",
+      "segments": [],
+      "segmentsPeriod": "",
+      "highlights": [
+        {
+          "title": "1.6T 光模組送樣",
+          "text": "1.6T 光模組已送樣驗證，設備 2026 年底至 2027 Q1 到位，順利的話 2027 下半年開始貢獻營收。"
+        },
+        {
+          "title": "台灣新廠投資",
+          "text": "預計 2027 年在台灣啟動建廠，總投資約 20 億元，擴充光通訊產能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=8111"
+        },
+        {
+          "title": "優分析：立碁 1.6T 光模組進度",
+          "date": "2026-09-02",
+          "url": "https://uanalyze.com.tw/articles/6052854483"
+        }
+      ]
+    },
+    "8374": {
+      "name": "羅昇",
+      "industry": "電機機械",
+      "chain": "中游・自動化元件代理＋系統整合",
+      "capital": 11.26,
+      "oneLine": "自動化與綠能解決方案商，從元件代理轉型為模組、次系統與整合服務。",
+      "segments": [
+        {
+          "name": "自動化控制",
+          "pct": 34
+        },
+        {
+          "name": "設備及耗材",
+          "pct": 29
+        },
+        {
+          "name": "工業傳動",
+          "pct": 15
+        }
+      ],
+      "segmentsPeriod": "2026 Q3",
+      "highlights": [
+        {
+          "title": "半導體擴廠與矽光子",
+          "text": "受惠先進製程與先進封裝擴廠；布局矽光子，預計 2027 年 9 月 SEMICON 發表相關產品。前三季營收 44.42 億元，年增 36%。"
+        },
+        {
+          "title": "AI 自動化",
+          "text": "自動化控制類為最大營收來源，2026 Q3 營收 4.83 億元。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MoneyLink 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=8374"
+        },
+        {
+          "title": "富果研究：羅昇法說會",
+          "date": "2026-11-13",
+          "url": "https://blog.fugle.tw/post/earnings-call-8374-2026-11-13"
+        }
+      ]
+    }
+  }
+}

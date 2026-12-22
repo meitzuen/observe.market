@@ -228,6 +228,57 @@
         font-weight: 400;
         font-family: var(--font);
       }
+      /* 個股名片（B 款）：hero 標頭＋營收堆疊條＋亮點方卡 */
+      #company-profile { padding: 0; overflow: hidden; }
+      .pc-head {
+        padding: 1.3rem 1.4rem 1rem;
+        background: linear-gradient(135deg, var(--bg-glow), var(--surface));
+        border-bottom: 1px solid var(--border);
+      }
+      .pc-name { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+      .pc-name h2 { margin: 0; font-size: 1.5rem; }
+      .pc-name .pc-code { font-family: var(--font-num); color: var(--text-muted); }
+      .pc-name .pc-asof { margin-left: auto; font-size: 0.7rem; color: var(--text-subtle); }
+      .pc-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .pc-chip {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        padding: 0.28rem 0.65rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        color: var(--text);
+      }
+      .pc-chip-accent { border-color: var(--accent); color: var(--accent); }
+      .pc-num { font-family: var(--font-num); }
+      .pc-one { font-size: 1.05rem; line-height: 1.7; margin: 0.9rem 0 0; font-weight: 500; }
+      .pc-body { padding: 1.2rem 1.4rem; }
+      .pc-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+      .pc-stack { display: flex; height: 28px; border-radius: 4px; overflow: hidden; margin-bottom: 0.6rem; background: var(--surface-2); }
+      .pc-stack > div {
+        display: flex; align-items: center; padding-left: 0.5rem;
+        font-size: 0.72rem; font-family: var(--font-num); font-weight: 700;
+        color: var(--on-accent, #090d16); white-space: nowrap; overflow: hidden;
+      }
+      .pc-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.3rem; }
+      .pc-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 0.35rem; }
+      .pc-legend .pc-other { background: var(--surface-2); border: 1px solid var(--border-strong); }
+      .pc-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      .pc-tiles.pc-one-tile { grid-template-columns: 1fr; }
+      @media (max-width: 760px) { .pc-tiles { grid-template-columns: 1fr; } }
+      .pc-tile {
+        border: 1px solid var(--border-strong);
+        border-top: 3px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 0.9rem 1rem;
+        background: var(--surface-2);
+      }
+      .pc-tile .pc-k { font-size: 0.7rem; color: var(--accent); font-family: var(--font-num); letter-spacing: 0.1em; margin-bottom: 0.35rem; }
+      .pc-tile h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+      .pc-tile p { margin: 0; font-size: 0.8rem; line-height: 1.65; color: var(--text-muted); }
+      .pc-empty { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 1rem; }
+      .pc-source { font-size: 0.7rem; color: var(--text-subtle); margin: 1rem 0 0; line-height: 1.6; }
+      .pc-source a { color: var(--text-subtle); }
+      .pc-source + .pc-source { margin-top: 0.25rem; }
     </style>
   </head>
   <body>
@@ -376,13 +427,14 @@
 
         // Concept tags, 處置 status, and the market index are all "nice to
         // have" context — never let one failing block the core page render.
-        const [concepts, punishRecords] = await Promise.all([
+        const [concepts, punishRecords, profile] = await Promise.all([
           loadConceptTags(id),
           loadPunishRecords(id, market),
+          loadCompanyProfile(id),
         ]);
         await loadIndexHistory(market);
 
-        renderStock(id, stockInfo, market, history, concepts, punishRecords);
+        renderStock(id, stockInfo, market, history, concepts, punishRecords, profile);
         initPeriodFilter(history);
         initWatchlistPicker(id);
       }
@@ -399,6 +451,118 @@
           console.error("Error loading stock_concepts.json:", e);
           return [];
         }
+      }
+
+      // Business overview & outlook are hand-curated in a static asset (not R2),
+      // and only exist for some stocks; a missing entry simply hides the card.
+      async function loadCompanyProfile(id) {
+        try {
+          const res = await fetch("assets/company-profile.json");
+          if (!res.ok) return null;
+          const all = await res.json();
+          const stocks = all && all.stocks;
+          if (!stocks || !Object.prototype.hasOwnProperty.call(stocks, id)) return null;
+          return { ...stocks[id], asOf: all.asOf, note: all.note };
+        } catch (e) {
+          console.error("Error loading company-profile.json:", e);
+          return null;
+        }
+      }
+
+      function safeUrl(u) {
+        return /^https:\/\//.test(String(u || "")) ? u : null;
+      }
+
+      // 股本（億元）分級：<10 小型、10～100 中型、>100 大型。
+      function capitalSize(yi) {
+        if (typeof yi !== "number" || !isFinite(yi)) return null;
+        if (yi < 10) return "小型股";
+        if (yi <= 100) return "中型股";
+        return "大型股";
+      }
+
+      const PC_COLORS = ["var(--accent)", "#7aa2f7", "#8b93a7"];
+
+      function companyProfileHtml(id, p) {
+        if (!p) return "";
+        const size = capitalSize(p.capital);
+        const chips = [
+          p.industry ? `<span class="pc-chip">${esc(p.industry)}</span>` : "",
+          p.chain ? `<span class="pc-chip">${esc(p.chain)}</span>` : "",
+          size
+            ? `<span class="pc-chip pc-chip-accent">${size}・股本 <span class="pc-num">${esc(p.capital.toFixed(1))}</span> 億</span>`
+            : "",
+        ].join("");
+
+        const segs = (p.segments || [])
+          .filter((s) => typeof s.pct === "number" && s.pct > 0)
+          .slice(0, 3);
+        const segTotal = segs.reduce((t, s) => t + s.pct, 0);
+        const other = Math.max(0, 100 - segTotal);
+        const fmtPct = (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
+        const segHtml = segs.length
+          ? `<div class="pc-label">營收比重 TOP ${segs.length}${p.segmentsPeriod ? `（${esc(p.segmentsPeriod)}）` : ""}</div>
+            <div class="pc-stack">
+              ${segs
+                .map(
+                  (s, i) =>
+                    `<div style="width:${Math.min(s.pct, 100)}%;background:${PC_COLORS[i]}" title="${esc(s.name)} ${fmtPct(s.pct)}">${s.pct >= 8 ? fmtPct(s.pct) : ""}</div>`,
+                )
+                .join("")}
+            </div>
+            <div class="pc-legend">
+              ${segs
+                .map((s, i) => `<span><i style="background:${PC_COLORS[i]}"></i>${esc(s.name)} ${fmtPct(s.pct)}</span>`)
+                .join("")}
+              ${other >= 0.5 ? `<span><i class="pc-other"></i>其他</span>` : ""}
+            </div>`
+          : `<div class="pc-label">營收比重</div><p class="pc-empty">查無公開營收比重</p>`;
+
+        const hls = (p.highlights || []).slice(0, 2);
+        const hlHtml = hls.length
+          ? `<div class="pc-tiles${hls.length === 1 ? " pc-one-tile" : ""}">
+              ${hls
+                .map(
+                  (h, i) => `<div class="pc-tile">
+                    <div class="pc-k">GROWTH 0${i + 1}</div>
+                    <h3>${esc(h.title)}</h3>
+                    <p>${esc(h.text)}</p>
+                  </div>`,
+                )
+                .join("")}
+            </div>`
+          : '<p class="pc-empty">查無法說會重點</p>';
+
+        const sources = (p.sources || [])
+          .map((s) => {
+            const url = safeUrl(s.url);
+            const label = `${esc(s.title)}（${esc(s.date)}）`;
+            return url
+              ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+              : label;
+          })
+          .join("・");
+
+        return `
+          <div class="card" id="company-profile">
+            <div class="pc-head">
+              <div class="pc-name">
+                <h2>${esc(p.name || "")}</h2>
+                <span class="pc-code">${esc(id)}</span>
+                <span class="pc-asof">整理日期 ${esc(p.asOf || "")}</span>
+              </div>
+              <div class="pc-chips">${chips}</div>
+              ${p.oneLine ? `<p class="pc-one">${esc(p.oneLine)}</p>` : ""}
+            </div>
+            <div class="pc-body">
+              ${segHtml}
+              <div class="pc-label">亮點・未來一年成長動能</div>
+              ${hlHtml}
+              ${sources ? `<p class="pc-source">資料來源：${sources}</p>` : ""}
+              ${p.note ? `<p class="pc-source">${esc(p.note)}</p>` : ""}
+            </div>
+          </div>
+        `;
       }
 
       async function loadPunishRecords(id, market) {
@@ -434,7 +598,7 @@
         }
       }
 
-      function renderStock(id, stockInfo, market, history, concepts, punishRecords) {
+      function renderStock(id, stockInfo, market, history, concepts, punishRecords, profile) {
         const marketTag = market === "tpex" ? "上櫃" : "上市";
         const latest = history[history.length - 1];
         const prev = history.length > 1 ? history[history.length - 2] : null;
@@ -481,29 +645,6 @@
           ratio === null
             ? "n/a"
             : `${ratio >= 0 ? "+" : ""}${ratio.toFixed(2)}%`;
-
-        const recentRows = history.slice(-20).reverse();
-
-        const tableRows = recentRows
-          .map((p) => {
-            return `
-              <tr>
-                <td>${p.date}</td>
-                <td>${p.open ?? "n/a"}</td>
-                <td>${p.high ?? "n/a"}</td>
-                <td>${p.low ?? "n/a"}</td>
-                <td style="font-weight:600;">${p.close ?? "n/a"}</td>
-                <td style="color: var(--text-muted);">${
-                  p.volume != null
-                    ? (p.volume / 1000).toLocaleString(undefined, {
-                        maximumFractionDigits: 0,
-                      })
-                    : "n/a"
-                } 張</td>
-              </tr>
-            `;
-          })
-          .join("");
 
         document.getElementById("content-area").innerHTML = `
           <a class="back-link" href="${backHref(market)}">&larr; 返回</a>
@@ -562,6 +703,7 @@
             </div>
           </div>
 
+
           <div class="card">
             <div class="card-title">
               <span>區間漲跌幅</span>
@@ -601,28 +743,7 @@
             <div id="priceChart" style="height: 360px; position: relative"></div>
           </div>
 
-          <div class="card">
-            <div class="card-title">
-              <span>近期交易明細（最近 ${recentRows.length} 個交易日）</span>
-            </div>
-            <div class="table-container">
-              <table>
-                <thead>
-                  <tr>
-                    <th>日期</th>
-                    <th>開盤</th>
-                    <th>最高</th>
-                    <th>最低</th>
-                    <th>收盤</th>
-                    <th>成交量</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${tableRows}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          ${companyProfileHtml(id, profile)}
         `;
 
         renderPriceChart(history);
