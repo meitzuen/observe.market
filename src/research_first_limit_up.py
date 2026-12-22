@@ -358,7 +358,8 @@ def load_panel(data_dir, markets=bi.MARKETS):
         bars = bi.load_bars(data_dir, m)
         factors, doc = bi.load_factors(data_dir, m)
         first_bar = min((b[0]["date"] for b in bars.values() if b), default=None)
-        adjusted[m] = bi.is_adjusted(doc, first_bar)
+        last_bar = max((b[-1]["date"] for b in bars.values() if b), default=None)
+        adjusted[m] = bi.is_adjusted(doc, first_bar, last_bar)
         for sid, b in bars.items():
             stocks.append((m, sid, b, factors.get(sid, [])))
     return Panel(stocks), adjusted

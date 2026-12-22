@@ -126,9 +126,15 @@ def load_factors(data_dir, market):
     return build_adj_factor.factors_for(doc), doc
 
 
-def is_adjusted(doc, first_bar_date):
-    first = (doc or {}).get("first")
-    return bool(first and first_bar_date and first <= first_bar_date)
+def is_adjusted(doc, first_bar_date, last_bar_date=None):
+    return build_adj_factor.coverage(doc, first_bar_date, last_bar_date or first_bar_date)["complete"]
+
+
+def require_coverage(doc, first, last, market):
+    status = build_adj_factor.coverage(doc, first, last)
+    if not status["complete"]:
+        raise ValueError(f"{market}: incomplete company-action coverage: {status['missing']}")
+    return status
 
 
 def _round(field, v):
@@ -220,14 +226,18 @@ def rank_rs(tables):
         t.arr[sid][:, j_rs] = pv[rows_of[k], k]
 
 
-def compute_tables(data_dir, markets=MARKETS):
+def compute_tables(data_dir, markets=MARKETS, require_adjusted=False):
     """全部歷史一次算完，RS 跨市場排名。回傳 {market: MarketTable}。"""
     tables = {}
     for market in markets:
         bars = load_bars(data_dir, market)
         factors, fdoc = load_factors(data_dir, market)
         first = min((b[0]["date"] for b in bars.values()), default=None)
-        tbl = MarketTable(market, is_adjusted(fdoc, first))
+        last = max((b[-1]["date"] for b in bars.values()), default=None)
+        if require_adjusted:
+            require_coverage(fdoc, first, last, market)
+        tbl = MarketTable(market, is_adjusted(fdoc, first, last))
+        tbl.factor_doc, tbl.first = fdoc, first
         for sid, b in bars.items():
             tbl.add(sid, compute_stock(b, factors.get(sid)))
         tbl.finish()
@@ -236,7 +246,7 @@ def compute_tables(data_dir, markets=MARKETS):
     return tables
 
 
-def write_day(data_dir, market, date, rows, names, adjusted):
+def write_day(data_dir, market, date, rows, names, adjusted, factor_doc=None, first=None):
     out_dir = os.path.join(data_dir, market, DIR)
     os.makedirs(out_dir, exist_ok=True)
     doc = {
@@ -246,6 +256,9 @@ def write_day(data_dir, market, date, rows, names, adjusted):
         "fields": ["id", "name", *FIELDS],
         "rows": [row_out(sid, names.get(sid, ""), rows[sid]) for sid in sorted(rows)],
     }
+    if factor_doc is not None:
+        doc["adjustment"] = build_adj_factor.coverage(factor_doc, first, date)
+        doc["factor_revision"] = build_adj_factor.revision(factor_doc, date)
     path = os.path.join(out_dir, f"{date}.json")
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
@@ -262,14 +275,29 @@ def read_day(data_dir, market, date):
     return {r[0]: dict(zip(flds, r)) for r in doc["rows"]}
 
 
-def backfill(data_dir, markets=MARKETS, since=None):
-    tables = compute_tables(data_dir, markets)
+def history_needs_rebuild(data_dir, markets=MARKETS):
+    """Detect changed past events against the most recent saved state, including legacy data."""
+    for market in markets:
+        directory = os.path.join(data_dir, market, DIR)
+        files = sorted(f for f in os.listdir(directory) if f.endswith(".json")) if os.path.isdir(directory) else []
+        if not files:
+            continue
+        last = files[-1][:-5]
+        saved = _load(os.path.join(directory, files[-1])) or {}
+        _, doc = load_factors(data_dir, market)
+        if saved.get("factor_revision") != build_adj_factor.revision(doc, last):
+            return True
+    return False
+
+
+def backfill(data_dir, markets=MARKETS, since=None, require_adjusted=False):
+    tables = compute_tables(data_dir, markets, require_adjusted)
     total = 0
     for m, tbl in tables.items():
         names = load_names(data_dir, m)
         days = [d for d in tbl.all_dates if not since or d >= since]
         for d in days:
-            write_day(data_dir, m, d, tbl.day(d), names, tbl.adjusted)
+            write_day(data_dir, m, d, tbl.day(d), names, is_adjusted(tbl.factor_doc, tbl.first, d), tbl.factor_doc, tbl.first)
         print(f"[{m}] indicators backfilled: {len(days)} day(s), adjusted={tbl.adjusted}")
         total += len(days)
     return total
@@ -306,13 +334,15 @@ def incremental_row(bars, factors, prev_row):
     return r
 
 
-def incremental(data_dir, date, markets=MARKETS):
+def incremental(data_dir, date, markets=MARKETS, require_adjusted=False):
     """算 ``date`` 一天：各市場先算完 rs_raw，再跨市場排名後寫檔。回傳寫出的路徑。"""
     computed = {}
     for market in markets:
         bars = load_bars(data_dir, market)
         factors, fdoc = load_factors(data_dir, market)
         first = min((b[0]["date"] for b in bars.values()), default=None)
+        if require_adjusted and any(any(r["date"] == date for r in b) for b in bars.values()):
+            require_coverage(fdoc, first, date, market)
         prev_cache, rows, fallback = {}, {}, 0
         for sid, b in bars.items():
             idx = next((i for i in range(len(b) - 1, -1, -1) if b[i]["date"] == date), None)
@@ -323,21 +353,24 @@ def incremental(data_dir, date, markets=MARKETS):
             if idx > 0:
                 pd_ = upto[-2]["date"]
                 if pd_ not in prev_cache:
-                    prev_cache[pd_] = read_day(data_dir, market, pd_)
+                    prev_doc = _load(os.path.join(data_dir, market, DIR, f"{pd_}.json")) or {}
+                    # Backfilled/corrected factors change RSI/OBV history. Never resume old state.
+                    valid = prev_doc.get("factor_revision") == build_adj_factor.revision(fdoc, pd_)
+                    prev_cache[pd_] = read_day(data_dir, market, pd_) if valid else None
                 prev = (prev_cache[pd_] or {}).get(sid)
             if prev is None:
                 fallback += 1
             rows[sid] = incremental_row(upto, factors.get(sid), prev)
         if rows:
-            computed[market] = (rows, is_adjusted(fdoc, first), fallback)
+            computed[market] = (rows, is_adjusted(fdoc, first, date), fallback, fdoc, first)
         else:
             print(f"[{market}] {date}: no bars, nothing written")
-    rank = ind.rs_rank({(m, sid): r["rs_raw"] for m, (rows, _, _) in computed.items() for sid, r in rows.items()})
+    rank = ind.rs_rank({(m, sid): r["rs_raw"] for m, (rows, *_) in computed.items() for sid, r in rows.items()})
     paths = []
-    for m, (rows, adjusted, fallback) in computed.items():
+    for m, (rows, adjusted, fallback, fdoc, first) in computed.items():
         for sid, r in rows.items():
             r["rs"] = rank.get((m, sid))
-        paths.append(write_day(data_dir, m, date, rows, load_names(data_dir, m), adjusted))
+        paths.append(write_day(data_dir, m, date, rows, load_names(data_dir, m), adjusted, fdoc, first))
         print(f"[{m}] {date}: {len(rows)} stocks ({fallback} recomputed from full history), adjusted={adjusted}")
     return paths
 
@@ -349,10 +382,17 @@ def main(argv=None):
     ap.add_argument("--since", help="回補只寫這天（含）以後")
     ap.add_argument("--markets", nargs="+", default=list(MARKETS), choices=MARKETS)
     ap.add_argument("--data_dir", default=None)
+    ap.add_argument("--require-adjusted", action="store_true", help="不完整的公司事件資料不得產生指標")
+    ap.add_argument("--rebuild-on-factor-change", action="store_true", help="歷史因子更正時連同訊號及回測完整重算")
     a = ap.parse_args(argv)
     data_dir = a.data_dir or default_data_dir()
+    if a.rebuild_on_factor_change and history_needs_rebuild(data_dir, a.markets):
+        from rebuild_momentum import rebuild
+        print("Historical factors changed; rebuilding all momentum products", flush=True)
+        rebuild(data_dir)
+        return
     if a.backfill:
-        backfill(data_dir, a.markets, a.since)
+        backfill(data_dir, a.markets, a.since, a.require_adjusted)
         return
     d = a.date_str
     if not d:
@@ -365,7 +405,7 @@ def main(argv=None):
             print("no daily_price, skip")
             return
         d = max(latest)
-    incremental(data_dir, d, a.markets)
+    incremental(data_dir, d, a.markets, a.require_adjusted)
 
 
 if __name__ == "__main__":

@@ -133,6 +133,25 @@ class MeanRevBacktestTest(unittest.TestCase):
 
 
 class FixedHorizonTest(unittest.TestCase):
+    def test_ex_dividend_during_hold_and_entry_day_entitlement(self):
+        rows = make_rows(8, closes=[100, 100, 95, 95, 95, 95, 95, 95],
+                         extra=lambda i: {"cf": 1.0 if i < 2 else 0.95})
+        t = table({"2330": rows})
+        rets, _, _ = tb.trade_paths(t.arr["2330"], False, 3)
+        self.assertAlmostEqual(rets[0], 0)  # hold across ex date: no artificial loss
+        self.assertAlmostEqual(rets[1], 0)  # buy on ex date: no extra dividend credit
+
+    def test_reduction_is_not_a_limit_up_but_ex_day_limit_up_is_unfilled(self):
+        rows = make_rows(8, closes=[100] + [200] * 7, extra=lambda i: {"cf": 1 if i == 0 else 2})
+        t = table({"2330": rows})
+        rets, status, _ = tb.trade_paths(t.arr["2330"], False, 3)
+        self.assertEqual(status[0], 0)
+        self.assertAlmostEqual(rets[0], 0)
+        rows = make_rows(8, closes=[100] + [99] * 7, extra=lambda i: {"cf": 1 if i == 0 else 0.9})
+        t = table({"2330": rows})
+        _, status, _ = tb.trade_paths(t.arr["2330"], False, 3)
+        self.assertEqual(status[0], 1)  # 99 / 90 - 1 = 10%, despite falling versus yesterday
+
     def test_returns_and_benchmark(self):
         cfg = sm.load_config()
         n = 80

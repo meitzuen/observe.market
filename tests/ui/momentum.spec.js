@@ -70,4 +70,22 @@ test.describe("momentum.html behaviour", () => {
     await expect(page.locator("#detail")).toBeVisible();
     await expect(page.locator("#detail-title")).toContainText("2330");
   });
+
+  test("verified adjustment hides warning and explains backtest return basis", async ({ page }) => {
+    await page.route("**/data/*/indicators/*.json", async (route) => {
+      const response = await route.fetch();
+      const data = await response.json();
+      await route.fulfill({ json: { ...data, adjusted: true } });
+    });
+    await page.route("**/data/momentum_backtest.json", async (route) => {
+      const response = await route.fetch();
+      const data = await response.json();
+      await route.fulfill({ json: { ...data, adjusted: true, return_basis: "adjusted_price" } });
+    });
+    await page.goto("/momentum.html#s=trend&m=all", { waitUntil: "networkidle" });
+    await expect(page.locator("#asof")).toHaveText("資料日期 2026-10-22");
+    await expect(page.locator("#unadjusted")).toBeHidden();
+    await expect(page.locator("#perf")).toContainText("報酬以還原價計算");
+    await expect(page.locator("#perf")).not.toContainText("價格未還原");
+  });
 });

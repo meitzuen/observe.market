@@ -59,3 +59,10 @@ test("MomentumAPI reads latest and previous indicator files", async () => {
   assert.equal(r2.rows.length, 0);
   assert.equal(r2.params.rsi_max, 4);
 });
+
+test("reduction jump uses adjusted change and is not flagged as limit up", () => {
+  const today = { "2330": row("2330", { open: 200, high: 200, low: 200, close: 200, chg_raw: 1, chg: 0 }) };
+  const out = M.screen("meanrev", today, null, cfg);
+  assert.equal(out[0].chg, 0);
+  assert.equal(out[0].limit_locked, false);
+});

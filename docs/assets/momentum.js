@@ -75,7 +75,7 @@
   }
 
   function limitLocked(row, threshold) {
-    const o = num(row, "open"), h = num(row, "high"), lo = num(row, "low"), c = num(row, "close"), cr = num(row, "chg_raw");
+    const o = num(row, "open"), h = num(row, "high"), lo = num(row, "low"), c = num(row, "close"), cr = num(row, "chg") ?? num(row, "chg_raw");
     return cr !== null && o === h && h === lo && lo === c && cr >= threshold;
   }
 
@@ -107,7 +107,7 @@
         id,
         name: row.name || "",
         close: row.close,
-        chg: row.chg_raw,
+        chg: row.chg ?? row.chg_raw,
         values: vals,
         sort: sv === undefined ? null : sv,
         new: !!prev && !was,

@@ -117,7 +117,8 @@ def passes(strategy, row, p):
 
 
 def limit_locked(row, threshold):
-    o, h, lo, c, cr = (_n(row, k) for k in ("open", "high", "low", "close", "chg_raw"))
+    o, h, lo, c = (_n(row, k) for k in ("open", "high", "low", "close"))
+    cr = _n(row, "chg") if _n(row, "chg") is not None else _n(row, "chg_raw")
     return cr is not None and o == h == lo == c and cr >= threshold
 
 
@@ -140,7 +141,7 @@ def screen(strategy, today, prev=None, cfg=None, overrides=None):
                 "id": sid,
                 "name": row.get("name") or "",
                 "close": row.get("close"),
-                "chg": row.get("chg_raw"),
+                "chg": row.get("chg") if row.get("chg") is not None else row.get("chg_raw"),
                 "values": vals,
                 "sort": vals.get(sort["field"], row.get(sort["field"])),
                 "new": prev is not None and not was,

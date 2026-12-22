@@ -287,6 +287,7 @@
     if (!bt.includes_delisted) notes.push("<b>未含下市股票，績效可能偏高。</b>");
     else notes.push(`資料含 ${bt.delisted_count} 檔期間內下市或停止交易的股票。`);
     if (bt.adjusted === false) notes.push("價格未還原，除權息日附近的訊號可能失真。");
+    if (bt.return_basis === "adjusted_price") notes.push("報酬以還原價計算，校正除權息、減資與面額變更造成的價格跳動；非逐筆股息入帳的實際帳戶損益。");
     el.innerHTML = `<div class="table-container"><table class="perf">
       <thead><tr><th>出場</th><th>訊號數</th><th>勝率</th><th>平均報酬</th><th>中位數</th><th>最差 5%</th><th>超額（對基準）</th><th>無法成交</th></tr></thead>
       <tbody>${rows}</tbody></table></div><p class="note-box">${notes.join(" ")}</p>`;

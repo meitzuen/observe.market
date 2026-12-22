@@ -9,6 +9,10 @@ on:
         description: "除權息資料起始日（YYYY-MM-DD）"
         required: false
         default: "2020-01-01"
+      factor_seed:
+        description: "可選：已驗證因子在 R2 的 staging/adjustments-* 路徑"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -30,9 +34,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pull data from R2 (without old indicator files)
-        id: pull
-        run: scripts/sync-data-r2.sh pull --exclude "*/indicators/*"
+      - name: Pull price snapshot and manifest from R2
+        run: |
+          scripts/sync-data-r2.sh pull --exclude "*" \
+            --include "*/stock_history/*" --include "*/ohlcv_archive/*" \
+            --include "*/adj_factor.json" --include "stock_info.json" --include "manifest.json"
 
       - uses: actions/setup-python@v5
         with:
@@ -42,27 +48,63 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt pytest
+
+      - name: Test adjustment pipeline
+        run: python -m pytest tests -q
+
+      - name: Load optional verified factor snapshot
+        if: inputs.factor_seed != ''
+        env:
+          FACTOR_SEED: ${{ inputs.factor_seed }}
+        run: |
+          [[ "$FACTOR_SEED" =~ ^staging/adjustments-[a-zA-Z0-9-]+$ ]] || exit 1
+          export AWS_DEFAULT_REGION=auto
+          for m in twse tpex; do
+            aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
+              s3 cp "s3://$R2_BUCKET/$FACTOR_SEED/$m/adj_factor.json" "docs/data/$m/adj_factor.json" --only-show-errors
+          done
 
       - name: Ex-rights factors
         env:
           START: ${{ inputs.start }}
+          FACTOR_SEED: ${{ inputs.factor_seed }}
         run: |
-          # 櫃買中心常對 GitHub 主機不回應：每個市場最多等 8 分鐘，失敗就沿用 R2 上已有的因子
+          # Stop on unavailable/truncated sources. Never publish a partially adjusted rebuild.
           for m in twse tpex; do
-            timeout 480 python src/build_adj_factor.py --market "$m" --start "$START" \
-              || echo "::warning::build_adj_factor $m failed or timed out (keeps existing factors)"
+            END=$(python -c "import json; print(json.load(open('docs/data/manifest.json'))['$m']['daily_price'][0])")
+            if [ -z "$FACTOR_SEED" ]; then
+              timeout 1800 python src/build_adj_factor.py --market "$m" --start "$START" --end "$END"
+            else
+              # The queued price snapshot may be newer than the verified seed.
+              timeout 300 python src/build_adj_factor.py --market "$m" --days 14 --end "$END"
+            fi
           done
+          python src/validate_adjustments.py
 
       - name: Indicators, daily results, signal index, backtest
         run: |
-          python src/build_indicators.py --backfill
-          python src/run_strategies.py --backfill --only momentum
-          python src/strategy_momentum.py --index
-          python src/build_manifest.py
-          python src/tool_momentum_backtest.py | tee momentum.txt
+          python -u src/rebuild_momentum.py | tee momentum.txt
           { echo '```'; cat momentum.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Push to R2
-        if: ${{ !cancelled() && steps.pull.outcome == 'success' }}
-        run: scripts/sync-data-r2.sh push
+      - name: Backup and publish validated momentum data
+        run: |
+          export AWS_DEFAULT_REGION=auto
+          ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          FILTERS=(--exclude "*" --include "*/adj_factor.json" --include "*/indicators/*"
+            --include "*/momentum_*/*" --include "*/momentum_signal_index.json"
+            --include "momentum_backtest.json" --include "adjustment_quality.json")
+          # The shared update-data concurrency lock keeps the source snapshot stable.
+          aws --endpoint-url "$ENDPOINT" s3 sync "s3://$R2_BUCKET" \
+            "s3://$R2_BUCKET/backups/adjustments-${{ github.run_id }}" \
+            "${FILTERS[@]}" --include "manifest.json" --exclude "backups/*" --exclude "staging/*" --only-show-errors
+          scripts/sync-data-r2.sh push "${FILTERS[@]}"
+          # Publish the directory index last, after every referenced product is present.
+          aws --endpoint-url "$ENDPOINT" s3 cp docs/data/manifest.json "s3://$R2_BUCKET/manifest.json" \
+            --cache-control "public, max-age=300" --only-show-errors
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: adjustment-quality
+          path: docs/data/adjustment_quality.json
