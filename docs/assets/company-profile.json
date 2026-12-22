@@ -825,6 +825,86 @@
         }
       ]
     },
+    "1583": {
+      "name": "程泰",
+      "industry": "電機機械",
+      "chain": "上游・工具機",
+      "capital": 11.92,
+      "oneLine": "CNC 車床與車銑複合機製造商，與亞崴同屬程泰集團。",
+      "segments": [
+        {
+          "name": "加工機",
+          "pct": 57.3
+        },
+        {
+          "name": "CNC車床",
+          "pct": 42.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "高階加工應用",
+          "text": "集團布局航太、生醫與能源加工機（2025 年 11 月法說）。"
+        },
+        {
+          "title": "獲利壓力",
+          "text": "當時單季轉虧，公司未提供明確的 2027 年展望。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_1583.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：程泰法說會 AI 整理",
+          "date": "2025-11-20",
+          "url": "https://poorstock.com/earningcall/1583"
+        }
+      ]
+    },
+    "1584": {
+      "name": "精剛",
+      "industry": "其他",
+      "chain": "上游・特殊合金",
+      "capital": 23.25,
+      "oneLine": "鎳基超合金與鈦合金廠，供應航太、國防、能源與醫療。",
+      "segments": [
+        {
+          "name": "合金素材類",
+          "pct": 83.1
+        },
+        {
+          "name": "客戶委託代工(OEM)",
+          "pct": 9.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "鈦合金",
+          "text": "產能滿載，2026 年第一季接單較去年平均成長 25%。"
+        },
+        {
+          "title": "鎳基合金",
+          "text": "客戶庫存仍高，稼動率約 25%，是短期壓力。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_1584.djhtm"
+        },
+        {
+          "title": "富果：精剛法說",
+          "date": "2026-04-22",
+          "url": "https://blog.fugle.tw/post/earnings-call-1584-2026-04-22"
+        }
+      ]
+    },
     "1590": {
       "name": "亞德客-KY",
       "industry": "電機機械",
@@ -1428,6 +1508,130 @@
           "title": "富果：為升法說",
           "date": "2026-09-29",
           "url": "https://blog.fugle.tw/post/earnings-call-2231-2026-09-29"
+        }
+      ]
+    },
+    "2233": {
+      "name": "宇隆",
+      "industry": "汽車工",
+      "chain": "上游・精密金屬零件",
+      "capital": 6.03,
+      "oneLine": "精密金屬加工廠，產品用在汽車、自行車與工業減速機。",
+      "segments": [
+        {
+          "name": "精密金屬零件",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "減速機",
+          "text": "客戶對 2027 到 2029 年的預估量很大，公司規劃重大資本支出。"
+        },
+        {
+          "title": "人形機器人",
+          "text": "2026 年開始小批量生產交付。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2233.djhtm"
+        },
+        {
+          "title": "富果：宇隆法說",
+          "date": "2026-08-14",
+          "url": "https://blog.fugle.tw/post/earnings-call-2233-2026-08-14"
+        }
+      ]
+    },
+    "2236": {
+      "name": "百達-KY",
+      "industry": "汽車工",
+      "chain": "上游・硬碟零組件",
+      "capital": 6.51,
+      "oneLine": "主力是硬碟機的夾取臂，主要客戶為 Seagate，另做汽機車零件與沖壓設備。",
+      "segments": [
+        {
+          "name": "HDD夾曲臂",
+          "pct": 80.2
+        },
+        {
+          "name": "汽機車用金屬零組件",
+          "pct": 17.2
+        },
+        {
+          "name": "機器設備及維修服務",
+          "pct": 1.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 帶動硬碟需求",
+          "text": "公司預期 2027 年硬碟業務維持雙位數以上的量價成長。"
+        },
+        {
+          "title": "獲利改善",
+          "text": "併購相關的財報調整影響消除，公司預期 2027 年淨利明顯改善。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2236.djhtm"
+        },
+        {
+          "title": "富果：百達-KY法說",
+          "date": "2026-09-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-2236-2026-09-10"
+        }
+      ]
+    },
+    "2250": {
+      "name": "IKKA-KY",
+      "industry": "汽車工",
+      "chain": "上游・汽車塑膠齒輪零件",
+      "capital": 3.64,
+      "oneLine": "日系精密塑膠齒輪零件廠，供應汽車、智慧家居與電裝設備。",
+      "segments": [
+        {
+          "name": "汽車類",
+          "pct": 66.2
+        },
+        {
+          "name": "智能生活類",
+          "pct": 20.3
+        },
+        {
+          "name": "事務機器類",
+          "pct": 3.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "車用新專案",
+          "text": "冷卻模組與電子煞車零件預計 2027 年底到 2028 年初大量出貨。"
+        },
+        {
+          "title": "2027 年展望",
+          "text": "公司預期營收個位數成長，毛利率回到 17% 以上。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2250.djhtm"
+        },
+        {
+          "title": "富果：IKKA-KY法說",
+          "date": "2026-12-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-2250-2026-12-17"
         }
       ]
     },
@@ -2377,6 +2581,50 @@
         }
       ]
     },
+    "2354": {
+      "name": "鴻準",
+      "industry": "其他電子",
+      "chain": "中游・遊戲機組裝／散熱／機殼",
+      "capital": 141.45,
+      "oneLine": "鴻海集團旗下，做遊戲機組裝、散熱模組與機殼。",
+      "segments": [
+        {
+          "name": "遊戲機",
+          "pct": 76.0
+        },
+        {
+          "name": "散熱模組",
+          "pct": 16.0
+        },
+        {
+          "name": "機殼",
+          "pct": 6.0
+        }
+      ],
+      "segmentsPeriod": "2026 上半年",
+      "highlights": [
+        {
+          "title": "美國廠",
+          "text": "肯塔基州廠預計 2026 年第四季試產，投產後 1 至 2 年拚損益兩平。"
+        },
+        {
+          "title": "機器人",
+          "text": "公司目標 3 至 5 年內成為核心產品，採租賃服務模式。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2354.djhtm"
+        },
+        {
+          "title": "富果：鴻準法說",
+          "date": "2026-09-30",
+          "url": "https://blog.fugle.tw/post/earnings-call-2354-2026-09-30"
+        }
+      ]
+    },
     "2355": {
       "name": "敬鵬",
       "industry": "電子零組件",
@@ -2654,6 +2902,50 @@
         }
       ]
     },
+    "2365": {
+      "name": "昆盈",
+      "industry": "電腦及週邊設備",
+      "chain": "下游・電腦周邊品牌",
+      "capital": 22.15,
+      "oneLine": "自有品牌 Genius，銷售滑鼠、鍵盤、視訊與行車記錄器。",
+      "segments": [
+        {
+          "name": "電腦周邊產品",
+          "pct": 54.7
+        },
+        {
+          "name": "影像光電",
+          "pct": 40.8
+        },
+        {
+          "name": "消費性電子產品",
+          "pct": 2.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "產品組合調整",
+          "text": "公司以控制成本與優化組合，力求毛利率回穩。"
+        },
+        {
+          "title": "逆風因素",
+          "text": "零件漲價，加上 2027 年 PC 出貨可能持平或衰退，公司看法保守。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2365.djhtm"
+        },
+        {
+          "title": "富果：昆盈法說",
+          "date": "2026-12-04",
+          "url": "https://blog.fugle.tw/post/earnings-call-2365-2026-12-04"
+        }
+      ]
+    },
     "2367": {
       "name": "燿華",
       "industry": "電子零組件",
@@ -2811,6 +3103,42 @@
           "title": "富果：大同法說",
           "date": "2026-11-26",
           "url": "https://blog.fugle.tw/post/earnings-call-2371-2026-11-26"
+        }
+      ]
+    },
+    "2374": {
+      "name": "佳能",
+      "industry": "光電",
+      "chain": "中游・影像產品代工",
+      "capital": 33.8,
+      "oneLine": "專業影像產品設計代工廠，產品有街拍機、運動相機、環景相機與拍即印相機。",
+      "segments": [
+        {
+          "name": "光電產品",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "新式相機",
+          "text": "占出貨約八成，公司預期 2026 年營收雙位數成長，2027 年續增。"
+        },
+        {
+          "title": "AI 影像系統",
+          "text": "AI 混合影像系統占出貨約一成，走少量多樣、高毛利路線。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2374.djhtm"
+        },
+        {
+          "title": "富果：佳能法說",
+          "date": "2026-05-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-2374-2026-05-12"
         }
       ]
     },
@@ -3170,6 +3498,50 @@
         }
       ]
     },
+    "2392": {
+      "name": "正崴",
+      "industry": "電子零組件",
+      "chain": "中游・連接線／系統組裝",
+      "capital": 51.23,
+      "oneLine": "做連接器與線材、系統產品組裝，並經營能源服務管理。",
+      "segments": [
+        {
+          "name": "系統及周邊產品",
+          "pct": 35.3
+        },
+        {
+          "name": "能源服務管理",
+          "pct": 27.4
+        },
+        {
+          "name": "C產品零組件",
+          "pct": 23.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 高速線材",
+          "text": "AI 伺服器高速傳輸線與算力租賃是 2027 年主要動能。"
+        },
+        {
+          "title": "機器狗與美國市場",
+          "text": "設立德州據點，推動認證與在地生產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2392.djhtm"
+        },
+        {
+          "title": "富果：正崴法說",
+          "date": "2026-11-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-2392-2026-11-27"
+        }
+      ]
+    },
     "2395": {
       "name": "研華",
       "industry": "電腦及週邊設備",
@@ -3260,6 +3632,50 @@
           "title": "富果：友通法說",
           "date": "2026-11-11",
           "url": "https://blog.fugle.tw/post/earnings-call-2397-2026-11-11"
+        }
+      ]
+    },
+    "2399": {
+      "name": "映泰",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・主機板／工業電腦",
+      "capital": 17.81,
+      "oneLine": "主機板與顯示卡廠，近年拓展工業電腦。",
+      "segments": [
+        {
+          "name": "主機板",
+          "pct": 49.0
+        },
+        {
+          "name": "顯示卡",
+          "pct": 15.8
+        },
+        {
+          "name": "工業電腦(IPC)",
+          "pct": 11.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "工業電腦",
+          "text": "占營收約兩成，公司目標 2026 年成長八成，中長期占到五成。"
+        },
+        {
+          "title": "美洲智慧城市",
+          "text": "南美與北美兩項大型專案，預計 2027 年陸續通過驗證。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2399.djhtm"
+        },
+        {
+          "title": "優分析：映泰看好工業電腦業務年增8成",
+          "date": "2026-10-02",
+          "url": "https://uanalyze.com.tw/articles/2170256386"
         }
       ]
     },
@@ -3551,6 +3967,50 @@
         }
       ]
     },
+    "2413": {
+      "name": "環科",
+      "industry": "電子零組件",
+      "chain": "中游・電源與通訊模組",
+      "capital": 12.74,
+      "oneLine": "做電源供應器、資通訊模組與電磁零件，用於網通、車載、海事與航太。",
+      "segments": [
+        {
+          "name": "電源供應器",
+          "pct": 46.6
+        },
+        {
+          "name": "資訊及通訊產品",
+          "pct": 42.7
+        },
+        {
+          "name": "電磁零件組",
+          "pct": 9.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "訂單與缺料",
+          "text": "訂單能見度佳，公司預期 2027 年缺料舒緩後加速出貨。"
+        },
+        {
+          "title": "高階產品",
+          "text": "資通訊、車載與 AI 應用比重提升。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2413.djhtm"
+        },
+        {
+          "title": "富果：環科法說",
+          "date": "2026-12-15",
+          "url": "https://blog.fugle.tw/post/earnings-call-2413-2026-12-15"
+        }
+      ]
+    },
     "2417": {
       "name": "圓剛",
       "industry": "電腦及週邊設備",
@@ -3673,6 +4133,50 @@
           "title": "富果：建準法說",
           "date": "2026-05-08",
           "url": "https://blog.fugle.tw/post/earnings-call-2421-2026-05-08"
+        }
+      ]
+    },
+    "2424": {
+      "name": "隴華",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・衛星通訊服務",
+      "capital": 1.8,
+      "oneLine": "提供衛星寬頻系統與服務，並有影像壓縮產品。",
+      "segments": [
+        {
+          "name": "影像產品",
+          "pct": 69.5
+        },
+        {
+          "name": "數據及勞務服務",
+          "pct": 20.3
+        },
+        {
+          "name": "衛星產品",
+          "pct": 7.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "船舶衛星通訊",
+          "text": "新造船資安規範帶動需求，目標 2026 年服務 500 艘船（2025 年 11 月法說）。"
+        },
+        {
+          "title": "無人載具通訊",
+          "text": "拓展無人載具衛星通訊與政府標案。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2424.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：隴華法說會 AI 整理",
+          "date": "2025-11-25",
+          "url": "https://poorstock.com/earningcall/2424"
         }
       ]
     },
@@ -4156,6 +4660,42 @@
         }
       ]
     },
+    "2462": {
+      "name": "良得電",
+      "industry": "電子零組件",
+      "chain": "中游・電源線與訊號線",
+      "capital": 15.08,
+      "oneLine": "電源線與訊號線廠，供應筆電、伺服器與家電。",
+      "segments": [
+        {
+          "name": "資訊及電腦電器電源傳輸線",
+          "pct": 98.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "伺服器大電流線材",
+          "text": "60A 與 100A 產品補上筆電需求缺口。"
+        },
+        {
+          "title": "低軌衛星",
+          "text": "客戶新專案放量，但利基產品目前僅占營收約 5%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2462.djhtm"
+        },
+        {
+          "title": "富果：良得電法說",
+          "date": "2026-12-15",
+          "url": "https://blog.fugle.tw/post/earnings-call-2462-2026-12-15"
+        }
+      ]
+    },
     "2464": {
       "name": "盟立",
       "industry": "其他電子",
@@ -4189,6 +4729,130 @@
           "title": "WiStock：盟立 2026 Q3 法說會",
           "date": "2026-12-13",
           "url": "https://blog.wistock.ai/investor-conference/2464-investor-conference-2026-q3/"
+        }
+      ]
+    },
+    "2465": {
+      "name": "麗臺",
+      "industry": "電腦及週邊設備",
+      "chain": "下游・AI 硬體與方案",
+      "capital": 9.39,
+      "oneLine": "由顯示卡業者轉型，提供 GPU 硬體、自研軟體、平台部署與教育訓練。",
+      "segments": [
+        {
+          "name": "電腦產品",
+          "pct": 99.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 整體方案",
+          "text": "公司看好 2026 年的成長動能延續到 2027 年，並已有預收訂金。"
+        },
+        {
+          "title": "大型專案",
+          "text": "中國專案陸續落地，若承接更大 AI 伺服器案不排除籌資。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2465.djhtm"
+        },
+        {
+          "title": "富果：麗臺法說",
+          "date": "2026-12-11",
+          "url": "https://blog.fugle.tw/post/earnings-call-2465-2026-12-11"
+        }
+      ]
+    },
+    "2466": {
+      "name": "冠西電",
+      "industry": "光電",
+      "chain": "中游・光電元件／裝飾燈",
+      "capital": 17.15,
+      "oneLine": "生產聖誕等節慶裝飾燈與光耦合器、光繼電器等光電元件。",
+      "segments": [
+        {
+          "name": "裝飾燈",
+          "pct": 58.3
+        },
+        {
+          "name": "光電元件",
+          "pct": 36.5
+        },
+        {
+          "name": "能源及材料貿易",
+          "pct": 5.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 光纖模組",
+          "text": "成立 AI 算力事業部，鎖定 AI 伺服器用光纖模組，仍在布局階段。"
+        },
+        {
+          "title": "光電元件",
+          "text": "爭取工控、電動車訂單，並開發印尼工業園區。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2466.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：冠西電法說會 AI 整理",
+          "date": "2026-12-11",
+          "url": "https://poorstock.com/earningcall/2466"
+        }
+      ]
+    },
+    "2467": {
+      "name": "志聖",
+      "industry": "電子零組件",
+      "chain": "上游・半導體／PCB 設備",
+      "capital": 15.69,
+      "oneLine": "以壓合、貼膜、撕膜與烘烤技術，供應先進封裝與 PCB 製程設備。",
+      "segments": [
+        {
+          "name": "PCB製程設備",
+          "pct": 50.0
+        },
+        {
+          "name": "半導體製程設備",
+          "pct": 40.0
+        },
+        {
+          "name": "前瞻製程與其他電子應用設備",
+          "pct": 10.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "先進封裝",
+          "text": "占在手訂單 53%，光罩尺寸放大帶動設備需求。"
+        },
+        {
+          "title": "AI 用 PCB",
+          "text": "占在手訂單 38%，並拓展泰國、馬來西亞與新加坡。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2467.djhtm"
+        },
+        {
+          "title": "富果：志聖法說",
+          "date": "2026-08-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-2467-2026-08-12"
         }
       ]
     },
@@ -5919,6 +6583,46 @@
         }
       ]
     },
+    "3004": {
+      "name": "豐達科",
+      "industry": "鋼鐵工",
+      "chain": "上游・航太扣件",
+      "capital": 6.44,
+      "oneLine": "航太扣件與車削件廠，客戶含全球前十大發動機廠中的七家。",
+      "segments": [
+        {
+          "name": "航太扣件及航太車削件",
+          "pct": 90.3
+        },
+        {
+          "name": "工業扣件",
+          "pct": 9.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "2027 年訂單",
+          "text": "能見度涵蓋全年，產能滿載，公司預期營收優於 2026 年。"
+        },
+        {
+          "title": "海外新廠",
+          "text": "馬來西亞與中國新廠是 2028 年後的主要動能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3004.djhtm"
+        },
+        {
+          "title": "富果：豐達科法說",
+          "date": "2026-11-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-3004-2026-11-27"
+        }
+      ]
+    },
     "3006": {
       "name": "晶豪科",
       "industry": "半導體",
@@ -6143,6 +6847,46 @@
         }
       ]
     },
+    "3022": {
+      "name": "威強電",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦",
+      "capital": 17.66,
+      "oneLine": "工業電腦廠，聚焦邊緣 AI、網通與智慧醫療三大事業。",
+      "segments": [
+        {
+          "name": "工業電腦產品(IPC)",
+          "pct": 70.2
+        },
+        {
+          "name": "工業電腦周邊及組件",
+          "pct": 25.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "網通資安",
+          "text": "400G 資料中心防火牆是重點產品，公司預期 2027 年維持穩健成長。"
+        },
+        {
+          "title": "實體 AI 運算",
+          "text": "布局模組化實體 AI 運算核心，以及 SSD 與 DDR5 測試設備。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3022.djhtm"
+        },
+        {
+          "title": "富果：威強電法說",
+          "date": "2026-12-02",
+          "url": "https://blog.fugle.tw/post/earnings-call-3022-2026-12-02"
+        }
+      ]
+    },
     "3023": {
       "name": "信邦",
       "industry": "電子零組件",
@@ -6312,6 +7056,46 @@
           "title": "富果：零壹法說",
           "date": "2026-12-03",
           "url": "https://blog.fugle.tw/post/earnings-call-3029-2026-12-03"
+        }
+      ]
+    },
+    "3030": {
+      "name": "德律",
+      "industry": "其他電子",
+      "chain": "上游・自動檢測設備",
+      "capital": 23.62,
+      "oneLine": "電子組裝檢測設備廠，做自動光學、X 光檢測機與電路板測試機。",
+      "segments": [
+        {
+          "name": "自動檢測設備",
+          "pct": 97.2
+        },
+        {
+          "name": "勞務",
+          "pct": 2.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 伺服器檢測",
+          "text": "公司預期 AI 基礎建設需求持續，毛利率目標維持約 60%。"
+        },
+        {
+          "title": "先進封裝與 CPO",
+          "text": "玻璃基板、CoWoS 與光通訊帶來新的光學與 X 光檢測需求。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3030.djhtm"
+        },
+        {
+          "title": "富果：德律法說",
+          "date": "2026-06-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-3030-2026-06-26"
         }
       ]
     },
@@ -6711,6 +7495,50 @@
         }
       ]
     },
+    "3055": {
+      "name": "蔚華科",
+      "industry": "電子通路",
+      "chain": "上游・半導體檢測設備",
+      "capital": 9.87,
+      "oneLine": "代理半導體測試設備，並開發自有品牌非破壞檢測系統。",
+      "segments": [
+        {
+          "name": "半導體設備",
+          "pct": 93.8
+        },
+        {
+          "name": "維修",
+          "pct": 3.3
+        },
+        {
+          "name": "勞務",
+          "pct": 2.1
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "玻璃基板檢測",
+          "text": "SP7000G 用於量產快篩，SP8000G 用於研發分析。"
+        },
+        {
+          "title": "市場時程",
+          "text": "玻璃通孔技術仍在初期，尚未進入大規模量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3055.djhtm"
+        },
+        {
+          "title": "富果：蔚華科法說",
+          "date": "2026-09-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-3055-2026-09-10"
+        }
+      ]
+    },
     "3059": {
       "name": "華晶科",
       "industry": "光電",
@@ -6901,6 +7729,50 @@
           "title": "富邦證券 MoneyDJ 公司基本資料（營收比重）",
           "date": "2026-12-21",
           "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3081.djhtm"
+        }
+      ]
+    },
+    "3088": {
+      "name": "艾訊",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦",
+      "capital": 11.32,
+      "oneLine": "工業電腦設計製造商，產品涵蓋智慧物聯網、客製設計服務與博弈，外銷占八成以上。",
+      "segments": [
+        {
+          "name": "智能物聯網產品",
+          "pct": 49.2
+        },
+        {
+          "name": "智能設計服務產品",
+          "pct": 24.4
+        },
+        {
+          "name": "博奕產品",
+          "pct": 11.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "設計服務與邊緣運算",
+          "text": "公司預期是未來主要成長引擎。"
+        },
+        {
+          "title": "組織重整",
+          "text": "2027 年起改為四大事業群，並新增荷蘭與日本據點。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3088.djhtm"
+        },
+        {
+          "title": "富果：艾訊法說",
+          "date": "2026-11-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-3088-2026-11-17"
         }
       ]
     },
@@ -7350,6 +8222,50 @@
         }
       ]
     },
+    "3162": {
+      "name": "精確",
+      "industry": "電機機械",
+      "chain": "中游・汽車壓鑄件",
+      "capital": 15.4,
+      "oneLine": "鋁壓鑄廠，做汽車零件與電動車電池盒，全球有 10 座工廠。",
+      "segments": [
+        {
+          "name": "鋁合金材料(含電動車電池盒)",
+          "pct": 93.1
+        },
+        {
+          "name": "泡棉膠帶",
+          "pct": 5.5
+        },
+        {
+          "name": "機械設備",
+          "pct": 1.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "中國車廠新訂單",
+          "text": "華為鴻蒙智行四款車型訂單放量，2026 年營收目標 100 億元。"
+        },
+        {
+          "title": "AI 液冷與半導體",
+          "text": "新事業 2026 下半年起出貨，毛利率較高。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3162.djhtm"
+        },
+        {
+          "title": "富果：精確法說",
+          "date": "2026-05-22",
+          "url": "https://blog.fugle.tw/post/earnings-call-3162-2026-05-22"
+        }
+      ]
+    },
     "3163": {
       "name": "波若威",
       "industry": "通信網路",
@@ -7427,6 +8343,50 @@
           "title": "富果：亞信法說",
           "date": "2026-11-04",
           "url": "https://blog.fugle.tw/post/earnings-call-3169-2026-11-04"
+        }
+      ]
+    },
+    "3178": {
+      "name": "公準",
+      "industry": "電機機械",
+      "chain": "上游・精密零組件加工",
+      "capital": 4.51,
+      "oneLine": "精密加工廠，供應半導體設備、顯示器設備與航太零件。",
+      "segments": [
+        {
+          "name": "半導體",
+          "pct": 62.3
+        },
+        {
+          "name": "顯示器設備",
+          "pct": 26.7
+        },
+        {
+          "name": "航天",
+          "pct": 10.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "路竹新廠",
+          "text": "2026 年 12 月啟用，承接半導體設備與航太訂單。"
+        },
+        {
+          "title": "衛星與航太",
+          "text": "推進到衛星核心元件，並開發反應輪與微渦輪。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-22",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3178.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：公準法說會 AI 整理",
+          "date": "2026-12-10",
+          "url": "https://poorstock.com/earningcall/3178"
         }
       ]
     },
@@ -8103,6 +9063,42 @@
         }
       ]
     },
+    "3289": {
+      "name": "宜特",
+      "industry": "其他電子",
+      "chain": "中游・半導體驗證分析",
+      "capital": 8.67,
+      "oneLine": "半導體可靠度驗證、故障分析與材料分析服務商。",
+      "segments": [
+        {
+          "name": "檢測服務",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "CPO 驗證",
+          "text": "公司看好是重要動能，設備到位後服務量能再提升。"
+        },
+        {
+          "title": "轉投資改善",
+          "text": "宜錦科技虧損縮小約一半，目標第四季單月損益兩平。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3289.djhtm"
+        },
+        {
+          "title": "富果：宜特法說",
+          "date": "2026-08-13",
+          "url": "https://blog.fugle.tw/post/earnings-call-3289-2026-08-13"
+        }
+      ]
+    },
     "3294": {
       "name": "英濟",
       "industry": "電子零組件",
@@ -8144,6 +9140,50 @@
           "title": "散戶鬥嘴鼓：英濟法說會 AI 整理",
           "date": "2026-12-18",
           "url": "https://poorstock.com/earningcall/3294"
+        }
+      ]
+    },
+    "3305": {
+      "name": "昇貿",
+      "industry": "其他電子",
+      "chain": "上游・焊錫材料",
+      "capital": 14.38,
+      "oneLine": "焊錫材料廠，供應錫球、錫膏與錫棒，用於封裝與電子組裝。",
+      "segments": [
+        {
+          "name": "錫棒,錫球及錫絲",
+          "pct": 67.0
+        },
+        {
+          "name": "錫膏",
+          "pct": 22.2
+        },
+        {
+          "name": "鍍錫銅帶",
+          "pct": 0.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "先進封裝材料",
+          "text": "AI 與高效能運算帶動高階封裝與散熱材料需求。"
+        },
+        {
+          "title": "越南新廠",
+          "text": "承接電子供應鏈移往東南亞的訂單。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3305.djhtm"
+        },
+        {
+          "title": "富果：昇貿法說",
+          "date": "2026-05-06",
+          "url": "https://blog.fugle.tw/post/earnings-call-3305-2026-05-06"
         }
       ]
     },
@@ -8407,6 +9447,46 @@
         }
       ]
     },
+    "3362": {
+      "name": "先進光",
+      "industry": "光電",
+      "chain": "上游・光學鏡頭／光通訊元件",
+      "capital": 14.74,
+      "oneLine": "光學鏡頭廠，應用在筆電、車用與手機，並切入光通訊元件。",
+      "segments": [
+        {
+          "name": "光學產品",
+          "pct": 56.0
+        },
+        {
+          "name": "電子零組件",
+          "pct": 44.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "CPO 光學元件",
+          "text": "V 型槽相關產品預計 2027 下半年放量，目標屆時轉虧為盈。"
+        },
+        {
+          "title": "筆電與車載",
+          "text": "新筆電模組訂單量產，車載鏡頭受惠中國國產車自製率政策。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3362.djhtm"
+        },
+        {
+          "title": "富果：先進光法說",
+          "date": "2026-12-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-3362-2026-12-18"
+        }
+      ]
+    },
     "3363": {
       "name": "上詮",
       "industry": "通信網路",
@@ -8584,6 +9664,50 @@
         }
       ]
     },
+    "3379": {
+      "name": "彬台",
+      "industry": "電機機械",
+      "chain": "中游・食品包裝設備工程",
+      "capital": 3.8,
+      "oneLine": "食品飲料產線設備與整廠工程商，並跨入環保與電子材料自動化。",
+      "segments": [
+        {
+          "name": "食品加工相關設備, 原材料與",
+          "pct": 73.0
+        },
+        {
+          "name": "食品飲料廠整廠工程及套裝工",
+          "pct": 25.9
+        },
+        {
+          "name": "勞務",
+          "pct": 1.1
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "遞延訂單",
+          "text": "部分工程案延到 2027 年第一季，累計接單 5.82 億元。"
+        },
+        {
+          "title": "東南亞擴線",
+          "text": "印尼、泰國老客戶大修與擴建案，2027 年預期增加。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3379.djhtm"
+        },
+        {
+          "title": "富果：彬台法說",
+          "date": "2026-12-21",
+          "url": "https://blog.fugle.tw/post/earnings-call-3379-2026-12-21"
+        }
+      ]
+    },
     "3380": {
       "name": "明泰",
       "industry": "通信網路",
@@ -8625,6 +9749,42 @@
           "title": "富果研究：明泰法說會",
           "date": "2026-11-26",
           "url": "https://blog.fugle.tw/post/earnings-call-3380-2026-11-26"
+        }
+      ]
+    },
+    "3388": {
+      "name": "崇越電",
+      "industry": "電子零組件",
+      "chain": "中游・矽利光材料通路",
+      "capital": 8.55,
+      "oneLine": "電子與工業材料代理商，以矽利光為主，供應電子、車用、醫療與化妝品客戶。",
+      "segments": [
+        {
+          "name": "矽利光相關產品,抗靜電劑,化",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "機器人與車用",
+          "text": "人形機器人與自動駕駛輔助系統材料，公司視為下一波動能。"
+        },
+        {
+          "title": "高頻材料",
+          "text": "低損耗材料毛利高，放量時間要看客戶認證。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3388.djhtm"
+        },
+        {
+          "title": "富果：崇越電法說",
+          "date": "2026-11-24",
+          "url": "https://blog.fugle.tw/post/earnings-call-3388-2026-11-24"
         }
       ]
     },
@@ -8957,6 +10117,82 @@
         }
       ]
     },
+    "3479": {
+      "name": "安勤",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦",
+      "capital": 7.31,
+      "oneLine": "工業電腦代工設計廠，專注醫療、零售、博弈與工業應用。",
+      "segments": [
+        {
+          "name": "工業電腦(IPC)",
+          "pct": 46.3
+        },
+        {
+          "name": "嵌入式電腦",
+          "pct": 44.1
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "2027 年成長",
+          "text": "多項大型專案發酵，公司目標維持雙位數成長。"
+        },
+        {
+          "title": "下半年動能",
+          "text": "公司目標 2026 下半年營收較上半年成長 20%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3479.djhtm"
+        },
+        {
+          "title": "富果：安勤法說",
+          "date": "2026-08-19",
+          "url": "https://blog.fugle.tw/post/earnings-call-3479-2026-08-19"
+        }
+      ]
+    },
+    "3481": {
+      "name": "群創",
+      "industry": "光電",
+      "chain": "上游・面板／先進封裝",
+      "capital": 798.92,
+      "oneLine": "面板大廠，並發展車用智慧座艙與面板級封裝。",
+      "segments": [
+        {
+          "name": "薄膜電晶體液晶顯示器(TFT-LC)",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "面板級封裝",
+          "text": "公司對 Chip-First 封裝 2027 年展望非常正面。"
+        },
+        {
+          "title": "非顯示業務",
+          "text": "與商用顯示合計占上半年營收 55%，毛利率達雙位數。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3481.djhtm"
+        },
+        {
+          "title": "富果：群創法說",
+          "date": "2026-08-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-3481-2026-08-18"
+        }
+      ]
+    },
     "3483": {
       "name": "力致",
       "industry": "電腦及週邊設備",
@@ -9110,6 +10346,46 @@
           "title": "富果研究：陽程法說會",
           "date": "2026-12-18",
           "url": "https://blog.fugle.tw/post/earnings-call-3498-2026-12-18"
+        }
+      ]
+    },
+    "3501": {
+      "name": "維熹",
+      "industry": "電子零組件",
+      "chain": "中游・電源線／連接器",
+      "capital": 11.83,
+      "oneLine": "電源線與線束廠，供應家電、伺服器與醫療設備。",
+      "segments": [
+        {
+          "name": "資訊及電機電器類電源線組",
+          "pct": 93.2
+        },
+        {
+          "name": "插座, 插頭, 轉接頭, 組合類",
+          "pct": 5.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "資料中心大電流線",
+          "text": "公司預期 2027 年有機會放量。"
+        },
+        {
+          "title": "低軌衛星",
+          "text": "越南廠啟用後客戶回流，帶動地面設備出貨。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3501.djhtm"
+        },
+        {
+          "title": "富果：維熹法說",
+          "date": "2026-12-08",
+          "url": "https://blog.fugle.tw/post/earnings-call-3501-2026-12-08"
         }
       ]
     },
@@ -9697,6 +10973,42 @@
         }
       ]
     },
+    "3577": {
+      "name": "泓格",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業自動化控制",
+      "capital": 6.4,
+      "oneLine": "工業資料擷取與控制設備廠，產品有遠端控制器、I/O 模組與工控介面卡，另有醫療級 TPU 材料。",
+      "segments": [
+        {
+          "name": "遠端控制器,工控介面卡,其他",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 與節能需求",
+          "text": "公司看好 AI 應用與企業永續帶動工業自動化設備需求。"
+        },
+        {
+          "title": "醫療級 TPU",
+          "text": "由材料走向半成品與成品，認證期較長、貢獻較慢。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3577.djhtm"
+        },
+        {
+          "title": "富果：泓格法說",
+          "date": "2026-05-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-3577-2026-05-26"
+        }
+      ]
+    },
     "3581": {
       "name": "博磊",
       "industry": "半導體",
@@ -10018,6 +11330,50 @@
           "title": "富果：達邁法說",
           "date": "2026-11-06",
           "url": "https://blog.fugle.tw/post/earnings-call-3645-2026-11-06"
+        }
+      ]
+    },
+    "3652": {
+      "name": "精聯",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・自動辨識設備",
+      "capital": 7.51,
+      "oneLine": "條碼與資料收集設備廠，自有品牌 unitech，也做強固型筆電與平板。",
+      "segments": [
+        {
+          "name": "軍工筆記型電腦",
+          "pct": 41.9
+        },
+        {
+          "name": "條碼印表機,碳帶及耗材",
+          "pct": 21.9
+        },
+        {
+          "name": "條碼掃描器",
+          "pct": 12.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "智慧自動化",
+          "text": "接單良好，訂單能見度到 2026 年底。"
+        },
+        {
+          "title": "電子標籤與新市場",
+          "text": "零售業導入電子標籤，墨西哥、越南、印度開始貢獻。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3652.djhtm"
+        },
+        {
+          "title": "富果：精聯法說",
+          "date": "2026-05-25",
+          "url": "https://blog.fugle.tw/post/earnings-call-3652-2026-05-25"
         }
       ]
     },
@@ -10389,6 +11745,46 @@
         }
       ]
     },
+    "3701": {
+      "name": "大眾控",
+      "industry": "電腦及週邊設備",
+      "chain": "控股・光通訊製造／能源",
+      "capital": 23.67,
+      "oneLine": "控股集團，旗下三希科技做光通訊與精密電子製造，並有太陽能與智慧樓控。",
+      "segments": [
+        {
+          "name": "太陽能發電系統",
+          "pct": 63.0
+        },
+        {
+          "name": "智慧樓控系統建置",
+          "pct": 16.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "光通訊製造",
+          "text": "2027 年重點是擴產與導入新產品。"
+        },
+        {
+          "title": "海外分工",
+          "text": "以台灣、中國、馬來西亞與新加坡四地加速量產交付。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3701.djhtm"
+        },
+        {
+          "title": "富果：大眾控法說",
+          "date": "2026-11-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-3701-2026-11-12"
+        }
+      ]
+    },
     "3704": {
       "name": "合勤控",
       "industry": "通信網路",
@@ -10466,6 +11862,46 @@
           "title": "富果：漢磊法說",
           "date": "2026-10-07",
           "url": "https://blog.fugle.tw/post/earnings-call-3707-2026-10-07"
+        }
+      ]
+    },
+    "3710": {
+      "name": "連展投控",
+      "industry": "電子零組件",
+      "chain": "控股・連接器／光通訊",
+      "capital": 17.71,
+      "oneLine": "連接器與線束、光通訊元件的控股集團，旗下有連展科技與連訊通信。",
+      "segments": [
+        {
+          "name": "電腦產品",
+          "pct": 28.5
+        },
+        {
+          "name": "通訊產品",
+          "pct": 26.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "低軌衛星",
+          "text": "2026 年第四季起貢獻，2027 年占連展科技營收可望近五成。"
+        },
+        {
+          "title": "矽光子與高速光模組",
+          "text": "連訊的 CPO 與 1.6T 產品預計 2027 年量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3710.djhtm"
+        },
+        {
+          "title": "富果：連展投控法說",
+          "date": "2026-09-29",
+          "url": "https://blog.fugle.tw/post/earnings-call-3710-2026-09-29"
         }
       ]
     },
@@ -10637,6 +12073,50 @@
         }
       ]
     },
+    "3718": {
+      "name": "中光電投控",
+      "industry": "光電",
+      "chain": "控股・投影機／背光模組",
+      "capital": 39.1,
+      "oneLine": "中光電集團控股公司，做投影機、背光模組與車載顯示，並發展無人機。",
+      "segments": [
+        {
+          "name": "節能產品",
+          "pct": 54.0
+        },
+        {
+          "name": "影像產品",
+          "pct": 16.0
+        },
+        {
+          "name": "Optoma 投影機品牌",
+          "pct": 11.0
+        }
+      ],
+      "segmentsPeriod": "2026 年第三季",
+      "highlights": [
+        {
+          "title": "車載內裝投影",
+          "text": "公司預估 2027 年需求成長 60% 至 70%。"
+        },
+        {
+          "title": "物流車投影",
+          "text": "下一代產品預計 2027 下半年量產。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本）",
+          "date": "2026-12-22",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3718.djhtm"
+        },
+        {
+          "title": "富果：中光電投控法說",
+          "date": "2026-10-28",
+          "url": "https://blog.fugle.tw/post/earnings-call-3718-2026-10-28"
+        }
+      ]
+    },
     "4303": {
       "name": "信立",
       "industry": "塑膠工",
@@ -10721,6 +12201,182 @@
         }
       ]
     },
+    "4510": {
+      "name": "高鋒",
+      "industry": "電機機械",
+      "chain": "上游・工具機",
+      "capital": 10.9,
+      "oneLine": "龍門與立式切削中心機廠，近年入主歐洲高階品牌 AXILE 的通路。",
+      "segments": [
+        {
+          "name": "龍門切削中心機",
+          "pct": 43.9
+        },
+        {
+          "name": "立式切削中心機",
+          "pct": 38.4
+        },
+        {
+          "name": "車床",
+          "pct": 3.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "半導體設備組裝",
+          "text": "與和大合作成立和大芯科技，切入 CoWoS 檢測設備組裝，仍待客戶認證。"
+        },
+        {
+          "title": "歐洲通路",
+          "text": "2025 年歐洲占營收提升到 22%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4510.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：高鋒法說會 AI 整理",
+          "date": "2026-12-22",
+          "url": "https://poorstock.com/earningcall/4510"
+        }
+      ]
+    },
+    "4513": {
+      "name": "福裕",
+      "industry": "電機機械",
+      "chain": "上游・工具機",
+      "capital": 14.38,
+      "oneLine": "磨床、車床與銑床製造商，自有品牌 CHEVALIER，另有不動產開發。",
+      "segments": [
+        {
+          "name": "磨床",
+          "pct": 45.8
+        },
+        {
+          "name": "CNC磨床",
+          "pct": 21.1
+        },
+        {
+          "name": "CNC綜合加工機",
+          "pct": 8.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "接單回溫",
+          "text": "2026 下半年明顯好轉，10 月接單達 1 億元，公司預期 2027 年第一季優於去年同期。"
+        },
+        {
+          "title": "歐洲與中國",
+          "text": "下半年兩地市場同步轉佳。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4513.djhtm"
+        },
+        {
+          "title": "富果：福裕法說",
+          "date": "2026-11-25",
+          "url": "https://blog.fugle.tw/post/earnings-call-4513-2026-11-25"
+        }
+      ]
+    },
+    "4523": {
+      "name": "永彰",
+      "industry": "電機機械",
+      "chain": "中游・電力設備／機電工程",
+      "capital": 6.49,
+      "oneLine": "電力設備、熱管理與智慧生活產品廠，並跨入機電工程。",
+      "segments": [
+        {
+          "name": "能源科技",
+          "pct": 53.5
+        },
+        {
+          "name": "熱管理",
+          "pct": 27.6
+        },
+        {
+          "name": "智慧生活",
+          "pct": 10.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "機電工程",
+          "text": "在建合約 23 億元，公司預期成為營收與毛利的重要支柱。"
+        },
+        {
+          "title": "電網與 AI 基建",
+          "text": "強韌電網計畫與 AI 設施帶動電力設備需求。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4523.djhtm"
+        },
+        {
+          "title": "富果：永彰法說",
+          "date": "2026-11-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-4523-2026-11-26"
+        }
+      ]
+    },
+    "4526": {
+      "name": "東台",
+      "industry": "電機機械",
+      "chain": "上游・工具機／PCB 鑽孔機",
+      "capital": 25.48,
+      "oneLine": "工具機大廠，做綜合加工機、車床與 PCB 鑽孔機，子公司亞太菁英做航太加工。",
+      "segments": [
+        {
+          "name": "綜合加工中心機",
+          "pct": 51.4
+        },
+        {
+          "name": "電腦數值控制車床",
+          "pct": 17.6
+        },
+        {
+          "name": "維修及整修",
+          "pct": 14.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "高階 CCD 鑽孔機",
+          "text": "在手訂單 67 億元創新高，載板廠擴產帶動 2027 年加速交付。"
+        },
+        {
+          "title": "航太擴產",
+          "text": "亞太菁英目標年產能擴增 90%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4526.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：東台法說會 AI 整理",
+          "date": "2026-12-18",
+          "url": "https://poorstock.com/earningcall/4526"
+        }
+      ]
+    },
     "4529": {
       "name": "淳紳",
       "industry": "其他",
@@ -10758,6 +12414,50 @@
           "title": "富果：淳紳法說",
           "date": "2026-07-06",
           "url": "https://blog.fugle.tw/post/earnings-call-4529-2026-07-06"
+        }
+      ]
+    },
+    "4534": {
+      "name": "慶騰",
+      "industry": "電機機械",
+      "chain": "上游・粉末冶金零件",
+      "capital": 6.88,
+      "oneLine": "粉末冶金零件廠，供應電動工具與汽車零件，擅長行星式減速機構。",
+      "segments": [
+        {
+          "name": "電動工具配件",
+          "pct": 49.0
+        },
+        {
+          "name": "汽機車",
+          "pct": 19.8
+        },
+        {
+          "name": "工業機械設備",
+          "pct": 8.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "機器人零件",
+          "text": "預計 2026 下半年起為重要客戶量產出貨。"
+        },
+        {
+          "title": "醫療與散熱",
+          "text": "醫療已穩定出貨，散熱零件與國際大廠開發打樣中。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4534.djhtm"
+        },
+        {
+          "title": "富果：慶騰法說",
+          "date": "2026-08-05",
+          "url": "https://blog.fugle.tw/post/earnings-call-4534-2026-08-05"
         }
       ]
     },
@@ -10930,6 +12630,130 @@
           "title": "富果研究：氣立法說會",
           "date": "2026-08-12",
           "url": "https://blog.fugle.tw/post/earnings-call-4555-2026-08-12"
+        }
+      ]
+    },
+    "4562": {
+      "name": "穎漢",
+      "industry": "電機機械",
+      "chain": "上游・彎管機設備",
+      "capital": 8.75,
+      "oneLine": "彎管機設備商，自有品牌 YLM，應用於汽機車、家具與航太。",
+      "segments": [
+        {
+          "name": "全自動整廠設備",
+          "pct": 67.1
+        },
+        {
+          "name": "工具機",
+          "pct": 5.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "自動化整合",
+          "text": "推動自動化工作站、戰情中心與遠端服務，目標改善獲利。"
+        },
+        {
+          "title": "印度與雷射切割",
+          "text": "供應鏈重組帶來設備需求，前三季仍虧損但已收斂。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4562.djhtm"
+        },
+        {
+          "title": "富果：穎漢法說",
+          "date": "2026-11-25",
+          "url": "https://blog.fugle.tw/post/earnings-call-4562-2026-11-25"
+        }
+      ]
+    },
+    "4563": {
+      "name": "百德",
+      "industry": "電機機械",
+      "chain": "上游・工具機",
+      "capital": 5.5,
+      "oneLine": "金屬切削、雷射與放電加工機廠，應用於航太、能源、半導體與醫療。",
+      "segments": [
+        {
+          "name": "綜合加工機",
+          "pct": 35.5
+        },
+        {
+          "name": "航太加工機",
+          "pct": 26.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "能源長單",
+          "text": "奇異電力 8 年長單已開始備料，加上燃料電池設備，2027 年能源占比拉高。"
+        },
+        {
+          "title": "毛利率回升",
+          "text": "中國新廠上軌道後，公司預期 2027 年回到約 32%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4563.djhtm"
+        },
+        {
+          "title": "富果：百德法說",
+          "date": "2026-12-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-4563-2026-12-18"
+        }
+      ]
+    },
+    "4566": {
+      "name": "時碩工業",
+      "industry": "電機機械",
+      "chain": "上游・精密金屬零件",
+      "capital": 11.04,
+      "oneLine": "精密金屬加工廠，產品用在汽車、工業與航太。",
+      "segments": [
+        {
+          "name": "汽車零件",
+          "pct": 48.9
+        },
+        {
+          "name": "工業應用",
+          "pct": 33.2
+        },
+        {
+          "name": "航太零組件",
+          "pct": 17.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 液冷",
+          "text": "訂單自 2026 年第三季起放量，公司視每月營收 5 億元以上為新常態。"
+        },
+        {
+          "title": "泰國新廠",
+          "text": "新產能支撐後續成長，並布局人形機器人與航太。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4566.djhtm"
+        },
+        {
+          "title": "富果：時碩工業法說",
+          "date": "2026-07-20",
+          "url": "https://blog.fugle.tw/post/earnings-call-4566-2026-07-20"
         }
       ]
     },
@@ -11303,6 +13127,50 @@
         }
       ]
     },
+    "4905": {
+      "name": "台聯電",
+      "industry": "通信網路",
+      "chain": "控股・醫療包材／特用化學",
+      "capital": 2.93,
+      "oneLine": "由寬頻設備轉型控股，主力是醫療無菌包材與特用化學品。",
+      "segments": [
+        {
+          "name": "醫療器材",
+          "pct": 75.0
+        },
+        {
+          "name": "特用化學品",
+          "pct": 16.0
+        },
+        {
+          "name": "寬頻設備",
+          "pct": 7.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "醫療包材擴產",
+          "text": "新產能預計 2026 年底前完工投產。"
+        },
+        {
+          "title": "特用化學",
+          "text": "同步擴廠，並與客戶共同開發新品。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4905.djhtm"
+        },
+        {
+          "title": "富果：台聯電法說",
+          "date": "2026-09-01",
+          "url": "https://blog.fugle.tw/post/earnings-call-4905-2026-09-01"
+        }
+      ]
+    },
     "4906": {
       "name": "正文",
       "industry": "通信網路",
@@ -11433,6 +13301,50 @@
           "title": "富果：新復興法說",
           "date": "2026-12-18",
           "url": "https://blog.fugle.tw/post/earnings-call-4909-2026-12-18"
+        }
+      ]
+    },
+    "4912": {
+      "name": "聯德控股-KY",
+      "industry": "電子零組件",
+      "chain": "中游・金屬沖壓件",
+      "capital": 6.7,
+      "oneLine": "精密金屬沖壓廠，做汽車、電子與互聯健身器材零件。",
+      "segments": [
+        {
+          "name": "汽車零件",
+          "pct": 53.9
+        },
+        {
+          "name": "電子零組件",
+          "pct": 38.4
+        },
+        {
+          "name": "互聯健身器材",
+          "pct": 7.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "衛星沖壓件",
+          "text": "SpaceX 相關產能 2026 年 4 月起開出，第二季末逐月拉高。"
+        },
+        {
+          "title": "新能源車",
+          "text": "公司預期 2026 年銷售持續增長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4912.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：聯德控股-KY法說會 AI 整理",
+          "date": "2026-03-30",
+          "url": "https://poorstock.com/earningcall/4912"
         }
       ]
     },
@@ -12244,6 +14156,42 @@
         }
       ]
     },
+    "4974": {
+      "name": "亞泰",
+      "industry": "電子零組件",
+      "chain": "上游・影像感測模組",
+      "capital": 7.25,
+      "oneLine": "接觸式影像感測模組廠，用於掃描器與事務機。",
+      "segments": [
+        {
+          "name": "影像感測器模組",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "工業檢測模組",
+          "text": "與國際大廠合作開發自動光學檢測用模組。"
+        },
+        {
+          "title": "條碼感測器",
+          "text": "拓展條碼感測封裝，並運用深圳與緬甸兩廠。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_4974.djhtm"
+        },
+        {
+          "title": "富果：亞泰法說",
+          "date": "2026-08-11",
+          "url": "https://blog.fugle.tw/post/earnings-call-4974-2026-08-11"
+        }
+      ]
+    },
     "4977": {
       "name": "眾達-KY",
       "industry": "通信網路",
@@ -12659,6 +14607,90 @@
         }
       ]
     },
+    "5243": {
+      "name": "乙盛-KY",
+      "industry": "光電",
+      "chain": "中游・機構件",
+      "capital": 16.85,
+      "oneLine": "金屬與塑膠機構件廠，供應汽車、網通、新能源與消費電子。",
+      "segments": [
+        {
+          "name": "汽車機構件",
+          "pct": 58.0
+        },
+        {
+          "name": "網通機構件",
+          "pct": 22.5
+        },
+        {
+          "name": "消費電子機構件",
+          "pct": 14.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "新能源",
+          "text": "儲能櫃等產品是 2027 年成長幅度最大的類別。"
+        },
+        {
+          "title": "伺服器與低軌衛星",
+          "text": "需求強勁，公司預期 2027 年整體營收雙位數成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5243.djhtm"
+        },
+        {
+          "title": "富果：乙盛-KY法說",
+          "date": "2026-11-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-5243-2026-11-17"
+        }
+      ]
+    },
+    "5244": {
+      "name": "弘凱",
+      "industry": "光電",
+      "chain": "中游・光電元件封裝",
+      "capital": 6.82,
+      "oneLine": "光電半導體封裝廠，主攻車用與智慧感測。",
+      "segments": [
+        {
+          "name": "智能感測",
+          "pct": 51.9
+        },
+        {
+          "name": "汽車應用產品",
+          "pct": 45.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "車用產品",
+          "text": "新晶圓產能 2027 年第二季前後到位，是 2027 年主要成長引擎。"
+        },
+        {
+          "title": "機器人與紅外線感測",
+          "text": "相關布局預計 2027 年底後貢獻營收。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5244.djhtm"
+        },
+        {
+          "title": "富果：弘凱法說",
+          "date": "2026-11-24",
+          "url": "https://blog.fugle.tw/post/earnings-call-5244-2026-11-24"
+        }
+      ]
+    },
     "5269": {
       "name": "祥碩",
       "industry": "半導體",
@@ -12820,6 +14852,50 @@
           "title": "富果：界霖法說",
           "date": "2026-11-24",
           "url": "https://blog.fugle.tw/post/earnings-call-5285-2026-11-24"
+        }
+      ]
+    },
+    "5289": {
+      "name": "宜鼎",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業級記憶體／儲存",
+      "capital": 9.83,
+      "oneLine": "工業級記憶體模組與儲存裝置大廠，並延伸到邊緣 AI 運算方案。",
+      "segments": [
+        {
+          "name": "工業用動態隨機記憶體模組",
+          "pct": 55.2
+        },
+        {
+          "name": "工業用嵌入式儲存裝置",
+          "pct": 37.2
+        },
+        {
+          "name": "AI邊緣運算解決方案",
+          "pct": 5.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "記憶體漲價",
+          "text": "公司預期工控與 AI 用 DRAM、儲存產品價格漲勢延續到 2027 年底。"
+        },
+        {
+          "title": "AI 系統產品",
+          "text": "公司預期系統類產品成長加速，軟體協助邊緣 AI 落地。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5289.djhtm"
+        },
+        {
+          "title": "富果：宜鼎法說",
+          "date": "2026-08-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-5289-2026-08-27"
         }
       ]
     },
@@ -13267,6 +15343,50 @@
         }
       ]
     },
+    "5392": {
+      "name": "能率",
+      "industry": "光電",
+      "chain": "中游・汽車塑膠件／電子製造",
+      "capital": 18.01,
+      "oneLine": "控股型製造集團，做汽車塑膠零件、電動工具與 AI、機器人零件，也經營電子通路。",
+      "segments": [
+        {
+          "name": "電子產品製造及通路",
+          "pct": 39.6
+        },
+        {
+          "name": "精密塑膠零件",
+          "pct": 38.7
+        },
+        {
+          "name": "電動工具及粉末冶金",
+          "pct": 20.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "毛利率改善",
+          "text": "公司預期 2027 年營收優於 2026 年，毛利率靠工廠自動化與油電車零件提升。"
+        },
+        {
+          "title": "機器人零件",
+          "text": "2026 年占營收不到 5%，公司預期 2027 年出貨持續放量。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5392.djhtm"
+        },
+        {
+          "title": "富果：能率法說",
+          "date": "2026-12-16",
+          "url": "https://blog.fugle.tw/post/earnings-call-5392-2026-12-16"
+        }
+      ]
+    },
     "5403": {
       "name": "中菲",
       "industry": "資訊服務",
@@ -13424,6 +15544,50 @@
           "title": "StockFeel：高技 2026 Q3 法說會",
           "date": "2026-12-15",
           "url": "https://www.stockfeel.com.tw/%E9%AB%98%E6%8A%80-5439-2026q3-%E6%B3%95%E8%AA%AA%E6%9C%83/"
+        }
+      ]
+    },
+    "5443": {
+      "name": "均豪",
+      "industry": "光電",
+      "chain": "上游・半導體檢測／研磨設備",
+      "capital": 16.47,
+      "oneLine": "做檢測、量測與研磨拋光設備，供應先進封裝、晶圓再生與面板製程。",
+      "segments": [
+        {
+          "name": "半導體製程設備",
+          "pct": 78.8
+        },
+        {
+          "name": "顯示器製程設備",
+          "pct": 10.2
+        },
+        {
+          "name": "智能自動化設備",
+          "pct": 0.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "先進封裝",
+          "text": "占 2026 下半年在手訂單 68%，受 CoWoS 擴產帶動。"
+        },
+        {
+          "title": "電源管理晶片設備",
+          "text": "占在手訂單 12%，公司列為第二成長引擎。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5443.djhtm"
+        },
+        {
+          "title": "富果：均豪法說",
+          "date": "2026-08-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-5443-2026-08-12"
         }
       ]
     },
@@ -13799,6 +15963,50 @@
         }
       ]
     },
+    "5493": {
+      "name": "三聯",
+      "industry": "其他電子",
+      "chain": "中游・半導體化學品通路／監測",
+      "capital": 4.37,
+      "oneLine": "半導體製程化學品供應商，並做地震防災與自動化監測系統。",
+      "segments": [
+        {
+          "name": "商品銷售",
+          "pct": 96.3
+        },
+        {
+          "name": "工程",
+          "pct": 1.1
+        },
+        {
+          "name": "系統整合",
+          "pct": 1.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "先進製程用料",
+          "text": "3 奈米放量、2 奈米量產，帶動電子材料營收與獲利。"
+        },
+        {
+          "title": "自動化監測",
+          "text": "整合 Sara 技術，拓展全球地震防災與廠房監測市場。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5493.djhtm"
+        },
+        {
+          "title": "富果：三聯法說",
+          "date": "2026-09-02",
+          "url": "https://blog.fugle.tw/post/earnings-call-5493-2026-09-02"
+        }
+      ]
+    },
     "5498": {
       "name": "凱崴",
       "industry": "電子零組件",
@@ -13836,6 +16044,50 @@
           "title": "富果：凱崴法說",
           "date": "2026-08-20",
           "url": "https://blog.fugle.tw/post/earnings-call-5498-2026-08-20"
+        }
+      ]
+    },
+    "5536": {
+      "name": "聖暉*",
+      "industry": "其他電子",
+      "chain": "下游・無塵室與機電工程",
+      "capital": 6.2,
+      "oneLine": "無塵室與機電整合統包工程商，專注半導體，也做水氣化供應工程。",
+      "segments": [
+        {
+          "name": "無塵室機電整合工程",
+          "pct": 70.8
+        },
+        {
+          "name": "水氣化供應整合工程",
+          "pct": 20.4
+        },
+        {
+          "name": "民生產業機電整合工程",
+          "pct": 4.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "北美專案",
+          "text": "德州案 2026 下半年起認列，鳳凰城案預計 2027 上半年貢獻。"
+        },
+        {
+          "title": "半導體需求",
+          "text": "占在建訂單 57%，台灣占 69%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5536.djhtm"
+        },
+        {
+          "title": "富果：聖暉*法說",
+          "date": "2026-05-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-5536-2026-05-26"
         }
       ]
     },
@@ -14515,6 +16767,46 @@
         }
       ]
     },
+    "6111": {
+      "name": "光聚晶電",
+      "industry": "文化創意",
+      "chain": "控股・半導體／能源／數位內容",
+      "capital": 10.85,
+      "oneLine": "多元控股公司，旗下有台灣光罩、揚智與光環等，也做重電與遊戲。",
+      "segments": [
+        {
+          "name": "商品銷售",
+          "pct": 94.5
+        },
+        {
+          "name": "勞務",
+          "pct": 5.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "半導體整合",
+          "text": "建立光罩、IC 設計到通路的產業鏈，占前三季營收 56%。"
+        },
+        {
+          "title": "重電與電網",
+          "text": "由設備延伸到配電工程與 AI 電力建設。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6111.djhtm"
+        },
+        {
+          "title": "富果：光聚晶電法說",
+          "date": "2026-11-16",
+          "url": "https://blog.fugle.tw/post/earnings-call-6111-2026-11-16"
+        }
+      ]
+    },
     "6112": {
       "name": "邁達特",
       "industry": "資訊服務",
@@ -14803,6 +17095,50 @@
         }
       ]
     },
+    "6134": {
+      "name": "萬旭",
+      "industry": "電子零組件",
+      "chain": "中游・線束／同軸電纜",
+      "capital": 8.19,
+      "oneLine": "萬泰集團旗下線束廠，做儲能、車用與航太工控線組。",
+      "segments": [
+        {
+          "name": "儲能工控",
+          "pct": 43.2
+        },
+        {
+          "name": "車用電子產品",
+          "pct": 27.9
+        },
+        {
+          "name": "視訊安控",
+          "pct": 9.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "儲能線材",
+          "text": "占第一季營收 47%，AI 與能源轉型帶動需求。"
+        },
+        {
+          "title": "低軌衛星",
+          "text": "美國新據點協助開拓航太國防客戶。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6134.djhtm"
+        },
+        {
+          "title": "富果：萬旭法說",
+          "date": "2026-05-28",
+          "url": "https://blog.fugle.tw/post/earnings-call-6134-2026-05-28"
+        }
+      ]
+    },
     "6138": {
       "name": "茂達",
       "industry": "半導體",
@@ -14927,6 +17263,50 @@
         }
       ]
     },
+    "6146": {
+      "name": "耕興",
+      "industry": "其他電子",
+      "chain": "中游・檢測認證",
+      "capital": 10.19,
+      "oneLine": "無線通訊、電磁相容與資安的檢測認證服務商。",
+      "segments": [
+        {
+          "name": "測試報告",
+          "pct": 86.5
+        },
+        {
+          "name": "零件",
+          "pct": 12.2
+        },
+        {
+          "name": "安規",
+          "pct": 1.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "美國法規轉單",
+          "text": "FCC 新規帶來轉單，公司預期 2027 年起營收顯著成長。"
+        },
+        {
+          "title": "AI 終端與衛星",
+          "text": "實體 AI、衛星通訊與歐盟資安法規帶來新檢測需求。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6146.djhtm"
+        },
+        {
+          "title": "富果：耕興法說",
+          "date": "2026-05-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-6146-2026-05-26"
+        }
+      ]
+    },
     "6147": {
       "name": "頎邦",
       "industry": "半導體",
@@ -15004,6 +17384,42 @@
           "title": "富果：驊宏資法說",
           "date": "2026-12-04",
           "url": "https://blog.fugle.tw/post/earnings-call-6148-2026-12-04"
+        }
+      ]
+    },
+    "6152": {
+      "name": "百一",
+      "industry": "通信網路",
+      "chain": "中游・機上盒／寬頻設備",
+      "capital": 16.77,
+      "oneLine": "數位機上盒與寬頻閘道器廠。",
+      "segments": [
+        {
+          "name": "數位通訊產品",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "寬頻閘道器",
+          "text": "取得國內與歐洲電信商訂單，2025 年開始出貨（2025 年 6 月法說）。"
+        },
+        {
+          "title": "AI 機上盒",
+          "text": "與晶錡合作開發邊緣運算裝置，當時在客戶端驗證。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6152.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：百一法說會 AI 整理",
+          "date": "2025-06-27",
+          "url": "https://poorstock.com/earningcall/6152"
         }
       ]
     },
@@ -15132,6 +17548,50 @@
           "title": "富果：松上法說",
           "date": "2026-08-05",
           "url": "https://blog.fugle.tw/post/earnings-call-6156-2026-08-05"
+        }
+      ]
+    },
+    "6160": {
+      "name": "欣技",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・自動辨識設備",
+      "capital": 7.95,
+      "oneLine": "工業行動電腦與條碼掃描器廠，也提供管理軟體。",
+      "segments": [
+        {
+          "name": "掌上型工業電腦",
+          "pct": 69.4
+        },
+        {
+          "name": "手持式自動辨識掃描器",
+          "pct": 6.8
+        },
+        {
+          "name": "POS系列觸控式行動電腦",
+          "pct": 3.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "新產品線",
+          "text": "高中低階新機到位，公司預期 2027 年營收恢復成長。"
+        },
+        {
+          "title": "軟體與服務",
+          "text": "占營收由 3% 至 5% 拉高到倍數，目標 2027 年損益兩平。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6160.djhtm"
+        },
+        {
+          "title": "富果：欣技法說",
+          "date": "2026-12-08",
+          "url": "https://blog.fugle.tw/post/earnings-call-6160-2026-12-08"
         }
       ]
     },
@@ -15424,6 +17884,46 @@
           "title": "富果：關貿法說",
           "date": "2026-08-11",
           "url": "https://blog.fugle.tw/post/earnings-call-6183-2026-08-11"
+        }
+      ]
+    },
+    "6188": {
+      "name": "廣明",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・儲存裝置代工／機器人",
+      "capital": 27.84,
+      "oneLine": "代工硬碟、固態硬碟與外接擴充產品，並有自有品牌協作型機器人。",
+      "segments": [
+        {
+          "name": "儲存裝置,消費性商品及自動",
+          "pct": 97.6
+        },
+        {
+          "name": "勞務",
+          "pct": 2.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "協作型機器人",
+          "text": "子公司達明機器人占營收 22%，並籌設馬來西亞新廠。"
+        },
+        {
+          "title": "記憶體供應",
+          "text": "公司看法保守，營運受記憶體緊俏影響，可能延續到 2027 年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6188.djhtm"
+        },
+        {
+          "title": "富果：廣明法說",
+          "date": "2026-04-30",
+          "url": "https://blog.fugle.tw/post/earnings-call-6188-2026-04-30"
         }
       ]
     },
@@ -16205,6 +18705,46 @@
           "title": "散戶鬥嘴鼓：旺玖法說會 AI 整理",
           "date": "2026-11-30",
           "url": "https://poorstock.com/earningcall/6233"
+        }
+      ]
+    },
+    "6234": {
+      "name": "高僑",
+      "industry": "光電",
+      "chain": "上游・PCB 鑽頭／自動化設備",
+      "capital": 10.04,
+      "oneLine": "生產 PCB 用微型鑽頭，並做自動化搬運與倉儲設備。",
+      "segments": [
+        {
+          "name": "微型鑽頭",
+          "pct": 59.7
+        },
+        {
+          "name": "自動化設備",
+          "pct": 40.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "微型鑽頭",
+          "text": "產能持續擴張，公司預期 2027 年營收成長三成以上。"
+        },
+        {
+          "title": "國防工業",
+          "text": "國防預算通過後，公司預期 2027 年設備業務增加。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6234.djhtm"
+        },
+        {
+          "title": "富果：高僑法說",
+          "date": "2026-11-30",
+          "url": "https://blog.fugle.tw/post/earnings-call-6234-2026-11-30"
         }
       ]
     },
@@ -17000,6 +19540,50 @@
         }
       ]
     },
+    "6414": {
+      "name": "樺漢",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦／系統整合",
+      "capital": 15.13,
+      "oneLine": "全球工業電腦大廠，旗下有德國 Kontron，涵蓋工業物聯網、廠務工程與智慧軟體。",
+      "segments": [
+        {
+          "name": "工業物聯網",
+          "pct": 48.1
+        },
+        {
+          "name": "智慧工廠與廠物",
+          "pct": 36.2
+        },
+        {
+          "name": "智慧軟體與方案",
+          "pct": 15.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "Physical AI",
+          "text": "AI 邊緣運算需求帶動工控物聯網，占前三季營收 45.7%。"
+        },
+        {
+          "title": "Kontron 2030 目標",
+          "text": "營收由 2026 年的 16 億歐元拉高到 26 億歐元，軟體與方案突破 10 億歐元。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6414.djhtm"
+        },
+        {
+          "title": "富果：樺漢法說",
+          "date": "2026-10-16",
+          "url": "https://blog.fugle.tw/post/earnings-call-6414-2026-10-16"
+        }
+      ]
+    },
     "6415": {
       "name": "矽力*-KY",
       "industry": "半導體",
@@ -17277,6 +19861,50 @@
           "title": "富果：大中法說",
           "date": "2026-11-12",
           "url": "https://blog.fugle.tw/post/earnings-call-6435-2026-11-12"
+        }
+      ]
+    },
+    "6438": {
+      "name": "迅得",
+      "industry": "其他電子",
+      "chain": "上游・自動化搬運設備",
+      "capital": 8.22,
+      "oneLine": "自動化設備廠，供應晶圓廠、先進封裝與載板廠的智慧搬運及倉儲系統。",
+      "segments": [
+        {
+          "name": "載板(印刷電路板)自動化設備",
+          "pct": 55.9
+        },
+        {
+          "name": "晶圓廠(半導體)自動化設備",
+          "pct": 43.6
+        },
+        {
+          "name": "封測(平面顯示器)自動化設備",
+          "pct": 0.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "2 奈米與先進封裝",
+          "text": "第三季接單出貨比 2.76，客戶設備 2027 上半年陸續進駐。"
+        },
+        {
+          "title": "海外市場",
+          "text": "越南、歐美日等地占營收由 4% 升到 13%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6438.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：迅得法說會 AI 整理",
+          "date": "2026-11-23",
+          "url": "https://poorstock.com/earningcall/6438"
         }
       ]
     },
@@ -18313,6 +20941,50 @@
         }
       ]
     },
+    "6570": {
+      "name": "維田",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦",
+      "capital": 3.71,
+      "oneLine": "工業電腦、人機介面與工業顯示器廠，應用於工廠自動化與智慧交通。",
+      "segments": [
+        {
+          "name": "工業電腦(IPC)",
+          "pct": 66.3
+        },
+        {
+          "name": "工業顯示器",
+          "pct": 14.0
+        },
+        {
+          "name": "工業主機",
+          "pct": 12.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "專案能見度",
+          "text": "大型專案訂單已看到 2027 年上半年。"
+        },
+        {
+          "title": "邊緣 AI",
+          "text": "公司視為未來幾年的重要成長動能。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6570.djhtm"
+        },
+        {
+          "title": "富果：維田法說",
+          "date": "2026-09-04",
+          "url": "https://blog.fugle.tw/post/earnings-call-6570-2026-09-04"
+        }
+      ]
+    },
     "6573": {
       "name": "虹揚-KY",
       "industry": "半導體",
@@ -18354,6 +21026,46 @@
           "title": "富果：虹揚-KY法說",
           "date": "2026-11-26",
           "url": "https://blog.fugle.tw/post/earnings-call-6573-2026-11-26"
+        }
+      ]
+    },
+    "6579": {
+      "name": "研揚",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦",
+      "capital": 16.95,
+      "oneLine": "華碩集團旗下工業電腦廠，做單板電腦、嵌入式系統與邊緣 AI 平台。",
+      "segments": [
+        {
+          "name": "單板電腦及週邊裝置",
+          "pct": 49.5
+        },
+        {
+          "name": "工業用系統產品",
+          "pct": 45.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 業務",
+          "text": "AI 占營收 23%，目標提高到 30%。"
+        },
+        {
+          "title": "訂單能見度",
+          "text": "已看到 2027 年第一季，目標上半年挑戰單季營收 40 億元。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6579.djhtm"
+        },
+        {
+          "title": "富果：研揚法說",
+          "date": "2026-11-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-6579-2026-11-17"
         }
       ]
     },
@@ -18525,6 +21237,50 @@
         }
       ]
     },
+    "6609": {
+      "name": "瀧澤科",
+      "industry": "電機機械",
+      "chain": "上游・工具機",
+      "capital": 7.25,
+      "oneLine": "CNC 車床製造商，自有品牌 TAIWAN TAKISAWA，屬日本 Nidec 集團。",
+      "segments": [
+        {
+          "name": "CNC車床",
+          "pct": 82.7
+        },
+        {
+          "name": "OEM車床",
+          "pct": 10.6
+        },
+        {
+          "name": "PCB鑽孔機",
+          "pct": 1.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "亞洲擴產",
+          "text": "中國、東南亞、印度與墨西哥因供應鏈轉移增購設備。"
+        },
+        {
+          "title": "半導體與液冷零件",
+          "text": "先進製程載具與 AI 伺服器水冷零件加工訂單能見度佳。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6609.djhtm"
+        },
+        {
+          "title": "富果：瀧澤科法說",
+          "date": "2026-12-03",
+          "url": "https://blog.fugle.tw/post/earnings-call-6609-2026-12-03"
+        }
+      ]
+    },
     "6640": {
       "name": "均華",
       "industry": "半導體",
@@ -18642,6 +21398,50 @@
           "title": "富果：全宇昕法說",
           "date": "2026-08-21",
           "url": "https://blog.fugle.tw/post/earnings-call-6651-2026-08-21"
+        }
+      ]
+    },
+    "6658": {
+      "name": "聯策",
+      "industry": "其他電子",
+      "chain": "上游・機器視覺／濕製程設備",
+      "capital": 3.64,
+      "oneLine": "供應 PCB、載板與半導體的 AI 視覺檢測及濕製程智慧化方案。",
+      "segments": [
+        {
+          "name": "AI機器視覺設備",
+          "pct": 41.2
+        },
+        {
+          "name": "濕製程智慧化方案",
+          "pct": 29.0
+        },
+        {
+          "name": "印刷電路板表面處理",
+          "pct": 7.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "新應用驗證",
+          "text": "CPO 與玻璃基板設備配合客戶長期驗證中。"
+        },
+        {
+          "title": "翹曲與除泡方案",
+          "text": "與印能合作，驗證成功後可望用於載板市場。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6658.djhtm"
+        },
+        {
+          "title": "富果：聯策法說",
+          "date": "2026-11-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-6658-2026-11-27"
         }
       ]
     },
@@ -18797,6 +21597,46 @@
         }
       ]
     },
+    "6674": {
+      "name": "鋐寶科技",
+      "industry": "通信網路",
+      "chain": "中游・寬頻通訊設備",
+      "capital": 6.82,
+      "oneLine": "寬頻通訊設備廠，做纜線數據機、光纖與 5G 固網接取設備。",
+      "segments": [
+        {
+          "name": "通信網路產品",
+          "pct": 68.6
+        },
+        {
+          "name": "材料及其他",
+          "pct": 31.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "寬頻升級",
+          "text": "公司預期 2026 年起需求逐季回溫，來自 DOCSIS 4.0 與 WiFi 7（2025 年 12 月法說）。"
+        },
+        {
+          "title": "無人載具通訊",
+          "text": "發展無人機通訊與反制系統。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6674.djhtm"
+        },
+        {
+          "title": "富果：鋐寶科技法說",
+          "date": "2025-12-16",
+          "url": "https://blog.fugle.tw/post/earnings-call-6674-2025-12-16"
+        }
+      ]
+    },
     "6679": {
       "name": "鈺太",
       "industry": "半導體",
@@ -18834,6 +21674,46 @@
           "title": "富果：鈺太法說",
           "date": "2026-06-01",
           "url": "https://blog.fugle.tw/post/earnings-call-6679-2026-06-01"
+        }
+      ]
+    },
+    "6680": {
+      "name": "鑫創電子",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・強固型工業電腦",
+      "capital": 2.51,
+      "oneLine": "車載與邊緣 AI 強固型電腦廠，用於嚴苛環境。",
+      "segments": [
+        {
+          "name": "車載電腦",
+          "pct": 90.5
+        },
+        {
+          "name": "嵌入式電腦",
+          "pct": 4.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "國防與交通專案",
+          "text": "軍事國防、工廠自動化與智慧交通的新客戶是主要動能。"
+        },
+        {
+          "title": "邊緣 AI",
+          "text": "公司預期 2027 年營運更好，未來兩三年成長更明顯。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6680.djhtm"
+        },
+        {
+          "title": "富果：鑫創電子法說",
+          "date": "2026-11-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-6680-2026-11-27"
         }
       ]
     },
@@ -19154,6 +22034,50 @@
           "title": "富果：東捷資訊法說",
           "date": "2026-11-16",
           "url": "https://blog.fugle.tw/post/earnings-call-6697-2026-11-16"
+        }
+      ]
+    },
+    "6706": {
+      "name": "惠特",
+      "industry": "光電",
+      "chain": "上游・LED／雷射設備",
+      "capital": 7.85,
+      "oneLine": "LED 檢測與雷射加工設備廠，並跨入半導體與光通訊。",
+      "segments": [
+        {
+          "name": "半導體",
+          "pct": 42.1
+        },
+        {
+          "name": "LED檢測",
+          "pct": 7.4
+        },
+        {
+          "name": "雷射精加工",
+          "pct": 3.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "光通訊與矽光子",
+          "text": "投入相關設備開發（2025 年 11 月法說）。"
+        },
+        {
+          "title": "AI 眼鏡與雷射清潔",
+          "text": "列為新布局方向，並興建新總部。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6706.djhtm"
+        },
+        {
+          "title": "散戶鬥嘴鼓：惠特法說會 AI 整理",
+          "date": "2025-11-25",
+          "url": "https://poorstock.com/earningcall/6706"
         }
       ]
     },
@@ -20838,6 +23762,50 @@
         }
       ]
     },
+    "7709": {
+      "name": "榮田",
+      "industry": "電機機械",
+      "chain": "上游・工具機",
+      "capital": 3.91,
+      "oneLine": "立式車床與車銑複合機廠，加工又大又重的圓形工件。",
+      "segments": [
+        {
+          "name": "電腦數控車銑複合加工機",
+          "pct": 52.4
+        },
+        {
+          "name": "電腦數值控制車床",
+          "pct": 43.5
+        },
+        {
+          "name": "維修及其他",
+          "pct": 4.1
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "軌道交通",
+          "text": "在手訂單約 18 至 19 億元，主要來自印度。"
+        },
+        {
+          "title": "航太",
+          "text": "需求穩定，但控制器交期與船運可能影響認列時間。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_7709.djhtm"
+        },
+        {
+          "title": "富果：榮田法說",
+          "date": "2026-11-24",
+          "url": "https://blog.fugle.tw/post/earnings-call-7709-2026-11-24"
+        }
+      ]
+    },
     "7712": {
       "name": "博盛半導體",
       "industry": "半導體",
@@ -20915,6 +23883,46 @@
           "title": "富果：創泓科技法說",
           "date": "2026-09-02",
           "url": "https://blog.fugle.tw/post/earnings-call-7714-2026-09-02"
+        }
+      ]
+    },
+    "7717": {
+      "name": "萊德光電-KY",
+      "industry": "通信網路",
+      "chain": "上游・光纖被動元件",
+      "capital": 2.48,
+      "oneLine": "總部在美國西雅圖，做衛星雷射通訊與光纖雷射用的光學被動元件。",
+      "segments": [
+        {
+          "name": "光纖及光電應用",
+          "pct": 90.0
+        },
+        {
+          "name": "發光二極體燈管(LED)",
+          "pct": 8.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "低軌衛星雷射通訊",
+          "text": "占第三季營收 57%，公司預期 2027 年優於 2026 年。"
+        },
+        {
+          "title": "泰國新廠",
+          "text": "預計 2027 年第二季試產，分散地緣風險。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_7717.djhtm"
+        },
+        {
+          "title": "富果：萊德光電-KY法說",
+          "date": "2026-11-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-7717-2026-11-18"
         }
       ]
     },
@@ -22146,6 +25154,94 @@
         }
       ]
     },
+    "8048": {
+      "name": "德勝",
+      "industry": "通信網路",
+      "chain": "中游・網通交換器",
+      "capital": 5.94,
+      "oneLine": "光纖交換器與轉換器設計代工廠，供應電信與企業網路。",
+      "segments": [
+        {
+          "name": "光纖交換器(Switch)",
+          "pct": 85.0
+        },
+        {
+          "name": "光纖轉換器(Converter)",
+          "pct": 3.9
+        },
+        {
+          "name": "光纖介面卡",
+          "pct": 2.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "新產品放量",
+          "text": "遠端控制、影音傳輸與邊緣 AI 交換器，預計 2027 年第二到第三季放量。"
+        },
+        {
+          "title": "資安合規產品",
+          "text": "對應歐盟資安法規與美國後量子加密規範。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8048.djhtm"
+        },
+        {
+          "title": "富果：德勝法說",
+          "date": "2026-12-15",
+          "url": "https://blog.fugle.tw/post/earnings-call-8048-2026-12-15"
+        }
+      ]
+    },
+    "8050": {
+      "name": "廣積",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦／網通平台",
+      "capital": 20.52,
+      "oneLine": "強固型工業電腦廠，高階網通與資安設備是主要營收來源。",
+      "segments": [
+        {
+          "name": "高階系統產品",
+          "pct": 82.0
+        },
+        {
+          "name": "單板電腦主機板",
+          "pct": 7.4
+        },
+        {
+          "name": "嵌入式電腦主機板",
+          "pct": 4.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "智慧機器人",
+          "text": "與 AMD 合作，公司預期 2027 年開始貢獻營收。"
+        },
+        {
+          "title": "備料充足",
+          "text": "已備妥到 2027 年上半年的記憶體與 CPU，支應現有訂單。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8050.djhtm"
+        },
+        {
+          "title": "富果：廣積法說",
+          "date": "2026-07-28",
+          "url": "https://blog.fugle.tw/post/earnings-call-8050-2026-07-28"
+        }
+      ]
+    },
     "8054": {
       "name": "安國",
       "industry": "半導體",
@@ -22187,6 +25283,86 @@
           "title": "散戶鬥嘴鼓：安國法說會 AI 整理",
           "date": "2026-12-07",
           "url": "https://poorstock.com/earningcall/8054"
+        }
+      ]
+    },
+    "8069": {
+      "name": "元太",
+      "industry": "光電",
+      "chain": "上游・電子紙顯示",
+      "capital": 115.53,
+      "oneLine": "全球電子紙龍頭，產品用在電子書閱讀器與零售電子標籤。",
+      "segments": [
+        {
+          "name": "消費性電子產品",
+          "pct": 56.4
+        },
+        {
+          "name": "物聯網應用",
+          "pct": 43.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "電子標籤",
+          "text": "全球滲透率仍低，公司預期 2027 年物聯網業務優於 2026 年。"
+        },
+        {
+          "title": "彩色電子紙",
+          "text": "拓展閱讀器內容與零售看板，消費性產品能見度仍不明朗。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8069.djhtm"
+        },
+        {
+          "title": "富果：元太法說",
+          "date": "2026-11-20",
+          "url": "https://blog.fugle.tw/post/earnings-call-8069-2026-11-20"
+        }
+      ]
+    },
+    "8071": {
+      "name": "能率網通",
+      "industry": "電子零組件",
+      "chain": "中游・精密塑膠零組件",
+      "capital": 6.01,
+      "oneLine": "精密塑膠零件製造商，並經營電子產品與通販事業。",
+      "segments": [
+        {
+          "name": "事務機器",
+          "pct": 40.5
+        },
+        {
+          "name": "電子零組件",
+          "pct": 39.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "通販事業",
+          "text": "公司預期 2027 年是成長最快、毛利率最高的事業。"
+        },
+        {
+          "title": "零件製造",
+          "text": "預估 2027 年營收成長 5% 至 10%，蘇州與深圳廠接近雙位數。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8071.djhtm"
+        },
+        {
+          "title": "富果：能率網通法說",
+          "date": "2026-11-27",
+          "url": "https://blog.fugle.tw/post/earnings-call-8071-2026-11-27"
         }
       ]
     },
@@ -22271,6 +25447,50 @@
           "title": "富果：致新法說",
           "date": "2026-08-07",
           "url": "https://blog.fugle.tw/post/earnings-call-8081-2026-08-07"
+        }
+      ]
+    },
+    "8083": {
+      "name": "瑞穎",
+      "industry": "電機機械",
+      "chain": "上游・滾動軸承",
+      "capital": 3.51,
+      "oneLine": "滾動軸承廠，主要用於自動倉儲輸送設備，北美占營收近九成。",
+      "segments": [
+        {
+          "name": "自動倉儲用之軸承",
+          "pct": 74.2
+        },
+        {
+          "name": "車庫門用之軸承",
+          "pct": 12.6
+        },
+        {
+          "name": "手推車用之軸承",
+          "pct": 7.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "自動倉儲軸承",
+          "text": "美國關稅降低，公司預期訂單回升，並送樣歐洲與東南亞客戶。"
+        },
+        {
+          "title": "減速器",
+          "text": "毛利率約七到八成，2026 年出貨目標 12 萬套。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8083.djhtm"
+        },
+        {
+          "title": "工商時報：瑞穎營運展望",
+          "date": "2026-07-29",
+          "url": "https://www.ctee.com.tw/news/20260729700236-439901"
         }
       ]
     },
@@ -22463,6 +25683,50 @@
           "title": "富果：傑霖科技法說",
           "date": "2026-08-20",
           "url": "https://blog.fugle.tw/post/earnings-call-8102-2026-08-20"
+        }
+      ]
+    },
+    "8103": {
+      "name": "瀚荃",
+      "industry": "電子零組件",
+      "chain": "上游・連接器",
+      "capital": 7.84,
+      "oneLine": "連接器與線纜組件廠，用於伺服器網通、工業與筆電。",
+      "segments": [
+        {
+          "name": "連接器",
+          "pct": 67.6
+        },
+        {
+          "name": "線纜組件",
+          "pct": 28.8
+        },
+        {
+          "name": "電子配件",
+          "pct": 2.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "伺服器與網通",
+          "text": "公司預期維持雙位數成長，增速高於工業電子。"
+        },
+        {
+          "title": "2026 年展望",
+          "text": "公司預期全年營收雙位數成長，但長短料可能影響出貨。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-22",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8103.djhtm"
+        },
+        {
+          "title": "富果：瀚荃法說",
+          "date": "2026-05-20",
+          "url": "https://blog.fugle.tw/post/earnings-call-8103-2026-05-20"
         }
       ]
     },
@@ -22995,6 +26259,42 @@
         }
       ]
     },
+    "8249": {
+      "name": "菱光",
+      "industry": "電子零組件",
+      "chain": "上游・影像感測器",
+      "capital": 13.41,
+      "oneLine": "接觸式影像感測器廠，公司稱為全球前兩大，主要用在多功能事務機。",
+      "segments": [
+        {
+          "name": "影像感測器",
+          "pct": 100.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "熱影像模組",
+          "text": "紅外線新產品，客戶量產預計 2027 年初起逐步放量。"
+        },
+        {
+          "title": "本業持平",
+          "text": "事務機市場長期微幅下滑，公司以新產品補強。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-22",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8249.djhtm"
+        },
+        {
+          "title": "富果：菱光法說",
+          "date": "2026-09-29",
+          "url": "https://blog.fugle.tw/post/earnings-call-8249-2026-09-29"
+        }
+      ]
+    },
     "8261": {
       "name": "富鼎",
       "industry": "半導體",
@@ -23407,6 +26707,46 @@
         }
       ]
     },
+    "8455": {
+      "name": "大拓-KY",
+      "industry": "其他電子",
+      "chain": "下游・自動化設備通路",
+      "capital": 2.52,
+      "oneLine": "日本技術商社，代理機械零件與電力設備，並提供工廠自動化系統與嵌入式產品。",
+      "segments": [
+        {
+          "name": "產業工作機械設備",
+          "pct": 75.6
+        },
+        {
+          "name": "印刷電路板(PCB)",
+          "pct": 0.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "省人化需求",
+          "text": "日本缺工，帶動協作機器人與故障預知方案。"
+        },
+        {
+          "title": "工具機復甦",
+          "text": "日本工具機接單回升，帶動控制盤與自動化零件採購。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-22",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8455.djhtm"
+        },
+        {
+          "title": "富果：大拓-KY法說",
+          "date": "2026-12-08",
+          "url": "https://blog.fugle.tw/post/earnings-call-8455-2026-12-08"
+        }
+      ]
+    },
     "8926": {
       "name": "台汽電",
       "industry": "油電燃氣",
@@ -23576,6 +26916,46 @@
           "title": "富果：中保科法說",
           "date": "2026-05-21",
           "url": "https://blog.fugle.tw/post/earnings-call-9917-2026-05-21"
+        }
+      ]
+    },
+    "9921": {
+      "name": "巨大",
+      "industry": "運動休閒",
+      "chain": "下游・自行車品牌與製造",
+      "capital": 39.21,
+      "oneLine": "全球自行車大廠，擁有捷安特品牌，也替其他品牌代工。",
+      "segments": [
+        {
+          "name": "自行車",
+          "pct": 87.3
+        },
+        {
+          "name": "材料",
+          "pct": 7.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "產業觸底",
+          "text": "公司認為景氣已落底但復甦緩慢，整體庫存已回到健康水位。"
+        },
+        {
+          "title": "品牌比重提升",
+          "text": "代工占比降到 23%，有助整體毛利率。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-22",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_9921.djhtm"
+        },
+        {
+          "title": "富果：巨大法說",
+          "date": "2026-08-13",
+          "url": "https://blog.fugle.tw/post/earnings-call-9921-2026-08-13"
         }
       ]
     },
