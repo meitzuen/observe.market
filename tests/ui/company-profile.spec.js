@@ -46,6 +46,10 @@ test.describe("stock.html company profile card", () => {
   });
 
   test("stock without a profile has no card", async ({ page }) => {
+    // Drop 2330's profile here so the test holds whichever stocks have cards.
+    const stocks = { ...profiles.stocks };
+    delete stocks["2330"];
+    await page.route("**/assets/company-profile.json", (r) => r.fulfill({ json: { ...profiles, stocks } }));
     await page.goto("/stock.html?id=2330", { waitUntil: "networkidle" });
     await expect(page.locator(".page-title")).toContainText("2330");
     await expect(page.locator("#company-profile")).toHaveCount(0);

@@ -521,6 +521,94 @@
         }
       ]
     },
+    "2059": {
+      "name": "川湖",
+      "industry": "電子零組件",
+      "chain": "上游・伺服器導軌",
+      "capital": 9.53,
+      "oneLine": "全球伺服器導軌大廠，產品用於 AI 與雲端資料中心機櫃。",
+      "segments": [
+        {
+          "name": "導軌",
+          "pct": 98.0
+        },
+        {
+          "name": "其他",
+          "pct": 1.0
+        },
+        {
+          "name": "鉸鏈",
+          "pct": 1.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "休士頓新廠",
+          "text": "公司 8 月法說表示休士頓廠預計 2026 年 9 月投產，就近供應北美雲端客戶。"
+        },
+        {
+          "title": "擴產與新世代產品",
+          "text": "川三期、川五期預計 2026 年底動工，新增樓地板約 22 萬平方公尺、總投資約 100 億元，並已布局 2027～2029 年新產品專利。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2059.djhtm"
+        },
+        {
+          "title": "優分析：川湖法說",
+          "date": "2026-08-07",
+          "url": "https://uanalyze.com.tw/articles/3983152984"
+        }
+      ]
+    },
+    "2308": {
+      "name": "台達電",
+      "industry": "電子零組件",
+      "chain": "中游・電源／散熱／資料中心基礎設施",
+      "capital": 259.75,
+      "oneLine": "全球電源供應器與散熱大廠，供應 AI 資料中心電源、液冷與工業自動化方案。",
+      "segments": [
+        {
+          "name": "電源及零組件",
+          "pct": 50.0
+        },
+        {
+          "name": "基礎設施",
+          "pct": 33.0
+        },
+        {
+          "name": "自動化業務",
+          "pct": 10.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "資料中心與 AI",
+          "text": "公司估 2026 年資料中心相關營收比重逾 50%，並預期 2026 Q4 營收優於 Q3。"
+        },
+        {
+          "title": "液冷業務",
+          "text": "2026 前三季液冷營收已逾 600 億元，公司估全年年增 70～80%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2308.djhtm"
+        },
+        {
+          "title": "富果：台達電法說",
+          "date": "2026-12-07",
+          "url": "https://blog.fugle.tw/post/earnings-call-2308-2026-12-07"
+        }
+      ]
+    },
     "2313": {
       "name": "華通",
       "industry": "電子零組件",
@@ -862,6 +950,50 @@
         }
       ]
     },
+    "2427": {
+      "name": "三商電",
+      "industry": "資訊服務",
+      "chain": "下游・金融 ATM／系統整合",
+      "capital": 19.8,
+      "oneLine": "兼營金融 ATM 軟硬體、非金融系統整合與公共工程通訊系統的資訊服務商。",
+      "segments": [
+        {
+          "name": "系統整合服務",
+          "pct": 60.6
+        },
+        {
+          "name": "維修及保養服務",
+          "pct": 24.1
+        },
+        {
+          "name": "金融自動化服務機器",
+          "pct": 15.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "ATM 升級與防詐軟體",
+          "text": "銀行 ATM 升級 19 吋機種，加上 AI DVR、指靜脈辨識等防詐與系統升級需求。"
+        },
+        {
+          "title": "維護收入與毛利改善",
+          "text": "公司 4 月法說表示已確認建置與維護收入 35 億元，估 2026 年毛利成長兩位數百分比，營收則可能因大型專案結案下滑。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2427.djhtm"
+        },
+        {
+          "title": "poorstock：三商電法說整理",
+          "date": "2026-04-01",
+          "url": "https://poorstock.com/earningcall/2427"
+        }
+      ]
+    },
     "2455": {
       "name": "全新",
       "industry": "半導體",
@@ -935,6 +1067,130 @@
           "title": "WiStock：盟立 2026 Q3 法說會",
           "date": "2026-12-13",
           "url": "https://blog.wistock.ai/investor-conference/2464-investor-conference-2026-q3/"
+        }
+      ]
+    },
+    "2468": {
+      "name": "華經",
+      "industry": "資訊服務",
+      "chain": "下游・系統整合／智慧維運",
+      "capital": 7.0,
+      "oneLine": "公部門與企業系統整合商，正由硬體整合轉向 AI 與資安智慧維運服務。",
+      "segments": [
+        {
+          "name": "電腦設備及系統整合",
+          "pct": 78.2
+        },
+        {
+          "name": "專業服務及勞務",
+          "pct": 21.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 維運產品化",
+          "text": "i-Fortune AIOps One 入選數發部 AI Agent 產品化示範計畫，2027 年推動 AI Agent 與 AIOps 服務。"
+        },
+        {
+          "title": "自有軟體訂閱",
+          "text": "5 項自有產品入選數發部 115 年綠色軟體，公司計畫推動訂閱轉型。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-03",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2468.djhtm"
+        },
+        {
+          "title": "poorstock：華經法說整理",
+          "date": "2026-11-27",
+          "url": "https://poorstock.com/earningcall/2468"
+        }
+      ]
+    },
+    "2471": {
+      "name": "資通",
+      "industry": "資訊服務",
+      "chain": "下游・企業應用軟體／資安",
+      "capital": 4.73,
+      "oneLine": "資訊服務商，深耕金融、工商企業、政府專案與資訊安全，主力為自有應用軟體。",
+      "segments": [
+        {
+          "name": "應用軟體",
+          "pct": 89.2
+        },
+        {
+          "name": "系統整合",
+          "pct": 10.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "新一代 ciMes 與電子發票",
+          "text": "新一代 ciMes 製造執行系統與 eGUI 電子發票系統計畫 2027 年推出。"
+        },
+        {
+          "title": "洗錢防制與合規產品",
+          "text": "持續推廣 AML 與合規產品，公司預期成為穩定成長動能，並將 AI 導入所有產品線。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-16",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2471.djhtm"
+        },
+        {
+          "title": "富果：資通法說",
+          "date": "2026-11-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-2471-2026-11-18"
+        }
+      ]
+    },
+    "2480": {
+      "name": "敦陽科",
+      "industry": "資訊服務",
+      "chain": "下游・大型系統整合",
+      "capital": 10.64,
+      "oneLine": "大型資訊系統整合商，代理 40 餘種國際資訊產品，服務逾 1,600 家客戶。",
+      "segments": [
+        {
+          "name": "諮詢與維修服務",
+          "pct": 29.6
+        },
+        {
+          "name": "儲存設備",
+          "pct": 18.9
+        },
+        {
+          "name": "電腦軟體",
+          "pct": 17.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "在手訂單 134.88 億元",
+          "text": "截至 2026 Q3 在手訂單年增 74%，其中 107.9 億元預計 2027 年及以後認列。"
+        },
+        {
+          "title": "高科技業 AI 與資安",
+          "text": "半導體與高科技製造業的 AI 及資安需求為主力，傳統產業也開始布局 AI。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_2480.djhtm"
+        },
+        {
+          "title": "富果：敦陽科法說",
+          "date": "2026-11-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-2480-2026-11-10"
         }
       ]
     },
@@ -1023,6 +1279,50 @@
           "title": "富果研究：漢翔法說會",
           "date": "2026-12-09",
           "url": "https://blog.fugle.tw/post/earnings-call-2634-2026-12-09"
+        }
+      ]
+    },
+    "3029": {
+      "name": "零壹",
+      "industry": "資訊服務",
+      "chain": "下游・資安／IT 產品代理",
+      "capital": 15.5,
+      "oneLine": "企業 IT 與資安方案代理商，代理 60 多個品牌、合作 2,500 多家經銷夥伴。",
+      "segments": [
+        {
+          "name": "資安韌性",
+          "pct": 45.7
+        },
+        {
+          "name": "IT基建AI化",
+          "pct": 26.1
+        },
+        {
+          "name": "雲運算服務",
+          "pct": 23.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "資安韌性需求",
+          "text": "2026 前三季資安占營收 47%、年增 30.17%，公司認為法規趨嚴與 AI 攻擊推升需求。"
+        },
+        {
+          "title": "HPE 代理與 AI 架構",
+          "text": "子公司聯達資訊 2026 年 11 月開賣 HPE 全產品線，自有 AI 方案預期 2027 年初貢獻專案營收。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-18",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3029.djhtm"
+        },
+        {
+          "title": "富果：零壹法說",
+          "date": "2026-12-03",
+          "url": "https://blog.fugle.tw/post/earnings-call-3029-2026-12-03"
         }
       ]
     },
@@ -1121,6 +1421,50 @@
           "title": "富果研究：耀登法說會",
           "date": "2026-03-19",
           "url": "https://blog.fugle.tw/post/earnings-call-3138-2026-03-19"
+        }
+      ]
+    },
+    "3147": {
+      "name": "大綜",
+      "industry": "資訊服務",
+      "chain": "下游・系統整合（伺服器／AI 運算）",
+      "capital": 4.37,
+      "oneLine": "企業 AI 與 IT 一站式系統整合商，以伺服器主機與週邊建置為主。",
+      "segments": [
+        {
+          "name": "伺服器主機",
+          "pct": 54.3
+        },
+        {
+          "name": "電腦週邊及其他",
+          "pct": 20.5
+        },
+        {
+          "name": "個人電腦及筆電",
+          "pct": 14.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 伺服器與邊緣運算",
+          "text": "公司 4 月法說表示在手訂單於 2026 Q2、Q3 陸續出貨，NVIDIA GB200／B200 預計 Q3 起供貨。"
+        },
+        {
+          "title": "美國與馬來西亞市場",
+          "text": "受惠半導體與封測客戶在當地擴廠，公司表示兩地市場 2026 年快速成長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-09",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3147.djhtm"
+        },
+        {
+          "title": "富果：大綜法說",
+          "date": "2026-04-22",
+          "url": "https://blog.fugle.tw/post/earnings-call-3147-2026-04-22"
         }
       ]
     },
@@ -1463,6 +1807,94 @@
           "title": "富果研究：陽程法說會",
           "date": "2026-12-18",
           "url": "https://blog.fugle.tw/post/earnings-call-3498-2026-12-18"
+        }
+      ]
+    },
+    "3664": {
+      "name": "安瑞-KY",
+      "industry": "通信網路",
+      "chain": "中游・VPN／應用交付設備",
+      "capital": 7.59,
+      "oneLine": "網路安全與應用交付設備商（Array Networks），主力為 VPN 與應用交付控制器。",
+      "segments": [
+        {
+          "name": "虛擬私有網路",
+          "pct": 36.7
+        },
+        {
+          "name": "服務收入",
+          "pct": 28.3
+        },
+        {
+          "name": "N-HCI/NFP",
+          "pct": 18.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "日本獨家代理合作",
+          "text": "與日立 Solutions 簽訂獨家代理合約，公司視為拓展日本市場的關鍵動能。"
+        },
+        {
+          "title": "抗量子加密方案",
+          "text": "開發 PQC Gateway 與加密敏捷方案，目標歐美市場（公司未給時程與金額）。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-11-16",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3664.djhtm"
+        },
+        {
+          "title": "富果：安瑞-KY 法說",
+          "date": "2026-11-30",
+          "url": "https://blog.fugle.tw/post/earnings-call-3664-2026-11-30"
+        }
+      ]
+    },
+    "3704": {
+      "name": "合勤控",
+      "industry": "通信網路",
+      "chain": "中游・寬頻終端／企業網通設備",
+      "capital": 41.54,
+      "oneLine": "寬頻接取與企業網通設備廠，旗下合勤、兆勤等品牌銷往歐美、亞太與新興市場。",
+      "segments": [
+        {
+          "name": "寬頻設備",
+          "pct": 76.9
+        },
+        {
+          "name": "企業網通設備",
+          "pct": 15.0
+        },
+        {
+          "name": "其他",
+          "pct": 8.1
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "Wi-Fi 8 與越南新產能",
+          "text": "Wi-Fi 8 預計 2027 年開始出貨，越南製造基地預計 2027 年加入生產。"
+        },
+        {
+          "title": "新興市場與一級電信商",
+          "text": "2026 前三季新興市場及亞太營收年增 88%，2027 年重點擴大南亞、南美、東南亞與紐澳。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_3704.djhtm"
+        },
+        {
+          "title": "富果：合勤控法說",
+          "date": "2026-11-03",
+          "url": "https://blog.fugle.tw/post/earnings-call-3704-2026-11-03"
         }
       ]
     },
@@ -1932,6 +2364,50 @@
         }
       ]
     },
+    "5212": {
+      "name": "凌網",
+      "industry": "資訊服務",
+      "chain": "下游・電子書平台／政府軟體專案",
+      "capital": 3.46,
+      "oneLine": "HyRead 電子書平台與閱讀器廠商，並承接政府、圖書館自動化與金融軟體專案。",
+      "segments": [
+        {
+          "name": "專案軟體",
+          "pct": 43.8
+        },
+        {
+          "name": "電子書及閱讀器",
+          "pct": 33.5
+        },
+        {
+          "name": "圖書館軟體服務及設備",
+          "pct": 15.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "公共圖書館升級計畫",
+          "text": "教育部計畫四年投入 41.58 億元升級全國公共圖書館，公司認為憑高市占將直接受益。"
+        },
+        {
+          "title": "HyRead 新品與海外",
+          "text": "2026 下半年推出 13.3 吋與 7 吋新閱讀器，並拓展歐美、大洋洲與東南亞。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-01",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5212.djhtm"
+        },
+        {
+          "title": "富果：凌網法說",
+          "date": "2026-08-26",
+          "url": "https://blog.fugle.tw/post/earnings-call-5212-2026-08-26"
+        }
+      ]
+    },
     "5222": {
       "name": "全訊",
       "industry": "半導體",
@@ -2012,6 +2488,46 @@
         }
       ]
     },
+    "5403": {
+      "name": "中菲",
+      "industry": "資訊服務",
+      "chain": "下游・金融應用軟體",
+      "capital": 7.81,
+      "oneLine": "金融應用軟體與系統整合商，特定金錢信託軟體市占逾 80%。",
+      "segments": [
+        {
+          "name": "商品銷售",
+          "pct": 53.0
+        },
+        {
+          "name": "勞務",
+          "pct": 47.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "信託與 TISA 政策需求",
+          "text": "信託政策與 TISA 個人投資儲蓄帳戶帶來金融業新系統需求（公司未給金額）。"
+        },
+        {
+          "title": "核心產品升級",
+          "text": "持續升級複委託、數位金融等核心產品。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_5403.djhtm"
+        },
+        {
+          "title": "富果：中菲法說",
+          "date": "2026-11-24",
+          "url": "https://blog.fugle.tw/post/earnings-call-5403-2026-11-24"
+        }
+      ]
+    },
     "5484": {
       "name": "慧友",
       "industry": "光電",
@@ -2056,6 +2572,182 @@
         }
       ]
     },
+    "6112": {
+      "name": "邁達特",
+      "industry": "資訊服務",
+      "chain": "下游・企業軟硬體代理／雲端加值",
+      "capital": 12.24,
+      "oneLine": "企業 IT 方案代理與加值服務商，涵蓋 AI 運算、雲服務、網路與資安。",
+      "segments": [
+        {
+          "name": "數據運算及應用",
+          "pct": 61.4
+        },
+        {
+          "name": "雲端應用、軟體及服務",
+          "pct": 16.4
+        },
+        {
+          "name": "資通訊基礎架構",
+          "pct": 14.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "企業 AI 基礎建設",
+          "text": "協助企業建置地端 AI 資料中心，2026 前三季 AI 運算營收 108.7 億元、年增 13.5%。"
+        },
+        {
+          "title": "公有雲 AI 導入",
+          "text": "2026 前三季雲服務營收 30.5 億元、年增 46%，公司對 2027 年展望樂觀但未給財測。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6112.djhtm"
+        },
+        {
+          "title": "富果：邁達特法說",
+          "date": "2026-11-10",
+          "url": "https://blog.fugle.tw/post/earnings-call-6112-2026-11-10"
+        }
+      ]
+    },
+    "6140": {
+      "name": "訊達",
+      "industry": "資訊服務",
+      "chain": "下游・系統整合（伺服器／PC）",
+      "capital": 5.49,
+      "oneLine": "1982 年成立的系統整合商，以 PC、工作站與伺服器建置為主，搭配軟體與技術服務。",
+      "segments": [
+        {
+          "name": "PC與工作站",
+          "pct": 42.6
+        },
+        {
+          "name": "伺服器",
+          "pct": 20.6
+        },
+        {
+          "name": "軟體產品",
+          "pct": 6.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "大型建置專案認列",
+          "text": "2026 年承作的大型專案將隨客戶驗收逐步認列，專案存貨 2.16 億元可望轉為營收與成本。"
+        },
+        {
+          "title": "企業地端 AI",
+          "text": "鎖定不願將機密資料上公有雲的企業，提供基礎設施到應用層方案，未來 3～5 年聚焦 AI Factory 架構。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-08",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6140.djhtm"
+        },
+        {
+          "title": "富果：訊達法說",
+          "date": "2026-12-04",
+          "url": "https://blog.fugle.tw/post/earnings-call-6140-2026-12-04"
+        }
+      ]
+    },
+    "6148": {
+      "name": "驊宏資",
+      "industry": "資訊服務",
+      "chain": "下游・網路／資安系統整合",
+      "capital": 4.66,
+      "oneLine": "代理思科等國際原廠產品的系統整合商，客戶以金融機構與政府機關為主。",
+      "segments": [
+        {
+          "name": "技術服務",
+          "pct": 70.0
+        },
+        {
+          "name": "商品銷售",
+          "pct": 28.1
+        },
+        {
+          "name": "其他",
+          "pct": 1.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "資安需求升溫",
+          "text": "2026 前三季資安相關業務已占營收約 70%，客戶對供應商資安標準要求提高。"
+        },
+        {
+          "title": "長約維護服務",
+          "text": "2026 前三季維護收入約 1.10 億元、毛利率約 40%；公司對 2027 年的說法是穩定成長、不會爆發性增長。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-10",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6148.djhtm"
+        },
+        {
+          "title": "富果：驊宏資法說",
+          "date": "2026-12-04",
+          "url": "https://blog.fugle.tw/post/earnings-call-6148-2026-12-04"
+        }
+      ]
+    },
+    "6163": {
+      "name": "華電網",
+      "industry": "通信網路",
+      "chain": "下游・網路建置／系統整合",
+      "capital": 15.17,
+      "oneLine": "台灣大型網路建置與系統整合商，業務涵蓋資通訊、智慧整合、資安與數位媒體。",
+      "segments": [
+        {
+          "name": "資通訊應用服務",
+          "pct": 75.1
+        },
+        {
+          "name": "智慧應用服務",
+          "pct": 12.4
+        },
+        {
+          "name": "資安應用服務",
+          "pct": 6.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "後量子密碼（PQC）資安",
+          "text": "子公司開啟資安的 PQ-CAT 預計 2027 Q1 再導入 3 家國內金融機構，並規劃上架 2027 年政府共同供應契約。"
+        },
+        {
+          "title": "機場與智慧交通專案",
+          "text": "桃園機場第三航廈 PMS 專案與第二包統包工程，預計 2027 年起依進度陸續認列。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-04",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6163.djhtm"
+        },
+        {
+          "title": "富果：華電網法說",
+          "date": "2026-12-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-6163-2026-12-18"
+        }
+      ]
+    },
     "6166": {
       "name": "凌華",
       "industry": "電腦及週邊設備",
@@ -2097,6 +2789,50 @@
           "title": "富果研究：凌華法說會",
           "date": "2026-08-04",
           "url": "https://blog.fugle.tw/post/earnings-call-6166-2026-08-04"
+        }
+      ]
+    },
+    "6183": {
+      "name": "關貿",
+      "industry": "資訊服務",
+      "chain": "下游・電子資料交換／政府資訊服務",
+      "capital": 15.0,
+      "oneLine": "通關電子資料交換（EDI）平台與政府、企業資訊系統整合服務商。",
+      "segments": [
+        {
+          "name": "專案承包",
+          "pct": 51.6
+        },
+        {
+          "name": "電子資料交換服務",
+          "pct": 46.5
+        },
+        {
+          "name": "設備設施管理",
+          "pct": 1.2
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "代理式 AI 應用",
+          "text": "產品由 readN、thinkN 推進到代理式 AI「AgenticN」，目標是流程全自動化（公司未給時程）。"
+        },
+        {
+          "title": "資安與碳管理",
+          "text": "資安轉向 AI 主動防禦；EZESG 關貿碳大師為台灣首家通過 PACT 標準的服務。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-03",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6183.djhtm"
+        },
+        {
+          "title": "富果：關貿法說",
+          "date": "2026-08-11",
+          "url": "https://blog.fugle.tw/post/earnings-call-6183-2026-08-11"
         }
       ]
     },
@@ -2272,6 +3008,46 @@
         }
       ]
     },
+    "6416": {
+      "name": "瑞祺電通",
+      "industry": "通信網路",
+      "chain": "中游・網安設備硬體平台",
+      "capital": 7.33,
+      "oneLine": "網路安全設備硬體平台廠，正由 OEM／JDM 代工轉向整合服務與平台。",
+      "segments": [
+        {
+          "name": "網路通訊安全相關產品",
+          "pct": 75.1
+        },
+        {
+          "name": "網路通訊其他產品",
+          "pct": 24.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "美國 CSP 長約專案",
+          "text": "2026 Q2 簽下 10～15 年服務合約，公司估 2026 年貢獻約 5～6 億元、2027 年 8～10 億元以上。"
+        },
+        {
+          "title": "資安託管服務 Network Box",
+          "text": "2026 年 4 月透過子公司投資，2027 年完整認列，營收占比預期由約 6% 升至 10～15%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-16",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6416.djhtm"
+        },
+        {
+          "title": "富果：瑞祺電通法說",
+          "date": "2026-08-18",
+          "url": "https://blog.fugle.tw/post/earnings-call-6416-2026-08-18"
+        }
+      ]
+    },
     "6442": {
       "name": "光聖",
       "industry": "通信網路",
@@ -2347,6 +3123,90 @@
         }
       ]
     },
+    "6561": {
+      "name": "是方",
+      "industry": "通信網路",
+      "chain": "下游・電信中立資料中心（IDC）",
+      "capital": 7.8,
+      "oneLine": "中華電信旗下電信中立資料中心業者，提供機房、國際網路與雲端一站式服務。",
+      "segments": [
+        {
+          "name": "IDC機房",
+          "pct": 45.0
+        },
+        {
+          "name": "數據網路",
+          "pct": 37.3
+        },
+        {
+          "name": "雲端應用",
+          "pct": 16.4
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "LY2 資料中心滿載",
+          "text": "LY2 使用率公司估 2026 年底逾八成、2027 年達九成以上，並預期 2027 年營收與獲利再創新高。"
+        },
+        {
+          "title": "雲端與 AI 賦能服務",
+          "text": "2026 Q3 推出 AI Agent VM、AI Token、AI Node，公司視為第二成長曲線。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6561.djhtm"
+        },
+        {
+          "title": "富果：是方法說",
+          "date": "2026-11-03",
+          "url": "https://blog.fugle.tw/post/earnings-call-6561-2026-11-03"
+        }
+      ]
+    },
+    "6590": {
+      "name": "普鴻",
+      "industry": "資訊服務",
+      "chain": "下游・金融資訊系統",
+      "capital": 2.87,
+      "oneLine": "金融業資訊系統服務商，正轉向 AI 驅動的後量子密碼（PQC）產品。",
+      "segments": [
+        {
+          "name": "勞務",
+          "pct": 96.4
+        },
+        {
+          "name": "商品銷售",
+          "pct": 3.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "PQC 產品商業化",
+          "text": "規劃加密資產盤點、憑證與金鑰管理等產品，公司目標 2028 年 PQC 相關業務貢獻一半獲利。"
+        },
+        {
+          "title": "合約負債增加",
+          "text": "2026 Q2 合約負債 4,793 萬元、年增約 68%；能否轉為營收仍待驗證（優分析觀察）。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6590.djhtm"
+        },
+        {
+          "title": "優分析：普鴻",
+          "date": "2026-09-16",
+          "url": "https://uanalyze.com.tw/articles/3186855433"
+        }
+      ]
+    },
     "6672": {
       "name": "騰輝電子-KY",
       "industry": "電子零組件",
@@ -2380,6 +3240,210 @@
           "title": "富果研究：騰輝法說會",
           "date": "2026-08-07",
           "url": "https://blog.fugle.tw/post/earnings-call-6672-2026-08-07"
+        }
+      ]
+    },
+    "6689": {
+      "name": "伊雲谷",
+      "industry": "其他電子",
+      "chain": "下游・雲端代理與託管服務",
+      "capital": 6.8,
+      "oneLine": "多雲代理與管理服務商，協助企業上雲、導入 AI 與資安託管。",
+      "segments": [
+        {
+          "name": "雲端服務",
+          "pct": 99.5
+        },
+        {
+          "name": "其他",
+          "pct": 0.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 治理與資安訂閱",
+          "text": "以 AI Agent、AI 治理與資安託管（MSSP）訂閱服務為成長主軸。"
+        },
+        {
+          "title": "海外拓展",
+          "text": "2026 年 10 月與日本 Creek & River 成立合資公司，並布局澳洲與東南亞（公司未給營收目標）。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-18",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6689.djhtm"
+        },
+        {
+          "title": "富果：伊雲谷法說",
+          "date": "2026-12-03",
+          "url": "https://blog.fugle.tw/post/earnings-call-6689-2026-12-03"
+        }
+      ]
+    },
+    "6690": {
+      "name": "安碁資訊",
+      "industry": "資訊服務",
+      "chain": "下游・資安監控（SOC）／託管服務",
+      "capital": 3.0,
+      "oneLine": "宏碁集團旗下資安服務廠，提供政府與金融業 SOC 監控、防護與顧問服務。",
+      "segments": [
+        {
+          "name": "資訊安全業務",
+          "pct": 88.2
+        },
+        {
+          "name": "資訊部門營運委外服務",
+          "pct": 11.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI、雲端與 OT 資安",
+          "text": "推出「安答」等 AI 系統，並由子公司與 Microsoft Azure 合作，同步拓展 OT 安全；公司目標成長不低於市場平均。"
+        },
+        {
+          "title": "海外拓展",
+          "text": "已在泰國設立業務辦公室，計畫複製到馬來西亞與印尼（公司未給時程與營收目標）。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6690.djhtm"
+        },
+        {
+          "title": "富果：安碁資訊法說",
+          "date": "2026-09-02",
+          "url": "https://blog.fugle.tw/post/earnings-call-6690-2026-09-02"
+        }
+      ]
+    },
+    "6697": {
+      "name": "東捷資訊",
+      "industry": "資訊服務",
+      "chain": "下游・ERP 導入／資訊委外",
+      "capital": 2.73,
+      "oneLine": "SAP 台灣大型企業夥伴，主攻 ERP 整合、資訊委外、智慧製造與資安服務。",
+      "segments": [
+        {
+          "name": "資訊委外服務",
+          "pct": 64.5
+        },
+        {
+          "name": "業務流程委外服務",
+          "pct": 35.5
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "SAP 雲端升級",
+          "text": "推動客戶 ERP 雲端化與數據中台，加值 AI 應用以擴大經常性收入（公司未給營收目標）。"
+        },
+        {
+          "title": "智慧製造與零信任資安",
+          "text": "推廣 MES AI Agent，並擴大零信任架構與 SOC 監控服務。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6697.djhtm"
+        },
+        {
+          "title": "富果：東捷資訊法說",
+          "date": "2026-11-16",
+          "url": "https://blog.fugle.tw/post/earnings-call-6697-2026-11-16"
+        }
+      ]
+    },
+    "6752": {
+      "name": "叡揚",
+      "industry": "資訊服務",
+      "chain": "下游・企業軟體／雲端 SaaS",
+      "capital": 3.83,
+      "oneLine": "企業與政府應用軟體廠，提供雲端 SaaS、公文與知識管理、資安檢測及 AI 應用。",
+      "segments": [
+        {
+          "name": "技術服務",
+          "pct": 90.9
+        },
+        {
+          "name": "商品銷售",
+          "pct": 9.1
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "訂閱式營收",
+          "text": "2026 上半年訂閱式營收占 41.7%、年增 20.6%，公司認為將持續支撐營運。"
+        },
+        {
+          "title": "政府專案遞延認列",
+          "text": "公司稱上半年政府專案延後屬時間差異，預期 2026 下半年表現優於上半年。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-03",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6752.djhtm"
+        },
+        {
+          "title": "富果：叡揚法說",
+          "date": "2026-09-02",
+          "url": "https://blog.fugle.tw/post/earnings-call-6752-2026-09-02"
+        }
+      ]
+    },
+    "6776": {
+      "name": "展碁國際",
+      "industry": "電子通路",
+      "chain": "下游・3C／軟體代理通路",
+      "capital": 9.16,
+      "oneLine": "宏碁集團旗下 3C 資訊產品與軟體代理通路商，另有橡膠製品與系統整合業務。",
+      "segments": [
+        {
+          "name": "系統產品",
+          "pct": 22.8
+        },
+        {
+          "name": "生活科技產品",
+          "pct": 21.3
+        },
+        {
+          "name": "橡膠及橡膠製品",
+          "pct": 20.0
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "Windows 10 換機潮",
+          "text": "公司估台灣約有 500 萬台 PC 換機需求（商用 300 萬、消費 200 萬），時程約在 2026 下半年。"
+        },
+        {
+          "title": "Switch 2 新遊戲",
+          "text": "下半年多款 Switch 2 專屬遊戲推出，公司預期帶動主機與較高毛利的軟體銷售。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6776.djhtm"
+        },
+        {
+          "title": "富果：展碁國際法說",
+          "date": "2026-08-21",
+          "url": "https://blog.fugle.tw/post/earnings-call-6776-2026-08-21"
         }
       ]
     },
@@ -2451,6 +3515,138 @@
           "title": "優分析：汎銓法說會",
           "date": "2026-06-15",
           "url": "https://uanalyze.com.tw/articles/9892851784"
+        }
+      ]
+    },
+    "6865": {
+      "name": "偉康科技",
+      "industry": "資訊服務",
+      "chain": "下游・身分認證／數位轉型軟體",
+      "capital": 1.58,
+      "oneLine": "金融業數位轉型軟體商，主力為 OETH 身分認證、零信任平台與智能決策。",
+      "segments": [
+        {
+          "name": "勞務",
+          "pct": 51.4
+        },
+        {
+          "name": "商品銷售",
+          "pct": 38.9
+        },
+        {
+          "name": "授權",
+          "pct": 9.6
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "身分認證與零信任",
+          "text": "以 OETH 身分認證與零信任平台為主軸；全球數位身分市場 2025～2030 年複合成長率估約 16%（法說引用的市場預估）。"
+        },
+        {
+          "title": "持續性收入提高",
+          "text": "持續性收入占比由 2023 年 27% 升至 2025 年 51%，毛利率同期由 32% 升至 42%；但 2025 年營收年減約 17.4%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6865.djhtm"
+        },
+        {
+          "title": "poorstock：偉康科技法說整理",
+          "date": "2026-03-16",
+          "url": "https://poorstock.com/earningcall/6865"
+        }
+      ]
+    },
+    "6874": {
+      "name": "倍力",
+      "industry": "資訊服務",
+      "chain": "下游・財會／永續軟體服務",
+      "capital": 2.42,
+      "oneLine": "財會與永續資訊服務商，合併財報軟體在上市櫃客戶市占逾四分之一。",
+      "segments": [
+        {
+          "name": "電腦軟體銷售",
+          "pct": 90.8
+        },
+        {
+          "name": "服務和維修",
+          "pct": 8.6
+        },
+        {
+          "name": "其他",
+          "pct": 0.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "ESG 法規需求",
+          "text": "2027 年全體上市櫃公司子公司須完成碳盤查，資本額 50 億元以上公司須申報 IFRS S1／S2，帶動「碳管家」需求。"
+        },
+        {
+          "title": "三款自有新品",
+          "text": "2027 上半年陸續推出 S 管家、MPBox、SAMdog；自有產品毛利率逾 85%，目前約占營收 10%。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-03",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6874.djhtm"
+        },
+        {
+          "title": "富果：倍力法說",
+          "date": "2026-12-11",
+          "url": "https://blog.fugle.tw/post/earnings-call-6874-2026-12-11"
+        }
+      ]
+    },
+    "6902": {
+      "name": "GOGOLOOK-創",
+      "industry": "數位雲端",
+      "chain": "下游・防詐 App／企業信任服務",
+      "capital": 3.55,
+      "oneLine": "Whoscall 開發商，以 AI 防詐技術經營消費者、企業防詐與金融科技服務。",
+      "segments": [
+        {
+          "name": "信任雲服務",
+          "pct": 41.6
+        },
+        {
+          "name": "數位廣告服務",
+          "pct": 31.7
+        },
+        {
+          "name": "商業服務",
+          "pct": 26.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "企業端防詐",
+          "text": "訂單預計 2026 下半年到 2027 年陸續實現，公司估 2026 年企業端營收占比有機會接近 10%。"
+        },
+        {
+          "title": "海外 Whoscall 訂閱",
+          "text": "與日本樂天電信合作的第二波推廣已展開，公司目標訂閱服務年增率維持 10% 以上。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-10-08",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_6902.djhtm"
+        },
+        {
+          "title": "富果：Gogolook 法說",
+          "date": "2026-08-13",
+          "url": "https://blog.fugle.tw/post/earnings-call-6902-2026-08-13"
         }
       ]
     },
@@ -2534,6 +3730,50 @@
         }
       ]
     },
+    "7714": {
+      "name": "創泓科技",
+      "industry": "數位雲端",
+      "chain": "下游・資安產品代理與加值服務",
+      "capital": 2.1,
+      "oneLine": "網路資安軟硬體代理與加值服務商，並提供客製化軟體與技術服務。",
+      "segments": [
+        {
+          "name": "網路資安硬體銷售",
+          "pct": 36.9
+        },
+        {
+          "name": "網路資安軟體銷售",
+          "pct": 29.3
+        },
+        {
+          "name": "資安授權保固",
+          "pct": 26.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "後量子密碼換機潮",
+          "text": "美國 NIST 要求 2035 年前完成轉換，公司預期帶來約 5～10 年換機潮，並計畫開發自有管理平台。"
+        },
+        {
+          "title": "AI 與無人載具",
+          "text": "列為第二成長曲線，2026 上半年已開始貢獻營收，公司預期占比持續提升。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_7714.djhtm"
+        },
+        {
+          "title": "富果：創泓科技法說",
+          "date": "2026-09-02",
+          "url": "https://blog.fugle.tw/post/earnings-call-7714-2026-09-02"
+        }
+      ]
+    },
     "7728": {
       "name": "光焱科技",
       "industry": "其他電子",
@@ -2571,6 +3811,46 @@
           "title": "富果研究：光焱法說會",
           "date": "2026-09-17",
           "url": "https://blog.fugle.tw/post/earnings-call-7728-2026-09-17"
+        }
+      ]
+    },
+    "7747": {
+      "name": "昕奇雲端",
+      "industry": "數位雲端",
+      "chain": "下游・雲端代理與託管服務",
+      "capital": 3.02,
+      "oneLine": "上奇集團旗下雲端服務商，提供 GCP 等多雲服務與網通資安方案。",
+      "segments": [
+        {
+          "name": "雲端服務",
+          "pct": 78.7
+        },
+        {
+          "name": "網通資安",
+          "pct": 21.3
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 工作負載與交叉銷售",
+          "text": "GCP 工作負載高速成長，2026 下半年啟動跨雲與 Anthropic 產品的交叉銷售。"
+        },
+        {
+          "title": "併入外部營收",
+          "text": "「Buy Revenue」策略 Q2 已完成多案簽約，預計 2026 Q3、Q4 起貢獻營收。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-07",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_7747.djhtm"
+        },
+        {
+          "title": "聯合新聞網：昕奇雲端自結",
+          "date": "2026-07-14",
+          "url": "https://udn.com/news/story/7254/9627377"
         }
       ]
     },
@@ -2618,6 +3898,90 @@
         }
       ]
     },
+    "7765": {
+      "name": "中華資安",
+      "industry": "數位雲端",
+      "chain": "下游・資安專業服務／上網資安",
+      "capital": 4.07,
+      "oneLine": "中華電信旗下資安公司，提供資安檢測監控、上網資安與資安商品。",
+      "segments": [
+        {
+          "name": "資安專業服務",
+          "pct": 55.0
+        },
+        {
+          "name": "上網資安服務",
+          "pct": 28.3
+        },
+        {
+          "name": "資安商品",
+          "pct": 16.7
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "AI 攻擊帶動資安需求",
+          "text": "公司指 AI 相關攻擊頻傳，相關合約預計 2027 年陸續認列，對 2027 年看法為審慎樂觀。"
+        },
+        {
+          "title": "持續性營收與在手訂單",
+          "text": "持續性營收占 48%，SOC／MDR 續約率逾九成；逾五成在手訂單將延續到 2027 年認列。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_7765.djhtm"
+        },
+        {
+          "title": "富果：中華資安法說",
+          "date": "2026-11-12",
+          "url": "https://blog.fugle.tw/post/earnings-call-7765-2026-11-12"
+        }
+      ]
+    },
+    "7823": {
+      "name": "奧義賽博-KY創",
+      "industry": "數位雲端",
+      "chain": "上游・AI 資安軟體",
+      "capital": 3.35,
+      "oneLine": "自主研發 AI 資安軟體廠，以訂閱為主，並跨入主權 AI 與無人機偵測反制。",
+      "segments": [
+        {
+          "name": "軟體訂閱",
+          "pct": 89.5
+        },
+        {
+          "name": "專案服務",
+          "pct": 10.5
+        }
+      ],
+      "segmentsPeriod": "2024 年",
+      "highlights": [
+        {
+          "title": "主權 AI 出貨",
+          "text": "已獲客戶試行訂單，公司預期 2026 下半年開始大量出貨並貢獻營收（未給金額）。"
+        },
+        {
+          "title": "軟硬結合拓展海外",
+          "text": "AI 軟體搭載台灣 AI 伺服器銷往海外；2026 年 6 月與日本 NTT Security 簽約。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_7823.djhtm"
+        },
+        {
+          "title": "富果：奧義賽博法說",
+          "date": "2026-07-08",
+          "url": "https://blog.fugle.tw/post/earnings-call-7823-2026-07-08"
+        }
+      ]
+    },
     "8111": {
       "name": "立碁",
       "industry": "光電業",
@@ -2646,6 +4010,90 @@
           "title": "優分析：立碁 1.6T 光模組進度",
           "date": "2026-09-02",
           "url": "https://uanalyze.com.tw/articles/6052854483"
+        }
+      ]
+    },
+    "8234": {
+      "name": "新漢",
+      "industry": "電腦及週邊設備",
+      "chain": "中游・工業電腦／網通平台",
+      "capital": 14.12,
+      "oneLine": "專用型工業電腦廠，產品涵蓋網路通訊、IoT 智動化、車載電腦與機器人控制器。",
+      "segments": [
+        {
+          "name": "網路通訊",
+          "pct": 41.6
+        },
+        {
+          "name": "IoT智動化",
+          "pct": 26.9
+        },
+        {
+          "name": "車載電腦",
+          "pct": 12.8
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "機器人控制器",
+          "text": "子公司創博主攻 AI 機器人控制器，Intel 平台預計 2027 年 1 月推出樣品，Qualcomm IQ10 產品最快 2027 Q2 推出。"
+        },
+        {
+          "title": "在手訂單約 40 億元",
+          "text": "2026 Q3 底在手訂單約 40 億元，能見度約 7～8 個月。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8234.djhtm"
+        },
+        {
+          "title": "富果：新漢法說",
+          "date": "2026-11-17",
+          "url": "https://blog.fugle.tw/post/earnings-call-8234-2026-11-17"
+        }
+      ]
+    },
+    "8272": {
+      "name": "全景軟體",
+      "industry": "資訊服務",
+      "chain": "上游・身分認證／密碼技術軟體",
+      "capital": 1.9,
+      "oneLine": "自主研發的資安軟體廠，專注人、事、物的身分認證與零信任架構。",
+      "segments": [
+        {
+          "name": "勞務",
+          "pct": 74.0
+        },
+        {
+          "name": "商品銷售",
+          "pct": 25.9
+        }
+      ],
+      "segmentsPeriod": "2025 年",
+      "highlights": [
+        {
+          "title": "後量子密碼導入",
+          "text": "已有 3 家半導體與科技製造客戶上線，部分大型金融機構規劃 2027 年示範。"
+        },
+        {
+          "title": "智慧電表與 IoT 憑證",
+          "text": "智慧電表預計 2027 年量產（由 2026 年延後），公司預期 2027 年起設備 ID 改採 PQC 的需求增加。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "富邦證券 MoneyDJ 公司基本資料（股本、營收比重）",
+          "date": "2026-12-21",
+          "url": "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zca/zca_8272.djhtm"
+        },
+        {
+          "title": "StockFeel：全景軟體法說",
+          "date": "2026-12-16",
+          "url": "https://www.stockfeel.com.tw/全景軟體-8272-2026q3-法說會/"
         }
       ]
     },
