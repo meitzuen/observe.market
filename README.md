@@ -49,6 +49,7 @@
 | 工具 | `bookmark`、`portfolio` | 常用連結、持股損益試算 |
 | 工具 | `margin-calculator` | 融資融券維持率與追繳價試算 |
 | 工具 | `gain-calculator` | 連續漲跌後的股價試算 |
+| 工具 | `replay` | K 棒回放：台股歷史日 K 逐根播放，練習進出場、停損與部位管理，含隨機盲測與績效報告 |
 | 工具 | `fire` | FIRE 退休試算 |
 | 工具 | `screenshot-ocr` | 從截圖辨識台股代號與名稱 |
 | 工具 | `watchlist-sync` | 自選股工具：國泰自選股匯出檔（.dsl）轉成富邦匯入檔（.ins），可合併富邦現有自選股 |
