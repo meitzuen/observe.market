@@ -18,7 +18,7 @@ test.describe("index.html and stock.html behaviour", () => {
     expect(errors).toEqual([]);
   });
 
-  test("stock: ?id=2330 renders title, chart and table rows", async ({ page }) => {
+  test("stock: ?id=2330 renders title and chart", async ({ page }) => {
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto("/stock.html?id=2330", { waitUntil: "networkidle" });
@@ -27,7 +27,8 @@ test.describe("index.html and stock.html behaviour", () => {
     expect(box.width).toBeGreaterThan(0);
     expect(box.height).toBeGreaterThan(0);
     await expect(page.locator("#priceChart canvas").first()).toBeAttached();
-    expect(await page.locator("table tbody tr").count()).toBeGreaterThan(0);
+    // 近期交易明細表已移除（由個股名片取代）
+    await expect(page.locator("#content-area")).not.toContainText("近期交易明細");
     expect(errors).toEqual([]);
   });
 
