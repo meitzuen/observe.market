@@ -3,6 +3,10 @@
     "v": "palette2",
     "hash": "394024de9f49024d"
   },
+  "assets/capital.js": {
+    "v": "capital1",
+    "hash": "4b352ba93c88019f"
+  },
   "assets/chart-theme.js": {
     "v": "srgb1",
     "hash": "edac392fa426df57"
@@ -48,8 +52,8 @@
     "hash": "d533d080b46b694d"
   },
   "assets/shell.js": {
-    "v": "holders2",
-    "hash": "b7bf8ad42ae97bde"
+    "v": "capital1",
+    "hash": "dba334adb7602e46"
   },
   "assets/surge.js": {
     "v": "surge1",
