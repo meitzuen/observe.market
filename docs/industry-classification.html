@@ -73,7 +73,7 @@
           $("ir-meta").textContent = "全表共 " + ids.size.toLocaleString() + " 檔股票";
           if (market) {
             $("ir-rule").textContent =
-              "龍頭＝同一分類中市值最大的公司，並標出第 2、3 名；市值第一不一定是市占第一。市值為 " +
+              "龍頭＝同一分類中市值最大的公司，並標出第 2、3 名；以整家公司的市值計算，跨多種業務的公司不一定是該領域市占第一。市值為 " +
               market.asOf + " 收盤價 × 集保股數（" + market.sharesDate + "）。";
             $("ir-rule").hidden = false;
           }
