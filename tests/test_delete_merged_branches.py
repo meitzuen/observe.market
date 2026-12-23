@@ -69,9 +69,9 @@ class FakeGitHub:
 
 
 class SweepTest(unittest.TestCase):
-    def deleted(self, now=NOW, merged_after=MERGED - timedelta(days=1), dry_run=False, **kw):
+    def deleted(self, now=NOW, merged_after=MERGED - timedelta(days=1), dry_run=False, own=None, **kw):
         gh = FakeGitHub(**kw)
-        dmb.sweep(gh, "main", merged_after, now, dry_run)
+        dmb.sweep(gh, "main", merged_after, now, dry_run, own)
         return gh.deleted
 
     def test_deletes_after_success(self):
@@ -111,6 +111,11 @@ class SweepTest(unittest.TestCase):
     def test_keeps_branch_with_active_workflow(self):
         runs = [run(), run(None, workflow=8, sha="head1", branch="feat")]
         self.assertEqual(self.deleted(runs=runs), [])
+
+    def test_own_run_on_branch_does_not_block(self):
+        own = {**run(None, workflow=9, sha="head1", branch="feat"), "name": "Sweep"}
+        self.assertEqual(self.deleted(runs=[own], own="Sweep"), ["feat"])
+        self.assertEqual(self.deleted(runs=[own], own="Other"), [])
 
     def test_ignores_forks_old_merges_and_default_branch(self):
         self.assertEqual(self.deleted(runs=[run()], pulls=[pull(repo="x/fork")]), [])

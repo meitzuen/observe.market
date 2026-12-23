@@ -83,7 +83,7 @@ def unresolved_run(gh, pull, base):
     return None
 
 
-def keep_reason(gh, pull, base, open_pulls, now):
+def keep_reason(gh, pull, base, open_pulls, now, own_workflow=None):
     """回傳保留 branch 的原因；可以刪就回傳 None。"""
     branch = pull["head"]["ref"]
     if branch == base:
@@ -94,7 +94,10 @@ def keep_reason(gh, pull, base, open_pulls, now):
         for p in open_pulls
     ):
         return "還有開著的 PR"
-    if any(r["status"] != "completed" for r in gh.runs(branch=branch)):
+    # PR 關閉時觸發的這個 workflow 自己也算在該 branch 上，要排除，否則會擋住自己
+    if any(
+        r["status"] != "completed" and r["name"] != own_workflow for r in gh.runs(branch=branch)
+    ):
         return "還有 workflow 在這個 branch 上執行"
     run = unresolved_run(gh, pull, base)
     if run:
@@ -110,7 +113,7 @@ def keep_reason(gh, pull, base, open_pulls, now):
     return None
 
 
-def sweep(gh, base, merged_after, now, dry_run=False):
+def sweep(gh, base, merged_after, now, dry_run=False, own_workflow=None):
     lines = []
     open_pulls = gh.open_pulls()
     for pull in gh.merged_pulls(base):
@@ -121,7 +124,7 @@ def sweep(gh, base, merged_after, now, dry_run=False):
             continue  # fork 的 branch 不歸我們管
         if gh.branch_sha(branch) is None:
             continue
-        reason = keep_reason(gh, pull, base, open_pulls, now)
+        reason = keep_reason(gh, pull, base, open_pulls, now, own_workflow)
         if reason:
             lines.append(f"- 保留 `{branch}`（#{pull['number']}）：{reason}")
             continue
@@ -139,6 +142,7 @@ def main():
         parse_time(os.environ["MERGED_AFTER"]),
         datetime.now(timezone.utc),
         dry_run=os.environ.get("DRY_RUN") == "true",
+        own_workflow=os.environ.get("GITHUB_WORKFLOW"),
     )
     print("\n".join(lines))
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
