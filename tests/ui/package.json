@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
+    "test:critical": "playwright test smoke.spec.js -g \"(index|twse|tpex|stock|heatmap|momentum|industry-classification|watchlist)\\.html loads cleanly\"",
     "test:unit": "node --test \"unit/*.test.js\"",
     "asset-versions": "node asset-versions.js --update"
   },

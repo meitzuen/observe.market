@@ -16,6 +16,10 @@ on:
       - "pyproject.toml"
 permissions:
   contents: read
+# A new push to a PR cancels the run for the previous commit; runs on main all finish.
+concurrency:
+  group: python-tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   pytest:
     runs-on: ubuntu-latest

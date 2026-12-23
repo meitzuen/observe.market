@@ -3,10 +3,10 @@ name: UI tests (reusable)
 on:
   workflow_call:
     inputs:
-      ref:
-        description: "Git ref to test (defaults to the caller's ref)"
+      suite:
+        description: "full: every test, split across shards. critical: key pages only."
         type: string
-        default: ""
+        default: full
 
 permissions:
   contents: read
@@ -15,10 +15,12 @@ jobs:
   ui:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.suite == 'critical' && '[1]' || '[1, 2, 3, 4]') }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -40,13 +42,42 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
         working-directory: tests/ui
-      - run: npm run test:unit
+      - name: Unit tests
+        if: matrix.shard == 1
+        run: npm run test:unit
         working-directory: tests/ui
-      - run: npm test
+      - name: Browser tests (shard ${{ matrix.shard }}/${{ strategy.job-total }})
+        if: inputs.suite != 'critical'
+        run: npm test -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+        working-directory: tests/ui
+      - name: Browser tests (key pages)
+        if: inputs.suite == 'critical'
+        run: npm run test:critical
         working-directory: tests/ui
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ui-screenshots
+          name: ui-screenshots-${{ matrix.shard }}
           path: tests/ui/test-results/shots
           if-no-files-found: ignore
+
+  # Leave a marker that this exact content passed every test, so deploy-pages.yml
+  # does not repeat them after the merge.
+  record:
+    needs: [ui]
+    if: inputs.suite != 'critical'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: key
+        run: |
+          key=$(.github/ui-test-key.sh)
+          echo "$key" > ui-tested.txt
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-tested-${{ steps.key.outputs.key }}
+          path: ui-tested.txt
+          retention-days: 14
+          overwrite: true

@@ -7,6 +7,7 @@ on:
     paths:
       - "docs/**"
       - "tests/ui/**"
+      - ".github/ui-test-key.sh"
       - ".github/workflows/deploy-pages.yml"
       - ".github/workflows/ui-tests.yml"
   workflow_dispatch:
@@ -21,12 +22,40 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Every job uses the commit that triggered the run, so what was tested is what goes live.
 jobs:
+  # The PR already ran every UI test on its merge result. If main now holds exactly
+  # that content, check only the key pages; if not (main moved on after the PR's
+  # tests, or a direct push), run them all.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      suite: ${{ steps.pick.outputs.suite }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          key=$(.github/ui-test-key.sh)
+          # Only trust markers from this repository's own branches, not from forks.
+          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ui-tested-$key" \
+            --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_repository_id == .workflow_run.repository_id)] | length') \
+            || found=0
+          if [ "$found" -gt 0 ]; then suite=critical; else suite=full; fi
+          echo "suite=$suite" >> "$GITHUB_OUTPUT"
+          echo "UI tests before deploy: **$suite** (\`$key\`)" >> "$GITHUB_STEP_SUMMARY"
+
   # Data now lives in R2 (see update_data.yml), so only code/UI changes deploy.
   verify:
+    needs: [plan]
     uses: ./.github/workflows/ui-tests.yml
     with:
-      ref: main
+      suite: ${{ needs.plan.outputs.suite }}
 
   deploy:
     needs: [verify]
@@ -37,8 +66,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
