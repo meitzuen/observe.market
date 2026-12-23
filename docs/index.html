@@ -537,11 +537,6 @@
             loadStockData(e.target.value);
           };
 
-          await loadIndexData();
-          if (unionDates.length > 0) {
-            await loadStockData(datePicker.value);
-          }
-
           document
             .getElementById("stock-search")
             .addEventListener("input", filterStocks);
@@ -680,6 +675,12 @@
               document.getElementById("stock-search").focus();
             }
           });
+
+          // Last, so the controls above already work while data is still loading.
+          await loadIndexData();
+          if (unionDates.length > 0) {
+            await loadStockData(datePicker.value);
+          }
         } catch (error) {
           console.error("Initialization error:", error);
         }

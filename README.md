@@ -226,7 +226,7 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
 | `backfill_indicators.yml` | 手動 | 動能策略全歷史重算：除權息因子 → 指標表 `{market}/indicators/` → 每日結果 → 訊號索引 → `momentum_backtest.json` |
 | `backfill_ohlcv.yml` | 手動 | 從證交所／櫃買中心公開網站回補歷史日 K 到 `{market}/ohlcv_archive/`（只補缺的日子、原始 K 棒不動；可續跑） |
-| `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（完整測試拆 4 份同時跑，含 npm 與 Playwright 快取） |
+| `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（完整測試拆 6 份同時跑，含 npm、Playwright 與中文字型快取） |
 
 ### 部署到 GitHub Pages
 

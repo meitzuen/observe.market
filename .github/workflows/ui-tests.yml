@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(inputs.suite == 'critical' && '[1]' || '[1, 2, 3, 4]') }}
+        shard: ${{ fromJSON(inputs.suite == 'critical' && '[1]' || '[1, 2, 3, 4, 5, 6]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,12 +36,25 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('tests/ui/package-lock.json') }}
       - name: Install Playwright browser
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
         working-directory: tests/ui
-      - name: Install Playwright system deps (browser cached)
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
-        working-directory: tests/ui
+      # The runner image already has the libraries Chromium needs; only a Chinese
+      # font is missing. Cached because the apt mirror can take minutes.
+      - name: Cache Chinese font
+        id: font-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/fonts
+          key: fonts-wqy-zenhei-${{ runner.os }}-1
+      - name: Install Chinese font
+        if: steps.font-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-wqy-zenhei
+          mkdir -p ~/.local/share/fonts
+          cp /usr/share/fonts/truetype/wqy/wqy-zenhei.ttc ~/.local/share/fonts/
+      - name: Check Chinese font
+        run: fc-list :lang=zh-tw | grep -i wenquanyi
       - name: Unit tests
         if: matrix.shard == 1
         run: npm run test:unit
