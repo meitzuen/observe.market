@@ -4,9 +4,15 @@ on:
     paths:
       - "docs/**"
       - "tests/ui/**"
+      - ".github/ui-test-key.sh"
+      - ".github/workflows/ui-smoke.yml"
       - ".github/workflows/ui-tests.yml"
 permissions:
   contents: read
+# A new push to the PR cancels the run for the previous commit.
+concurrency:
+  group: ui-smoke-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   ui:
     uses: ./.github/workflows/ui-tests.yml

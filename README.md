@@ -217,13 +217,13 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | Workflow | 觸發 | 內容 |
 |---|---|---|
 | `update_data.yml` | Cloudflare Worker cron（主要，見 [`workers/dispatch-cron`](workers/dispatch-cron/README.md)）、平日排程（備援）、手動 | 抓資料、跑策略、檢查後推到 R2；自動觸發時當天資料已在 R2 就跳過 |
-| `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 先跑 UI 測試，通過後部署到 GitHub Pages |
-| `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | UI 測試 |
+| `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 內容和 PR 測過的完全相同時只測關鍵頁面，否則跑完整 UI 測試；通過後部署到 GitHub Pages。連續合併時，排隊中的只留最新一次 |
+| `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | 完整 UI 測試；推新 commit 會取消舊的那次 |
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |
 | `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
 | `backfill_indicators.yml` | 手動 | 動能策略全歷史重算：除權息因子 → 指標表 `{market}/indicators/` → 每日結果 → 訊號索引 → `momentum_backtest.json` |
 | `backfill_ohlcv.yml` | 手動 | 從證交所／櫃買中心公開網站回補歷史日 K 到 `{market}/ohlcv_archive/`（只補缺的日子、原始 K 棒不動；可續跑） |
-| `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（含 Playwright 快取） |
+| `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（完整測試拆 4 份同時跑，含 npm 與 Playwright 快取） |
 
 ### 部署到 GitHub Pages
 
