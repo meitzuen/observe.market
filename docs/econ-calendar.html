@@ -343,15 +343,17 @@
           <li>FOMC 決議 14:00 ET＝台北隔日 03:00（夏令 02:00），30 分鐘後主席記者會。</li>
           <li>標示「預估」者為依往例推算、官方尚未公告，請以各機構公告為準。</li>
           <li>★★★ 利率決策、CPI、非農、PCE、權值股財報、封關開紅盤；★★ PPI、會議紀錄、休市、結算、月營收截止；★ 提醒類。</li>
+          <li>「美國法案」的日期來自<a href="us-bills">美國法案進度</a>頁；下載 .ics 會包含，訂閱網址目前不含這一類。</li>
           <li>僅為資訊整理，不構成投資建議。</li>
         </ul>
       </section>
     </main>
 
     <script src="assets/data.js"></script>
-    <script src="assets/shell.js?v=replay1"></script>
+    <script src="assets/shell.js?v=bills1"></script>
     <script src="assets/auth.js"></script>
-    <script src="assets/econ-calendar.js"></script>
+    <script src="assets/econ-calendar.js?v=bills1"></script>
+    <script src="assets/us-bills.js?v=bills1"></script>
     <script>
       (function () {
         "use strict";
@@ -378,10 +380,12 @@
         try {
           const s = JSON.parse(localStorage.getItem("econcal") || "null");
           if (s) Object.assign(st, { view: s.view || st.view, cats: s.cats || st.cats, hi: !!s.hi });
+          // 舊的篩選紀錄沒有「美國法案」這一類，第一次先打開
+          if (s && s.cats && !s.v) st.cats = s.cats.concat("bill");
         } catch (e) {}
         const save = () => {
           try {
-            localStorage.setItem("econcal", JSON.stringify({ view: st.view, cats: st.cats, hi: st.hi }));
+            localStorage.setItem("econcal", JSON.stringify({ v: 2, view: st.view, cats: st.cats, hi: st.hi }));
           } catch (e) {}
         };
         const visible = () => C.filterEvents(st.events, { cats: st.cats, minImportance: st.hi ? 3 : 1 });
@@ -390,6 +394,12 @@
         async function load() {
           $("ec-banner").innerHTML = "";
           let events = null;
+          const bills = UIData.loadJSON("assets/us-bills.json")
+            .then(window.UsBills.calendarEvents)
+            .catch((e) => {
+              console.warn("us bills:", e.message);
+              return [];
+            });
           try {
             const rows = await UIData.loadJSON(API, { timeout: 8000 });
             if (Array.isArray(rows) && rows.length) events = rows;
@@ -410,7 +420,7 @@
               events = [];
             }
           }
-          st.events = C.sortEvents(events);
+          st.events = C.sortEvents(events.concat(await bills));
           const first = st.events[0];
           if (first && today < first.date) {
             st.month = first.date.slice(0, 7);
@@ -426,7 +436,9 @@
 
         function itemHTML(e) {
           const c = C.CATS[e.category];
-          const src = /^https?:\/\//.test(e.source || "")
+          const src = e.bill
+            ? ' · <a href="us-bills?bill=' + encodeURIComponent(e.bill) + '">看法案進度</a>'
+            : /^https?:\/\//.test(e.source || "")
             ? ' · <a href="' + esc(e.source) + '" target="_blank" rel="noopener">來源</a>'
             : e.source
               ? " · " + esc(e.source)
@@ -635,7 +647,8 @@
         });
         $("ics-copy").addEventListener("click", async () => {
           const q = new URLSearchParams();
-          if (st.cats.length < Object.keys(C.CATS).length) q.set("category", st.cats.join(","));
+          const cats = st.cats.filter((c) => C.API_CATS.includes(c));
+          if (cats.length && cats.length < C.API_CATS.length) q.set("category", cats.join(","));
           if (st.hi) q.set("min_importance", "3");
           const url = API + "/ics" + (q.toString() ? "?" + q : "");
           try {

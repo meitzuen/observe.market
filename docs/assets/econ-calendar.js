@@ -10,7 +10,10 @@
     tw: { label: "台股市場", color: "#ff7a7e" },
     usm: { label: "美股市場", color: "#b99cff" },
     er: { label: "財報與產業", color: "#f5b544" },
+    bill: { label: "美國法案", color: "#7ddc9a" },
   };
+  // 美國法案來自 us-bills.json，不在行事曆 API 裡，所以不能上傳，訂閱網址也不含。
+  const API_CATS = Object.keys(CATS).filter((k) => k !== "bill");
   const LABEL_TO_CAT = Object.fromEntries(Object.entries(CATS).map(([k, v]) => [v.label, k]));
   const FIELDS = ["date", "time", "category", "importance", "title", "note", "estimated", "source", "uid"];
 
@@ -75,7 +78,7 @@
     }
     let cat = String(r.category == null ? "" : r.category).trim();
     if (LABEL_TO_CAT[cat]) cat = LABEL_TO_CAT[cat];
-    if (!CATS[cat]) return { error: where + "：類別需為 " + Object.keys(CATS).join("/") };
+    if (!API_CATS.includes(cat)) return { error: where + "：類別需為 " + API_CATS.join("/") };
     const rawImp = String(r.importance == null ? "" : r.importance).trim();
     const importance = rawImp === "" ? 2 : /^★+$/.test(rawImp) ? rawImp.length : Number(rawImp);
     if (!(importance >= 1 && importance <= 3) || !Number.isInteger(importance))
@@ -235,7 +238,7 @@
   }
 
   const api = {
-    CATS, FIELDS, parseCSV, normalizeEvent, parseUpload, templateCSV, taipeiToday, eventTime,
+    CATS, API_CATS, FIELDS, parseCSV, normalizeEvent, parseUpload, templateCSV, taipeiToday, eventTime,
     addDays, weekday, monthCells, filterEvents, sortEvents, groupByDate, nextImportant, daysBetween, toICS,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
