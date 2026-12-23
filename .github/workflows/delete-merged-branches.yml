@@ -1,0 +1,42 @@
+name: Delete merged branches
+
+# PR 合併後，等 main 上的部署與測試都成功才刪除 branch；失敗就保留。
+# 判斷規則見 .github/scripts/delete_merged_branches.py。
+on:
+  # 沒有觸發任何部署或測試的 PR（例如只改 README）靠這個事件處理
+  pull_request:
+    types: [closed]
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages", "Python tests", "Strategy Research"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write # 刪除 branch
+  actions: read
+  pull-requests: read
+
+jobs:
+  sweep:
+    # PR 測試跑完不用檢查；fork 的 PR 沒有寫入權限，也沒有 branch 要刪
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.event != 'pull_request')
+      || (github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository)
+    # 放在 job 層級，被上面條件略過的執行才不會擠掉排隊中的這一個
+    concurrency:
+      group: delete-merged-branches
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wait for the merge's workflows to start
+        if: github.event_name == 'pull_request'
+        run: sleep 75
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          MERGED_AFTER: "2026-12-23T03:49:42Z" # 規則上線前合併的 branch 不動
+        run: python3 .github/scripts/delete_merged_branches.py

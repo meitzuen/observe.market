@@ -222,6 +222,7 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 內容和 PR 測過的完全相同時只測關鍵頁面，否則跑完整 UI 測試；通過後部署到 GitHub Pages。連續合併時，排隊中的只留最新一次 |
 | `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | 完整 UI 測試；推新 commit 會取消舊的那次 |
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |
+| `delete-merged-branches.yml` | PR 合併、部署或測試跑完、手動 | PR 合併後，等 `main` 上的部署與測試都成功才刪除該 PR 的 branch；失敗、又有新 commit 或還有開著的 PR 就保留 |
 | `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
 | `backfill_indicators.yml` | 手動 | 動能策略全歷史重算：除權息因子 → 指標表 `{market}/indicators/` → 每日結果 → 訊號索引 → `momentum_backtest.json` |
 | `backfill_ohlcv.yml` | 手動 | 從證交所／櫃買中心公開網站回補歷史日 K 到 `{market}/ohlcv_archive/`（只補缺的日子、原始 K 棒不動；可續跑） |
