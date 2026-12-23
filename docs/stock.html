@@ -295,6 +295,7 @@
     <script src="assets/data.js"></script>
     <script src="assets/chart-theme.js?v=srgb1"></script>
     <script src="assets/capital.js?v=capital1"></script>
+    <script src="assets/stock-signals.js?v=signals1"></script>
     <script src="assets/shell.js?v=bills1"></script>
     <script src="assets/auth.js"></script>
     <script>
@@ -434,6 +435,9 @@
         renderStock(id, stockInfo, market, history, concepts, punishRecords, profile);
         initPeriodFilter(history);
         initWatchlistPicker(id);
+        StockSignals.mount(document.getElementById("signal-overview"), { id, market, history }).catch((e) =>
+          console.error("Signal overview failed:", e),
+        );
       }
 
       async function loadConceptTags(id) {
@@ -689,6 +693,7 @@
             </div>
           </div>
 
+          <div class="card" id="signal-overview" hidden></div>
 
           <div class="card">
             <div class="card-title">

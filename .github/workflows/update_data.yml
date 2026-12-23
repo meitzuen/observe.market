@@ -123,6 +123,8 @@ jobs:
           # All screeners share one load of stock_history (see src/strategy_common.py).
           python src/run_strategies.py --date_str="$DATE_STR"
           python src/strategy_momentum.py --index || echo "::warning::momentum signal index failed"
+          # 個股頁的訊號總覽（stock.html）；失敗不擋價格發布
+          python src/build_stock_signals.py || echo "::warning::build_stock_signals.py failed"
           python src/build_manifest.py
           python src/fetch_stock_info.py
           # Heatmap 資金輪動 view; optional like breadth (needs stock_info.json above).
