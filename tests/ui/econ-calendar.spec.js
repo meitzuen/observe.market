@@ -3,6 +3,7 @@ const { test, expect } = require("@playwright/test");
 // econ-calendar.html: events from the API (fixture), seed fallback when the
 // API fails, filters and views. The clock is pinned so "today" is stable.
 const API = "**/api/mktobs/econ_calendar";
+const BILLS = "**/assets/us-bills.json";
 const EVENTS = [
   { uid: "a", date: "2026-12-17", time: null, category: "cb", importance: 3, title: "台灣央行 理監事會", note: "", estimated: false, source: "", origin: "manual" },
   { uid: "b", date: "2026-12-23", time: "21:30", category: "us", importance: 3, title: "美國 PCE（11月）", note: "", estimated: false, source: "https://www.bea.gov/", origin: "manual" },
@@ -14,6 +15,18 @@ test.describe("econ calendar page", () => {
   test.beforeEach(async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-12-14T04:00:00Z"));
     await page.addInitScript(() => localStorage.removeItem("econcal"));
+    await page.route(BILLS, (r) => r.fulfill({ json: { events: [] } }));
+  });
+
+  test("shows US bill dates from us-bills.json, also with an old saved filter", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("econcal", JSON.stringify({ view: "list", cats: ["us"], hi: false })));
+    await page.route(API, (r) => r.fulfill({ json: EVENTS }));
+    await page.route(BILLS, (r) => r.fulfill({ json: { events: [{ date: "2027-01-03", importance: 3, bill: "ndaa", title: "國會結束" }] } }));
+    await page.goto("/econ-calendar.html");
+    await expect(page.locator(".ec-day")).toHaveCount(2);
+    const day = page.locator('.ec-day[data-day="2027-01-03"]');
+    await expect(day).toContainText("美國法案");
+    await expect(day.locator("a")).toHaveAttribute("href", "us-bills?bill=ndaa");
   });
 
   test("renders API events in the month grid and next-event card", async ({ page }, testInfo) => {

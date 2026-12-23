@@ -13,6 +13,7 @@
         { href: "breadth", label: "市場寬度", desc: "上市櫃漲跌家數與市場健康度" },
         { href: "punish", label: "處置股", desc: "最新處置股票名單" },
         { href: "econ-calendar", label: "經濟行事曆", desc: "台美股關鍵經濟數據" },
+        { href: "us-bills", label: "美國法案進度", desc: "國會法案進程與對台股的風險", keywords: "美國國會 法案 MATCH 出口管制 NDAA CLARITY 生物安全法 雙重課稅 BIOSECURE" },
       ],
     },
     {

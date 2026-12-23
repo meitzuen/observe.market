@@ -23,6 +23,10 @@
     "v": "e2ead8a",
     "hash": "8c2e199f184b0504"
   },
+  "assets/econ-calendar.js": {
+    "v": "bills1",
+    "hash": "bfffc573e5f90ff3"
+  },
   "assets/feedback.js": {
     "v": "fb1",
     "hash": "f9b1398d21fe2372"
@@ -72,8 +76,8 @@
     "hash": "e8911d503876a66e"
   },
   "assets/shell.js": {
-    "v": "replay1",
-    "hash": "9326a449a583a093"
+    "v": "bills1",
+    "hash": "ee76e250008e2a41"
   },
   "assets/surge.js": {
     "v": "surge1",
@@ -86,5 +90,9 @@
   "assets/ui.css": {
     "v": "rulebox1",
     "hash": "9cc2faf647a976f5"
+  },
+  "assets/us-bills.js": {
+    "v": "bills1",
+    "hash": "56da585afef08df2"
   }
 }
