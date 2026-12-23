@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(inputs.suite == 'critical' && '[1]' || '[1, 2, 3, 4]') }}
+        shard: ${{ fromJSON(inputs.suite == 'critical' && '[1]' || '[1, 2, 3, 4, 5, 6]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -19,6 +19,20 @@ test.describe("index.html stock table selection + CSV export", () => {
     await expect(page.locator("#stock-list tr")).toHaveCount(50);
   });
 
+  test("rows-per-page works while the side panels are still loading", async ({ page }) => {
+    let release;
+    const held = new Promise((resolve) => (release = resolve));
+    await page.route("**/daily_punish/**", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto("/index.html");
+    await expect(page.locator("#stock-list tr")).toHaveCount(10);
+    await page.selectOption("#rows-per-page", "50");
+    await expect(page.locator("#stock-list tr")).toHaveCount(50);
+    release();
+  });
+
   test("selected rows export as CSV with only stock_code by default", async ({ page }) => {
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
