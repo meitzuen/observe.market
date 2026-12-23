@@ -53,7 +53,7 @@
     return `<div class="table-container"><table class="research-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
-  // 直條圖（可多組數列、可有負值），純 SVG。
+  // 直條圖（可多組數列、可有負值），純 SVG。占比類的圖設 signed: false，數字不加正號。
   function renderChart(chart) {
     const labels = (chart && chart.labels) || [];
     const series = (chart && chart.series) || [];
@@ -80,8 +80,8 @@
         const h = Math.max(1, Math.abs(y(v) - y(0)));
         const ty = v >= 0 ? top - 4 : top + h + 11;
         bars +=
-          `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${colors[si % colors.length]}" rx="2"><title>${esc(s.name)} ${esc(lab)}：${esc(fmtValue(v, chart.fmt, true))}</title></rect>` +
-          `<text x="${(x + barW / 2 - 1).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" class="rc-val">${esc(fmtValue(v, chart.fmt, true))}</text>`;
+          `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${colors[si % colors.length]}" rx="2"><title>${esc(s.name)} ${esc(lab)}：${esc(fmtValue(v, chart.fmt, chart.signed !== false))}</title></rect>` +
+          `<text x="${(x + barW / 2 - 1).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" class="rc-val">${esc(fmtValue(v, chart.fmt, chart.signed !== false))}</text>`;
       });
       bars += `<text x="${(padL + groupW * i + groupW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="rc-lab">${esc(lab)}</text>`;
     });

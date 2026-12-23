@@ -40,6 +40,7 @@ jobs:
         run: |
           scripts/sync-data-r2.sh pull --exclude "*" \
             --include "stock_info.json" \
+            --include "concept/stock_concepts.json" \
             --include "*/stock_history/*" \
             --include "*/ohlcv_archive/*" \
             --include "*/adj_factor.json"
