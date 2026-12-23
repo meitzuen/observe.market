@@ -24,6 +24,7 @@
 | 市場 | `breadth` | 市場寬度與漲跌家數 |
 | 市場 | `punish` | 最新處置股票名單 |
 | 市場 | `econ-calendar` | 經濟行事曆：FOMC、CPI、非農、PCE、央行會議、台美股休市、期貨結算、月營收截止與重要財報（台北時間）。月曆／清單、類別與重要度篩選、下載或訂閱 .ics。資料來自 webservice.market `/api/mktobs/econ_calendar`；管理者登入後可上傳 JSON／CSV、觸發規則與 BLS 自動更新。API 連不到時改用 `docs/assets/econ-calendar-seed.json` |
+| 市場 | `us-bills` | 美國法案進度：各法案走到哪一關、十個重點、對台股的潛在風險與來源。資料由人工維護於 `docs/assets/us-bills.json`，`events` 的日期會出現在經濟行事曆的「美國法案」類別 |
 | 市場 | `stock` | 個股名片、訊號總覽（近 20 日觸發的策略與各策略歷史回測成績）、歷史走勢（從任一股票代號進入） |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
@@ -218,13 +219,13 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | Workflow | 觸發 | 內容 |
 |---|---|---|
 | `update_data.yml` | Cloudflare Worker cron（主要，見 [`workers/dispatch-cron`](workers/dispatch-cron/README.md)）、平日排程（備援）、手動 | 抓資料、跑策略、檢查後推到 R2；自動觸發時當天資料已在 R2 就跳過 |
-| `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 先跑 UI 測試，通過後部署到 GitHub Pages |
-| `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | UI 測試 |
+| `deploy-pages.yml` | push 到 `main`（`docs/`、`tests/ui/`） | 內容和 PR 測過的完全相同時只測關鍵頁面，否則跑完整 UI 測試；通過後部署到 GitHub Pages。連續合併時，排隊中的只留最新一次 |
+| `ui-smoke.yml` | PR（`docs/`、`tests/ui/`） | 完整 UI 測試；推新 commit 會取消舊的那次 |
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |
 | `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
 | `backfill_indicators.yml` | 手動 | 動能策略全歷史重算：除權息因子 → 指標表 `{market}/indicators/` → 每日結果 → 訊號索引 → `momentum_backtest.json` |
 | `backfill_ohlcv.yml` | 手動 | 從證交所／櫃買中心公開網站回補歷史日 K 到 `{market}/ohlcv_archive/`（只補缺的日子、原始 K 棒不動；可續跑） |
-| `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（含 Playwright 快取） |
+| `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（完整測試拆 4 份同時跑，含 npm 與 Playwright 快取） |
 
 ### 部署到 GitHub Pages
 

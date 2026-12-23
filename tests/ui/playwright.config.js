@@ -5,6 +5,10 @@ module.exports = defineConfig({
   testMatch: /.*\.spec\.js/,
   timeout: 90000,
   retries: 0,
+  // Lets --shard split long files evenly; every test must be able to run on its own.
+  fullyParallel: true,
+  // Playwright defaults to half the cores; CI runners do nothing else meanwhile.
+  workers: process.env.CI ? "100%" : undefined,
   reporter: [["list"]],
   use: { baseURL: "http://127.0.0.1:4173" },
   webServer: {
