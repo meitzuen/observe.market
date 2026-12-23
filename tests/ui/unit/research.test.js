@@ -50,3 +50,10 @@ test("renderReport warns per market when a market is unadjusted", () => {
   assert.ok(html.includes("上櫃股票的價格未做除權息還原"));
   assert.ok(!R.renderReport({}, { data_range: { adjusted: { twse: true } } }).includes("未做除權息還原"));
 });
+
+test("renderChart: signed false drops the plus sign", () => {
+  const chart = { fmt: "pct0", labels: ["1"], series: [{ name: "a", values: [0.25] }] };
+  assert.ok(R.renderChart(chart).includes("+25.0%"));
+  const plain = R.renderChart({ ...chart, signed: false });
+  assert.ok(plain.includes(">25.0%") && !plain.includes("+25.0%"));
+});

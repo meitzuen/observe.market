@@ -322,7 +322,7 @@ def layer_sections(name, res):
         "title": f"{name}：低點到最高點的時間分布，和隨機對照比",
         "note": note,
         "chart": {
-            "type": "bar", "fmt": "pct0", "labels": [b[2] for b in BUCKETS],
+            "type": "bar", "fmt": "pct0", "signed": False, "labels": [b[2] for b in BUCKETS],
             "series": [{"name": f"真實{name}", "values": [_r(v) for v in real]},
                        {"name": "隨機對照", "values": [_r(v) for v in sim]}],
         },
