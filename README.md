@@ -24,7 +24,7 @@
 | 市場 | `breadth` | 市場寬度與漲跌家數 |
 | 市場 | `punish` | 最新處置股票名單 |
 | 市場 | `econ-calendar` | 經濟行事曆：FOMC、CPI、非農、PCE、央行會議、台美股休市、期貨結算、月營收截止與重要財報（台北時間）。月曆／清單、類別與重要度篩選、下載或訂閱 .ics。資料來自 webservice.market `/api/mktobs/econ_calendar`；管理者登入後可上傳 JSON／CSV、觸發規則與 BLS 自動更新。API 連不到時改用 `docs/assets/econ-calendar-seed.json` |
-| 市場 | `stock` | 個股歷史走勢與近期成交明細（從任一股票代號進入） |
+| 市場 | `stock` | 個股名片、訊號總覽（近 20 日觸發的策略與各策略歷史回測成績）、歷史走勢（從任一股票代號進入） |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
@@ -111,6 +111,7 @@ python src/build_stock_history.py                    # daily_price → 個股歷
 python src/build_adj_factor.py --market twse --days 14  # 除權息還原因子（證交所／櫃買公開網站）
 python src/build_indicators.py --date_str $D         # 動能策略指標表（--backfill 重算全部歷史）
 python src/run_strategies.py --date_str $D           # 所有選股策略（--backfill 依現行規則重算歷史；--only 只跑部分）
+python src/build_stock_signals.py                    # 個股頁訊號總覽：{market}/stock_signals.json
 python src/build_manifest.py                         # 更新資料索引
 python src/fetch_stock_info.py                       # 個股基本資料
 ```
