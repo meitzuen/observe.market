@@ -43,7 +43,7 @@ jobs:
       matrix:
         market: ${{ fromJSON(inputs.markets) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pull raw prices and archive from R2
         id: pull
@@ -54,7 +54,7 @@ jobs:
           scripts/sync-data-r2.sh pull --exclude "*" \
             --include "$M/daily_price/*" --include "$M/stock_history/*" --include "$M/ohlcv_archive/*"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip

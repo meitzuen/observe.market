@@ -63,7 +63,7 @@ jobs:
 
       - name: Checkout code
         if: github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || inputs.skip_if_done
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Skip if already published
         id: check
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Pull existing data from R2
         run: |
@@ -95,7 +95,7 @@ jobs:
           scripts/sync-data-r2.sh pull --exclude "*" $(python3 src/tool_recent_files.py indicators 10)
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: 'pip'
