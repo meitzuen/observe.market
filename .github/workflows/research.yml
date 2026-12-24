@@ -2,7 +2,7 @@ name: Strategy Research
 
 # 重算「策略研究」頁的題目（src/research_*.py → docs/research/{slug}.json），
 # 結果直接 commit 回觸發的分支。研究腳本只讀 R2 的日 K；
-# 唯一會寫回 R2 的是 leverage/inputs.json（0050、正二與台指期的原始資料）。
+# 唯一會寫回 R2 的是 leverage/（0050、正二、台指期與大盤的原始資料）。
 on:
   workflow_dispatch:
     inputs:
@@ -46,6 +46,8 @@ jobs:
             --include "*/ohlcv_archive/*" \
             --include "*/adj_factor.json" \
             --include "leverage/*"
+          # 第一次：R2 還沒有這個檔，用 repo 裡的種子檔
+          [ -f docs/data/leverage/timing.json ] || cp docs/research/inputs/timing.json docs/data/leverage/timing.json
 
       - uses: actions/setup-python@v5
         with:
@@ -66,11 +68,12 @@ jobs:
               || echo "::warning::build_adj_factor $m failed (that market stays unadjusted)"
           done
 
-      # 0050、正二與台指期（leverage-compare）：從最後一天接著補到今天，存回 R2，下次不用重抓
+      # 0050、正二與台指期（leverage-compare、ma-ladder）：從最後一天接著補到今天，存回 R2，下次不用重抓
       - name: Update leverage inputs
         run: |
-          timeout 900 python src/fetch_leverage_inputs.py \
-            || echo "::warning::fetch_leverage_inputs failed (using the copy already in R2)"
+          for f in fetch_leverage_inputs fetch_timing_inputs; do
+            timeout 900 python "src/$f.py" || echo "::warning::$f failed (using the copy already in R2)"
+          done
           scripts/sync-data-r2.sh push --exclude "*" --include "leverage/*"
 
       - name: Run research
