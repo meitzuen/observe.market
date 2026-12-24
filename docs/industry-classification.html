@@ -13,7 +13,7 @@
     />
     <link rel="stylesheet" href="assets/ui.css?v=rulebox1" />
     <script src="assets/theme.js?v=palette2"></script>
-    <link rel="stylesheet" href="assets/industry-list.css?v=leaders1" />
+    <link rel="stylesheet" href="assets/industry-list.css?v=leaders2" />
   </head>
   <body>
     <header id="site-header"></header>
@@ -40,6 +40,9 @@
             <button class="btn btn-secondary" id="ir-next">下一頁</button>
           </div>
         </div>
+        <label class="ir-differ" id="ir-differ-box" hidden>
+          <input type="checkbox" id="ir-differ" /> 只看市值龍頭與產業龍頭不同的分類
+        </label>
         <p class="ir-rule" id="ir-rule" hidden></p>
         <div id="ir-results"></div>
       </section>
@@ -47,16 +50,17 @@
     <script src="assets/data.js"></script>
     <script src="assets/shell.js?v=bills1"></script>
     <script src="assets/industry-list.js"></script>
-    <script src="assets/leaders.js?v=leaders1"></script>
+    <script src="assets/leaders.js?v=leaders2"></script>
     <script>
       (async function () {
         const $ = (id) => document.getElementById(id);
         const norm = (s) => s.toLowerCase().replace(/\s+/g, "").replaceAll("臺", "台");
         try {
-          const [concepts, info, market] = await Promise.all([
+          const [concepts, info, market, research] = await Promise.all([
             UIData.loadJSON(UIData.dataUrl("concept/stock_concepts.json")),
             UIData.loadJSON(UIData.dataUrl("stock_info.json")).catch(() => null),
             UIData.loadJSON(UIData.dataUrl("market_cap.json")).catch(() => null),
+            UIData.loadJSON("assets/industry-leaders.json").catch(() => null),
           ]);
           const groups = concepts.map(({ name, items }) => ({
             name,
@@ -64,26 +68,36 @@
             members: Leaders.rank([...new Set(items.map((i) => String(i.stock_id)))].map((id) => ({
               id, label: [id, info?.[id]?.name].filter(Boolean).join(" "),
             })), market?.caps),
-          })).sort((a, b) => b.members.length - a.members.length);
+          })).map((g) => {
+            const top = g.members.find((m) => m.rank === 1);
+            const lead = Leaders.industryLeader(g.name, g.members, research);
+            return { ...g, top, lead, differ: Boolean(top && lead && top.id !== lead.id) };
+          }).sort((a, b) => b.members.length - a.members.length);
           const industries = [...new Set(groups.map((g) => g.industry))];
           for (const industry of industries.sort((a, b) => a.localeCompare(b, "zh-Hant"))) {
             $("ir-industry").add(new Option(industry, industry));
           }
           const ids = new Set(groups.flatMap((g) => g.members.map((m) => m.id)));
           $("ir-meta").textContent = "全表共 " + ids.size.toLocaleString() + " 檔股票";
+          const rules = [];
           if (market) {
-            $("ir-rule").textContent =
-              "龍頭＝同一分類中市值最大的公司，並標出第 2、3 名；以整家公司的市值計算，跨多種業務的公司不一定是該領域市占第一。市值為 " +
-              market.asOf + " 收盤價 × 集保股數（" + market.sharesDate + "）。";
-            $("ir-rule").hidden = false;
+            rules.push("市值龍頭＝同一分類中整家公司市值最大者（" + market.asOf + " 收盤價 × " +
+              market.sharesDate + " 集保股數），並標出第 2、3 名。");
           }
+          if (research) {
+            rules.push("產業龍頭＝在該領域市占、規模或技術領先的成分股，依公開資料查證（" + research.asOf +
+              "），點開分類可看依據與來源；找不到可靠依據的標「查無」。");
+          }
+          $("ir-rule").textContent = rules.join("");
+          $("ir-rule").hidden = !rules.length;
+          $("ir-differ-box").hidden = !groups.some((g) => g.differ);
           let q;
           setupIndustryList({
             items: groups,
             unit: "類",
             filter(items, industry, query) {
               q = norm(query);
-              return items.filter((g) => (!industry || g.industry === industry) &&
+              return items.filter((g) => (!$("ir-differ").checked || g.differ) && (!industry || g.industry === industry) &&
                 (!q || norm(g.name).includes(q) || g.members.some((m) => norm(m.label).includes(q))));
             },
             render(rows) {
@@ -97,12 +111,18 @@
                 const count = document.createElement("span");
                 count.textContent = g.members.length + " 檔";
                 title.append(count, g.name);
-                const leader = g.members.find((m) => m.rank === 1);
-                if (leader) {
-                  const tag = document.createElement("em");
-                  tag.className = "ir-leader";
-                  tag.textContent = "龍頭 " + leader.label;
-                  title.append(tag);
+                const tag = (cls, text) => {
+                  const el = document.createElement("em");
+                  el.className = "ir-leader " + cls;
+                  el.textContent = text;
+                  title.append(el);
+                };
+                const labelOf = (id) => g.members.find((m) => m.id === id).label;
+                if (g.top && g.lead?.id === g.top.id) tag("both", "市值＋產業龍頭 " + g.top.label);
+                else {
+                  if (g.top) tag("cap", "市值龍頭 " + g.top.label);
+                  if (g.lead) tag("lead", "產業龍頭 " + labelOf(g.lead.id));
+                  else if (g.lead === null && g.members.length > 1) tag("none", "產業龍頭 查無");
                 }
                 const members = document.createElement("div");
                 members.className = "ir-members";
@@ -113,13 +133,20 @@
                   link.textContent = m.label;
                   link.className = "stock-link";
                   if (m.cap !== null) link.title = "市值約 " + Leaders.capText(m.cap);
-                  if (m.rank) {
-                    const badge = document.createElement("b");
-                    badge.textContent = m.rank === 1 ? "龍頭" : "第 " + m.rank;
+                  const badges = [];
+                  if (m.rank) badges.push(m.rank === 1 ? "市值龍頭" : "市值第 " + m.rank);
+                  if (m.id === g.lead?.id) badges.push("產業龍頭");
+                  if (badges.length) {
+                    link.classList.add("ranked");
+                    if (m.rank === 1) link.classList.add("rank-1");
+                    if (m.id === g.lead?.id) link.classList.add("industry-lead");
+                    link.prepend(...badges.map((text) => {
+                      const badge = document.createElement("b");
+                      badge.textContent = text;
+                      return badge;
+                    }));
                     const cap = document.createElement("small");
                     cap.textContent = Leaders.capText(m.cap);
-                    link.classList.add("ranked", "rank-" + m.rank);
-                    link.prepend(badge);
                     link.append(cap);
                   }
                   if (q && norm(m.label).includes(q)) {
@@ -130,11 +157,24 @@
                   else members.append(link);
                 }
                 members.prepend(...matches);
-                group.append(title, members);
+                group.append(title);
+                if (g.lead) {
+                  const why = document.createElement("p");
+                  why.className = "ir-why";
+                  const src = document.createElement("a");
+                  src.href = g.lead.url;
+                  src.target = "_blank";
+                  src.rel = "noopener";
+                  src.textContent = g.lead.title + "，" + g.lead.date;
+                  why.append("產業龍頭依據：" + labelOf(g.lead.id) + "，" + g.lead.text + "（來源：", src, "）");
+                  group.append(why);
+                }
+                group.append(members);
                 list.append(group);
               }
             },
           });
+          $("ir-differ").onchange = () => $("ir-q").dispatchEvent(new Event("input"));
           $("ir-banner").textContent = info ? "" : "暫時無法載入公司名稱，可用股票代號查詢。";
         } catch {
           $("ir-banner").textContent = "產業分類載入失敗，請重新整理。";

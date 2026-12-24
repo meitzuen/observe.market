@@ -22,3 +22,31 @@ test("capText: 億與兆", () => {
   assert.equal(L.capText(0.3), "1 億");
   assert.equal(L.capText(null), "");
 });
+
+test("industryLeader: 有依據回傳依據，查無回傳 null，沒查證回傳 undefined", () => {
+  const data = { evidence: { a: { id: "1", text: "市占第一" } }, groups: { 甲: "a", 乙: null } };
+  assert.equal(L.industryLeader("甲", ids("1", "2"), data).text, "市占第一");
+  assert.equal(L.industryLeader("甲", ids("2"), data), null);
+  assert.equal(L.industryLeader("乙", ids("1"), data), null);
+  assert.equal(L.industryLeader("丙", ids("1"), data), undefined);
+  assert.equal(L.industryLeader("甲", ids("1"), null), undefined);
+});
+
+test("industry-leaders.json: 每個分類都對得到依據，依據都有來源與日期", () => {
+  const data = require("../../../docs/assets/industry-leaders.json");
+  assert.match(data.asOf, /^\d{4}-\d{2}-\d{2}$/);
+  const used = new Set();
+  for (const [name, key] of Object.entries(data.groups)) {
+    if (key === null) continue;
+    assert.ok(data.evidence[key], `${name} 找不到依據 ${key}`);
+    used.add(key);
+  }
+  for (const [key, e] of Object.entries(data.evidence)) {
+    assert.ok(used.has(key), `${key} 沒有分類使用`);
+    assert.match(e.id, /^\d{4,6}$/, key);
+    assert.ok(e.text && e.title, key);
+    assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/, key);
+    assert.ok(e.date <= data.asOf, key);
+    assert.match(e.url, /^https:\/\//, key);
+  }
+});
