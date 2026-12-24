@@ -20,8 +20,8 @@ jobs:
       matrix:
         shard: ${{ fromJSON(inputs.suite == 'critical' && '[1]' || '[1, 2, 3, 4, 5, 6]') }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -30,7 +30,7 @@ jobs:
         working-directory: tests/ui
       - name: Cache Playwright browsers
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('tests/ui/package-lock.json') }}
@@ -42,7 +42,7 @@ jobs:
       # font is missing. Cached because the apt mirror can take minutes.
       - name: Cache Chinese font
         id: font-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.local/share/fonts
           key: fonts-wqy-zenhei-${{ runner.os }}-1
@@ -67,7 +67,7 @@ jobs:
         if: inputs.suite == 'critical'
         run: npm run test:critical
         working-directory: tests/ui
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ui-screenshots-${{ matrix.shard }}
@@ -82,13 +82,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: key
         run: |
           key=$(.github/ui-test-key.sh)
           echo "$key" > ui-tested.txt
           echo "key=$key" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ui-tested-${{ steps.key.outputs.key }}
           path: ui-tested.txt

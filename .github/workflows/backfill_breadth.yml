@@ -40,13 +40,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pull existing data from R2
         id: pull
         run: scripts/sync-data-r2.sh pull --exclude "*/ohlcv_archive/*" --exclude "*/indicators/*"  # 回補封存與指標表用不到就不拉
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip

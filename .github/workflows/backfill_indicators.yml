@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pull price snapshot and manifest from R2
         run: |
@@ -40,7 +40,7 @@ jobs:
             --include "*/stock_history/*" --include "*/ohlcv_archive/*" \
             --include "*/adj_factor.json" --include "stock_info.json" --include "manifest.json"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -103,7 +103,7 @@ jobs:
           aws --endpoint-url "$ENDPOINT" s3 cp docs/data/manifest.json "s3://$R2_BUCKET/manifest.json" \
             --cache-control "public, max-age=300" --only-show-errors
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: success()
         with:
           name: adjustment-quality
