@@ -88,9 +88,12 @@
       grid +=
         `<line x1="${padL}" x2="${W - padR}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="rc-grid"/>` +
         `<text x="${padL - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="rc-lab">${esc(tick(v))}</text>`;
+    // 年份多的時候隔幾年標一次，手機字級較大也不會疊在一起
+    const yearOf = (lab) => String(lab).slice(0, 4);
+    const every = Math.ceil(new Set(labels.map(yearOf)).size / 8);
     labels.forEach((lab, i) => {
-      const year = String(lab).slice(0, 4);
-      if (i > 0 && String(labels[i - 1]).slice(0, 4) !== year)
+      const year = yearOf(lab);
+      if (i > 0 && yearOf(labels[i - 1]) !== year && Number(year) % every === 0)
         grid += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="rc-lab">${esc(year)}</text>`;
     });
     let c = 0;

@@ -46,8 +46,6 @@ jobs:
             --include "*/ohlcv_archive/*" \
             --include "*/adj_factor.json" \
             --include "leverage/*"
-          # 第一次：R2 還沒有這個檔，用 repo 裡的種子檔
-          [ -f docs/data/leverage/timing.json ] || cp docs/research/inputs/timing.json docs/data/leverage/timing.json
 
       - uses: actions/setup-python@v5
         with:

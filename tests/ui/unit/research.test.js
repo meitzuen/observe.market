@@ -102,3 +102,10 @@ test("renderChart line: percent axis uses whole numbers without -0", () => {
   assert.ok(svg.includes(">0%</text>") && svg.includes(">-60%</text>"));
   assert.ok(!svg.includes(">-0"));
 });
+
+test("renderChart line: long periods label only some years", () => {
+  const labels = Array.from({ length: 24 * 12 }, (_, i) => `${2003 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
+  const svg = R.renderChart({ type: "line", fmt: "num", labels, series: [{ name: "a", values: labels.map((_, i) => i + 1) }] });
+  const years = [...svg.matchAll(/>(20\d\d)<\/text>/g)].map((m) => Number(m[1]));
+  assert.deepEqual(years, [2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025]);
+});

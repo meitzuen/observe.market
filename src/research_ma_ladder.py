@@ -317,7 +317,7 @@ def build_report(doc, sims=SIMS):
             r = a["res"][n]
             s = stats(r["curve"], d)
             summary.append({
-                "group": group(a), "g": n, **{k: _r(s[k]) for k in ("total", "cagr", "mdd", "vol")},
+                "group": group(a), "g": n, **{k: _r(s[k], 6) for k in ("total", "cagr", "mdd", "vol")},
                 "cash": _r(r["cash"].mean()), "eff": _r(s["cagr"] / -s["mdd"], 2), "tpy": _r(r["trades"] / yrs, 1),
             })  # fmt: skip
             bars[sid]["chart"]["rows"].append({
@@ -334,7 +334,7 @@ def build_report(doc, sims=SIMS):
         for label, r in variants(doc, sid, a, price):
             s = stats(r["curve"], d)
             sens.append({"group": group(a), "g": label, "total": _r(s["total"]), "diff": _r(s["total"] - (base[-1] - 1)),
-                         "cagr": _r(s["cagr"]), "mdd": _r(s["mdd"]), "tpy": _r(r["trades"] / yrs, 1)})  # fmt: skip
+                         "cagr": _r(s["cagr"], 6), "mdd": _r(s["mdd"]), "tpy": _r(r["trades"] / yrs, 1)})  # fmt: skip
 
     bear_rows = []
     for top, low, back in bears(tr, dates):
@@ -439,7 +439,7 @@ def build_report(doc, sims=SIMS):
             },
             {
                 "title": "是時機有用，還是只因為持股比較少",
-                "note": "和同樣持股比例、同樣進出次數，但時機隨機的結果比。贏過隨機的比例接近 50% 代表時機沒有幫助。",
+                "note": "和同樣持股比例、同樣進出次數，但時機隨機的結果比。贏過隨機的比例接近 50% 代表時機沒有幫助。這張表兩邊都改用收盤價近似計算，所以均線分批的總報酬和上面的總表略有不同。",
                 "table": {"columns": [_col("g", "標的", "text"), _col("real", "均線分批總報酬", "pct0", True),
                                       _col("med", "隨機中位數", "pct0", True), _col("lo", "隨機最差 5%", "pct0", True),
                                       _col("hi", "隨機最好 5%", "pct0", True), _col("rank", "贏過隨機的比例", "pct0")],
