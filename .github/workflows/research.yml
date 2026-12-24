@@ -46,11 +46,6 @@ jobs:
             --include "*/ohlcv_archive/*" \
             --include "*/adj_factor.json" \
             --include "leverage/*"
-          # 第一次：R2 還沒有這個檔，用 repo 裡的種子檔
-          if [ ! -f docs/data/leverage/inputs.json ]; then
-            mkdir -p docs/data/leverage
-            cp docs/research/inputs/leverage-compare.json docs/data/leverage/inputs.json
-          fi
 
       - uses: actions/setup-python@v5
         with:

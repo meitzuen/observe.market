@@ -96,3 +96,9 @@ test("renderReport: bold lead conclusions and folded sections", () => {
   assert.ok(html.includes('research-fold"><summary>收合</summary>') && html.includes("<h3>展開</h3>"));
   assert.ok(html.includes('<details class="research-method"><summary>'));
 });
+
+test("renderChart line: percent axis uses whole numbers without -0", () => {
+  const svg = R.renderChart({ type: "line", fmt: "pct0", labels: ["2020-01", "2020-02"], series: [{ name: "a", values: [0, -0.55] }] });
+  assert.ok(svg.includes(">0%</text>") && svg.includes(">-60%</text>"));
+  assert.ok(!svg.includes(">-0"));
+});

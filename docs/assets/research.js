@@ -75,17 +75,19 @@
     const series = chart.series;
     const vals = series.flatMap((s) => (s.values || []).filter((v) => !bad(v)));
     if (labels.length < 2 || !vals.length) return "";
-    const W = 640, H = 300, padL = 44, padR = 12, padT = 12, padB = 28;
+    const W = 640, H = 300, padL = 62, padR = 12, padT = 12, padB = 28;
     const step = niceStep(Math.max(...vals) - Math.min(0, ...vals) || 1, 5);
     const lo = Math.floor(Math.min(0, ...vals) / step) * step;
     const hi = Math.ceil(Math.max(...vals) / step) * step;
     const x = (i) => padL + (i / (labels.length - 1)) * (W - padL - padR);
     const y = (v) => padT + ((hi - v) / (hi - lo || 1)) * (H - padT - padB);
+    // 刻度用整數百分比；Math.round 後加 0 避免出現 -0
+    const tick = (v) => (/^pct/.test(chart.fmt) ? Math.round(v * 100) + 0 + "%" : fmtValue(v, chart.fmt));
     let grid = "";
     for (let v = lo; v <= hi + step / 2; v += step)
       grid +=
         `<line x1="${padL}" x2="${W - padR}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="rc-grid"/>` +
-        `<text x="${padL - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="rc-lab">${esc(fmtValue(v, chart.fmt))}</text>`;
+        `<text x="${padL - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="rc-lab">${esc(tick(v))}</text>`;
     labels.forEach((lab, i) => {
       const year = String(lab).slice(0, 4);
       if (i > 0 && String(labels[i - 1]).slice(0, 4) !== year)
