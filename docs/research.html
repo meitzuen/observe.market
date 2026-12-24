@@ -47,6 +47,12 @@
     .rc-val { font-size: 11px; fill: var(--text); font-family: var(--font-num); }
     .rc-lab { font-size: 12px; fill: var(--text-muted); }
     .rc-zero { stroke: var(--border-strong); stroke-width: 1; }
+    .rc-grid { stroke: var(--grid-h); stroke-width: 1; }
+    .rc-key i.rc-line { width: 16px; height: 0; border-radius: 0; border-top: 2px solid; vertical-align: 4px; }
+    .rc-key i.rc-line.dash { border-top-style: dashed; }
+    @media (max-width: 640px) { .rc-lines .rc-lab { font-size: 20px; } }
+    .rc-hit line { stroke: var(--border-strong); stroke-width: 1; visibility: hidden; }
+    .rc-hit:hover line { visibility: visible; }
     .research-method { margin-top: var(--s5); font-size: 13px; color: var(--text-muted); }
     .research-method summary { cursor: pointer; font-weight: 600; color: var(--text); margin-bottom: var(--s2); }
   </style>
@@ -74,6 +80,6 @@
 
   <script src="assets/data.js"></script>
   <script src="assets/shell.js?v=bills1"></script>
-  <script src="assets/research.js"></script>
+  <script src="assets/research.js?v=line1"></script>
 </body>
 </html>

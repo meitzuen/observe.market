@@ -57,3 +57,16 @@ test("renderChart: signed false drops the plus sign", () => {
   const plain = R.renderChart({ ...chart, signed: false });
   assert.ok(plain.includes(">25.0%") && !plain.includes("+25.0%"));
 });
+
+test("renderChart line: one path per series, dashed baseline, monthly tooltip", () => {
+  const svg = R.renderChart({
+    type: "line", fmt: "num", labels: ["2020-11", "2020-12", "2021-01"],
+    series: [{ name: "0050", values: [100, 110, 130] }, { name: "<大盤>", values: [100, null, 120], dash: true }],
+  });
+  assert.equal((svg.match(/<path/g) || []).length, 2);
+  assert.equal((svg.match(/stroke-dasharray/g) || []).length, 1);
+  assert.ok(svg.includes("2020-12\n0050：110\n&lt;大盤&gt;：—"));
+  assert.ok(!svg.includes("<大盤>") && !svg.includes("NaN"));
+  assert.ok(svg.includes(">2021</text>"));
+  assert.equal(R.renderChart({ type: "line", labels: ["2020-01"], series: [{ name: "a", values: [1] }] }), "");
+});

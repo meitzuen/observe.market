@@ -53,8 +53,75 @@
     return `<div class="table-container"><table class="research-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
+  const COLORS = ["var(--accent)", "var(--series-2)", "var(--series-3)"];
+
+  // 座標刻度：1、2、5 的倍數，大約 count 格
+  function niceStep(span, count) {
+    const raw = span / count;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    return [1, 2, 5, 10].map((k) => k * mag).find((s) => s >= raw) || mag * 10;
+  }
+
+  // 折線圖：labels 是時間（YYYY-MM），數列設 dash: true 用灰色虛線（基準或對照）。
+  // 滑到某一個月會列出全部數列當月的數字。
+  function renderLineChart(chart) {
+    const labels = chart.labels;
+    const series = chart.series;
+    const vals = series.flatMap((s) => (s.values || []).filter((v) => !bad(v)));
+    if (labels.length < 2 || !vals.length) return "";
+    const W = 640, H = 300, padL = 44, padR = 12, padT = 12, padB = 28;
+    const step = niceStep(Math.max(...vals) - Math.min(0, ...vals) || 1, 5);
+    const lo = Math.floor(Math.min(0, ...vals) / step) * step;
+    const hi = Math.ceil(Math.max(...vals) / step) * step;
+    const x = (i) => padL + (i / (labels.length - 1)) * (W - padL - padR);
+    const y = (v) => padT + ((hi - v) / (hi - lo || 1)) * (H - padT - padB);
+    let grid = "";
+    for (let v = lo; v <= hi + step / 2; v += step)
+      grid +=
+        `<line x1="${padL}" x2="${W - padR}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="rc-grid"/>` +
+        `<text x="${padL - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="rc-lab">${esc(fmtValue(v, chart.fmt))}</text>`;
+    labels.forEach((lab, i) => {
+      const year = String(lab).slice(0, 4);
+      if (i > 0 && String(labels[i - 1]).slice(0, 4) !== year)
+        grid += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="rc-lab">${esc(year)}</text>`;
+    });
+    let c = 0;
+    const styled = series.map((s) => ({ ...s, color: s.dash ? "var(--text-muted)" : COLORS[c++ % COLORS.length] }));
+    const lines = styled
+      .map((s) => {
+        let pen = "M";
+        const d = labels
+          .map((_, i) => {
+            const v = (s.values || [])[i];
+            if (bad(v)) {
+              pen = "M";
+              return "";
+            }
+            const seg = `${pen}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+            pen = "L";
+            return seg;
+          })
+          .join("");
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+      })
+      .join("");
+    const slot = (W - padL - padR) / (labels.length - 1);
+    const hover = labels
+      .map((lab, i) => {
+        const tip = [lab, ...styled.map((s) => `${s.name}：${fmtValue((s.values || [])[i], chart.fmt)}`)].join("\n");
+        const cx = x(i).toFixed(1);
+        return `<g class="rc-hit"><rect x="${(x(i) - slot / 2).toFixed(1)}" y="${padT}" width="${slot.toFixed(1)}" height="${H - padT - padB}" fill="transparent"/><line x1="${cx}" x2="${cx}" y1="${padT}" y2="${H - padB}"/><title>${esc(tip)}</title></g>`;
+      })
+      .join("");
+    const legend = styled
+      .map((s) => `<span class="rc-key"><i class="rc-line${s.dash ? " dash" : ""}" style="border-color:${s.color}"></i>${esc(s.name)}</span>`)
+      .join("");
+    return `<div class="research-chart rc-lines"><div class="rc-legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.name).join("、"))}">${grid}${lines}${hover}</svg></div>`;
+  }
+
   // 直條圖（可多組數列、可有負值），純 SVG。占比類的圖設 signed: false，數字不加正號。
   function renderChart(chart) {
+    if (chart && chart.type === "line" && chart.labels && chart.series) return renderLineChart(chart);
     const labels = (chart && chart.labels) || [];
     const series = (chart && chart.series) || [];
     if (!labels.length || !series.length) return "";
@@ -68,7 +135,6 @@
     const y = (v) => padT + ((max - v) / span) * plotH;
     const groupW = (W - padL - padR) / labels.length;
     const barW = Math.min(36, (groupW * 0.7) / series.length);
-    const colors = ["var(--accent)", "var(--series-2)", "var(--series-3)"];
     let bars = "";
     labels.forEach((lab, i) => {
       const gx = padL + groupW * i + (groupW - barW * series.length) / 2;
@@ -80,14 +146,14 @@
         const h = Math.max(1, Math.abs(y(v) - y(0)));
         const ty = v >= 0 ? top - 4 : top + h + 11;
         bars +=
-          `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${colors[si % colors.length]}" rx="2"><title>${esc(s.name)} ${esc(lab)}：${esc(fmtValue(v, chart.fmt, chart.signed !== false))}</title></rect>` +
+          `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${COLORS[si % COLORS.length]}" rx="2"><title>${esc(s.name)} ${esc(lab)}：${esc(fmtValue(v, chart.fmt, chart.signed !== false))}</title></rect>` +
           `<text x="${(x + barW / 2 - 1).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" class="rc-val">${esc(fmtValue(v, chart.fmt, chart.signed !== false))}</text>`;
       });
       bars += `<text x="${(padL + groupW * i + groupW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="rc-lab">${esc(lab)}</text>`;
     });
     const zero = `<line x1="${padL}" x2="${W - padR}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="rc-zero"/>`;
     const legend = series
-      .map((s, si) => `<span class="rc-key"><i style="background:${colors[si % colors.length]}"></i>${esc(s.name)}</span>`)
+      .map((s, si) => `<span class="rc-key"><i style="background:${COLORS[si % COLORS.length]}"></i>${esc(s.name)}</span>`)
       .join("");
     return `<div class="research-chart"><div class="rc-legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.name).join("、"))}">${zero}${bars}</svg></div>`;
   }
