@@ -53,6 +53,19 @@
     @media (max-width: 640px) { .rc-lines .rc-lab { font-size: 20px; } }
     .rc-hit line { stroke: var(--border-strong); stroke-width: 1; visibility: hidden; }
     .rc-hit:hover line { visibility: visible; }
+    .research-list li b + span { display: block; color: var(--text-muted); }
+    .research-list li:has(> b) { margin-bottom: var(--s2); }
+    .research-table th:first-child, .research-table td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    .research-table .rt-group th { text-align: left; color: var(--accent); font-weight: 600; background: var(--surface); padding-top: var(--s3); padding-bottom: var(--s1); border-bottom: 0; }
+    .research-table .rt-group span { position: sticky; left: var(--s3); }
+    .research-bars { display: grid; gap: var(--s3); margin: var(--s3) 0; max-width: 720px; }
+    .rb-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 84px; gap: 2px var(--s3); align-items: center; }
+    .rb-track { height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+    .rb-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+    .rb-row b { text-align: right; font-family: var(--font-num); font-size: 16px; white-space: nowrap; }
+    .rb-row small { grid-column: 2 / -1; font-size: 12px; color: var(--text-muted); }
+    .research-fold { border: 1px solid var(--border); border-radius: var(--radius); padding: 0 var(--s4); margin-top: var(--s3); }
+    .research-fold summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: var(--s3) 0; }
     .research-method { margin-top: var(--s5); font-size: 13px; color: var(--text-muted); }
     .research-method summary { cursor: pointer; font-weight: 600; color: var(--text); margin-bottom: var(--s2); }
   </style>
@@ -80,6 +93,6 @@
 
   <script src="assets/data.js"></script>
   <script src="assets/shell.js?v=bills1"></script>
-  <script src="assets/research.js?v=line1"></script>
+  <script src="assets/research.js?v=read2"></script>
 </body>
 </html>

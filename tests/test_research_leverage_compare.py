@@ -60,6 +60,13 @@ class CurveTest(unittest.TestCase):
         self.assertLess(r.futures_curve(fut, 2)[0][-1], r.futures_curve(fut, 2, costs=False)[0][-1])
 
 
+    def test_unsettled_contract_uses_third_wednesday(self):
+        self.assertEqual(r.third_wednesday("202701"), "2027-01-20")
+        self.assertEqual(r.third_wednesday("202704"), "2027-04-21")
+        fut = r.Futures({d: [["202401", 100, 100], ["202402", 95, 95]] for d in DATES}, {}, DATES)
+        self.assertEqual(fut.front(4, 1), "202401")
+
+
 class StatsTest(unittest.TestCase):
     def test_drawdown_and_recovery(self):
         dd, top, low, back = r.drawdown(np.array([1, 1.2, 0.9, 1.0, 1.3]), DATES)
@@ -84,6 +91,16 @@ class ParseTest(unittest.TestCase):
                                  ("202401/202402", 1, 1, "一般"), ("202401  ", 7, "-", "盤後"), ("202403", 90, 90, "一般"))
         )  # fmt: skip
         self.assertEqual(f.parse_futures(text), {"2024-01-02": [["202401", 100.0, None], ["202402", 95.0, 96.0]]})
+
+    def test_merge_keeps_old_days_and_prefers_new(self):
+        def doc(day, price):
+            return {**{k: {day: price} for k in ("taiex", "taiex_tr", "futures", "settlement")},
+                    "etf": {"0050": {day: price}}, "events": {"0050": [["2024-01-03", "除息", 100, price]]}}  # fmt: skip
+
+        m = f.merge(doc("2024-01-02", 1), doc("2024-01-04", 2))
+        self.assertEqual(m["etf"]["0050"], {"2024-01-02": 1, "2024-01-04": 2})
+        self.assertEqual(m["events"]["0050"], [["2024-01-03", "除息", 100, 2]])
+        self.assertEqual(f.merge(None, {"a": 1}), {"a": 1})
 
     def test_final_settlement_price_skips_weeklies(self):
         html = "<td>2020/09/23</td> <td>202009W4</td><td>12577</td><td>2020/09/16</td><td>202009 </td><td>12,969</td>"

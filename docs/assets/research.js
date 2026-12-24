@@ -36,9 +36,15 @@
     const head = cols
       .map((c) => `<th class="${c.fmt === "text" ? "" : "num"}">${esc(c.label)}</th>`)
       .join("");
+    // 列有 group 時，同組第一列前面加一條小標題
+    const groupRow = (r, i) =>
+      r.group && (i === 0 || rows[i - 1].group !== r.group)
+        ? `<tr class="rt-group"><th colspan="${cols.length}" scope="colgroup"><span>${esc(r.group)}</span></th></tr>`
+        : "";
     const body = rows
       .map(
-        (r) =>
+        (r, i) =>
+          groupRow(r, i) +
           "<tr>" +
           cols
             .map((c) => {
@@ -62,7 +68,7 @@
     return [1, 2, 5, 10].map((k) => k * mag).find((s) => s >= raw) || mag * 10;
   }
 
-  // 折線圖：labels 是時間（YYYY-MM），數列設 dash: true 用灰色虛線（基準或對照）。
+  // 折線圖：labels 是時間（YYYY-MM），數列設 dash: true 用灰色虛線（基準或對照），tone 1～3 指定顏色。
   // 滑到某一個月會列出全部數列當月的數字。
   function renderLineChart(chart) {
     const labels = chart.labels;
@@ -86,7 +92,7 @@
         grid += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="rc-lab">${esc(year)}</text>`;
     });
     let c = 0;
-    const styled = series.map((s) => ({ ...s, color: s.dash ? "var(--text-muted)" : COLORS[c++ % COLORS.length] }));
+    const styled = series.map((s) => ({ ...s, color: s.dash ? "var(--text-muted)" : COLORS[(s.tone ? s.tone - 1 : c++) % COLORS.length] }));
     const lines = styled
       .map((s) => {
         let pen = "M";
@@ -119,8 +125,22 @@
     return `<div class="research-chart rc-lines"><div class="rc-legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.map((s) => s.name).join("、"))}">${grid}${lines}${hover}</svg></div>`;
   }
 
+  // 橫條排名：rows [{label, value, text, note, tone}]，tone 1～3 對應主題色，沒給就用灰色（基準）
+  function renderBars(chart) {
+    const rows = (chart.rows || []).filter((r) => !bad(r.value));
+    const max = Math.max(0, ...rows.map((r) => r.value));
+    if (!max) return "";
+    return `<div class="research-bars">${rows
+      .map(
+        (r) =>
+          `<div class="rb-row"><span class="rb-label">${esc(r.label)}</span><span class="rb-track"><i style="width:${((Math.max(0, r.value) / max) * 100).toFixed(1)}%;background:${r.tone ? COLORS[(r.tone - 1) % COLORS.length] : "var(--text-muted)"}"></i></span><b>${esc(r.text == null ? fmtValue(r.value, chart.fmt) : r.text)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ""}</div>`,
+      )
+      .join("")}</div>`;
+  }
+
   // 直條圖（可多組數列、可有負值），純 SVG。占比類的圖設 signed: false，數字不加正號。
   function renderChart(chart) {
+    if (chart && chart.type === "bars") return renderBars(chart);
     if (chart && chart.type === "line" && chart.labels && chart.series) return renderLineChart(chart);
     const labels = (chart && chart.labels) || [];
     const series = (chart && chart.series) || [];
@@ -172,8 +192,21 @@
     );
   }
 
+  // 項目可以是字串，或 {h: 粗體重點, t: 說明}
+  const item = (t) => (t && typeof t === "object" ? `<b>${esc(t.h)}</b>${t.t ? `<span>${esc(t.t)}</span>` : ""}` : esc(t));
   function list(items) {
-    return items && items.length ? `<ul class="research-list">${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+    return items && items.length ? `<ul class="research-list">${items.map((t) => `<li>${item(t)}</li>`).join("")}</ul>` : "";
+  }
+
+  // fold: true 的段落預設收合，點標題才展開
+  function renderSection(s) {
+    const body =
+      (s.note ? `<p class="note-box">${esc(s.note)}</p>` : "") +
+      (s.chart ? renderChart(s.chart) : "") +
+      (s.table ? renderTable(s.table) : "");
+    return s.fold
+      ? `<details class="research-section research-fold"><summary>${esc(s.title)}</summary>${body}</details>`
+      : `<section class="research-section"><h3>${esc(s.title)}</h3>${body}</section>`;
   }
 
   // meta：index.json 裡的題目（人寫的結論）；report：腳本算出來的結果檔
@@ -205,15 +238,9 @@
       html += `<div class="research-conclusion"><div class="rs-h">結論${meta.date ? `（${esc(meta.date)}）` : ""}</div>${list(meta.conclusion)}</div>`;
     }
     html += renderKpis(report.kpis);
-    (report.sections || []).forEach((s) => {
-      html += `<section class="research-section"><h3>${esc(s.title)}</h3>`;
-      if (s.note) html += `<p class="note-box">${esc(s.note)}</p>`;
-      if (s.chart) html += renderChart(s.chart);
-      if (s.table) html += renderTable(s.table);
-      html += "</section>";
-    });
+    html += (report.sections || []).map(renderSection).join("");
     if (report.method && report.method.length) {
-      html += `<details class="research-method" open><summary>研究方法</summary>${list(report.method)}</details>`;
+      html += `<details class="research-method"${report.foldMethod ? "" : " open"}><summary>研究方法</summary>${list(report.method)}</details>`;
     }
     return html;
   }
@@ -237,7 +264,7 @@
     return topics.find((t) => t.slug === slug) || topics[0];
   }
 
-  const api = { fmtValue, renderTable, renderChart, renderKpis, renderReport, renderTopicList, sortTopics, pickTopic };
+  const api = { fmtValue, renderTable, renderChart, renderSection, renderKpis, renderReport, renderTopicList, sortTopics, pickTopic };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   if (typeof document === "undefined" || typeof window === "undefined") return;

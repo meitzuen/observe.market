@@ -70,3 +70,29 @@ test("renderChart line: one path per series, dashed baseline, monthly tooltip", 
   assert.ok(svg.includes(">2021</text>"));
   assert.equal(R.renderChart({ type: "line", labels: ["2020-01"], series: [{ name: "a", values: [1] }] }), "");
 });
+
+test("renderTable inserts one heading per group", () => {
+  const html = R.renderTable({
+    columns: [{ key: "g", label: "x", fmt: "text" }, { key: "v", label: "y", fmt: "int" }],
+    rows: [{ group: "1 倍", g: "a", v: 1 }, { group: "1 倍", g: "b", v: 2 }, { group: "2 倍", g: "c", v: 3 }],
+  });
+  assert.equal((html.match(/rt-group/g) || []).length, 2);
+  assert.ok(html.includes('colspan="2"'));
+});
+
+test("renderChart bars: scaled to the largest value, escaped, empty when nothing positive", () => {
+  const html = R.renderChart({ type: "bars", rows: [{ label: "<a>", value: 200, text: "200 萬", tone: 1 }, { label: "b", value: 50, fmt: "int" }] });
+  assert.ok(html.includes("width:100.0%") && html.includes("width:25.0%"));
+  assert.ok(html.includes("&lt;a&gt;") && html.includes("200 萬"));
+  assert.equal(R.renderChart({ type: "bars", rows: [] }), "");
+});
+
+test("renderReport: bold lead conclusions and folded sections", () => {
+  const html = R.renderReport(
+    { title: "T", conclusion: [{ h: "重點", t: "說明" }, "一般"] },
+    { sections: [{ title: "收合", fold: true, table: { columns: [], rows: [] } }, { title: "展開" }], method: ["m"], foldMethod: true },
+  );
+  assert.ok(html.includes("<li><b>重點</b><span>說明</span></li><li>一般</li>"));
+  assert.ok(html.includes('research-fold"><summary>收合</summary>') && html.includes("<h3>展開</h3>"));
+  assert.ok(html.includes('<details class="research-method"><summary>'));
+});

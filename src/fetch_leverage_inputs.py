@@ -1,4 +1,4 @@
-"""抓「0050、正二與台指期轉倉」研究題目的每日原始資料，寫 ``docs/research/inputs/leverage-compare.json``。
+"""抓「0050、正二與台指期轉倉」研究題目的每日原始資料，寫 ``docs/data/leverage/inputs.json``（R2 的 ``leverage/inputs.json``）。
 
 R2 的日 K 只收四碼代號，沒有槓桿型 ETF，也沒有台指期，所以另外從公開網站抓：
 
@@ -6,9 +6,9 @@ R2 的日 K 只收四碼代號，沒有槓桿型 ETF，也沒有台指期，所�
   MI_5MINS_HIST（加權指數）、MFI94U（加權報酬指數，含息）。
 - 期交所：futDataDown（臺股期貨 TX 每日各月份契約）、futIndxFSP（最後結算價）。
 
-歷史資料不會變，抓一次進 git；研究腳本 ``research_leverage_compare.py`` 只讀這個檔。
+已經有的月份不會重抓：檔案存在時從最後一天所在的月份接著抓，再併回去。研究腳本只讀這個檔。
 
-    python src/fetch_leverage_inputs.py --start 2019-12 --end 2025-12 --cache-dir /tmp/leverage
+    python src/fetch_leverage_inputs.py                    # 接著補到今天；沒有檔案就從 2019-12 抓起
 """
 
 import argparse
@@ -32,7 +32,7 @@ N_CONTRACTS = 2  # 每天留最近的兩個月份契約，足夠做近月轉次�
 
 def default_out():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    return os.path.join(root, "docs", "research", "inputs", "leverage-compare.json")
+    return os.path.join(root, "docs", "data", "leverage", "inputs.json")
 
 
 def months(start, end):
@@ -43,7 +43,7 @@ def months(start, end):
 
 
 class Client:
-    """有快取、會重試的下載；抓過的月份存檔，中斷後可續跑。"""
+    """會重試的下載；cache=True 的回應存檔，中斷後可續跑。還會變動的月份不能快取。"""
 
     def __init__(self, cache_dir, sleep=3.0):
         self.cache_dir, self.sleep = cache_dir, sleep
@@ -51,9 +51,9 @@ class Client:
         self.session.headers.update(HEADERS)
         os.makedirs(cache_dir, exist_ok=True)
 
-    def get(self, name, url, check, data=None, encoding="utf-8"):
+    def get(self, name, url, check, data=None, encoding="utf-8", cache=True):
         path = os.path.join(self.cache_dir, name)
-        if os.path.exists(path):
+        if cache and os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 return f.read()
         last = None
@@ -64,8 +64,9 @@ class Client:
                 r.raise_for_status()
                 text = r.content.decode(encoding, errors="replace")
                 check(text)
-                with open(path, "w", encoding="utf-8") as f:
-                    f.write(text)
+                if cache:
+                    with open(path, "w", encoding="utf-8") as f:
+                        f.write(text)
                 return text
             except (requests.RequestException, ValueError, FetchError) as e:
                 last = e
@@ -115,43 +116,59 @@ def _need_fsp(text):
         raise FetchError("no settlement prices")
 
 
+def merge(old, new):
+    """把新抓的月份併進舊檔；同一天以新資料為準。"""
+    if not old:
+        return new
+    out = {k: {**old[k], **new[k]} for k in ("taiex", "taiex_tr", "futures", "settlement")}
+    out["etf"] = {s: {**old["etf"].get(s, {}), **v} for s, v in new["etf"].items()}
+    out["events"] = {
+        s: sorted({(e[0], e[1]): e for e in [*old["events"].get(s, []), *v]}.values()) for s, v in new["events"].items()
+    }
+    return out
+
+
 def collect(client, start, end):
     ms = list(months(start, end))
+    this_month = date.today().strftime("%Y-%m")
     first, last = f"{start}-01", f"{end}-31"
     etf = {s: {} for s in ETFS}
     index, tr, futures = {}, {}, {}
     for y, m in ms:
         ymd = f"{y}{m:02d}01"
+        done = f"{y}-{m:02d}" < this_month  # 過完的月份才快取
         for sid in ETFS:
             url = f"{TWSE}afterTrading/STOCK_DAY?date={ymd}&stockNo={sid}&response=json"
-            for r in twse_rows(client.get(f"{sid}-{ymd}.json", url, twse_rows)):
+            for r in twse_rows(client.get(f"{sid}-{ymd}.json", url, twse_rows, cache=done)):
                 c = _num(r[6])
                 if c:
                     etf[sid][parse_date(r[0])] = c
         for box, kind, col in ((index, "MI_5MINS_HIST", 4), (tr, "MFI94U", 1)):
             url = f"{TWSE}TAIEX/{kind}?date={ymd}&response=json"
-            for r in twse_rows(client.get(f"{kind}-{ymd}.json", url, twse_rows)):
+            for r in twse_rows(client.get(f"{kind}-{ymd}.json", url, twse_rows, cache=done)):
                 box[parse_date(r[0])] = _num(r[col])
         ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
         month_end = date.fromordinal(date(ny, nm, 1).toordinal() - 1)
         form = {"down_type": "1", "queryStartDate": f"{y}/{m:02d}/01", "queryEndDate": month_end.strftime("%Y/%m/%d"),
                 "commodity_id": "TX", "commodity_id2": ""}  # fmt: skip
         futures.update(parse_futures(
-            client.get(f"tx-{ymd}.csv", TAIFEX + "3/futDataDown", _need_futures, form, "big5")
+            client.get(f"tx-{ymd}.csv", TAIFEX + "3/futDataDown", _need_futures, form, "big5", done)
         ))  # fmt: skip
         print(f"{y}-{m:02d} ok", flush=True)
 
     events = {s: [] for s in ETFS}  # [生效日, 種類, 前收盤價, 參考價]
     for y in sorted({y for y, _ in ms}):
         for q in range(4):
+            if not start <= f"{y}-{q * 3 + 3:02d}" or f"{y}-{q * 3 + 1:02d}" > end:
+                continue
             s = f"{y}{q * 3 + 1:02d}01"
             e = f"{y}{('0331', '0630', '0930', '1231')[q]}"
             url = f"{TWSE}exRight/TWT49U?startDate={s}&endDate={e}&response=json"
-            for r in twse_rows(client.get(f"exright-{s}.json", url, twse_rows)):
+            for r in twse_rows(client.get(f"exright-{s}.json", url, twse_rows, cache=False)):
                 if r[1].strip() in events:
                     events[r[1].strip()].append([parse_date(r[0]), "除息", _num(r[3]), _num(r[4])])
     url = f"{TWSE}split/TWTCAU?startDate={start.replace('-', '')}01&endDate={end.replace('-', '')}31&response=json"
-    for r in twse_rows(client.get("split.json", url, twse_rows)):
+    for r in twse_rows(client.get("split.json", url, twse_rows, cache=False)):
         if r[1].strip() in events:
             events[r[1].strip()].append([parse_date(r[0]), "分割", _num(r[4]), _num(r[5])])
     events = {s: sorted(e for e in v if first <= e[0] <= last) for s, v in events.items()}
@@ -161,23 +178,30 @@ def collect(client, start, end):
     ny, nm = (ey + 1, 1) if em == 12 else (ey, em + 1)
     form = {"commodityIds": "1", "start_year": str(ms[0][0]), "start_month": f"{ms[0][1]:02d}",
             "end_year": str(ny), "end_month": f"{nm:02d}"}  # fmt: skip
-    fsp = parse_fsp(client.get("fsp.html", TAIFEX + "5/futIndxFSP", _need_fsp, form))
+    fsp = parse_fsp(client.get("fsp.html", TAIFEX + "5/futIndxFSP", _need_fsp, form, cache=False))
     return {"etf": etf, "events": events, "taiex": index, "taiex_tr": tr, "futures": futures, "settlement": fsp}
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--start", default="2019-12", help="YYYY-MM")
-    p.add_argument("--end", default="2025-12", help="YYYY-MM")
+    p.add_argument("--start", default=None, help="YYYY-MM；預設接著現有檔案的最後一個月")
+    p.add_argument("--end", default=None, help="YYYY-MM；預設這個月")
     p.add_argument("--cache-dir", default="/tmp/leverage")
     p.add_argument("--out", default=default_out())
     a = p.parse_args(argv)
+    old = None
+    if os.path.exists(a.out):
+        with open(a.out, encoding="utf-8") as f:
+            old = json.load(f)
+    start = a.start or (max(old["taiex"])[:7] if old else "2019-12")
+    end = a.end or date.today().strftime("%Y-%m")
     doc = {"fetched": date.today().isoformat(), "source": "臺灣證券交易所、臺灣期貨交易所",
-           **collect(Client(a.cache_dir), a.start, a.end)}  # fmt: skip
+           **merge(old, collect(Client(a.cache_dir), start, end))}  # fmt: skip
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
+    with open(a.out + ".tmp", "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    print({k: len(v) for k, v in doc.items() if isinstance(v, dict)}, {s: len(v) for s, v in doc["etf"].items()})
+    os.replace(a.out + ".tmp", a.out)
+    print(f"{start}~{end}", {s: max(v) for s, v in doc["etf"].items()}, {"taiex": max(doc["taiex"]), "tx": max(doc["futures"])})
 
 
 if __name__ == "__main__":
