@@ -25,7 +25,7 @@
 | 市場 | `punish` | 最新處置股票名單 |
 | 市場 | `econ-calendar` | 經濟行事曆：FOMC、CPI、非農、PCE、央行會議、台美股休市、期貨結算、月營收截止與重要財報（台北時間）。月曆／清單、類別與重要度篩選、下載或訂閱 .ics。資料來自 webservice.market `/api/mktobs/econ_calendar`；管理者登入後可上傳 JSON／CSV、觸發規則與 BLS 自動更新。API 連不到時改用 `docs/assets/econ-calendar-seed.json` |
 | 市場 | `us-bills` | 美國法案進度：各法案走到哪一關、十個重點、對台股的潛在風險與來源。資料由人工維護於 `docs/assets/us-bills.json`，`events` 的日期會出現在經濟行事曆的「美國法案」類別 |
-| 市場 | `stock` | 個股名片、訊號總覽（近 20 日觸發的策略與各策略歷史回測成績）、歷史走勢（從任一股票代號進入） |
+| 市場 | `stock` | 個股名片、訊號總覽（近 20 日觸發的策略與各策略歷史回測成績）、籌碼（法人、融資、借券、大戶對照股價）與分點買賣超排行、歷史走勢（從任一股票代號進入） |
 | 選股 | `screener` | 任意日期區間的漲幅／跌幅／成交量／連續上漲天數排行 |
 | 選股 | `bollinger-screener` | 布林收斂、帶量突破、沿上軌走、縮量回踩、下軌反彈，可複選並比較前一交易日訊號 |
 | 選股 | `watchlist` | 依類股分類的精選股票 |
@@ -224,6 +224,7 @@ UI 測試不需要真實資料：`tests/ui/serve.js` 會從 `tests/ui/fixtures/d
 | `python-tests.yml` | PR／push `main`（`src/`、`tests/*.py`） | pytest（Python 3.11 與 3.14） |
 | `delete-merged-branches.yml` | PR 合併、部署或測試跑完、手動 | PR 合併後，等 `main` 上的部署與測試都成功才刪除該 PR 的 branch；失敗、又有新 commit 或還有開著的 PR 就保留 |
 | `backtest.yml` | 每週六 10:00（台北）、手動 | 依現行規則重算所有歷史訊號，再產生 `backtest.json`（回測頁與各策略頁的回測小卡） |
+| `sbl.yml` | 平日 22:30（台北）、手動 | 借券賣出餘額（證交所、櫃買中心）寫到 `{market}/sbl/`，並補最近 10 天缺的日子；第一次手動執行填 `days=370` 回補一年 |
 | `backfill_indicators.yml` | 手動 | 動能策略全歷史重算：除權息因子 → 指標表 `{market}/indicators/` → 每日結果 → 訊號索引 → `momentum_backtest.json` |
 | `backfill_ohlcv.yml` | 手動 | 從證交所／櫃買中心公開網站回補歷史日 K 到 `{market}/ohlcv_archive/`（只補缺的日子、原始 K 棒不動；可續跑） |
 | `ui-tests.yml` | 被上面兩個 workflow 呼叫 | 共用的 UI 測試流程（完整測試拆 6 份同時跑，含 npm、Playwright 與中文字型快取） |
